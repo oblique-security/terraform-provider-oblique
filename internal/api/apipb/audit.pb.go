@@ -80,6 +80,7 @@ type AuditEvent struct {
 	xxx_hidden_Action      AuditEvent_Action      `protobuf:"varint,4,opt,name=action,enum=oblique.security.v1.AuditEvent_Action"`
 	xxx_hidden_Initial     *anypb.Any             `protobuf:"bytes,5,opt,name=initial"`
 	xxx_hidden_Updated     *anypb.Any             `protobuf:"bytes,6,opt,name=updated"`
+	xxx_hidden_Request     *anypb.Any             `protobuf:"bytes,11,opt,name=request"`
 	xxx_hidden_Origin      isAuditEvent_Origin    `protobuf_oneof:"origin"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
@@ -162,6 +163,13 @@ func (x *AuditEvent) GetUpdated() *anypb.Any {
 	return nil
 }
 
+func (x *AuditEvent) GetRequest() *anypb.Any {
+	if x != nil {
+		return x.xxx_hidden_Request
+	}
+	return nil
+}
+
 func (x *AuditEvent) GetMcpClient() string {
 	if x != nil {
 		if x, ok := x.xxx_hidden_Origin.(*auditEvent_McpClient); ok {
@@ -191,12 +199,12 @@ func (x *AuditEvent) GetTerraform() string {
 
 func (x *AuditEvent) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *AuditEvent) SetAuthor(v string) {
 	x.xxx_hidden_Author = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
 }
 
 func (x *AuditEvent) SetCreateTime(v *timestamppb.Timestamp) {
@@ -205,7 +213,7 @@ func (x *AuditEvent) SetCreateTime(v *timestamppb.Timestamp) {
 
 func (x *AuditEvent) SetAction(v AuditEvent_Action) {
 	x.xxx_hidden_Action = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *AuditEvent) SetInitial(v *anypb.Any) {
@@ -214,6 +222,10 @@ func (x *AuditEvent) SetInitial(v *anypb.Any) {
 
 func (x *AuditEvent) SetUpdated(v *anypb.Any) {
 	x.xxx_hidden_Updated = v
+}
+
+func (x *AuditEvent) SetRequest(v *anypb.Any) {
+	x.xxx_hidden_Request = v
 }
 
 func (x *AuditEvent) SetMcpClient(v string) {
@@ -268,6 +280,13 @@ func (x *AuditEvent) HasUpdated() bool {
 		return false
 	}
 	return x.xxx_hidden_Updated != nil
+}
+
+func (x *AuditEvent) HasRequest() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Request != nil
 }
 
 func (x *AuditEvent) HasOrigin() bool {
@@ -326,6 +345,10 @@ func (x *AuditEvent) ClearInitial() {
 
 func (x *AuditEvent) ClearUpdated() {
 	x.xxx_hidden_Updated = nil
+}
+
+func (x *AuditEvent) ClearRequest() {
+	x.xxx_hidden_Request = nil
 }
 
 func (x *AuditEvent) ClearOrigin() {
@@ -398,6 +421,13 @@ type AuditEvent_builder struct {
 	//     aip.dev/not-precedent: Audit log events always hold the full object.
 	//     --)
 	Updated *anypb.Any
+	// For custom methods, such as merging a user, the request that made the
+	// change.
+	//
+	// (-- api-linter: core::0146::any=disabled
+	//     aip.dev/not-precedent: Audit log events hold the request of any method.
+	//     --)
+	Request *anypb.Any
 	// The origin identifies the client or integration that initiated the
 	// change. At most one is set; a change made directly through the API (the
 	// web app or a service account key) leaves all of them unset.
@@ -423,20 +453,21 @@ func (b0 AuditEvent_builder) Build() *AuditEvent {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.Author != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
 		x.xxx_hidden_Author = b.Author
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	if b.Action != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_Action = *b.Action
 	}
 	x.xxx_hidden_Initial = b.Initial
 	x.xxx_hidden_Updated = b.Updated
+	x.xxx_hidden_Request = b.Request
 	if b.McpClient != nil {
 		x.xxx_hidden_Origin = &auditEvent_McpClient{*b.McpClient}
 	}
@@ -823,7 +854,7 @@ var File_oblique_security_v1_audit_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_audit_proto_rawDesc = "" +
 	"\n" +
-	"\x1foblique/security/v1/audit.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x19google/protobuf/any.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcc\x04\n" +
+	"\x1foblique/security/v1/audit.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x19google/protobuf/any.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xee\x04\n" +
 	"\n" +
 	"AuditEvent\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x1b\n" +
@@ -832,7 +863,8 @@ const file_oblique_security_v1_audit_proto_rawDesc = "" +
 	"createTime\x12C\n" +
 	"\x06action\x18\x04 \x01(\x0e2&.oblique.security.v1.AuditEvent.ActionB\x03\xe0A\x03R\x06action\x123\n" +
 	"\ainitial\x18\x05 \x01(\v2\x14.google.protobuf.AnyB\x03\xe0A\x03R\ainitial\x123\n" +
-	"\aupdated\x18\x06 \x01(\v2\x14.google.protobuf.AnyB\x03\xe0A\x03R\aupdated\x12$\n" +
+	"\aupdated\x18\x06 \x01(\v2\x14.google.protobuf.AnyB\x03\xe0A\x03R\aupdated\x123\n" +
+	"\arequest\x18\v \x01(\v2\x14.google.protobuf.AnyB\x03\xe0A\x03R\arequest\x12$\n" +
 	"\n" +
 	"mcp_client\x18\a \x01(\tB\x03\xe0A\x03H\x00R\tmcpClient\x12'\n" +
 	"\vintegration\x18\b \x01(\tB\x03\xe0A\x03H\x00R\vintegration\x12#\n" +
@@ -847,7 +879,7 @@ const file_oblique_security_v1_audit_proto_rawDesc = "" +
 	"\x06DELETE\x10\x03:>\xeaA;\n" +
 	"\x1eoblique.security.v1/AuditEvent\x12\x19auditevents/{audit_event}B\b\n" +
 	"\x06originJ\x04\b\n" +
-	"\x10\vR\x11browser_extension\"R\n" +
+	"\x10\v\"R\n" +
 	"\x14GetAuditEventRequest\x12:\n" +
 	"\x04name\x18\x01 \x01(\tB&\xe0A\x02\xfaA \n" +
 	"\x1eoblique.security.v1/AuditEventR\x04name\"{\n" +
@@ -878,12 +910,13 @@ var file_oblique_security_v1_audit_proto_depIdxs = []int32{
 	0, // 1: oblique.security.v1.AuditEvent.action:type_name -> oblique.security.v1.AuditEvent.Action
 	6, // 2: oblique.security.v1.AuditEvent.initial:type_name -> google.protobuf.Any
 	6, // 3: oblique.security.v1.AuditEvent.updated:type_name -> google.protobuf.Any
-	1, // 4: oblique.security.v1.ListAuditEventsResponse.audit_events:type_name -> oblique.security.v1.AuditEvent
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	6, // 4: oblique.security.v1.AuditEvent.request:type_name -> google.protobuf.Any
+	1, // 5: oblique.security.v1.ListAuditEventsResponse.audit_events:type_name -> oblique.security.v1.AuditEvent
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_audit_proto_init() }

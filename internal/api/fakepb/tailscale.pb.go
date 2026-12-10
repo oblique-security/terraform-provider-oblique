@@ -319,7 +319,7 @@ func (b0 TailscaleUpdateTailnetRequest_builder) Build() *TailscaleUpdateTailnetR
 }
 
 // TailscaleUser is a person who belongs to the tailnet, or who has been shared
-// a device from it.
+// a device from the tailnet.
 //
 // https://tailscale.com/api (Users > List users)
 type TailscaleUser struct {

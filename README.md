@@ -34,3 +34,5 @@ Full documentation for every resource and data source is published on the
 See [LICENSE](LICENSE) and [NOTICE](NOTICE). Licenses for the third-party
 software compiled into the provider are in
 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+
+<!-- THIRD_PARTY_NOTICES is not in this repo: it is generated at release time in the provider's release repo, so the link is intentionally dangling here. -->

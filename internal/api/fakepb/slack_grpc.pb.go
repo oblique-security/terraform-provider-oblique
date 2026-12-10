@@ -47,7 +47,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SlackClient interface {
 	// The team is a singleton: a bot token is issued for exactly one workspace,
-	// so a fake instance holds exactly one.
+	// so a fake instance holds exactly one team.
 	GetTeam(ctx context.Context, in *SlackGetTeamRequest, opts ...grpc.CallOption) (*SlackTeam, error)
 	UpdateTeam(ctx context.Context, in *SlackUpdateTeamRequest, opts ...grpc.CallOption) (*SlackTeam, error)
 	CreateUser(ctx context.Context, in *SlackCreateUserRequest, opts ...grpc.CallOption) (*SlackUser, error)
@@ -74,8 +74,8 @@ type SlackClient interface {
 	// is an update of the group.
 	UpdateUserGroup(ctx context.Context, in *SlackUpdateUserGroupRequest, opts ...grpc.CallOption) (*SlackUserGroup, error)
 	DeleteUserGroup(ctx context.Context, in *SlackDeleteUserGroupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	// Lists the messages the Oblique app has posted, each as its last update
-	// left it. Messages are read-only, since only the app posts them.
+	// Lists the messages the Oblique app has posted, each as of its last update.
+	// Messages are read-only, since only the app can post.
 	ListMessages(ctx context.Context, in *SlackListMessagesRequest, opts ...grpc.CallOption) (*SlackListMessagesResponse, error)
 	// The rate limit is a singleton, holding the allowance of every method the
 	// fake serves.
@@ -296,7 +296,7 @@ func (c *slackClient) UpdateRateLimit(ctx context.Context, in *SlackUpdateRateLi
 // for forward compatibility.
 type SlackServer interface {
 	// The team is a singleton: a bot token is issued for exactly one workspace,
-	// so a fake instance holds exactly one.
+	// so a fake instance holds exactly one team.
 	GetTeam(context.Context, *SlackGetTeamRequest) (*SlackTeam, error)
 	UpdateTeam(context.Context, *SlackUpdateTeamRequest) (*SlackTeam, error)
 	CreateUser(context.Context, *SlackCreateUserRequest) (*SlackUser, error)
@@ -323,8 +323,8 @@ type SlackServer interface {
 	// is an update of the group.
 	UpdateUserGroup(context.Context, *SlackUpdateUserGroupRequest) (*SlackUserGroup, error)
 	DeleteUserGroup(context.Context, *SlackDeleteUserGroupRequest) (*emptypb.Empty, error)
-	// Lists the messages the Oblique app has posted, each as its last update
-	// left it. Messages are read-only, since only the app posts them.
+	// Lists the messages the Oblique app has posted, each as of its last update.
+	// Messages are read-only, since only the app can post.
 	ListMessages(context.Context, *SlackListMessagesRequest) (*SlackListMessagesResponse, error)
 	// The rate limit is a singleton, holding the allowance of every method the
 	// fake serves.

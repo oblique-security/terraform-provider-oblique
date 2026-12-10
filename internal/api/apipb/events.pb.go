@@ -197,6 +197,24 @@ func (x *Event) GetEntityManagementRemoved() *Event_EventEntityManagementRemoved
 	return nil
 }
 
+func (x *Event) GetTaskCompleted() *Event_EventTaskCompleted {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Event.(*event_TaskCompleted); ok {
+			return x.TaskCompleted
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetTaskCancelled() *Event_EventTaskCancelled {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Event.(*event_TaskCancelled); ok {
+			return x.TaskCancelled
+		}
+	}
+	return nil
+}
+
 func (x *Event) SetName(v string) {
 	x.xxx_hidden_Name = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
@@ -302,6 +320,22 @@ func (x *Event) SetEntityManagementRemoved(v *Event_EventEntityManagementRemoved
 		return
 	}
 	x.xxx_hidden_Event = &event_EntityManagementRemoved{v}
+}
+
+func (x *Event) SetTaskCompleted(v *Event_EventTaskCompleted) {
+	if v == nil {
+		x.xxx_hidden_Event = nil
+		return
+	}
+	x.xxx_hidden_Event = &event_TaskCompleted{v}
+}
+
+func (x *Event) SetTaskCancelled(v *Event_EventTaskCancelled) {
+	if v == nil {
+		x.xxx_hidden_Event = nil
+		return
+	}
+	x.xxx_hidden_Event = &event_TaskCancelled{v}
 }
 
 func (x *Event) HasName() bool {
@@ -427,6 +461,22 @@ func (x *Event) HasEntityManagementRemoved() bool {
 	return ok
 }
 
+func (x *Event) HasTaskCompleted() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Event.(*event_TaskCompleted)
+	return ok
+}
+
+func (x *Event) HasTaskCancelled() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Event.(*event_TaskCancelled)
+	return ok
+}
+
 func (x *Event) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -516,6 +566,18 @@ func (x *Event) ClearEntityManagementRemoved() {
 	}
 }
 
+func (x *Event) ClearTaskCompleted() {
+	if _, ok := x.xxx_hidden_Event.(*event_TaskCompleted); ok {
+		x.xxx_hidden_Event = nil
+	}
+}
+
+func (x *Event) ClearTaskCancelled() {
+	if _, ok := x.xxx_hidden_Event.(*event_TaskCancelled); ok {
+		x.xxx_hidden_Event = nil
+	}
+}
+
 const Event_Event_not_set_case case_Event_Event = 0
 const Event_UserGroupAdded_case case_Event_Event = 3
 const Event_UserGroupRemoved_case case_Event_Event = 4
@@ -528,6 +590,8 @@ const Event_AccessRemoved_case case_Event_Event = 10
 const Event_AccessRolesChanged_case case_Event_Event = 17
 const Event_EntityManagementAdded_case case_Event_Event = 15
 const Event_EntityManagementRemoved_case case_Event_Event = 16
+const Event_TaskCompleted_case case_Event_Event = 18
+const Event_TaskCancelled_case case_Event_Event = 19
 
 func (x *Event) WhichEvent() case_Event_Event {
 	if x == nil {
@@ -556,6 +620,10 @@ func (x *Event) WhichEvent() case_Event_Event {
 		return Event_EntityManagementAdded_case
 	case *event_EntityManagementRemoved:
 		return Event_EntityManagementRemoved_case
+	case *event_TaskCompleted:
+		return Event_TaskCompleted_case
+	case *event_TaskCancelled:
+		return Event_TaskCancelled_case
 	default:
 		return Event_Event_not_set_case
 	}
@@ -592,6 +660,9 @@ type Event_builder struct {
 	// `teams/{team}` or `admins/{admin}`).
 	EntityManagementAdded   *Event_EventEntityManagementAdded
 	EntityManagementRemoved *Event_EventEntityManagementRemoved
+	// When a task, such as creating an account, is completed or cancelled.
+	TaskCompleted *Event_EventTaskCompleted
+	TaskCancelled *Event_EventTaskCancelled
 	// -- end of xxx_hidden_Event
 }
 
@@ -644,6 +715,12 @@ func (b0 Event_builder) Build() *Event {
 	}
 	if b.EntityManagementRemoved != nil {
 		x.xxx_hidden_Event = &event_EntityManagementRemoved{b.EntityManagementRemoved}
+	}
+	if b.TaskCompleted != nil {
+		x.xxx_hidden_Event = &event_TaskCompleted{b.TaskCompleted}
+	}
+	if b.TaskCancelled != nil {
+		x.xxx_hidden_Event = &event_TaskCancelled{b.TaskCancelled}
 	}
 	return m0
 }
@@ -714,6 +791,15 @@ type event_EntityManagementRemoved struct {
 	EntityManagementRemoved *Event_EventEntityManagementRemoved `protobuf:"bytes,16,opt,name=entity_management_removed,json=entityManagementRemoved,oneof"`
 }
 
+type event_TaskCompleted struct {
+	// When a task, such as creating an account, is completed or cancelled.
+	TaskCompleted *Event_EventTaskCompleted `protobuf:"bytes,18,opt,name=task_completed,json=taskCompleted,oneof"`
+}
+
+type event_TaskCancelled struct {
+	TaskCancelled *Event_EventTaskCancelled `protobuf:"bytes,19,opt,name=task_cancelled,json=taskCancelled,oneof"`
+}
+
 func (*event_UserGroupAdded) isEvent_Event() {}
 
 func (*event_UserGroupRemoved) isEvent_Event() {}
@@ -735,6 +821,10 @@ func (*event_AccessRolesChanged) isEvent_Event() {}
 func (*event_EntityManagementAdded) isEvent_Event() {}
 
 func (*event_EntityManagementRemoved) isEvent_Event() {}
+
+func (*event_TaskCompleted) isEvent_Event() {}
+
+func (*event_TaskCancelled) isEvent_Event() {}
 
 type GetEventRequest struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
@@ -1782,6 +1872,415 @@ func (b0 Event_EventEntityManagementRemoved_builder) Build() *Event_EventEntityM
 	return m0
 }
 
+// Emitted when Oblique sees a task's change made, such as the account an
+// account creation task asked for appearing in a sync.
+type Event_EventTaskCompleted struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Task        *string                `protobuf:"bytes,1,opt,name=task"`
+	xxx_hidden_User        *string                `protobuf:"bytes,2,opt,name=user"`
+	xxx_hidden_Integration *string                `protobuf:"bytes,3,opt,name=integration"`
+	xxx_hidden_Account     *string                `protobuf:"bytes,4,opt,name=account"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Event_EventTaskCompleted) Reset() {
+	*x = Event_EventTaskCompleted{}
+	mi := &file_oblique_security_v1_events_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Event_EventTaskCompleted) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Event_EventTaskCompleted) ProtoMessage() {}
+
+func (x *Event_EventTaskCompleted) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_events_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Event_EventTaskCompleted) GetTask() string {
+	if x != nil {
+		if x.xxx_hidden_Task != nil {
+			return *x.xxx_hidden_Task
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCompleted) GetUser() string {
+	if x != nil {
+		if x.xxx_hidden_User != nil {
+			return *x.xxx_hidden_User
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCompleted) GetIntegration() string {
+	if x != nil {
+		if x.xxx_hidden_Integration != nil {
+			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCompleted) GetAccount() string {
+	if x != nil {
+		if x.xxx_hidden_Account != nil {
+			return *x.xxx_hidden_Account
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCompleted) SetTask(v string) {
+	x.xxx_hidden_Task = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *Event_EventTaskCompleted) SetUser(v string) {
+	x.xxx_hidden_User = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *Event_EventTaskCompleted) SetIntegration(v string) {
+	x.xxx_hidden_Integration = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *Event_EventTaskCompleted) SetAccount(v string) {
+	x.xxx_hidden_Account = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *Event_EventTaskCompleted) HasTask() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Event_EventTaskCompleted) HasUser() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Event_EventTaskCompleted) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Event_EventTaskCompleted) HasAccount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Event_EventTaskCompleted) ClearTask() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Task = nil
+}
+
+func (x *Event_EventTaskCompleted) ClearUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_User = nil
+}
+
+func (x *Event_EventTaskCompleted) ClearIntegration() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Integration = nil
+}
+
+func (x *Event_EventTaskCompleted) ClearAccount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Account = nil
+}
+
+type Event_EventTaskCompleted_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The completed task.
+	// Format: `tasks/{task}`
+	Task *string
+	// The user the task was for.
+	// Format: `users/{user}`
+	User *string
+	// The integration the task was in.
+	// Format: `integrations/{integration}`
+	Integration *string
+	// The account that completed the task.
+	// Format: `integrations/{integration}/accounts/{account}`
+	Account *string
+}
+
+func (b0 Event_EventTaskCompleted_builder) Build() *Event_EventTaskCompleted {
+	m0 := &Event_EventTaskCompleted{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Task != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_Task = b.Task
+	}
+	if b.User != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_User = b.User
+	}
+	if b.Integration != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_Integration = b.Integration
+	}
+	if b.Account != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_Account = b.Account
+	}
+	return m0
+}
+
+// Emitted when a task is cancelled, by a user or by Oblique because its
+// change was no longer needed.
+type Event_EventTaskCancelled struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Task        *string                `protobuf:"bytes,1,opt,name=task"`
+	xxx_hidden_User        *string                `protobuf:"bytes,2,opt,name=user"`
+	xxx_hidden_Integration *string                `protobuf:"bytes,3,opt,name=integration"`
+	xxx_hidden_Canceler    *string                `protobuf:"bytes,4,opt,name=canceler"`
+	xxx_hidden_Reason      *string                `protobuf:"bytes,5,opt,name=reason"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Event_EventTaskCancelled) Reset() {
+	*x = Event_EventTaskCancelled{}
+	mi := &file_oblique_security_v1_events_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Event_EventTaskCancelled) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Event_EventTaskCancelled) ProtoMessage() {}
+
+func (x *Event_EventTaskCancelled) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_events_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Event_EventTaskCancelled) GetTask() string {
+	if x != nil {
+		if x.xxx_hidden_Task != nil {
+			return *x.xxx_hidden_Task
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCancelled) GetUser() string {
+	if x != nil {
+		if x.xxx_hidden_User != nil {
+			return *x.xxx_hidden_User
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCancelled) GetIntegration() string {
+	if x != nil {
+		if x.xxx_hidden_Integration != nil {
+			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCancelled) GetCanceler() string {
+	if x != nil {
+		if x.xxx_hidden_Canceler != nil {
+			return *x.xxx_hidden_Canceler
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCancelled) GetReason() string {
+	if x != nil {
+		if x.xxx_hidden_Reason != nil {
+			return *x.xxx_hidden_Reason
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Event_EventTaskCancelled) SetTask(v string) {
+	x.xxx_hidden_Task = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *Event_EventTaskCancelled) SetUser(v string) {
+	x.xxx_hidden_User = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *Event_EventTaskCancelled) SetIntegration(v string) {
+	x.xxx_hidden_Integration = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *Event_EventTaskCancelled) SetCanceler(v string) {
+	x.xxx_hidden_Canceler = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *Event_EventTaskCancelled) SetReason(v string) {
+	x.xxx_hidden_Reason = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *Event_EventTaskCancelled) HasTask() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Event_EventTaskCancelled) HasUser() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Event_EventTaskCancelled) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Event_EventTaskCancelled) HasCanceler() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Event_EventTaskCancelled) HasReason() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *Event_EventTaskCancelled) ClearTask() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Task = nil
+}
+
+func (x *Event_EventTaskCancelled) ClearUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_User = nil
+}
+
+func (x *Event_EventTaskCancelled) ClearIntegration() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Integration = nil
+}
+
+func (x *Event_EventTaskCancelled) ClearCanceler() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Canceler = nil
+}
+
+func (x *Event_EventTaskCancelled) ClearReason() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_Reason = nil
+}
+
+type Event_EventTaskCancelled_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The cancelled task.
+	// Format: `tasks/{task}`
+	Task *string
+	// The user the task was for.
+	// Format: `users/{user}`
+	User *string
+	// The integration the task was in.
+	// Format: `integrations/{integration}`
+	Integration *string
+	// The user who cancelled the task. Unset when Oblique cancelled it.
+	// Format: `users/{user}`
+	Canceler *string
+	// Why the canceler cancelled the task. Unset when they gave no reason, and
+	// when Oblique cancelled it.
+	Reason *string
+}
+
+func (b0 Event_EventTaskCancelled_builder) Build() *Event_EventTaskCancelled {
+	m0 := &Event_EventTaskCancelled{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Task != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_Task = b.Task
+	}
+	if b.User != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_User = b.User
+	}
+	if b.Integration != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_Integration = b.Integration
+	}
+	if b.Canceler != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_Canceler = b.Canceler
+	}
+	if b.Reason != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_Reason = b.Reason
+	}
+	return m0
+}
+
 type Event_EventEntitlementAdded struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Resource    *string                `protobuf:"bytes,1,opt,name=resource"`
@@ -1794,7 +2293,7 @@ type Event_EventEntitlementAdded struct {
 
 func (x *Event_EventEntitlementAdded) Reset() {
 	*x = Event_EventEntitlementAdded{}
-	mi := &file_oblique_security_v1_events_proto_msgTypes[11]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1806,7 +2305,7 @@ func (x *Event_EventEntitlementAdded) String() string {
 func (*Event_EventEntitlementAdded) ProtoMessage() {}
 
 func (x *Event_EventEntitlementAdded) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_events_proto_msgTypes[11]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1908,7 +2407,7 @@ type Event_EventEntitlementRemoved struct {
 
 func (x *Event_EventEntitlementRemoved) Reset() {
 	*x = Event_EventEntitlementRemoved{}
-	mi := &file_oblique_security_v1_events_proto_msgTypes[12]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1920,7 +2419,7 @@ func (x *Event_EventEntitlementRemoved) String() string {
 func (*Event_EventEntitlementRemoved) ProtoMessage() {}
 
 func (x *Event_EventEntitlementRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_events_proto_msgTypes[12]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2055,7 +2554,7 @@ type Event_EventAccessAdded struct {
 
 func (x *Event_EventAccessAdded) Reset() {
 	*x = Event_EventAccessAdded{}
-	mi := &file_oblique_security_v1_events_proto_msgTypes[13]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2067,7 +2566,7 @@ func (x *Event_EventAccessAdded) String() string {
 func (*Event_EventAccessAdded) ProtoMessage() {}
 
 func (x *Event_EventAccessAdded) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_events_proto_msgTypes[13]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2187,7 +2686,7 @@ type Event_EventAccessRemoved struct {
 
 func (x *Event_EventAccessRemoved) Reset() {
 	*x = Event_EventAccessRemoved{}
-	mi := &file_oblique_security_v1_events_proto_msgTypes[14]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2199,7 +2698,7 @@ func (x *Event_EventAccessRemoved) String() string {
 func (*Event_EventAccessRemoved) ProtoMessage() {}
 
 func (x *Event_EventAccessRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_events_proto_msgTypes[14]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2332,7 +2831,7 @@ type Event_EventAccessRolesChanged struct {
 
 func (x *Event_EventAccessRolesChanged) Reset() {
 	*x = Event_EventAccessRolesChanged{}
-	mi := &file_oblique_security_v1_events_proto_msgTypes[15]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2344,7 +2843,7 @@ func (x *Event_EventAccessRolesChanged) String() string {
 func (*Event_EventAccessRolesChanged) ProtoMessage() {}
 
 func (x *Event_EventAccessRolesChanged) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_events_proto_msgTypes[15]
+	mi := &file_oblique_security_v1_events_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2467,7 +2966,7 @@ var File_oblique_security_v1_events_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_events_proto_rawDesc = "" +
 	"\n" +
-	" oblique/security/v1/events.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf3\x17\n" +
+	" oblique/security/v1/events.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe4\x1d\n" +
 	"\x05Event\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
@@ -2487,7 +2986,9 @@ const file_oblique_security_v1_events_proto_rawDesc = "" +
 	" \x01(\v2-.oblique.security.v1.Event.EventAccessRemovedH\x00R\raccessRemoved\x12f\n" +
 	"\x14access_roles_changed\x18\x11 \x01(\v22.oblique.security.v1.Event.EventAccessRolesChangedH\x00R\x12accessRolesChanged\x12o\n" +
 	"\x17entity_management_added\x18\x0f \x01(\v25.oblique.security.v1.Event.EventEntityManagementAddedH\x00R\x15entityManagementAdded\x12u\n" +
-	"\x19entity_management_removed\x18\x10 \x01(\v27.oblique.security.v1.Event.EventEntityManagementRemovedH\x00R\x17entityManagementRemoved\x1aC\n" +
+	"\x19entity_management_removed\x18\x10 \x01(\v27.oblique.security.v1.Event.EventEntityManagementRemovedH\x00R\x17entityManagementRemoved\x12V\n" +
+	"\x0etask_completed\x18\x12 \x01(\v2-.oblique.security.v1.Event.EventTaskCompletedH\x00R\rtaskCompleted\x12V\n" +
+	"\x0etask_cancelled\x18\x13 \x01(\v2-.oblique.security.v1.Event.EventTaskCancelledH\x00R\rtaskCancelled\x1aC\n" +
 	"\x04Role\x12&\n" +
 	"\fdisplay_name\x18\x01 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12\x13\n" +
 	"\x02id\x18\x02 \x01(\tB\x03\xe0A\x03R\x02id\x1a\x84\x01\n" +
@@ -2516,7 +3017,26 @@ const file_oblique_security_v1_events_proto_rawDesc = "" +
 	"\x01*R\x06entity\x1aA\n" +
 	"\x1cEventEntityManagementRemoved\x12!\n" +
 	"\x06entity\x18\x01 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
-	"\x01*R\x06entity\x1a~\n" +
+	"\x01*R\x06entity\x1a\x95\x02\n" +
+	"\x12EventTaskCompleted\x124\n" +
+	"\x04task\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/TaskR\x04task\x124\n" +
+	"\x04user\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\x04user\x12I\n" +
+	"\vintegration\x18\x03 \x01(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12H\n" +
+	"\aaccount\x18\x04 \x01(\tB.\xe0A\x03\xfaA(\n" +
+	"&oblique.security.v1/IntegrationAccountR\aaccount\x1a\xa6\x02\n" +
+	"\x12EventTaskCancelled\x124\n" +
+	"\x04task\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/TaskR\x04task\x124\n" +
+	"\x04user\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\x04user\x12I\n" +
+	"\vintegration\x18\x03 \x01(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12<\n" +
+	"\bcanceler\x18\x04 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\bcanceler\x12\x1b\n" +
+	"\x06reason\x18\x05 \x01(\tB\x03\xe0A\x03R\x06reason\x1a~\n" +
 	"\x15EventEntitlementAdded\x12@\n" +
 	"\bresource\x18\x01 \x01(\tB$\xe0A\x03\xfaA\x1e\n" +
 	"\x1coblique.security.v1/ResourceR\bresource\x12#\n" +
@@ -2562,7 +3082,7 @@ const file_oblique_security_v1_events_proto_rawDesc = "" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenB\xd0\x01\n" +
 	"\x17com.oblique.security.v1B\vEventsProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_oblique_security_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_oblique_security_v1_events_proto_goTypes = []any{
 	(*Event)(nil),                              // 0: oblique.security.v1.Event
 	(*GetEventRequest)(nil),                    // 1: oblique.security.v1.GetEventRequest
@@ -2575,35 +3095,39 @@ var file_oblique_security_v1_events_proto_goTypes = []any{
 	(*Event_EventTeamMembershipRemoved)(nil),   // 8: oblique.security.v1.Event.EventTeamMembershipRemoved
 	(*Event_EventEntityManagementAdded)(nil),   // 9: oblique.security.v1.Event.EventEntityManagementAdded
 	(*Event_EventEntityManagementRemoved)(nil), // 10: oblique.security.v1.Event.EventEntityManagementRemoved
-	(*Event_EventEntitlementAdded)(nil),        // 11: oblique.security.v1.Event.EventEntitlementAdded
-	(*Event_EventEntitlementRemoved)(nil),      // 12: oblique.security.v1.Event.EventEntitlementRemoved
-	(*Event_EventAccessAdded)(nil),             // 13: oblique.security.v1.Event.EventAccessAdded
-	(*Event_EventAccessRemoved)(nil),           // 14: oblique.security.v1.Event.EventAccessRemoved
-	(*Event_EventAccessRolesChanged)(nil),      // 15: oblique.security.v1.Event.EventAccessRolesChanged
-	(*timestamppb.Timestamp)(nil),              // 16: google.protobuf.Timestamp
+	(*Event_EventTaskCompleted)(nil),           // 11: oblique.security.v1.Event.EventTaskCompleted
+	(*Event_EventTaskCancelled)(nil),           // 12: oblique.security.v1.Event.EventTaskCancelled
+	(*Event_EventEntitlementAdded)(nil),        // 13: oblique.security.v1.Event.EventEntitlementAdded
+	(*Event_EventEntitlementRemoved)(nil),      // 14: oblique.security.v1.Event.EventEntitlementRemoved
+	(*Event_EventAccessAdded)(nil),             // 15: oblique.security.v1.Event.EventAccessAdded
+	(*Event_EventAccessRemoved)(nil),           // 16: oblique.security.v1.Event.EventAccessRemoved
+	(*Event_EventAccessRolesChanged)(nil),      // 17: oblique.security.v1.Event.EventAccessRolesChanged
+	(*timestamppb.Timestamp)(nil),              // 18: google.protobuf.Timestamp
 }
 var file_oblique_security_v1_events_proto_depIdxs = []int32{
-	16, // 0: oblique.security.v1.Event.create_time:type_name -> google.protobuf.Timestamp
+	18, // 0: oblique.security.v1.Event.create_time:type_name -> google.protobuf.Timestamp
 	5,  // 1: oblique.security.v1.Event.user_group_added:type_name -> oblique.security.v1.Event.EventUserGroupAdded
 	6,  // 2: oblique.security.v1.Event.user_group_removed:type_name -> oblique.security.v1.Event.EventUserGroupRemoved
 	7,  // 3: oblique.security.v1.Event.team_membership_added:type_name -> oblique.security.v1.Event.EventTeamMembershipAdded
 	8,  // 4: oblique.security.v1.Event.team_membership_removed:type_name -> oblique.security.v1.Event.EventTeamMembershipRemoved
-	11, // 5: oblique.security.v1.Event.entitlement_added:type_name -> oblique.security.v1.Event.EventEntitlementAdded
-	12, // 6: oblique.security.v1.Event.entitlement_removed:type_name -> oblique.security.v1.Event.EventEntitlementRemoved
-	13, // 7: oblique.security.v1.Event.access_added:type_name -> oblique.security.v1.Event.EventAccessAdded
-	14, // 8: oblique.security.v1.Event.access_removed:type_name -> oblique.security.v1.Event.EventAccessRemoved
-	15, // 9: oblique.security.v1.Event.access_roles_changed:type_name -> oblique.security.v1.Event.EventAccessRolesChanged
+	13, // 5: oblique.security.v1.Event.entitlement_added:type_name -> oblique.security.v1.Event.EventEntitlementAdded
+	14, // 6: oblique.security.v1.Event.entitlement_removed:type_name -> oblique.security.v1.Event.EventEntitlementRemoved
+	15, // 7: oblique.security.v1.Event.access_added:type_name -> oblique.security.v1.Event.EventAccessAdded
+	16, // 8: oblique.security.v1.Event.access_removed:type_name -> oblique.security.v1.Event.EventAccessRemoved
+	17, // 9: oblique.security.v1.Event.access_roles_changed:type_name -> oblique.security.v1.Event.EventAccessRolesChanged
 	9,  // 10: oblique.security.v1.Event.entity_management_added:type_name -> oblique.security.v1.Event.EventEntityManagementAdded
 	10, // 11: oblique.security.v1.Event.entity_management_removed:type_name -> oblique.security.v1.Event.EventEntityManagementRemoved
-	0,  // 12: oblique.security.v1.ListEventsResponse.events:type_name -> oblique.security.v1.Event
-	4,  // 13: oblique.security.v1.Event.EventAccessAdded.roles:type_name -> oblique.security.v1.Event.Role
-	4,  // 14: oblique.security.v1.Event.EventAccessRolesChanged.roles:type_name -> oblique.security.v1.Event.Role
-	4,  // 15: oblique.security.v1.Event.EventAccessRolesChanged.old_roles:type_name -> oblique.security.v1.Event.Role
-	16, // [16:16] is the sub-list for method output_type
-	16, // [16:16] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	11, // 12: oblique.security.v1.Event.task_completed:type_name -> oblique.security.v1.Event.EventTaskCompleted
+	12, // 13: oblique.security.v1.Event.task_cancelled:type_name -> oblique.security.v1.Event.EventTaskCancelled
+	0,  // 14: oblique.security.v1.ListEventsResponse.events:type_name -> oblique.security.v1.Event
+	4,  // 15: oblique.security.v1.Event.EventAccessAdded.roles:type_name -> oblique.security.v1.Event.Role
+	4,  // 16: oblique.security.v1.Event.EventAccessRolesChanged.roles:type_name -> oblique.security.v1.Event.Role
+	4,  // 17: oblique.security.v1.Event.EventAccessRolesChanged.old_roles:type_name -> oblique.security.v1.Event.Role
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_events_proto_init() }
@@ -2623,6 +3147,8 @@ func file_oblique_security_v1_events_proto_init() {
 		(*event_AccessRolesChanged)(nil),
 		(*event_EntityManagementAdded)(nil),
 		(*event_EntityManagementRemoved)(nil),
+		(*event_TaskCompleted)(nil),
+		(*event_TaskCancelled)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -2630,7 +3156,7 @@ func file_oblique_security_v1_events_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_events_proto_rawDesc), len(file_oblique_security_v1_events_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

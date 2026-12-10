@@ -8,8 +8,7 @@ data "oblique_user" "manager" {
 }
 
 resource "oblique_group" "engineering_lead" {
-  name         = "groups/engineering-lead"
-  display_name = "Engineering Leads"
+  name = "groups/engineering-lead"
   reporting = {
     manager = data.oblique_user.manager.name
   }

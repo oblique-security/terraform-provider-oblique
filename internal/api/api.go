@@ -66,17 +66,52 @@ func ServiceDescriptor(srv grpc.ServiceDesc) (protoreflect.ServiceDescriptor, er
 	return sd, nil
 }
 
-// MethodAuthorization returns the authz annotations for a method.
-func MethodAuthorization(method protoreflect.MethodDescriptor) ([]apipb.Authz, error) {
+// MethodAnnotation returns the method annotation of a method, which says how
+// the method is exposed and who can call it.
+func MethodAnnotation(method protoreflect.MethodDescriptor) (*apipb.Method, error) {
 	opts, ok := method.Options().(*descriptorpb.MethodOptions)
 	if !ok {
 		return nil, fmt.Errorf("method options are not method options: %s", method.FullName())
 	}
-	ext, ok := proto.GetExtension(opts, apipb.E_Authz).([]apipb.Authz)
+	if !proto.HasExtension(opts, apipb.E_Method) {
+		return nil, fmt.Errorf("method has no method annotation: %s", method.FullName())
+	}
+	ext, ok := proto.GetExtension(opts, apipb.E_Method).(*apipb.Method)
 	if !ok {
-		return nil, fmt.Errorf("extension is not a slice of apipb.Authz: %s", method.FullName())
+		return nil, fmt.Errorf("extension is not an apipb.Method: %s", method.FullName())
 	}
 	return ext, nil
+}
+
+// FeatureFlagRequiredToCall returns the ID of the feature flag that must be
+// enabled to call a method, or an empty string if the method can be called
+// regardless. A feature flag doesn't restrict calls to the read methods tied
+// to the feature flag, so that turning a feature off doesn't break reading
+// what was created while the feature was on.
+func FeatureFlagRequiredToCall(method protoreflect.MethodDescriptor) (string, error) {
+	annotation, err := MethodAnnotation(method)
+	if err != nil {
+		return "", err
+	}
+	name := string(method.Name())
+	for _, prefix := range []string{"Get", "List", "BatchGet", "Preview"} {
+		if strings.HasPrefix(name, prefix) {
+			return "", nil
+		}
+	}
+	return annotation.GetFeatureFlag(), nil
+}
+
+// FieldFeatureFlag returns the ID of the feature flag that must be enabled to
+// set a field in a request, or an empty string if the field can be set
+// regardless.
+func FieldFeatureFlag(fd protoreflect.FieldDescriptor) string {
+	opts, ok := fd.Options().(*descriptorpb.FieldOptions)
+	if !ok || opts == nil {
+		return ""
+	}
+	flag, _ := proto.GetExtension(opts, apipb.E_Feature).(string)
+	return flag
 }
 
 // Comment returns the comment of the type or field.

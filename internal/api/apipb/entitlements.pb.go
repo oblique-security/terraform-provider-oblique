@@ -24,25 +24,117 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type EntitlementStatus_State int32
+
+const (
+	EntitlementStatus_STATE_UNSPECIFIED EntitlementStatus_State = 0
+	// Oblique holds a change to the access this entitlement grants that the
+	// system owning the resource doesn't yet: a member to add or remove, or
+	// roles to change.
+	EntitlementStatus_SYNCING EntitlementStatus_State = 1
+	// The system owning the resource holds every membership this entitlement
+	// grants.
+	EntitlementStatus_ACTIVE EntitlementStatus_State = 2
+)
+
+// Enum value maps for EntitlementStatus_State.
+var (
+	EntitlementStatus_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "SYNCING",
+		2: "ACTIVE",
+	}
+	EntitlementStatus_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"SYNCING":           1,
+		"ACTIVE":            2,
+	}
+)
+
+func (x EntitlementStatus_State) Enum() *EntitlementStatus_State {
+	p := new(EntitlementStatus_State)
+	*p = x
+	return p
+}
+
+func (x EntitlementStatus_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EntitlementStatus_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_entitlements_proto_enumTypes[0].Descriptor()
+}
+
+func (EntitlementStatus_State) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_entitlements_proto_enumTypes[0]
+}
+
+func (x EntitlementStatus_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Mirrors EffectiveMemberStatus.Error.
+type EntitlementStatus_MemberError_Error int32
+
+const (
+	EntitlementStatus_MemberError_ERROR_UNSPECIFIED EntitlementStatus_MemberError_Error = 0
+	// The member is a user with no account in the integration that owns the
+	// resource. The membership is actuated once the user has an account.
+	EntitlementStatus_MemberError_ACCOUNT_MISSING EntitlementStatus_MemberError_Error = 1
+)
+
+// Enum value maps for EntitlementStatus_MemberError_Error.
+var (
+	EntitlementStatus_MemberError_Error_name = map[int32]string{
+		0: "ERROR_UNSPECIFIED",
+		1: "ACCOUNT_MISSING",
+	}
+	EntitlementStatus_MemberError_Error_value = map[string]int32{
+		"ERROR_UNSPECIFIED": 0,
+		"ACCOUNT_MISSING":   1,
+	}
+)
+
+func (x EntitlementStatus_MemberError_Error) Enum() *EntitlementStatus_MemberError_Error {
+	p := new(EntitlementStatus_MemberError_Error)
+	*p = x
+	return p
+}
+
+func (x EntitlementStatus_MemberError_Error) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EntitlementStatus_MemberError_Error) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_entitlements_proto_enumTypes[1].Descriptor()
+}
+
+func (EntitlementStatus_MemberError_Error) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_entitlements_proto_enumTypes[1]
+}
+
+func (x EntitlementStatus_MemberError_Error) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 // An entitlement represents a permission or access right that can be granted to
 // users or teams.
 type Entitlement struct {
-	state                           protoimpl.MessageState   `protogen:"opaque.v1"`
-	xxx_hidden_Name                 *string                  `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_Resource             *string                  `protobuf:"bytes,6,opt,name=resource"`
-	xxx_hidden_Subject              *string                  `protobuf:"bytes,7,opt,name=subject"`
-	xxx_hidden_Roles                *[]*Entitlement_Role     `protobuf:"bytes,18,rep,name=roles"`
-	xxx_hidden_Expiration           isEntitlement_Expiration `protobuf_oneof:"expiration"`
-	xxx_hidden_CreateTime           *timestamppb.Timestamp   `protobuf:"bytes,4,opt,name=create_time,json=createTime"`
-	xxx_hidden_UpdateTime           *timestamppb.Timestamp   `protobuf:"bytes,5,opt,name=update_time,json=updateTime"`
-	xxx_hidden_Imported             bool                     `protobuf:"varint,11,opt,name=imported"`
-	xxx_hidden_Request              *string                  `protobuf:"bytes,13,opt,name=request"`
-	xxx_hidden_ActionUpdateTime     *timestamppb.Timestamp   `protobuf:"bytes,19,opt,name=action_update_time,json=actionUpdateTime"`
-	xxx_hidden_SyncActionUpdateTime *timestamppb.Timestamp   `protobuf:"bytes,20,opt,name=sync_action_update_time,json=syncActionUpdateTime"`
-	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
-	XXX_presence                    [1]uint32
-	unknownFields                   protoimpl.UnknownFields
-	sizeCache                       protoimpl.SizeCache
+	state                  protoimpl.MessageState   `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                  `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Resource    *string                  `protobuf:"bytes,6,opt,name=resource"`
+	xxx_hidden_Subject     *string                  `protobuf:"bytes,7,opt,name=subject"`
+	xxx_hidden_Roles       *[]*Entitlement_Role     `protobuf:"bytes,18,rep,name=roles"`
+	xxx_hidden_Expiration  isEntitlement_Expiration `protobuf_oneof:"expiration"`
+	xxx_hidden_CreateTime  *timestamppb.Timestamp   `protobuf:"bytes,4,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime  *timestamppb.Timestamp   `protobuf:"bytes,5,opt,name=update_time,json=updateTime"`
+	xxx_hidden_Imported    bool                     `protobuf:"varint,11,opt,name=imported"`
+	xxx_hidden_Request     *string                  `protobuf:"bytes,13,opt,name=request"`
+	xxx_hidden_Status      *EntitlementStatus       `protobuf:"bytes,21,opt,name=status"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *Entitlement) Reset() {
@@ -158,33 +250,26 @@ func (x *Entitlement) GetRequest() string {
 	return ""
 }
 
-func (x *Entitlement) GetActionUpdateTime() *timestamppb.Timestamp {
+func (x *Entitlement) GetStatus() *EntitlementStatus {
 	if x != nil {
-		return x.xxx_hidden_ActionUpdateTime
-	}
-	return nil
-}
-
-func (x *Entitlement) GetSyncActionUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.xxx_hidden_SyncActionUpdateTime
+		return x.xxx_hidden_Status
 	}
 	return nil
 }
 
 func (x *Entitlement) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 11)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 10)
 }
 
 func (x *Entitlement) SetResource(v string) {
 	x.xxx_hidden_Resource = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 11)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 10)
 }
 
 func (x *Entitlement) SetSubject(v string) {
 	x.xxx_hidden_Subject = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 11)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 10)
 }
 
 func (x *Entitlement) SetRoles(v []*Entitlement_Role) {
@@ -217,20 +302,16 @@ func (x *Entitlement) SetUpdateTime(v *timestamppb.Timestamp) {
 
 func (x *Entitlement) SetImported(v bool) {
 	x.xxx_hidden_Imported = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 11)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 10)
 }
 
 func (x *Entitlement) SetRequest(v string) {
 	x.xxx_hidden_Request = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 11)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 10)
 }
 
-func (x *Entitlement) SetActionUpdateTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_ActionUpdateTime = v
-}
-
-func (x *Entitlement) SetSyncActionUpdateTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_SyncActionUpdateTime = v
+func (x *Entitlement) SetStatus(v *EntitlementStatus) {
+	x.xxx_hidden_Status = v
 }
 
 func (x *Entitlement) HasName() bool {
@@ -305,18 +386,11 @@ func (x *Entitlement) HasRequest() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
 }
 
-func (x *Entitlement) HasActionUpdateTime() bool {
+func (x *Entitlement) HasStatus() bool {
 	if x == nil {
 		return false
 	}
-	return x.xxx_hidden_ActionUpdateTime != nil
-}
-
-func (x *Entitlement) HasSyncActionUpdateTime() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_SyncActionUpdateTime != nil
+	return x.xxx_hidden_Status != nil
 }
 
 func (x *Entitlement) ClearName() {
@@ -368,12 +442,8 @@ func (x *Entitlement) ClearRequest() {
 	x.xxx_hidden_Request = nil
 }
 
-func (x *Entitlement) ClearActionUpdateTime() {
-	x.xxx_hidden_ActionUpdateTime = nil
-}
-
-func (x *Entitlement) ClearSyncActionUpdateTime() {
-	x.xxx_hidden_SyncActionUpdateTime = nil
+func (x *Entitlement) ClearStatus() {
+	x.xxx_hidden_Status = nil
 }
 
 const Entitlement_Expiration_not_set_case case_Entitlement_Expiration = 0
@@ -404,13 +474,15 @@ type Entitlement_builder struct {
 	// Format: `resources/{resource}`
 	Resource *string
 	// The subject that is granted access to the resource. A new entitlement
-	// names a team, group, an account in an integration, or another resource. A
-	// user is only read back, from an entitlement recorded before access moved
-	// to accounts.
+	// names a team, group, an account in an integration, or another resource. It
+	// names a user only when the user has no account in the integration owning
+	// the resource, and the access is actuated once they have one. A user may
+	// also be read back from an entitlement recorded before access moved to
+	// accounts.
 	//
 	// An account subject grants the access to that account rather than to the
-	// directory user behind it. The account must belong to the same integration
-	// as the resource.
+	// directory user behind that account. The account must belong to the same
+	// integration as the resource.
 	//
 	// A resource subject represents a nested membership in the system that owns
 	// both resources, such as a Google group that is a member of another Google
@@ -421,7 +493,7 @@ type Entitlement_builder struct {
 	//
 	// Format: `teams/{team}`, `groups/{group}`,
 	// `integrations/{integration}/accounts/{account}`, `resources/{resource}`,
-	// or `users/{user}` on output
+	// or `users/{user}`
 	Subject *string
 	// The roles the subject holds on the resource. A resource can grant a
 	// subject more than one role at once, such as a Cloudflare policy that
@@ -429,7 +501,7 @@ type Entitlement_builder struct {
 	//
 	// A subject holding the system's default role has that role recorded
 	// explicitly, so an empty list means the roles are unknown rather than that
-	// the subject holds none.
+	// the subject holds no roles.
 	Roles []*Entitlement_Role
 	// An expiration without either expire_time or ttl implies an indefinite
 	// expiration.
@@ -453,25 +525,8 @@ type Entitlement_builder struct {
 	//
 	// Format: `requests/{request}`
 	Request *string
-	// When this entitlement was created, or the last time its roles changed.
-	//
-	// If this entitlement is the result of a change in Oblique, it may not have
-	// been actuated to a remote system yet. See `sync_action_update_time`.
-	ActionUpdateTime *timestamppb.Timestamp
-	// The `action_update_time` when this entitlement was last observed to be
-	// in-sync with the remote system.
-	//
-	// For imported entitlements, this will always match `action_update_time`,
-	// since Oblique observes the remote state at the same time it creates the
-	// entitlement.
-	//
-	// For entitlements written to external systems, this is the
-	// `action_update_time` for the entitlement that was acted on.
-	//
-	// `sync_action_update_time` is either older than `action_update_time`,
-	// indicating an entitlement hasn't been pushed yet. Or equivalent to
-	// `action_update_time` when an entitlement has been reconciled.
-	SyncActionUpdateTime *timestamppb.Timestamp
+	// The progress of background work on this entitlement.
+	Status *EntitlementStatus
 }
 
 func (b0 Entitlement_builder) Build() *Entitlement {
@@ -479,15 +534,15 @@ func (b0 Entitlement_builder) Build() *Entitlement {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 11)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 10)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.Resource != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 11)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 10)
 		x.xxx_hidden_Resource = b.Resource
 	}
 	if b.Subject != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 11)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 10)
 		x.xxx_hidden_Subject = b.Subject
 	}
 	x.xxx_hidden_Roles = &b.Roles
@@ -500,15 +555,14 @@ func (b0 Entitlement_builder) Build() *Entitlement {
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	if b.Imported != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 11)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 10)
 		x.xxx_hidden_Imported = *b.Imported
 	}
 	if b.Request != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 11)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 10)
 		x.xxx_hidden_Request = b.Request
 	}
-	x.xxx_hidden_ActionUpdateTime = b.ActionUpdateTime
-	x.xxx_hidden_SyncActionUpdateTime = b.SyncActionUpdateTime
+	x.xxx_hidden_Status = b.Status
 	return m0
 }
 
@@ -541,6 +595,174 @@ func (*entitlement_ExpireTime) isEntitlement_Expiration() {}
 
 func (*entitlement_Ttl) isEntitlement_Expiration() {}
 
+// The progress of background work on an entitlement.
+type EntitlementStatus struct {
+	state                           protoimpl.MessageState            `protogen:"opaque.v1"`
+	xxx_hidden_ActionUpdateTime     *timestamppb.Timestamp            `protobuf:"bytes,1,opt,name=action_update_time,json=actionUpdateTime"`
+	xxx_hidden_SyncActionUpdateTime *timestamppb.Timestamp            `protobuf:"bytes,2,opt,name=sync_action_update_time,json=syncActionUpdateTime"`
+	xxx_hidden_State                EntitlementStatus_State           `protobuf:"varint,3,opt,name=state,enum=oblique.security.v1.EntitlementStatus_State"`
+	xxx_hidden_MemberErrors         *[]*EntitlementStatus_MemberError `protobuf:"bytes,4,rep,name=member_errors,json=memberErrors"`
+	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
+	XXX_presence                    [1]uint32
+	unknownFields                   protoimpl.UnknownFields
+	sizeCache                       protoimpl.SizeCache
+}
+
+func (x *EntitlementStatus) Reset() {
+	*x = EntitlementStatus{}
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EntitlementStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EntitlementStatus) ProtoMessage() {}
+
+func (x *EntitlementStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *EntitlementStatus) GetActionUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_ActionUpdateTime
+	}
+	return nil
+}
+
+func (x *EntitlementStatus) GetSyncActionUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_SyncActionUpdateTime
+	}
+	return nil
+}
+
+func (x *EntitlementStatus) GetState() EntitlementStatus_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 2) {
+			return x.xxx_hidden_State
+		}
+	}
+	return EntitlementStatus_STATE_UNSPECIFIED
+}
+
+func (x *EntitlementStatus) GetMemberErrors() []*EntitlementStatus_MemberError {
+	if x != nil {
+		if x.xxx_hidden_MemberErrors != nil {
+			return *x.xxx_hidden_MemberErrors
+		}
+	}
+	return nil
+}
+
+func (x *EntitlementStatus) SetActionUpdateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_ActionUpdateTime = v
+}
+
+func (x *EntitlementStatus) SetSyncActionUpdateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_SyncActionUpdateTime = v
+}
+
+func (x *EntitlementStatus) SetState(v EntitlementStatus_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *EntitlementStatus) SetMemberErrors(v []*EntitlementStatus_MemberError) {
+	x.xxx_hidden_MemberErrors = &v
+}
+
+func (x *EntitlementStatus) HasActionUpdateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ActionUpdateTime != nil
+}
+
+func (x *EntitlementStatus) HasSyncActionUpdateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_SyncActionUpdateTime != nil
+}
+
+func (x *EntitlementStatus) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *EntitlementStatus) ClearActionUpdateTime() {
+	x.xxx_hidden_ActionUpdateTime = nil
+}
+
+func (x *EntitlementStatus) ClearSyncActionUpdateTime() {
+	x.xxx_hidden_SyncActionUpdateTime = nil
+}
+
+func (x *EntitlementStatus) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_State = EntitlementStatus_STATE_UNSPECIFIED
+}
+
+type EntitlementStatus_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// When this entitlement was created, or the last time its roles changed.
+	//
+	// If this entitlement is the result of a change in Oblique, it may not have
+	// been actuated to a remote system yet. See `sync_action_update_time`.
+	ActionUpdateTime *timestamppb.Timestamp
+	// The `action_update_time` when this entitlement was last observed to be
+	// in-sync with the remote system.
+	//
+	// For imported entitlements, this will always match `action_update_time`,
+	// since Oblique observes the remote state at the same time it creates the
+	// entitlement.
+	//
+	// For entitlements written to external systems, this is the
+	// `action_update_time` for the entitlement that was acted on.
+	//
+	// `sync_action_update_time` is either older than `action_update_time`,
+	// indicating an entitlement hasn't been pushed yet. Or equivalent to
+	// `action_update_time` when an entitlement has been reconciled.
+	SyncActionUpdateTime *timestamppb.Timestamp
+	// Whether the system owning the resource holds every membership this
+	// entitlement grants. An entitlement that grants access to several members,
+	// such as one for a team or group, is SYNCING while any of them is being
+	// added or removed, and ACTIVE once they all hold the access.
+	State *EntitlementStatus_State
+	// The errors keeping memberships this entitlement grants from being
+	// actuated, with how many members each affects. Empty when every membership
+	// can be actuated.
+	MemberErrors []*EntitlementStatus_MemberError
+}
+
+func (b0 EntitlementStatus_builder) Build() *EntitlementStatus {
+	m0 := &EntitlementStatus{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_ActionUpdateTime = b.ActionUpdateTime
+	x.xxx_hidden_SyncActionUpdateTime = b.SyncActionUpdateTime
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_State = *b.State
+	}
+	x.xxx_hidden_MemberErrors = &b.MemberErrors
+	return m0
+}
+
 type GetEntitlementRequest struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
@@ -552,7 +774,7 @@ type GetEntitlementRequest struct {
 
 func (x *GetEntitlementRequest) Reset() {
 	*x = GetEntitlementRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[1]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -564,7 +786,7 @@ func (x *GetEntitlementRequest) String() string {
 func (*GetEntitlementRequest) ProtoMessage() {}
 
 func (x *GetEntitlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[1]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -629,7 +851,7 @@ type BatchGetEntitlementsRequest struct {
 
 func (x *BatchGetEntitlementsRequest) Reset() {
 	*x = BatchGetEntitlementsRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -641,7 +863,7 @@ func (x *BatchGetEntitlementsRequest) String() string {
 func (*BatchGetEntitlementsRequest) ProtoMessage() {}
 
 func (x *BatchGetEntitlementsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -687,7 +909,7 @@ type BatchGetEntitlementsResponse struct {
 
 func (x *BatchGetEntitlementsResponse) Reset() {
 	*x = BatchGetEntitlementsResponse{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[3]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -699,7 +921,7 @@ func (x *BatchGetEntitlementsResponse) String() string {
 func (*BatchGetEntitlementsResponse) ProtoMessage() {}
 
 func (x *BatchGetEntitlementsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[3]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -747,7 +969,7 @@ type BatchCreateEntitlementsRequest struct {
 
 func (x *BatchCreateEntitlementsRequest) Reset() {
 	*x = BatchCreateEntitlementsRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[4]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -759,7 +981,7 @@ func (x *BatchCreateEntitlementsRequest) String() string {
 func (*BatchCreateEntitlementsRequest) ProtoMessage() {}
 
 func (x *BatchCreateEntitlementsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[4]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -807,7 +1029,7 @@ type BatchCreateEntitlementsResponse struct {
 
 func (x *BatchCreateEntitlementsResponse) Reset() {
 	*x = BatchCreateEntitlementsResponse{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[5]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -819,7 +1041,7 @@ func (x *BatchCreateEntitlementsResponse) String() string {
 func (*BatchCreateEntitlementsResponse) ProtoMessage() {}
 
 func (x *BatchCreateEntitlementsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[5]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -872,7 +1094,7 @@ type ListEntitlementsRequest struct {
 
 func (x *ListEntitlementsRequest) Reset() {
 	*x = ListEntitlementsRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[6]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -884,7 +1106,7 @@ func (x *ListEntitlementsRequest) String() string {
 func (*ListEntitlementsRequest) ProtoMessage() {}
 
 func (x *ListEntitlementsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[6]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1020,10 +1242,10 @@ type ListEntitlementsRequest_builder struct {
 	//
 	// A resource can appear on either side, and the two are opposites. Filtering
 	// by subject returns the entitlements nesting that resource inside others;
-	// filtering by resource returns the entitlements granting access to it. The
-	// resource filter accepts a comma-separated list of resources; filtering by
-	// integration returns the entitlements granting access to any resource that
-	// integration reports.
+	// filtering by resource returns the entitlements granting access to that
+	// resource. The resource filter accepts a comma-separated list of resources;
+	// filtering by integration returns the entitlements granting access to any
+	// resource that integration reports.
 	Filter *string
 	// If true, the response will include entitlements in resources that have been
 	// deleted.
@@ -1066,7 +1288,7 @@ type ListEntitlementsResponse struct {
 
 func (x *ListEntitlementsResponse) Reset() {
 	*x = ListEntitlementsResponse{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[7]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1078,7 +1300,7 @@ func (x *ListEntitlementsResponse) String() string {
 func (*ListEntitlementsResponse) ProtoMessage() {}
 
 func (x *ListEntitlementsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[7]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1191,7 +1413,7 @@ type CreateEntitlementRequest struct {
 
 func (x *CreateEntitlementRequest) Reset() {
 	*x = CreateEntitlementRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[8]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1203,7 +1425,7 @@ func (x *CreateEntitlementRequest) String() string {
 func (*CreateEntitlementRequest) ProtoMessage() {}
 
 func (x *CreateEntitlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[8]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1298,7 +1520,7 @@ type UpdateEntitlementRequest struct {
 
 func (x *UpdateEntitlementRequest) Reset() {
 	*x = UpdateEntitlementRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[9]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1310,7 +1532,7 @@ func (x *UpdateEntitlementRequest) String() string {
 func (*UpdateEntitlementRequest) ProtoMessage() {}
 
 func (x *UpdateEntitlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[9]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1426,7 +1648,7 @@ type DeleteEntitlementRequest struct {
 
 func (x *DeleteEntitlementRequest) Reset() {
 	*x = DeleteEntitlementRequest{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[10]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1438,7 +1660,7 @@ func (x *DeleteEntitlementRequest) String() string {
 func (*DeleteEntitlementRequest) ProtoMessage() {}
 
 func (x *DeleteEntitlementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[10]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1508,7 +1730,7 @@ type Entitlement_Role struct {
 
 func (x *Entitlement_Role) Reset() {
 	*x = Entitlement_Role{}
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[11]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1520,7 +1742,7 @@ func (x *Entitlement_Role) String() string {
 func (*Entitlement_Role) ProtoMessage() {}
 
 func (x *Entitlement_Role) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[11]
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1615,7 +1837,7 @@ func (x *Entitlement_Role) ClearRole() {
 type Entitlement_Role_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The role's name as the system that owns the resource names it. For
+	// The role's name, as named by the system that owns the resource. For
 	// example, a Google group membership is `MEMBER`, `MANAGER`, or `OWNER`,
 	// and a Cloudflare permission group has a name such as
 	// "OAuth App Registrations Read".
@@ -1623,7 +1845,7 @@ type Entitlement_Role_builder struct {
 	// Every system names its roles differently, so values are recorded
 	// verbatim. A role granted through the API must have an `id` the
 	// integration reports for the kind of the resource, when it reports any;
-	// one recorded from the integration is stored as it reports it.
+	// one recorded from the integration is stored as reported.
 	DisplayName *string
 	// The identifier the system that owns the resource uses for this role.
 	// Opaque to Oblique, and the same as `display_name` for a system that names
@@ -1655,11 +1877,123 @@ func (b0 Entitlement_Role_builder) Build() *Entitlement_Role {
 	return m0
 }
 
+// An error keeping memberships this entitlement grants from being actuated,
+// and how many members it affects. The resource's effective members carry
+// the error for each member.
+type EntitlementStatus_MemberError struct {
+	state                  protoimpl.MessageState              `protogen:"opaque.v1"`
+	xxx_hidden_Error       EntitlementStatus_MemberError_Error `protobuf:"varint,1,opt,name=error,enum=oblique.security.v1.EntitlementStatus_MemberError_Error"`
+	xxx_hidden_MemberCount int32                               `protobuf:"varint,2,opt,name=member_count,json=memberCount"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *EntitlementStatus_MemberError) Reset() {
+	*x = EntitlementStatus_MemberError{}
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EntitlementStatus_MemberError) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EntitlementStatus_MemberError) ProtoMessage() {}
+
+func (x *EntitlementStatus_MemberError) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_entitlements_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *EntitlementStatus_MemberError) GetError() EntitlementStatus_MemberError_Error {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 0) {
+			return x.xxx_hidden_Error
+		}
+	}
+	return EntitlementStatus_MemberError_ERROR_UNSPECIFIED
+}
+
+func (x *EntitlementStatus_MemberError) GetMemberCount() int32 {
+	if x != nil {
+		return x.xxx_hidden_MemberCount
+	}
+	return 0
+}
+
+func (x *EntitlementStatus_MemberError) SetError(v EntitlementStatus_MemberError_Error) {
+	x.xxx_hidden_Error = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *EntitlementStatus_MemberError) SetMemberCount(v int32) {
+	x.xxx_hidden_MemberCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *EntitlementStatus_MemberError) HasError() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *EntitlementStatus_MemberError) HasMemberCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *EntitlementStatus_MemberError) ClearError() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Error = EntitlementStatus_MemberError_ERROR_UNSPECIFIED
+}
+
+func (x *EntitlementStatus_MemberError) ClearMemberCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_MemberCount = 0
+}
+
+type EntitlementStatus_MemberError_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Error *EntitlementStatus_MemberError_Error
+	// The number of members whose membership the error keeps from being
+	// actuated.
+	MemberCount *int32
+}
+
+func (b0 EntitlementStatus_MemberError_builder) Build() *EntitlementStatus_MemberError {
+	m0 := &EntitlementStatus_MemberError{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Error != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Error = *b.Error
+	}
+	if b.MemberCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_MemberCount = *b.MemberCount
+	}
+	return m0
+}
+
 var File_oblique_security_v1_entitlements_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_entitlements_proto_rawDesc = "" +
 	"\n" +
-	"&oblique/security/v1/entitlements.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1egoogle/protobuf/duration.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfe\a\n" +
+	"&oblique/security/v1/entitlements.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1egoogle/protobuf/duration.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8f\a\n" +
 	"\vEntitlement\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12C\n" +
 	"\bresource\x18\x06 \x01(\tB'\xe0A\x02\xe0A\x05\xfaA\x1e\n" +
@@ -1676,9 +2010,8 @@ const file_oblique_security_v1_entitlements_proto_rawDesc = "" +
 	"updateTime\x12\"\n" +
 	"\bimported\x18\v \x01(\bB\x06\xe0A\x01\xe0A\x05R\bimported\x12=\n" +
 	"\arequest\x18\r \x01(\tB#\xe0A\x03\xfaA\x1d\n" +
-	"\x1boblique.security.v1/RequestR\arequest\x12M\n" +
-	"\x12action_update_time\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x10actionUpdateTime\x12V\n" +
-	"\x17sync_action_update_time\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x14syncActionUpdateTime\x1a\x84\x01\n" +
+	"\x1boblique.security.v1/RequestR\arequest\x12C\n" +
+	"\x06status\x18\x15 \x01(\v2&.oblique.security.v1.EntitlementStatusB\x03\xe0A\x03R\x06status\x1a\x84\x01\n" +
 	"\x04Role\x12&\n" +
 	"\fdisplay_name\x18\x01 \x01(\tB\x03\xe0A\x02R\vdisplayName\x12\x13\n" +
 	"\x02id\x18\x02 \x01(\tB\x03\xe0A\x02R\x02id\x12?\n" +
@@ -1687,7 +2020,23 @@ const file_oblique_security_v1_entitlements_proto_rawDesc = "" +
 	"\x1foblique.security.v1/Entitlement\x12\x1aentitlements/{entitlement}B\f\n" +
 	"\n" +
 	"expirationJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\n" +
-	"\x10\vJ\x04\b\f\x10\rJ\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x10\x10\x11J\x04\b\x11\x10\x12R\bokta_appR\rjustification\"T\n" +
+	"\x10\vJ\x04\b\f\x10\rJ\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x10\x10\x11J\x04\b\x11\x10\x12J\x04\b\x13\x10\x14J\x04\b\x14\x10\x15\"\xdc\x04\n" +
+	"\x11EntitlementStatus\x12M\n" +
+	"\x12action_update_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x10actionUpdateTime\x12V\n" +
+	"\x17sync_action_update_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x14syncActionUpdateTime\x12G\n" +
+	"\x05state\x18\x03 \x01(\x0e2,.oblique.security.v1.EntitlementStatus.StateB\x03\xe0A\x03R\x05state\x12\\\n" +
+	"\rmember_errors\x18\x04 \x03(\v22.oblique.security.v1.EntitlementStatus.MemberErrorB\x03\xe0A\x03R\fmemberErrors\x1a\xbf\x01\n" +
+	"\vMemberError\x12S\n" +
+	"\x05error\x18\x01 \x01(\x0e28.oblique.security.v1.EntitlementStatus.MemberError.ErrorB\x03\xe0A\x03R\x05error\x12&\n" +
+	"\fmember_count\x18\x02 \x01(\x05B\x03\xe0A\x03R\vmemberCount\"3\n" +
+	"\x05Error\x12\x15\n" +
+	"\x11ERROR_UNSPECIFIED\x10\x00\x12\x13\n" +
+	"\x0fACCOUNT_MISSING\x10\x01\"7\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aSYNCING\x10\x01\x12\n" +
+	"\n" +
+	"\x06ACTIVE\x10\x02\"T\n" +
 	"\x15GetEntitlementRequest\x12;\n" +
 	"\x04name\x18\x01 \x01(\tB'\xe0A\x02\xfaA!\n" +
 	"\x1foblique.security.v1/EntitlementR\x04name\"\\\n" +
@@ -1724,44 +2073,53 @@ const file_oblique_security_v1_entitlements_proto_rawDesc = "" +
 	"\x1foblique.security.v1/EntitlementR\x04nameB\xd6\x01\n" +
 	"\x17com.oblique.security.v1B\x11EntitlementsProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_v1_entitlements_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_oblique_security_v1_entitlements_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_oblique_security_v1_entitlements_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_oblique_security_v1_entitlements_proto_goTypes = []any{
-	(*Entitlement)(nil),                     // 0: oblique.security.v1.Entitlement
-	(*GetEntitlementRequest)(nil),           // 1: oblique.security.v1.GetEntitlementRequest
-	(*BatchGetEntitlementsRequest)(nil),     // 2: oblique.security.v1.BatchGetEntitlementsRequest
-	(*BatchGetEntitlementsResponse)(nil),    // 3: oblique.security.v1.BatchGetEntitlementsResponse
-	(*BatchCreateEntitlementsRequest)(nil),  // 4: oblique.security.v1.BatchCreateEntitlementsRequest
-	(*BatchCreateEntitlementsResponse)(nil), // 5: oblique.security.v1.BatchCreateEntitlementsResponse
-	(*ListEntitlementsRequest)(nil),         // 6: oblique.security.v1.ListEntitlementsRequest
-	(*ListEntitlementsResponse)(nil),        // 7: oblique.security.v1.ListEntitlementsResponse
-	(*CreateEntitlementRequest)(nil),        // 8: oblique.security.v1.CreateEntitlementRequest
-	(*UpdateEntitlementRequest)(nil),        // 9: oblique.security.v1.UpdateEntitlementRequest
-	(*DeleteEntitlementRequest)(nil),        // 10: oblique.security.v1.DeleteEntitlementRequest
-	(*Entitlement_Role)(nil),                // 11: oblique.security.v1.Entitlement.Role
-	(*timestamppb.Timestamp)(nil),           // 12: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),             // 13: google.protobuf.Duration
-	(*fieldmaskpb.FieldMask)(nil),           // 14: google.protobuf.FieldMask
+	(EntitlementStatus_State)(0),             // 0: oblique.security.v1.EntitlementStatus.State
+	(EntitlementStatus_MemberError_Error)(0), // 1: oblique.security.v1.EntitlementStatus.MemberError.Error
+	(*Entitlement)(nil),                      // 2: oblique.security.v1.Entitlement
+	(*EntitlementStatus)(nil),                // 3: oblique.security.v1.EntitlementStatus
+	(*GetEntitlementRequest)(nil),            // 4: oblique.security.v1.GetEntitlementRequest
+	(*BatchGetEntitlementsRequest)(nil),      // 5: oblique.security.v1.BatchGetEntitlementsRequest
+	(*BatchGetEntitlementsResponse)(nil),     // 6: oblique.security.v1.BatchGetEntitlementsResponse
+	(*BatchCreateEntitlementsRequest)(nil),   // 7: oblique.security.v1.BatchCreateEntitlementsRequest
+	(*BatchCreateEntitlementsResponse)(nil),  // 8: oblique.security.v1.BatchCreateEntitlementsResponse
+	(*ListEntitlementsRequest)(nil),          // 9: oblique.security.v1.ListEntitlementsRequest
+	(*ListEntitlementsResponse)(nil),         // 10: oblique.security.v1.ListEntitlementsResponse
+	(*CreateEntitlementRequest)(nil),         // 11: oblique.security.v1.CreateEntitlementRequest
+	(*UpdateEntitlementRequest)(nil),         // 12: oblique.security.v1.UpdateEntitlementRequest
+	(*DeleteEntitlementRequest)(nil),         // 13: oblique.security.v1.DeleteEntitlementRequest
+	(*Entitlement_Role)(nil),                 // 14: oblique.security.v1.Entitlement.Role
+	(*EntitlementStatus_MemberError)(nil),    // 15: oblique.security.v1.EntitlementStatus.MemberError
+	(*timestamppb.Timestamp)(nil),            // 16: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),              // 17: google.protobuf.Duration
+	(*fieldmaskpb.FieldMask)(nil),            // 18: google.protobuf.FieldMask
 }
 var file_oblique_security_v1_entitlements_proto_depIdxs = []int32{
-	11, // 0: oblique.security.v1.Entitlement.roles:type_name -> oblique.security.v1.Entitlement.Role
-	12, // 1: oblique.security.v1.Entitlement.expire_time:type_name -> google.protobuf.Timestamp
-	13, // 2: oblique.security.v1.Entitlement.ttl:type_name -> google.protobuf.Duration
-	12, // 3: oblique.security.v1.Entitlement.create_time:type_name -> google.protobuf.Timestamp
-	12, // 4: oblique.security.v1.Entitlement.update_time:type_name -> google.protobuf.Timestamp
-	12, // 5: oblique.security.v1.Entitlement.action_update_time:type_name -> google.protobuf.Timestamp
-	12, // 6: oblique.security.v1.Entitlement.sync_action_update_time:type_name -> google.protobuf.Timestamp
-	0,  // 7: oblique.security.v1.BatchGetEntitlementsResponse.entitlements:type_name -> oblique.security.v1.Entitlement
-	8,  // 8: oblique.security.v1.BatchCreateEntitlementsRequest.requests:type_name -> oblique.security.v1.CreateEntitlementRequest
-	0,  // 9: oblique.security.v1.BatchCreateEntitlementsResponse.entitlements:type_name -> oblique.security.v1.Entitlement
-	0,  // 10: oblique.security.v1.ListEntitlementsResponse.entitlements:type_name -> oblique.security.v1.Entitlement
-	0,  // 11: oblique.security.v1.CreateEntitlementRequest.entitlement:type_name -> oblique.security.v1.Entitlement
-	0,  // 12: oblique.security.v1.UpdateEntitlementRequest.entitlement:type_name -> oblique.security.v1.Entitlement
-	14, // 13: oblique.security.v1.UpdateEntitlementRequest.update_mask:type_name -> google.protobuf.FieldMask
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	14, // 0: oblique.security.v1.Entitlement.roles:type_name -> oblique.security.v1.Entitlement.Role
+	16, // 1: oblique.security.v1.Entitlement.expire_time:type_name -> google.protobuf.Timestamp
+	17, // 2: oblique.security.v1.Entitlement.ttl:type_name -> google.protobuf.Duration
+	16, // 3: oblique.security.v1.Entitlement.create_time:type_name -> google.protobuf.Timestamp
+	16, // 4: oblique.security.v1.Entitlement.update_time:type_name -> google.protobuf.Timestamp
+	3,  // 5: oblique.security.v1.Entitlement.status:type_name -> oblique.security.v1.EntitlementStatus
+	16, // 6: oblique.security.v1.EntitlementStatus.action_update_time:type_name -> google.protobuf.Timestamp
+	16, // 7: oblique.security.v1.EntitlementStatus.sync_action_update_time:type_name -> google.protobuf.Timestamp
+	0,  // 8: oblique.security.v1.EntitlementStatus.state:type_name -> oblique.security.v1.EntitlementStatus.State
+	15, // 9: oblique.security.v1.EntitlementStatus.member_errors:type_name -> oblique.security.v1.EntitlementStatus.MemberError
+	2,  // 10: oblique.security.v1.BatchGetEntitlementsResponse.entitlements:type_name -> oblique.security.v1.Entitlement
+	11, // 11: oblique.security.v1.BatchCreateEntitlementsRequest.requests:type_name -> oblique.security.v1.CreateEntitlementRequest
+	2,  // 12: oblique.security.v1.BatchCreateEntitlementsResponse.entitlements:type_name -> oblique.security.v1.Entitlement
+	2,  // 13: oblique.security.v1.ListEntitlementsResponse.entitlements:type_name -> oblique.security.v1.Entitlement
+	2,  // 14: oblique.security.v1.CreateEntitlementRequest.entitlement:type_name -> oblique.security.v1.Entitlement
+	2,  // 15: oblique.security.v1.UpdateEntitlementRequest.entitlement:type_name -> oblique.security.v1.Entitlement
+	18, // 16: oblique.security.v1.UpdateEntitlementRequest.update_mask:type_name -> google.protobuf.FieldMask
+	1,  // 17: oblique.security.v1.EntitlementStatus.MemberError.error:type_name -> oblique.security.v1.EntitlementStatus.MemberError.Error
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_entitlements_proto_init() }
@@ -1778,13 +2136,14 @@ func file_oblique_security_v1_entitlements_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_entitlements_proto_rawDesc), len(file_oblique_security_v1_entitlements_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   12,
+			NumEnums:      2,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_oblique_security_v1_entitlements_proto_goTypes,
 		DependencyIndexes: file_oblique_security_v1_entitlements_proto_depIdxs,
+		EnumInfos:         file_oblique_security_v1_entitlements_proto_enumTypes,
 		MessageInfos:      file_oblique_security_v1_entitlements_proto_msgTypes,
 	}.Build()
 	File_oblique_security_v1_entitlements_proto = out.File

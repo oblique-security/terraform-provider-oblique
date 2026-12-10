@@ -27,225 +27,549 @@ var File_oblique_security_v1_directory_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_directory_proto_rawDesc = "" +
 	"\n" +
-	"#oblique/security/v1/directory.proto\x12\x13oblique.security.v1\x1a\x1cgoogle/api/annotations.proto\x1a#google/longrunning/operations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a(oblique/security/v1/access_reviews.proto\x1a,oblique/security/v1/access_screenshots.proto\x1a oblique/security/v1/admins.proto\x1a\x1foblique/security/v1/audit.proto\x1a\x1eoblique/security/v1/auth.proto\x1a\x1eoblique/security/v1/bugs.proto\x1a oblique/security/v1/config.proto\x1a+oblique/security/v1/effective_members.proto\x1a&oblique/security/v1/entitlements.proto\x1a oblique/security/v1/events.proto\x1a oblique/security/v1/export.proto\x1a oblique/security/v1/groups.proto\x1a&oblique/security/v1/integrations.proto\x1a\x1doblique/security/v1/mcp.proto\x1a)oblique/security/v1/recommendations.proto\x1a\"oblique/security/v1/requests.proto\x1a#oblique/security/v1/resources.proto\x1a$oblique/security/v1/screenshot.proto\x1a*oblique/security/v1/service_accounts.proto\x1a\x1foblique/security/v1/teams.proto\x1a\x1foblique/security/v1/users.proto2\x81\x87\x02\n" +
-	"\aOblique\x12p\n" +
-	"\aGetTeam\x12#.oblique.security.v1.GetTeamRequest\x1a\x19.oblique.security.v1.Team\"%\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/{name=teams/*}\x12\x8d\x01\n" +
-	"\rBatchGetTeams\x12).oblique.security.v1.BatchGetTeamsRequest\x1a*.oblique.security.v1.BatchGetTeamsResponse\"%\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/teams:batchGet\x12y\n" +
-	"\tListTeams\x12%.oblique.security.v1.ListTeamsRequest\x1a&.oblique.security.v1.ListTeamsResponse\"\x1d\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x0f\x12\r/api/v1/teams\x12s\n" +
+	"#oblique/security/v1/directory.proto\x12\x13oblique.security.v1\x1a\x1cgoogle/api/annotations.proto\x1a#google/longrunning/operations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a(oblique/security/v1/access_reviews.proto\x1a,oblique/security/v1/access_screenshots.proto\x1a oblique/security/v1/admins.proto\x1a\x1foblique/security/v1/audit.proto\x1a\x1eoblique/security/v1/auth.proto\x1a\x1eoblique/security/v1/bugs.proto\x1a oblique/security/v1/config.proto\x1a+oblique/security/v1/effective_members.proto\x1a&oblique/security/v1/entitlements.proto\x1a oblique/security/v1/events.proto\x1a oblique/security/v1/export.proto\x1a oblique/security/v1/groups.proto\x1a&oblique/security/v1/integrations.proto\x1a\x1doblique/security/v1/mcp.proto\x1a\"oblique/security/v1/policies.proto\x1a)oblique/security/v1/recommendations.proto\x1a\"oblique/security/v1/requests.proto\x1a#oblique/security/v1/resources.proto\x1a$oblique/security/v1/screenshot.proto\x1a*oblique/security/v1/service_accounts.proto\x1a*oblique/security/v1/support_contacts.proto\x1a\x1foblique/security/v1/tasks.proto\x1a\x1foblique/security/v1/teams.proto\x1a\x1foblique/security/v1/users.proto\x1a&oblique/security/v1/virtual_apps.proto2\xd7\xcf\x02\n" +
+	"\aOblique\x12x\n" +
+	"\aGetTeam\x12#.oblique.security.v1.GetTeamRequest\x1a\x19.oblique.security.v1.Team\"-\xea\xe9\xdb*\n" +
 	"\n" +
-	"CreateTeam\x12&.oblique.security.v1.CreateTeamRequest\x1a\x19.oblique.security.v1.Team\"\"\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02\x15:\x04team\"\r/api/v1/teams\x12\x82\x01\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/{name=teams/*}\x12\x9b\x01\n" +
+	"\rBatchGetTeams\x12).oblique.security.v1.BatchGetTeamsRequest\x1a*.oblique.security.v1.BatchGetTeamsResponse\"3\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/teams:batchGet\x12\x86\x01\n" +
+	"\tListTeams\x12%.oblique.security.v1.ListTeamsRequest\x1a&.oblique.security.v1.ListTeamsResponse\"*\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x0f\x12\r/api/v1/teams\x12w\n" +
 	"\n" +
-	"UpdateTeam\x12&.oblique.security.v1.UpdateTeamRequest\x1a\x19.oblique.security.v1.Team\"1\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x02#:\x04team2\x1b/api/v1/{team.name=teams/*}\x12u\n" +
+	"CreateTeam\x12&.oblique.security.v1.CreateTeamRequest\x1a\x19.oblique.security.v1.Team\"&\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x15:\x04team\"\r/api/v1/teams\x12\x8c\x01\n" +
 	"\n" +
-	"DeleteTeam\x12&.oblique.security.v1.DeleteTeamRequest\x1a\x19.oblique.security.v1.Team\"$\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x02\x18*\x16/api/v1/{name=teams/*}\x12\x85\x01\n" +
-	"\fUndeleteTeam\x12(.oblique.security.v1.UndeleteTeamRequest\x1a\x19.oblique.security.v1.Team\"0\xe2\xe9\xdb*\x01\x06\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=teams/*}:undelete\x12\x86\x01\n" +
-	"\fGetTeamRoles\x12(.oblique.security.v1.GetTeamRolesRequest\x1a\x1e.oblique.security.v1.TeamRoles\",\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/{name=teams/*/roles}\x12\x8c\x01\n" +
-	"\rGetTeamMember\x12).oblique.security.v1.GetTeamMemberRequest\x1a\x1f.oblique.security.v1.TeamMember\"/\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=teams/*/members/*}\x12\x9e\x01\n" +
-	"\x0fListTeamMembers\x12+.oblique.security.v1.ListTeamMembersRequest\x1a,.oblique.security.v1.ListTeamMembersResponse\"0\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{parent=teams/*}/members\x12\x9f\x01\n" +
-	"\x10CreateTeamMember\x12,.oblique.security.v1.CreateTeamMemberRequest\x1a\x1f.oblique.security.v1.TeamMember\"<\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02/:\vteam_member\" /api/v1/{parent=teams/*}/members\x12\x89\x01\n" +
-	"\x10DeleteTeamMember\x12,.oblique.security.v1.DeleteTeamMemberRequest\x1a\x16.google.protobuf.Empty\"/\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02\"* /api/v1/{name=teams/*/members/*}\x12\x88\x01\n" +
-	"\fGetTeamOwner\x12(.oblique.security.v1.GetTeamOwnerRequest\x1a\x1e.oblique.security.v1.TeamOwner\".\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/{name=teams/*/owners/*}\x12\x9a\x01\n" +
-	"\x0fCreateTeamOwner\x12+.oblique.security.v1.CreateTeamOwnerRequest\x1a\x1e.oblique.security.v1.TeamOwner\":\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02-:\n" +
-	"team_owner\"\x1f/api/v1/{parent=teams/*}/owners\x12\x86\x01\n" +
-	"\x0fDeleteTeamOwner\x12+.oblique.security.v1.DeleteTeamOwnerRequest\x1a\x16.google.protobuf.Empty\".\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02!*\x1f/api/v1/{name=teams/*/owners/*}\x12\x9a\x01\n" +
-	"\x0eListTeamOwners\x12*.oblique.security.v1.ListTeamOwnersRequest\x1a+.oblique.security.v1.ListTeamOwnersResponse\"/\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/{parent=teams/*}/owners\x12\xa5\x01\n" +
-	"\x0fUpdateTeamOwner\x12+.oblique.security.v1.UpdateTeamOwnerRequest\x1a\x1e.oblique.security.v1.TeamOwner\"E\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x028:\n" +
-	"team_owner2*/api/v1/{team_owner.name=teams/*/owners/*}\x12\xab\x01\n" +
-	"\x15GetTeamEffectiveOwner\x121.oblique.security.v1.GetTeamEffectiveOwnerRequest\x1a'.oblique.security.v1.TeamEffectiveOwner\"6\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02*\x12(/api/v1/{name=teams/*/effectiveowners/*}\x12\xbd\x01\n" +
-	"\x17ListTeamEffectiveOwners\x123.oblique.security.v1.ListTeamEffectiveOwnersRequest\x1a4.oblique.security.v1.ListTeamEffectiveOwnersResponse\"7\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02*\x12(/api/v1/{parent=teams/*}/effectiveowners\x12\xa7\x01\n" +
-	"\x12GetEffectiveMember\x12..oblique.security.v1.GetEffectiveMemberRequest\x1a$.oblique.security.v1.EffectiveMember\";\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02/\x12-/api/v1/{name=resources/*/effectivemembers/*}\x12\xb9\x01\n" +
-	"\x14ListEffectiveMembers\x120.oblique.security.v1.ListEffectiveMembersRequest\x1a1.oblique.security.v1.ListEffectiveMembersResponse\"<\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02/\x12-/api/v1/{parent=resources/*}/effectivemembers\x12q\n" +
-	"\aGetUser\x12#.oblique.security.v1.GetUserRequest\x1a\x19.oblique.security.v1.User\"&\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/{name=users/*}\x12y\n" +
-	"\tListUsers\x12%.oblique.security.v1.ListUsersRequest\x1a&.oblique.security.v1.ListUsersResponse\"\x1d\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x0f\x12\r/api/v1/users\x12r\n" +
+	"UpdateTeam\x12&.oblique.security.v1.UpdateTeamRequest\x1a\x19.oblique.security.v1.Team\";\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x03\"\x01\x02\x82\xd3\xe4\x93\x02#:\x04team2\x1b/api/v1/{team.name=teams/*}\x12z\n" +
 	"\n" +
-	"CreateUser\x12&.oblique.security.v1.CreateUserRequest\x1a\x19.oblique.security.v1.User\"!\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x02\x15:\x04user\"\r/api/v1/users\x12\x81\x01\n" +
+	"DeleteTeam\x12&.oblique.security.v1.DeleteTeamRequest\x1a\x19.oblique.security.v1.Team\")\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x18*\x16/api/v1/{name=teams/*}\x12\x84\x01\n" +
+	"\fUndeleteTeam\x12(.oblique.security.v1.UndeleteTeamRequest\x1a\x19.oblique.security.v1.Team\"/\xea\xe9\xdb*\x00\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=teams/*}:undelete\x12\x8d\x01\n" +
+	"\fGetTeamRoles\x12(.oblique.security.v1.GetTeamRolesRequest\x1a\x1e.oblique.security.v1.TeamRoles\"3\xea\xe9\xdb*\n" +
 	"\n" +
-	"UpdateUser\x12&.oblique.security.v1.UpdateUserRequest\x1a\x19.oblique.security.v1.User\"0\xe2\xe9\xdb*\x02\a\x01\x82\xd3\xe4\x93\x02#:\x04user2\x1b/api/v1/{user.name=users/*}\x12u\n" +
+	"\x02\x01\x02\x12\x02\x01\x02\x18\x01\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/{name=teams/*/roles}\x12\x94\x01\n" +
+	"\rGetTeamMember\x12).oblique.security.v1.GetTeamMemberRequest\x1a\x1f.oblique.security.v1.TeamMember\"7\xea\xe9\xdb*\n" +
 	"\n" +
-	"DeleteUser\x12&.oblique.security.v1.DeleteUserRequest\x1a\x19.oblique.security.v1.User\"$\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x02\x18*\x16/api/v1/{name=users/*}\x12\x85\x01\n" +
-	"\fUndeleteUser\x12(.oblique.security.v1.UndeleteUserRequest\x1a\x19.oblique.security.v1.User\"0\xe2\xe9\xdb*\x01\x06\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=users/*}:undelete\x12\x8d\x01\n" +
-	"\rBatchGetUsers\x12).oblique.security.v1.BatchGetUsersRequest\x1a*.oblique.security.v1.BatchGetUsersResponse\"%\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/users:batchGet\x12\xa1\x01\n" +
-	"\x0fImpersonateUser\x12+.oblique.security.v1.ImpersonateUserRequest\x1a,.oblique.security.v1.ImpersonateUserResponse\"3\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v1/{name=users/*}:impersonate\x12\x88\x01\n" +
-	"\x0eGetCurrentUser\x12*.oblique.security.v1.GetCurrentUserRequest\x1a .oblique.security.v1.CurrentUser\"(\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/{name=currentuser}\x12\x94\x01\n" +
-	"\x0fGetUserSettings\x12+.oblique.security.v1.GetUserSettingsRequest\x1a!.oblique.security.v1.UserSettings\"1\xe2\xe9\xdb*\x01\x03\x82\xd3\xe4\x93\x02%\x12#/api/v1/{name=users/*/usersettings}\x12\xb7\x01\n" +
-	"\x12UpdateUserSettings\x12..oblique.security.v1.UpdateUserSettingsRequest\x1a!.oblique.security.v1.UserSettings\"N\xe2\xe9\xdb*\x01\x03\x82\xd3\xe4\x93\x02B:\ruser_settings21/api/v1/{user_settings.name=users/*/usersettings}\x12\x92\x01\n" +
-	"\x0eGetUserProfile\x12*.oblique.security.v1.GetUserProfileRequest\x1a .oblique.security.v1.UserProfile\"2\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=users/*/userprofile}\x12\xb2\x01\n" +
-	"\x11UpdateUserProfile\x12-.oblique.security.v1.UpdateUserProfileRequest\x1a .oblique.security.v1.UserProfile\"L\xe2\xe9\xdb*\x02\x03\a\x82\xd3\xe4\x93\x02?:\fuser_profile2//api/v1/{user_profile.name=users/*/userprofile}\x12\xa4\x01\n" +
-	"\x10ListUserProfiles\x12,.oblique.security.v1.ListUserProfilesRequest\x1a-.oblique.security.v1.ListUserProfilesResponse\"3\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=users/*}/userprofiles\x12\x9d\x01\n" +
-	"\x10GetUserAttribute\x12,.oblique.security.v1.GetUserAttributeRequest\x1a\".oblique.security.v1.UserAttribute\"7\xe2\xe9\xdb*\x03\x03\x01\a\x82\xd3\xe4\x93\x02)\x12'/api/v1/{name=users/*/userattributes/*}\x12\xaf\x01\n" +
-	"\x12ListUserAttributes\x12..oblique.security.v1.ListUserAttributesRequest\x1a/.oblique.security.v1.ListUserAttributesResponse\"8\xe2\xe9\xdb*\x04\x03\x01\a\b\x82\xd3\xe4\x93\x02)\x12'/api/v1/{parent=users/*}/userattributes\x12\xb1\x01\n" +
-	"\x13CreateUserAttribute\x12/.oblique.security.v1.CreateUserAttributeRequest\x1a\".oblique.security.v1.UserAttribute\"E\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x029:\x0euser_attribute\"'/api/v1/{parent=users/*}/userattributes\x12\xc0\x01\n" +
-	"\x13UpdateUserAttribute\x12/.oblique.security.v1.UpdateUserAttributeRequest\x1a\".oblique.security.v1.UserAttribute\"T\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x02H:\x0euser_attribute26/api/v1/{user_attribute.name=users/*/userattributes/*}\x12\x95\x01\n" +
-	"\x13DeleteUserAttribute\x12/.oblique.security.v1.DeleteUserAttributeRequest\x1a\x16.google.protobuf.Empty\"5\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x02)*'/api/v1/{name=users/*/userattributes/*}\x12\x80\x01\n" +
-	"\vGetResource\x12'.oblique.security.v1.GetResourceRequest\x1a\x1d.oblique.security.v1.Resource\")\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/{name=resources/*}\x12\x89\x01\n" +
-	"\rListResources\x12).oblique.security.v1.ListResourcesRequest\x1a*.oblique.security.v1.ListResourcesResponse\"!\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x13\x12\x11/api/v1/resources\x12\x9d\x01\n" +
-	"\x11BatchGetResources\x12-.oblique.security.v1.BatchGetResourcesRequest\x1a..oblique.security.v1.BatchGetResourcesResponse\")\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/resources:batchGet\x12\x86\x01\n" +
-	"\x0eCreateResource\x12*.oblique.security.v1.CreateResourceRequest\x1a\x1d.oblique.security.v1.Resource\")\xe2\xe9\xdb*\x01\a\x82\xd3\xe4\x93\x02\x1d:\bresource\"\x11/api/v1/resources\x12\x9a\x01\n" +
-	"\x0eUpdateResource\x12*.oblique.security.v1.UpdateResourceRequest\x1a\x1d.oblique.security.v1.Resource\"=\xe2\xe9\xdb*\x03\x01\a\b\x82\xd3\xe4\x93\x02/:\bresource2#/api/v1/{resource.name=resources/*}\x12\x86\x01\n" +
-	"\x0eDeleteResource\x12*.oblique.security.v1.DeleteResourceRequest\x1a\x1d.oblique.security.v1.Resource\")\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v1/{name=resources/*}\x12\x95\x01\n" +
-	"\x10UndeleteResource\x12,.oblique.security.v1.UndeleteResourceRequest\x1a\x1d.oblique.security.v1.Resource\"4\xe2\xe9\xdb*\x01\x06\x82\xd3\xe4\x93\x02(:\x01*\"#/api/v1/{name=resources/*}:undelete\x12\x98\x01\n" +
-	"\x10GetResourceOwner\x12,.oblique.security.v1.GetResourceOwnerRequest\x1a\".oblique.security.v1.ResourceOwner\"2\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02%\x12#/api/v1/{name=resources/*/owners/*}\x12\xaa\x01\n" +
-	"\x12ListResourceOwners\x12..oblique.security.v1.ListResourceOwnersRequest\x1a/.oblique.security.v1.ListResourceOwnersResponse\"3\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02%\x12#/api/v1/{parent=resources/*}/owners\x12\xae\x01\n" +
-	"\x13CreateResourceOwner\x12/.oblique.security.v1.CreateResourceOwnerRequest\x1a\".oblique.security.v1.ResourceOwner\"B\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x025:\x0eresource_owner\"#/api/v1/{parent=resources/*}/owners\x12\xbd\x01\n" +
-	"\x13UpdateResourceOwner\x12/.oblique.security.v1.UpdateResourceOwnerRequest\x1a\".oblique.security.v1.ResourceOwner\"Q\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02D:\x0eresource_owner22/api/v1/{resource_owner.name=resources/*/owners/*}\x12\x92\x01\n" +
-	"\x13DeleteResourceOwner\x12/.oblique.security.v1.DeleteResourceOwnerRequest\x1a\x16.google.protobuf.Empty\"2\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02%*#/api/v1/{name=resources/*/owners/*}\x12\xbb\x01\n" +
-	"\x19GetResourceEffectiveOwner\x125.oblique.security.v1.GetResourceEffectiveOwnerRequest\x1a+.oblique.security.v1.ResourceEffectiveOwner\":\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02.\x12,/api/v1/{name=resources/*/effectiveowners/*}\x12\xcd\x01\n" +
-	"\x1bListResourceEffectiveOwners\x127.oblique.security.v1.ListResourceEffectiveOwnersRequest\x1a8.oblique.security.v1.ListResourceEffectiveOwnersResponse\";\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02.\x12,/api/v1/{parent=resources/*}/effectiveowners\x12\xb0\x01\n" +
-	"\x14GetResourceAttribute\x120.oblique.security.v1.GetResourceAttributeRequest\x1a&.oblique.security.v1.ResourceAttribute\">\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x021\x12//api/v1/{name=resources/*/resourceattributes/*}\x12\xc2\x01\n" +
-	"\x16ListResourceAttributes\x122.oblique.security.v1.ListResourceAttributesRequest\x1a3.oblique.security.v1.ListResourceAttributesResponse\"?\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x021\x12//api/v1/{parent=resources/*}/resourceattributes\x12\x8c\x01\n" +
-	"\x0eGetEntitlement\x12*.oblique.security.v1.GetEntitlementRequest\x1a .oblique.security.v1.Entitlement\",\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/{name=entitlements/*}\x12\x95\x01\n" +
-	"\x10ListEntitlements\x12,.oblique.security.v1.ListEntitlementsRequest\x1a-.oblique.security.v1.ListEntitlementsResponse\"$\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x16\x12\x14/api/v1/entitlements\x12\x96\x01\n" +
-	"\x11CreateEntitlement\x12-.oblique.security.v1.CreateEntitlementRequest\x1a .oblique.security.v1.Entitlement\"0\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02#:\ventitlement\"\x14/api/v1/entitlements\x12\xab\x01\n" +
-	"\x11UpdateEntitlement\x12-.oblique.security.v1.UpdateEntitlementRequest\x1a .oblique.security.v1.Entitlement\"E\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x028:\ventitlement2)/api/v1/{entitlement.name=entitlements/*}\x12\x88\x01\n" +
-	"\x11DeleteEntitlement\x12-.oblique.security.v1.DeleteEntitlementRequest\x1a\x16.google.protobuf.Empty\",\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02\x1f*\x1d/api/v1/{name=entitlements/*}\x12\xa9\x01\n" +
-	"\x14BatchGetEntitlements\x120.oblique.security.v1.BatchGetEntitlementsRequest\x1a1.oblique.security.v1.BatchGetEntitlementsResponse\",\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/entitlements:batchGet\x12\xb7\x01\n" +
-	"\x17BatchCreateEntitlements\x123.oblique.security.v1.BatchCreateEntitlementsRequest\x1a4.oblique.security.v1.BatchCreateEntitlementsResponse\"1\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02%:\x01*\" /api/v1/entitlements:batchCreate\x12\x8d\x01\n" +
-	"\x0eGetIntegration\x12*.oblique.security.v1.GetIntegrationRequest\x1a .oblique.security.v1.Integration\"-\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/{name=integrations/*}\x12\xaa\x01\n" +
-	"\x14BatchGetIntegrations\x120.oblique.security.v1.BatchGetIntegrationsRequest\x1a1.oblique.security.v1.BatchGetIntegrationsResponse\"-\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/integrations:batchGet\x12\x95\x01\n" +
-	"\x10ListIntegrations\x12,.oblique.security.v1.ListIntegrationsRequest\x1a-.oblique.security.v1.ListIntegrationsResponse\"$\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x16\x12\x14/api/v1/integrations\x12\xaa\x01\n" +
-	"\x16GetIntegrationMetadata\x122.oblique.security.v1.GetIntegrationMetadataRequest\x1a(.oblique.security.v1.IntegrationMetadata\"2\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02&\x12$/api/v1/{name=integrationmetadata/*}\x12\xaf\x01\n" +
-	"\x17ListIntegrationMetadata\x123.oblique.security.v1.ListIntegrationMetadataRequest\x1a4.oblique.security.v1.ListIntegrationMetadataResponse\")\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/integrationmetadata\x12\x97\x01\n" +
-	"\x11CreateIntegration\x12-.oblique.security.v1.CreateIntegrationRequest\x1a .oblique.security.v1.Integration\"1\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02#:\vintegration\"\x14/api/v1/integrations\x12\xac\x01\n" +
-	"\x11UpdateIntegration\x12-.oblique.security.v1.UpdateIntegrationRequest\x1a .oblique.security.v1.Integration\"F\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x028:\vintegration2)/api/v1/{integration.name=integrations/*}\x12\x89\x01\n" +
-	"\x11DeleteIntegration\x12-.oblique.security.v1.DeleteIntegrationRequest\x1a\x16.google.protobuf.Empty\"-\xe2\xe9\xdb*\x03\x01\a\b\x82\xd3\xe4\x93\x02\x1f*\x1d/api/v1/{name=integrations/*}\x12\xce\x01\n" +
-	"\x1cCreateIntegrationInstallLink\x128.oblique.security.v1.CreateIntegrationInstallLinkRequest\x1a+.oblique.security.v1.IntegrationInstallLink\"G\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02;:\x18integration_install_link\"\x1f/api/v1/integrationinstalllinks\x12\xb7\x01\n" +
-	"\x19GetIntegrationInstallLink\x125.oblique.security.v1.GetIntegrationInstallLinkRequest\x1a+.oblique.security.v1.IntegrationInstallLink\"6\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02*\x12(/api/v1/{name=integrationinstalllinks/*}\x12\xb4\x01\n" +
-	"\x17GetIntegrationExecution\x123.oblique.security.v1.GetIntegrationExecutionRequest\x1a).oblique.security.v1.IntegrationExecution\"9\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02,\x12*/api/v1/{name=integrations/*/executions/*}\x12\xc6\x01\n" +
-	"\x19ListIntegrationExecutions\x125.oblique.security.v1.ListIntegrationExecutionsRequest\x1a6.oblique.security.v1.ListIntegrationExecutionsResponse\":\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x02,\x12*/api/v1/{parent=integrations/*}/executions\x12\xac\x01\n" +
-	"\x15GetIntegrationAccount\x121.oblique.security.v1.GetIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\"7\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02*\x12(/api/v1/{name=integrations/*/accounts/*}\x12\xbe\x01\n" +
-	"\x17ListIntegrationAccounts\x123.oblique.security.v1.ListIntegrationAccountsRequest\x1a4.oblique.security.v1.ListIntegrationAccountsResponse\"8\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02*\x12(/api/v1/{parent=integrations/*}/accounts\x12\xb6\x01\n" +
-	"\x16LinkIntegrationAccount\x122.oblique.security.v1.LinkIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\"?\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x022:\x01*\"-/api/v1/{name=integrations/*/accounts/*}:link\x12\xa0\x01\n" +
-	"\x12GetIntegrationRole\x12..oblique.security.v1.GetIntegrationRoleRequest\x1a$.oblique.security.v1.IntegrationRole\"4\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=integrations/*/roles/*}\x12\xb2\x01\n" +
-	"\x14ListIntegrationRoles\x120.oblique.security.v1.ListIntegrationRolesRequest\x1a1.oblique.security.v1.ListIntegrationRolesResponse\"5\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=integrations/*}/roles\x12\xb4\x01\n" +
-	"\x17GetIntegrationAttribute\x123.oblique.security.v1.GetIntegrationAttributeRequest\x1a).oblique.security.v1.IntegrationAttribute\"9\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02,\x12*/api/v1/{name=integrations/*/attributes/*}\x12\xc6\x01\n" +
-	"\x19ListIntegrationAttributes\x125.oblique.security.v1.ListIntegrationAttributesRequest\x1a6.oblique.security.v1.ListIntegrationAttributesResponse\":\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02,\x12*/api/v1/{parent=integrations/*}/attributes\x12\xd1\x01\n" +
-	"\x1bExportIntegrationAttributes\x127.oblique.security.v1.ExportIntegrationAttributesRequest\x1a8.oblique.security.v1.ExportIntegrationAttributesResponse\"?\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x023\x121/api/v1/{parent=integrations/*}/attributes:export\x12\xa5\x01\n" +
-	"\x13GetIntegrationOwner\x12/.oblique.security.v1.GetIntegrationOwnerRequest\x1a%.oblique.security.v1.IntegrationOwner\"6\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02(\x12&/api/v1/{name=integrations/*/owners/*}\x12\xb6\x01\n" +
-	"\x15ListIntegrationOwners\x121.oblique.security.v1.ListIntegrationOwnersRequest\x1a2.oblique.security.v1.ListIntegrationOwnersResponse\"6\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02(\x12&/api/v1/{parent=integrations/*}/owners\x12\xbe\x01\n" +
-	"\x16CreateIntegrationOwner\x122.oblique.security.v1.CreateIntegrationOwnerRequest\x1a%.oblique.security.v1.IntegrationOwner\"I\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x02;:\x11integration_owner\"&/api/v1/{parent=integrations/*}/owners\x12\x9c\x01\n" +
-	"\x16DeleteIntegrationOwner\x122.oblique.security.v1.DeleteIntegrationOwnerRequest\x1a\x16.google.protobuf.Empty\"6\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x02(*&/api/v1/{name=integrations/*/owners/*}\x12\x8e\x01\n" +
-	"\vGetOAuthApp\x12'.oblique.security.v1.GetOAuthAppRequest\x1a\x1d.oblique.security.v1.OAuthApp\"7\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02+\x12)/api/v1/{name=integrations/*/oauthApps/*}\x12\x9f\x01\n" +
-	"\rListOAuthApps\x12).oblique.security.v1.ListOAuthAppsRequest\x1a*.oblique.security.v1.ListOAuthAppsResponse\"7\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02+\x12)/api/v1/{parent=integrations/*}/oauthApps\x12\x9f\x01\n" +
-	"\x10GetSlackChannels\x12,.oblique.security.v1.GetSlackChannelsRequest\x1a\".oblique.security.v1.SlackChannels\"9\xe2\xe9\xdb*\x01\x02\x82\xd3\xe4\x93\x02-\x12+/api/v1/{name=integrations/*/slackchannels}\x12\xcf\x01\n" +
-	"\x19SendSlackTestNotification\x125.oblique.security.v1.SendSlackTestNotificationRequest\x1a6.oblique.security.v1.SendSlackTestNotificationResponse\"C\xe2\xe9\xdb*\x01\x02\x82\xd3\xe4\x93\x027:\x01*\"2/api/v1/{name=integrations/*}:sendTestNotification\x12\x8b\x01\n" +
-	"\fExportEntity\x12(.oblique.security.v1.ExportEntityRequest\x1a).oblique.security.v1.ExportEntityResponse\"&\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/v1/entity:export\x12\x8b\x01\n" +
-	"\fExportTenant\x12(.oblique.security.v1.ExportTenantRequest\x1a).oblique.security.v1.ExportTenantResponse\"&\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/v1/tenant:export\x12t\n" +
-	"\bGetGroup\x12$.oblique.security.v1.GetGroupRequest\x1a\x1a.oblique.security.v1.Group\"&\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/{name=groups/*}\x12}\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=teams/*/members/*}\x12\xab\x01\n" +
+	"\x0fListTeamMembers\x12+.oblique.security.v1.ListTeamMembersRequest\x1a,.oblique.security.v1.ListTeamMembersResponse\"=\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{parent=teams/*}/members\x12\xa3\x01\n" +
+	"\x10CreateTeamMember\x12,.oblique.security.v1.CreateTeamMemberRequest\x1a\x1f.oblique.security.v1.TeamMember\"@\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02/:\vteam_member\" /api/v1/{parent=teams/*}/members\x12\x8d\x01\n" +
+	"\x10DeleteTeamMember\x12,.oblique.security.v1.DeleteTeamMemberRequest\x1a\x16.google.protobuf.Empty\"3\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\"* /api/v1/{name=teams/*/members/*}\x12\x90\x01\n" +
+	"\fGetTeamOwner\x12(.oblique.security.v1.GetTeamOwnerRequest\x1a\x1e.oblique.security.v1.TeamOwner\"6\xea\xe9\xdb*\n" +
 	"\n" +
-	"ListGroups\x12&.oblique.security.v1.ListGroupsRequest\x1a'.oblique.security.v1.ListGroupsResponse\"\x1e\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/groups\x12y\n" +
-	"\vCreateGroup\x12'.oblique.security.v1.CreateGroupRequest\x1a\x1a.oblique.security.v1.Group\"%\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x17:\x05group\"\x0e/api/v1/groups\x12\x88\x01\n" +
-	"\vUpdateGroup\x12'.oblique.security.v1.UpdateGroupRequest\x1a\x1a.oblique.security.v1.Group\"4\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x02&:\x05group2\x1d/api/v1/{group.name=groups/*}\x12{\n" +
-	"\vDeleteGroup\x12'.oblique.security.v1.DeleteGroupRequest\x1a\x1a.oblique.security.v1.Group\"'\xe2\xe9\xdb*\x03\x02\a\b\x82\xd3\xe4\x93\x02\x19*\x17/api/v1/{name=groups/*}\x12\x89\x01\n" +
-	"\rUndeleteGroup\x12).oblique.security.v1.UndeleteGroupRequest\x1a\x1a.oblique.security.v1.Group\"1\xe2\xe9\xdb*\x01\x06\x82\xd3\xe4\x93\x02%:\x01*\" /api/v1/{name=groups/*}:undelete\x12\x91\x01\n" +
-	"\x0eBatchGetGroups\x12*.oblique.security.v1.BatchGetGroupsRequest\x1a+.oblique.security.v1.BatchGetGroupsResponse\"&\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/groups:batchGet\x12\x96\x01\n" +
-	"\fPreviewGroup\x12(.oblique.security.v1.PreviewGroupRequest\x1a).oblique.security.v1.PreviewGroupResponse\"1\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02$:\x05group\"\x1b/api/v1/groups:previewGroup\x12\x90\x01\n" +
-	"\x0eGetGroupMember\x12*.oblique.security.v1.GetGroupMemberRequest\x1a .oblique.security.v1.GroupMember\"0\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02#\x12!/api/v1/{name=groups/*/members/*}\x12\xa2\x01\n" +
-	"\x10ListGroupMembers\x12,.oblique.security.v1.ListGroupMembersRequest\x1a-.oblique.security.v1.ListGroupMembersResponse\"1\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02#\x12!/api/v1/{parent=groups/*}/members\x12\x8c\x01\n" +
-	"\rGetGroupOwner\x12).oblique.security.v1.GetGroupOwnerRequest\x1a\x1f.oblique.security.v1.GroupOwner\"/\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=groups/*/owners/*}\x12\x9f\x01\n" +
-	"\x10CreateGroupOwner\x12,.oblique.security.v1.CreateGroupOwnerRequest\x1a\x1f.oblique.security.v1.GroupOwner\"<\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02/:\vgroup_owner\" /api/v1/{parent=groups/*}/owners\x12\x89\x01\n" +
-	"\x10DeleteGroupOwner\x12,.oblique.security.v1.DeleteGroupOwnerRequest\x1a\x16.google.protobuf.Empty\"/\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02\"* /api/v1/{name=groups/*/owners/*}\x12\x9e\x01\n" +
-	"\x0fListGroupOwners\x12+.oblique.security.v1.ListGroupOwnersRequest\x1a,.oblique.security.v1.ListGroupOwnersResponse\"0\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{parent=groups/*}/owners\x12\xab\x01\n" +
-	"\x10UpdateGroupOwner\x12,.oblique.security.v1.UpdateGroupOwnerRequest\x1a\x1f.oblique.security.v1.GroupOwner\"H\xe2\xe9\xdb*\x02\x02\a\x82\xd3\xe4\x93\x02;:\vgroup_owner2,/api/v1/{group_owner.name=groups/*/owners/*}\x12\x8a\x01\n" +
-	"\rGetGroupRoles\x12).oblique.security.v1.GetGroupRolesRequest\x1a\x1f.oblique.security.v1.GroupRoles\"-\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/{name=groups/*/roles}\x12\xaf\x01\n" +
-	"\x16GetGroupEffectiveOwner\x122.oblique.security.v1.GetGroupEffectiveOwnerRequest\x1a(.oblique.security.v1.GroupEffectiveOwner\"7\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02+\x12)/api/v1/{name=groups/*/effectiveowners/*}\x12\xc1\x01\n" +
-	"\x18ListGroupEffectiveOwners\x124.oblique.security.v1.ListGroupEffectiveOwnersRequest\x1a5.oblique.security.v1.ListGroupEffectiveOwnersResponse\"8\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02+\x12)/api/v1/{parent=groups/*}/effectiveowners\x12\x87\x01\n" +
-	"\rGetAuditEvent\x12).oblique.security.v1.GetAuditEventRequest\x1a\x1f.oblique.security.v1.AuditEvent\"*\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/{name=auditevents/*}\x12\x90\x01\n" +
-	"\x0fListAuditEvents\x12+.oblique.security.v1.ListAuditEventsRequest\x1a,.oblique.security.v1.ListAuditEventsResponse\"\"\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02\x15\x12\x13/api/v1/auditevents\x12t\n" +
-	"\bGetAdmin\x12$.oblique.security.v1.GetAdminRequest\x1a\x1a.oblique.security.v1.Admin\"&\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/{name=admins/*}\x12y\n" +
-	"\vCreateAdmin\x12'.oblique.security.v1.CreateAdminRequest\x1a\x1a.oblique.security.v1.Admin\"%\xe2\xe9\xdb*\x03\x01\a\b\x82\xd3\xe4\x93\x02\x17:\x05admin\"\x0e/api/v1/admins\x12w\n" +
-	"\vDeleteAdmin\x12'.oblique.security.v1.DeleteAdminRequest\x1a\x16.google.protobuf.Empty\"'\xe2\xe9\xdb*\x03\x01\a\b\x82\xd3\xe4\x93\x02\x19*\x17/api/v1/{name=admins/*}\x12}\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/{name=teams/*/owners/*}\x12\x9e\x01\n" +
+	"\x0fCreateTeamOwner\x12+.oblique.security.v1.CreateTeamOwnerRequest\x1a\x1e.oblique.security.v1.TeamOwner\">\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02-:\n" +
+	"team_owner\"\x1f/api/v1/{parent=teams/*}/owners\x12\x8a\x01\n" +
+	"\x0fDeleteTeamOwner\x12+.oblique.security.v1.DeleteTeamOwnerRequest\x1a\x16.google.protobuf.Empty\"2\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02!*\x1f/api/v1/{name=teams/*/owners/*}\x12\xa7\x01\n" +
+	"\x0eListTeamOwners\x12*.oblique.security.v1.ListTeamOwnersRequest\x1a+.oblique.security.v1.ListTeamOwnersResponse\"<\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/{parent=teams/*}/owners\x12\xa9\x01\n" +
+	"\x0fUpdateTeamOwner\x12+.oblique.security.v1.UpdateTeamOwnerRequest\x1a\x1e.oblique.security.v1.TeamOwner\"I\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x028:\n" +
+	"team_owner2*/api/v1/{team_owner.name=teams/*/owners/*}\x12\xb4\x01\n" +
+	"\x15GetTeamEffectiveOwner\x121.oblique.security.v1.GetTeamEffectiveOwnerRequest\x1a'.oblique.security.v1.TeamEffectiveOwner\"?\xea\xe9\xdb*\n" +
 	"\n" +
-	"ListAdmins\x12&.oblique.security.v1.ListAdminsRequest\x1a'.oblique.security.v1.ListAdminsResponse\"\x1e\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/admins\x12\x87\x01\n" +
-	"\vUpdateAdmin\x12'.oblique.security.v1.UpdateAdminRequest\x1a\x1a.oblique.security.v1.Admin\"3\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02&:\x05admin2\x1d/api/v1/{admin.name=admins/*}\x12\x8f\x01\n" +
-	"\x0fGetAccessReview\x12+.oblique.security.v1.GetAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\",\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/{name=accessreviews/*}\x12\x98\x01\n" +
-	"\x11ListAccessReviews\x12-.oblique.security.v1.ListAccessReviewsRequest\x1a..oblique.security.v1.ListAccessReviewsResponse\"$\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02\x17\x12\x15/api/v1/accessreviews\x12\x9b\x01\n" +
-	"\x12CreateAccessReview\x12..oblique.security.v1.CreateAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"2\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02&:\raccess_review\"\x15/api/v1/accessreviews\x12\xb2\x01\n" +
-	"\x12UpdateAccessReview\x12..oblique.security.v1.UpdateAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"I\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02=:\raccess_review2,/api/v1/{access_review.name=accessreviews/*}\x12\x8a\x01\n" +
-	"\x12DeleteAccessReview\x12..oblique.security.v1.DeleteAccessReviewRequest\x1a\x16.google.protobuf.Empty\",\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02 *\x1e/api/v1/{name=accessreviews/*}\x12\xa5\x01\n" +
-	"\x14CompleteAccessReview\x120.oblique.security.v1.CompleteAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"8\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02,:\x01*\"'/api/v1/{name=accessreviews/*}:complete\x12\x9f\x01\n" +
-	"\x12ReopenAccessReview\x12..oblique.security.v1.ReopenAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"6\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02*:\x01*\"%/api/v1/{name=accessreviews/*}:reopen\x12\x9f\x01\n" +
-	"\x12GetAccessReviewApp\x12..oblique.security.v1.GetAccessReviewAppRequest\x1a$.oblique.security.v1.AccessReviewApp\"3\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=accessreviews/*/apps/*}\x12\xb1\x01\n" +
-	"\x14ListAccessReviewApps\x120.oblique.security.v1.ListAccessReviewAppsRequest\x1a1.oblique.security.v1.ListAccessReviewAppsResponse\"4\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=accessreviews/*}/apps\x12\xb8\x01\n" +
-	"\x15CreateAccessReviewApp\x121.oblique.security.v1.CreateAccessReviewAppRequest\x1a$.oblique.security.v1.AccessReviewApp\"F\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02::\x11access_review_app\"%/api/v1/{parent=accessreviews/*}/apps\x12\xd4\x01\n" +
-	"\x1bBatchCreateAccessReviewApps\x127.oblique.security.v1.BatchCreateAccessReviewAppsRequest\x1a8.oblique.security.v1.BatchCreateAccessReviewAppsResponse\"B\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x026:\x01*\"1/api/v1/{parent=accessreviews/*}/apps:batchCreate\x12\xb2\x01\n" +
-	"\x1bBatchDeleteAccessReviewApps\x127.oblique.security.v1.BatchDeleteAccessReviewAppsRequest\x1a\x16.google.protobuf.Empty\"B\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x026:\x01*\"1/api/v1/{parent=accessreviews/*}/apps:batchDelete\x12\xca\x01\n" +
-	"\x15UpdateAccessReviewApp\x121.oblique.security.v1.UpdateAccessReviewAppRequest\x1a$.oblique.security.v1.AccessReviewApp\"X\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02L:\x11access_review_app27/api/v1/{access_review_app.name=accessreviews/*/apps/*}\x12\x97\x01\n" +
-	"\x15DeleteAccessReviewApp\x121.oblique.security.v1.DeleteAccessReviewAppRequest\x1a\x16.google.protobuf.Empty\"3\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02'*%/api/v1/{name=accessreviews/*/apps/*}\x12\xb6\x01\n" +
-	"\x16GetAccessReviewAccount\x122.oblique.security.v1.GetAccessReviewAccountRequest\x1a(.oblique.security.v1.AccessReviewAccount\">\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x022\x120/api/v1/{name=accessreviews/*/apps/*/accounts/*}\x12\xc8\x01\n" +
-	"\x18ListAccessReviewAccounts\x124.oblique.security.v1.ListAccessReviewAccountsRequest\x1a5.oblique.security.v1.ListAccessReviewAccountsResponse\"?\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x022\x120/api/v1/{parent=accessreviews/*/apps/*}/accounts\x12\xd3\x01\n" +
-	"\x19CreateAccessReviewAccount\x125.oblique.security.v1.CreateAccessReviewAccountRequest\x1a(.oblique.security.v1.AccessReviewAccount\"U\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02I:\x15access_review_account\"0/api/v1/{parent=accessreviews/*/apps/*}/accounts\x12\xeb\x01\n" +
-	"\x1fBatchCreateAccessReviewAccounts\x12;.oblique.security.v1.BatchCreateAccessReviewAccountsRequest\x1a<.oblique.security.v1.BatchCreateAccessReviewAccountsResponse\"M\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/{parent=accessreviews/*/apps/*}/accounts:batchCreate\x12\xc5\x01\n" +
-	"\x1fBatchDeleteAccessReviewAccounts\x12;.oblique.security.v1.BatchDeleteAccessReviewAccountsRequest\x1a\x16.google.protobuf.Empty\"M\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/{parent=accessreviews/*/apps/*}/accounts:batchDelete\x12\xe9\x01\n" +
-	"\x19UpdateAccessReviewAccount\x125.oblique.security.v1.UpdateAccessReviewAccountRequest\x1a(.oblique.security.v1.AccessReviewAccount\"k\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02_:\x15access_review_account2F/api/v1/{access_review_account.name=accessreviews/*/apps/*/accounts/*}\x12\xeb\x01\n" +
-	"\x1fBatchUpdateAccessReviewAccounts\x12;.oblique.security.v1.BatchUpdateAccessReviewAccountsRequest\x1a<.oblique.security.v1.BatchUpdateAccessReviewAccountsResponse\"M\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/{parent=accessreviews/*/apps/*}/accounts:batchUpdate\x12\xaa\x01\n" +
-	"\x19DeleteAccessReviewAccount\x125.oblique.security.v1.DeleteAccessReviewAccountRequest\x1a\x16.google.protobuf.Empty\">\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x022*0/api/v1/{name=accessreviews/*/apps/*/accounts/*}\x12\xc2\x01\n" +
-	"\x17GetAccessReviewDecision\x123.oblique.security.v1.GetAccessReviewDecisionRequest\x1a).oblique.security.v1.AccessReviewDecision\"G\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02;\x129/api/v1/{name=accessreviews/*/apps/*/accounts/*/decision}\x12\xd7\x01\n" +
-	"\x19ListAccessReviewDecisions\x125.oblique.security.v1.ListAccessReviewDecisionsRequest\x1a6.oblique.security.v1.ListAccessReviewDecisionsResponse\"K\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02>\x12</api/v1/{parent=accessreviews/*/apps/*/accounts/*}/decisions\x12\xf7\x01\n" +
-	"\x1aUpdateAccessReviewDecision\x126.oblique.security.v1.UpdateAccessReviewDecisionRequest\x1a).oblique.security.v1.AccessReviewDecision\"v\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02j:\x16access_review_decision2P/api/v1/{access_review_decision.name=accessreviews/*/apps/*/accounts/*/decision}\x12\xfa\x01\n" +
-	" BatchUpdateAccessReviewDecisions\x12<.oblique.security.v1.BatchUpdateAccessReviewDecisionsRequest\x1a=.oblique.security.v1.BatchUpdateAccessReviewDecisionsResponse\"Y\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02M:\x01*\"H/api/v1/{parent=accessreviews/*/apps/*/accounts/*}/decisions:batchUpdate\x12\x9f\x01\n" +
-	"\x13GetAccessScreenshot\x12/.oblique.security.v1.GetAccessScreenshotRequest\x1a%.oblique.security.v1.AccessScreenshot\"0\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=accessscreenshots/*}\x12\xbc\x01\n" +
-	"\x19BatchGetAccessScreenshots\x125.oblique.security.v1.BatchGetAccessScreenshotsRequest\x1a6.oblique.security.v1.BatchGetAccessScreenshotsResponse\"0\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/accessscreenshots:batchGet\x12\xaf\x01\n" +
-	"\x16CreateAccessScreenshot\x122.oblique.security.v1.CreateAccessScreenshotRequest\x1a%.oblique.security.v1.AccessScreenshot\":\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02.:\x11access_screenshot\"\x19/api/v1/accessscreenshots\x12\x96\x01\n" +
-	"\x16DeleteAccessScreenshot\x122.oblique.security.v1.DeleteAccessScreenshotRequest\x1a\x16.google.protobuf.Empty\"0\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02$*\"/api/v1/{name=accessscreenshots/*}\x12\xa7\x01\n" +
-	"\x15ListAccessScreenshots\x121.oblique.security.v1.ListAccessScreenshotsRequest\x1a2.oblique.security.v1.ListAccessScreenshotsResponse\"'\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/accessscreenshots\x12\xc2\x01\n" +
-	"\x19GetAccessReviewScreenshot\x125.oblique.security.v1.GetAccessReviewScreenshotRequest\x1a+.oblique.security.v1.AccessReviewScreenshot\"A\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x025\x123/api/v1/{name=accessreviews/*/apps/*/screenshots/*}\x12\xd3\x01\n" +
-	"\x1bListAccessReviewScreenshots\x127.oblique.security.v1.ListAccessReviewScreenshotsRequest\x1a8.oblique.security.v1.ListAccessReviewScreenshotsResponse\"A\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x025\x123/api/v1/{parent=accessreviews/*/apps/*}/screenshots\x12\xe2\x01\n" +
-	"\x1cCreateAccessReviewScreenshot\x128.oblique.security.v1.CreateAccessReviewScreenshotRequest\x1a+.oblique.security.v1.AccessReviewScreenshot\"[\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02O:\x18access_review_screenshot\"3/api/v1/{parent=accessreviews/*/apps/*}/screenshots\x12\xfb\x01\n" +
-	"\x1cUpdateAccessReviewScreenshot\x128.oblique.security.v1.UpdateAccessReviewScreenshotRequest\x1a+.oblique.security.v1.AccessReviewScreenshot\"t\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02h:\x18access_review_screenshot2L/api/v1/{access_review_screenshot.name=accessreviews/*/apps/*/screenshots/*}\x12\xb3\x01\n" +
-	"\x1cDeleteAccessReviewScreenshot\x128.oblique.security.v1.DeleteAccessReviewScreenshotRequest\x1a\x16.google.protobuf.Empty\"A\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x025*3/api/v1/{name=accessreviews/*/apps/*/screenshots/*}\x12\xe5\x01\n" +
-	"\"GetAccessReviewRemediationEvidence\x12>.oblique.security.v1.GetAccessReviewRemediationEvidenceRequest\x1a4.oblique.security.v1.AccessReviewRemediationEvidence\"I\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02=\x12;/api/v1/{name=accessreviews/*/apps/*/remediationEvidence/*}\x12\xf3\x01\n" +
-	"#ListAccessReviewRemediationEvidence\x12?.oblique.security.v1.ListAccessReviewRemediationEvidenceRequest\x1a@.oblique.security.v1.ListAccessReviewRemediationEvidenceResponse\"I\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02=\x12;/api/v1/{parent=accessreviews/*/apps/*}/remediationEvidence\x12\x8f\x02\n" +
-	"%CreateAccessReviewRemediationEvidence\x12A.oblique.security.v1.CreateAccessReviewRemediationEvidenceRequest\x1a4.oblique.security.v1.AccessReviewRemediationEvidence\"m\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02a:\"access_review_remediation_evidence\";/api/v1/{parent=accessreviews/*/apps/*}/remediationEvidence\x12\xcd\x01\n" +
-	"%DeleteAccessReviewRemediationEvidence\x12A.oblique.security.v1.DeleteAccessReviewRemediationEvidenceRequest\x1a\x16.google.protobuf.Empty\"I\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02=*;/api/v1/{name=accessreviews/*/apps/*/remediationEvidence/*}\x12q\n" +
-	"\bGetOwner\x12$.oblique.security.v1.GetOwnerRequest\x1a\x1a.oblique.security.v1.Owner\"#\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x16\x12\x14/api/v1/{name=owner}\x12\x84\x01\n" +
-	"\vUpdateOwner\x12'.oblique.security.v1.UpdateOwnerRequest\x1a\x1a.oblique.security.v1.Owner\"0\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02#:\x05owner2\x1a/api/v1/{owner.name=owner}\x12\x98\x01\n" +
-	"\x11GetServiceAccount\x12-.oblique.security.v1.GetServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\"/\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=serviceaccounts/*}\x12\xa0\x01\n" +
-	"\x13ListServiceAccounts\x12/.oblique.security.v1.ListServiceAccountsRequest\x1a0.oblique.security.v1.ListServiceAccountsResponse\"&\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/serviceaccounts\x12\xa5\x01\n" +
-	"\x14CreateServiceAccount\x120.oblique.security.v1.CreateServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\"6\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02*:\x0fservice_account\"\x17/api/v1/serviceaccounts\x12\x9e\x01\n" +
-	"\x14DeleteServiceAccount\x120.oblique.security.v1.DeleteServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\"/\xe2\xe9\xdb*\x02\x01\a\x82\xd3\xe4\x93\x02\"* /api/v1/{name=serviceaccounts/*}\x12\xad\x01\n" +
-	"\x16UndeleteServiceAccount\x122.oblique.security.v1.UndeleteServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\":\xe2\xe9\xdb*\x01\x06\x82\xd3\xe4\x93\x02.:\x01*\")/api/v1/{name=serviceaccounts/*}:undelete\x12\x8f\x01\n" +
-	"\rGetMCPSession\x12).oblique.security.v1.GetMCPSessionRequest\x1a\x1f.oblique.security.v1.MCPSession\"2\xe2\xe9\xdb*\x01\x03\x82\xd3\xe4\x93\x02&\x12$/api/v1/{name=users/*/mcpsessions/*}\x12\xa0\x01\n" +
-	"\x0fListMCPSessions\x12+.oblique.security.v1.ListMCPSessionsRequest\x1a,.oblique.security.v1.ListMCPSessionsResponse\"2\xe2\xe9\xdb*\x01\x03\x82\xd3\xe4\x93\x02&\x12$/api/v1/{parent=users/*}/mcpsessions\x12\x95\x01\n" +
-	"\x10DeleteMCPSession\x12,.oblique.security.v1.DeleteMCPSessionRequest\x1a\x1f.oblique.security.v1.MCPSession\"2\xe2\xe9\xdb*\x01\x03\x82\xd3\xe4\x93\x02&*$/api/v1/{name=users/*/mcpsessions/*}\x12|\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02*\x12(/api/v1/{name=teams/*/effectiveowners/*}\x12\xcb\x01\n" +
+	"\x17ListTeamEffectiveOwners\x123.oblique.security.v1.ListTeamEffectiveOwnersRequest\x1a4.oblique.security.v1.ListTeamEffectiveOwnersResponse\"E\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02*\x12(/api/v1/{parent=teams/*}/effectiveowners\x12\xb0\x01\n" +
+	"\x12GetEffectiveMember\x12..oblique.security.v1.GetEffectiveMemberRequest\x1a$.oblique.security.v1.EffectiveMember\"D\xea\xe9\xdb*\n" +
 	"\n" +
-	"GetRequest\x12&.oblique.security.v1.GetRequestRequest\x1a\x1c.oblique.security.v1.Request\"(\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/{name=requests/*}\x12\x99\x01\n" +
-	"\x10BatchGetRequests\x12,.oblique.security.v1.BatchGetRequestsRequest\x1a-.oblique.security.v1.BatchGetRequestsResponse\"(\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/requests:batchGet\x12\x85\x01\n" +
-	"\fListRequests\x12(.oblique.security.v1.ListRequestsRequest\x1a).oblique.security.v1.ListRequestsResponse\" \xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/requests\x12\x83\x01\n" +
-	"\rCreateRequest\x12).oblique.security.v1.CreateRequestRequest\x1a\x1c.oblique.security.v1.Request\")\xe2\xe9\xdb*\x03\x04\a\b\x82\xd3\xe4\x93\x02\x1b:\arequest\"\x10/api/v1/requests\x12\x93\x01\n" +
-	"\rUpdateRequest\x12).oblique.security.v1.UpdateRequestRequest\x1a\x1c.oblique.security.v1.Request\"9\xe2\xe9\xdb*\x02\x04\a\x82\xd3\xe4\x93\x02,:\arequest2!/api/v1/{request.name=requests/*}\x12\x9b\x01\n" +
-	"\x0ePreviewRequest\x12*.oblique.security.v1.PreviewRequestRequest\x1a+.oblique.security.v1.PreviewRequestResponse\"0\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/requests:previewRequest\x12\x99\x01\n" +
-	"\x11GetRequestPreview\x12-.oblique.security.v1.GetRequestPreviewRequest\x1a#.oblique.security.v1.RequestPreview\"0\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02#\x12!/api/v1/{name=requests/*}/preview\x12\xc8\x01\n" +
-	"\x19PreviewSuggestedReviewers\x125.oblique.security.v1.PreviewSuggestedReviewersRequest\x1a6.oblique.security.v1.PreviewSuggestedReviewersResponse\"<\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/requests:previewSuggestedReviewers\x12\xb0\x01\n" +
-	"\x15GetSuggestedReviewers\x121.oblique.security.v1.GetSuggestedReviewersRequest\x1a'.oblique.security.v1.SuggestedReviewers\";\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02.\x12,/api/v1/{name=requests/*/suggestedReviewers}\x12\xa1\x01\n" +
-	"\x14EditRequestReviewers\x120.oblique.security.v1.EditRequestReviewersRequest\x1a\x1c.oblique.security.v1.Request\"9\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02,:\x01*\"'/api/v1/{name=requests/*}:editReviewers\x12\x9e\x01\n" +
-	"\x0eApproveRequest\x12*.oblique.security.v1.ApproveRequestRequest\x1a+.oblique.security.v1.ApproveRequestResponse\"3\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02&:\x01*\"!/api/v1/{name=requests/*}:approve\x12\x96\x01\n" +
-	"\fCloseRequest\x12(.oblique.security.v1.CloseRequestRequest\x1a).oblique.security.v1.CloseRequestResponse\"1\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=requests/*}:close\x12\x89\x01\n" +
-	"\fApplyRequest\x12(.oblique.security.v1.ApplyRequestRequest\x1a\x1c.oblique.security.v1.Request\"1\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=requests/*}:apply\x12\x90\x01\n" +
-	"\x0fGetRequestRoles\x12+.oblique.security.v1.GetRequestRolesRequest\x1a!.oblique.security.v1.RequestRoles\"-\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/{name=requests/*/roles}\x12\x93\x01\n" +
-	"\x0fGetRequestEvent\x12+.oblique.security.v1.GetRequestEventRequest\x1a!.oblique.security.v1.RequestEvent\"0\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=requests/*/events/*}\x12\xa5\x01\n" +
-	"\x11ListRequestEvents\x12-.oblique.security.v1.ListRequestEventsRequest\x1a..oblique.security.v1.ListRequestEventsResponse\"1\xe2\xe9\xdb*\x02\x04\b\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{parent=requests/*}/events\x12\x97\x01\n" +
-	"\x11GetRecommendation\x12-.oblique.security.v1.GetRecommendationRequest\x1a#.oblique.security.v1.Recommendation\".\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=recommendations/*}\x12\xb5\x01\n" +
-	"\x17BatchGetRecommendations\x123.oblique.security.v1.BatchGetRecommendationsRequest\x1a4.oblique.security.v1.BatchGetRecommendationsResponse\"/\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02\"\x12 /api/v1/recommendations:batchGet\x12\xa0\x01\n" +
-	"\x13ListRecommendations\x12/.oblique.security.v1.ListRecommendationsRequest\x1a0.oblique.security.v1.ListRecommendationsResponse\"&\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/recommendations\x12\xb0\x01\n" +
-	"\x15IgnoreRecommendations\x121.oblique.security.v1.IgnoreRecommendationsRequest\x1a2.oblique.security.v1.IgnoreRecommendationsResponse\"0\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/v1/recommendations:ignore\x12\xab\x01\n" +
-	"\x16GetRecommendationGroup\x122.oblique.security.v1.GetRecommendationGroupRequest\x1a(.oblique.security.v1.RecommendationGroup\"3\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=recommendationgroups/*}\x12\xc9\x01\n" +
-	"\x1cBatchGetRecommendationGroups\x128.oblique.security.v1.BatchGetRecommendationGroupsRequest\x1a9.oblique.security.v1.BatchGetRecommendationGroupsResponse\"4\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02'\x12%/api/v1/recommendationgroups:batchGet\x12\xb4\x01\n" +
-	"\x18ListRecommendationGroups\x124.oblique.security.v1.ListRecommendationGroupsRequest\x1a5.oblique.security.v1.ListRecommendationGroupsResponse\"+\xe2\xe9\xdb*\x02\x01\b\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/recommendationgroups\x12t\n" +
-	"\tGetConfig\x12%.oblique.security.v1.GetConfigRequest\x1a\x1b.oblique.security.v1.Config\"#\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x17\x12\x15/api/v1/{name=config}\x12\xa8\x01\n" +
-	"\x16GetCoreAttributeConfig\x122.oblique.security.v1.GetCoreAttributeConfigRequest\x1a(.oblique.security.v1.CoreAttributeConfig\"0\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=coreattributeconfig}\x12\xdb\x01\n" +
-	"\x19UpdateCoreAttributeConfig\x125.oblique.security.v1.UpdateCoreAttributeConfigRequest\x1a(.oblique.security.v1.CoreAttributeConfig\"]\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02Q:\x15core_attribute_config28/api/v1/{core_attribute_config.name=coreattributeconfig}\x12{\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02/\x12-/api/v1/{name=resources/*/effectivemembers/*}\x12\xc7\x01\n" +
+	"\x14ListEffectiveMembers\x120.oblique.security.v1.ListEffectiveMembersRequest\x1a1.oblique.security.v1.ListEffectiveMembersResponse\"J\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02/\x12-/api/v1/{parent=resources/*}/effectivemembers\x12~\n" +
+	"\aGetUser\x12#.oblique.security.v1.GetUserRequest\x1a\x19.oblique.security.v1.User\"3\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/{name=users/*}\x12\x86\x01\n" +
+	"\tListUsers\x12%.oblique.security.v1.ListUsersRequest\x1a&.oblique.security.v1.ListUsersResponse\"*\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x0f\x12\r/api/v1/users\x12w\n" +
 	"\n" +
-	"GetFeature\x12&.oblique.security.v1.GetFeatureRequest\x1a\x1c.oblique.security.v1.Feature\"'\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/{name=features/*}\x12\x83\x01\n" +
-	"\fListFeatures\x12(.oblique.security.v1.ListFeaturesRequest\x1a).oblique.security.v1.ListFeaturesResponse\"\x1e\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/features\x12\x9c\x01\n" +
-	"\x12GetFeatureOverride\x12..oblique.security.v1.GetFeatureOverrideRequest\x1a$.oblique.security.v1.FeatureOverride\"0\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=features/*/override}\x12\xb0\x01\n" +
-	"\x14ListFeatureOverrides\x120.oblique.security.v1.ListFeatureOverridesRequest\x1a1.oblique.security.v1.ListFeatureOverridesResponse\"3\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=features/*}/overrides\x12\xc5\x01\n" +
-	"\x15UpdateFeatureOverride\x121.oblique.security.v1.UpdateFeatureOverrideRequest\x1a$.oblique.security.v1.FeatureOverride\"S\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02G:\x10feature_override23/api/v1/{feature_override.name=features/*/override}\x12s\n" +
-	"\bGetEvent\x12$.oblique.security.v1.GetEventRequest\x1a\x1a.oblique.security.v1.Event\"%\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/{name=events/*}\x12{\n" +
+	"CreateUser\x12&.oblique.security.v1.CreateUserRequest\x1a\x19.oblique.security.v1.User\"&\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x15:\x04user\"\r/api/v1/users\x12\x88\x01\n" +
 	"\n" +
-	"ListEvents\x12&.oblique.security.v1.ListEventsRequest\x1a'.oblique.security.v1.ListEventsResponse\"\x1c\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/events\x12\x83\x01\n" +
-	"\tReportBug\x12%.oblique.security.v1.ReportBugRequest\x1a&.oblique.security.v1.ReportBugResponse\"'\xe2\xe9\xdb*\x01\x04\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/api/v1/bugs:reportBug\x12\xfb\x01\n" +
-	"\x16ExtractUserPermissions\x122.oblique.security.v1.ExtractUserPermissionsRequest\x1a\x1d.google.longrunning.Operation\"\x8d\x01\xcaA@\n" +
-	"\x1eExtractUserPermissionsResponse\x12\x1eExtractUserPermissionsMetadata\xe2\xe9\xdb*\x01\x01\x82\xd3\xe4\x93\x02>:\x01*\"9/api/v1/{name=accessscreenshots/*}:extractUserPermissionsB\xd3\x01\n" +
+	"UpdateUser\x12&.oblique.security.v1.UpdateUserRequest\x1a\x19.oblique.security.v1.User\"7\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02#:\x04user2\x1b/api/v1/{user.name=users/*}\x12z\n" +
+	"\n" +
+	"DeleteUser\x12&.oblique.security.v1.DeleteUserRequest\x1a\x19.oblique.security.v1.User\")\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x18*\x16/api/v1/{name=users/*}\x12\x84\x01\n" +
+	"\fUndeleteUser\x12(.oblique.security.v1.UndeleteUserRequest\x1a\x19.oblique.security.v1.User\"/\xea\xe9\xdb*\x00\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=users/*}:undelete\x12\x80\x01\n" +
+	"\tMergeUser\x12%.oblique.security.v1.MergeUserRequest\x1a\x19.oblique.security.v1.User\"1\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/v1/{name=users/*}:merge\x12\x9b\x01\n" +
+	"\rBatchGetUsers\x12).oblique.security.v1.BatchGetUsersRequest\x1a*.oblique.security.v1.BatchGetUsersResponse\"3\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/users:batchGet\x12\xa5\x01\n" +
+	"\x0fImpersonateUser\x12+.oblique.security.v1.ImpersonateUserRequest\x1a,.oblique.security.v1.ImpersonateUserResponse\"7\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02':\x01*\"\"/api/v1/{name=users/*}:impersonate\x12\x8c\x01\n" +
+	"\x0eGetCurrentUser\x12*.oblique.security.v1.GetCurrentUserRequest\x1a .oblique.security.v1.CurrentUser\",\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/{name=currentuser}\x12\x98\x01\n" +
+	"\x0fGetUserSettings\x12+.oblique.security.v1.GetUserSettingsRequest\x1a!.oblique.security.v1.UserSettings\"5\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x04\x82\xd3\xe4\x93\x02%\x12#/api/v1/{name=users/*/usersettings}\x12\xbb\x01\n" +
+	"\x12UpdateUserSettings\x12..oblique.security.v1.UpdateUserSettingsRequest\x1a!.oblique.security.v1.UserSettings\"R\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x04\x82\xd3\xe4\x93\x02B:\ruser_settings21/api/v1/{user_settings.name=users/*/usersettings}\x12\x9f\x01\n" +
+	"\x0eGetUserProfile\x12*.oblique.security.v1.GetUserProfileRequest\x1a .oblique.security.v1.UserProfile\"?\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=users/*/userprofile}\x12\xb9\x01\n" +
+	"\x11UpdateUserProfile\x12-.oblique.security.v1.UpdateUserProfileRequest\x1a .oblique.security.v1.UserProfile\"S\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x04\"\x01\x02\x82\xd3\xe4\x93\x02?:\fuser_profile2//api/v1/{user_profile.name=users/*/userprofile}\x12\xa8\x01\n" +
+	"\x10ListUserProfiles\x12,.oblique.security.v1.ListUserProfilesRequest\x1a-.oblique.security.v1.ListUserProfilesResponse\"7\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=users/*}/userprofiles\x12\xa4\x01\n" +
+	"\x10GetUserAttribute\x12,.oblique.security.v1.GetUserAttributeRequest\x1a\".oblique.security.v1.UserAttribute\">\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x04\"\x02\x01\x02\x82\xd3\xe4\x93\x02)\x12'/api/v1/{name=users/*/userattributes/*}\x12\xba\x01\n" +
+	"\x12ListUserAttributes\x12..oblique.security.v1.ListUserAttributesRequest\x1a/.oblique.security.v1.ListUserAttributesResponse\"C\xea\xe9\xdb*\x0f\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x04\"\x02\x01\x02\x82\xd3\xe4\x93\x02)\x12'/api/v1/{parent=users/*}/userattributes\x12\xb6\x01\n" +
+	"\x13CreateUserAttribute\x12/.oblique.security.v1.CreateUserAttributeRequest\x1a\".oblique.security.v1.UserAttribute\"J\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x029:\x0euser_attribute\"'/api/v1/{parent=users/*}/userattributes\x12\xc5\x01\n" +
+	"\x13UpdateUserAttribute\x12/.oblique.security.v1.UpdateUserAttributeRequest\x1a\".oblique.security.v1.UserAttribute\"Y\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02H:\x0euser_attribute26/api/v1/{user_attribute.name=users/*/userattributes/*}\x12\x9a\x01\n" +
+	"\x13DeleteUserAttribute\x12/.oblique.security.v1.DeleteUserAttributeRequest\x1a\x16.google.protobuf.Empty\":\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02)*'/api/v1/{name=users/*/userattributes/*}\x12\x88\x01\n" +
+	"\vGetResource\x12'.oblique.security.v1.GetResourceRequest\x1a\x1d.oblique.security.v1.Resource\"1\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/{name=resources/*}\x12\x96\x01\n" +
+	"\rListResources\x12).oblique.security.v1.ListResourcesRequest\x1a*.oblique.security.v1.ListResourcesResponse\".\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x13\x12\x11/api/v1/resources\x12\xab\x01\n" +
+	"\x11BatchGetResources\x12-.oblique.security.v1.BatchGetResourcesRequest\x1a..oblique.security.v1.BatchGetResourcesResponse\"7\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/v1/resources:batchGet\x12\x8b\x01\n" +
+	"\x0eCreateResource\x12*.oblique.security.v1.CreateResourceRequest\x1a\x1d.oblique.security.v1.Resource\".\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x1d:\bresource\"\x11/api/v1/resources\x12\xa4\x01\n" +
+	"\x0eUpdateResource\x12*.oblique.security.v1.UpdateResourceRequest\x1a\x1d.oblique.security.v1.Resource\"G\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02/:\bresource2#/api/v1/{resource.name=resources/*}\x12\x8d\x01\n" +
+	"\x0eDeleteResource\x12*.oblique.security.v1.DeleteResourceRequest\x1a\x1d.oblique.security.v1.Resource\"0\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02\x1c*\x1a/api/v1/{name=resources/*}\x12\x94\x01\n" +
+	"\x10UndeleteResource\x12,.oblique.security.v1.UndeleteResourceRequest\x1a\x1d.oblique.security.v1.Resource\"3\xea\xe9\xdb*\x00\x82\xd3\xe4\x93\x02(:\x01*\"#/api/v1/{name=resources/*}:undelete\x12\xa0\x01\n" +
+	"\x10GetResourceOwner\x12,.oblique.security.v1.GetResourceOwnerRequest\x1a\".oblique.security.v1.ResourceOwner\":\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02%\x12#/api/v1/{name=resources/*/owners/*}\x12\xb7\x01\n" +
+	"\x12ListResourceOwners\x12..oblique.security.v1.ListResourceOwnersRequest\x1a/.oblique.security.v1.ListResourceOwnersResponse\"@\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02%\x12#/api/v1/{parent=resources/*}/owners\x12\xb2\x01\n" +
+	"\x13CreateResourceOwner\x12/.oblique.security.v1.CreateResourceOwnerRequest\x1a\".oblique.security.v1.ResourceOwner\"F\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x025:\x0eresource_owner\"#/api/v1/{parent=resources/*}/owners\x12\xc1\x01\n" +
+	"\x13UpdateResourceOwner\x12/.oblique.security.v1.UpdateResourceOwnerRequest\x1a\".oblique.security.v1.ResourceOwner\"U\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02D:\x0eresource_owner22/api/v1/{resource_owner.name=resources/*/owners/*}\x12\x96\x01\n" +
+	"\x13DeleteResourceOwner\x12/.oblique.security.v1.DeleteResourceOwnerRequest\x1a\x16.google.protobuf.Empty\"6\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02%*#/api/v1/{name=resources/*/owners/*}\x12\xc4\x01\n" +
+	"\x19GetResourceEffectiveOwner\x125.oblique.security.v1.GetResourceEffectiveOwnerRequest\x1a+.oblique.security.v1.ResourceEffectiveOwner\"C\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02.\x12,/api/v1/{name=resources/*/effectiveowners/*}\x12\xdb\x01\n" +
+	"\x1bListResourceEffectiveOwners\x127.oblique.security.v1.ListResourceEffectiveOwnersRequest\x1a8.oblique.security.v1.ListResourceEffectiveOwnersResponse\"I\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02.\x12,/api/v1/{parent=resources/*}/effectiveowners\x12\x94\x01\n" +
+	"\x0eGetEntitlement\x12*.oblique.security.v1.GetEntitlementRequest\x1a .oblique.security.v1.Entitlement\"4\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/{name=entitlements/*}\x12\xa2\x01\n" +
+	"\x10ListEntitlements\x12,.oblique.security.v1.ListEntitlementsRequest\x1a-.oblique.security.v1.ListEntitlementsResponse\"1\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x16\x12\x14/api/v1/entitlements\x12\x9a\x01\n" +
+	"\x11CreateEntitlement\x12-.oblique.security.v1.CreateEntitlementRequest\x1a .oblique.security.v1.Entitlement\"4\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02#:\ventitlement\"\x14/api/v1/entitlements\x12\xaf\x01\n" +
+	"\x11UpdateEntitlement\x12-.oblique.security.v1.UpdateEntitlementRequest\x1a .oblique.security.v1.Entitlement\"I\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x028:\ventitlement2)/api/v1/{entitlement.name=entitlements/*}\x12\x8c\x01\n" +
+	"\x11DeleteEntitlement\x12-.oblique.security.v1.DeleteEntitlementRequest\x1a\x16.google.protobuf.Empty\"0\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x1f*\x1d/api/v1/{name=entitlements/*}\x12\xb7\x01\n" +
+	"\x14BatchGetEntitlements\x120.oblique.security.v1.BatchGetEntitlementsRequest\x1a1.oblique.security.v1.BatchGetEntitlementsResponse\":\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/entitlements:batchGet\x12\xbc\x01\n" +
+	"\x17BatchCreateEntitlements\x123.oblique.security.v1.BatchCreateEntitlementsRequest\x1a4.oblique.security.v1.BatchCreateEntitlementsResponse\"6\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02%:\x01*\" /api/v1/entitlements:batchCreate\x12\x94\x01\n" +
+	"\x0eGetIntegration\x12*.oblique.security.v1.GetIntegrationRequest\x1a .oblique.security.v1.Integration\"4\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/{name=integrations/*}\x12\xb7\x01\n" +
+	"\x14BatchGetIntegrations\x120.oblique.security.v1.BatchGetIntegrationsRequest\x1a1.oblique.security.v1.BatchGetIntegrationsResponse\":\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/integrations:batchGet\x12\xa2\x01\n" +
+	"\x10ListIntegrations\x12,.oblique.security.v1.ListIntegrationsRequest\x1a-.oblique.security.v1.ListIntegrationsResponse\"1\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x16\x12\x14/api/v1/integrations\x12\xb3\x01\n" +
+	"\x16GetIntegrationMetadata\x122.oblique.security.v1.GetIntegrationMetadataRequest\x1a(.oblique.security.v1.IntegrationMetadata\";\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02&\x12$/api/v1/{name=integrationmetadata/*}\x12\xb8\x01\n" +
+	"\x17ListIntegrationMetadata\x123.oblique.security.v1.ListIntegrationMetadataRequest\x1a4.oblique.security.v1.ListIntegrationMetadataResponse\"2\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/integrationmetadata\x12\x8e\x01\n" +
+	"\x0eGetAppMetadata\x12*.oblique.security.v1.GetAppMetadataRequest\x1a .oblique.security.v1.AppMetadata\".\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/{name=appmetadata/*}\x12\x97\x01\n" +
+	"\x0fListAppMetadata\x12+.oblique.security.v1.ListAppMetadataRequest\x1a,.oblique.security.v1.ListAppMetadataResponse\")\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/api/v1/appmetadata\x12\xa4\x01\n" +
+	"\rGetVirtualApp\x12).oblique.security.v1.GetVirtualAppRequest\x1a\x1f.oblique.security.v1.VirtualApp\"G\xea\xe9\xdb*\x1e\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03*\fvirtual-apps\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/{name=virtualapps/*}\x12\xac\x01\n" +
+	"\x0fListVirtualApps\x12+.oblique.security.v1.ListVirtualAppsRequest\x1a,.oblique.security.v1.ListVirtualAppsResponse\">\xea\xe9\xdb*\x1e\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03*\fvirtual-apps\x82\xd3\xe4\x93\x02\x15\x12\x13/api/v1/virtualapps\x12\xab\x01\n" +
+	"\x10CreateVirtualApp\x12,.oblique.security.v1.CreateVirtualAppRequest\x1a\x1f.oblique.security.v1.VirtualApp\"H\xea\xe9\xdb*\x1b\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02*\fvirtual-apps\x82\xd3\xe4\x93\x02\":\vvirtual_app\"\x13/api/v1/virtualapps\x12\xc0\x01\n" +
+	"\x10UpdateVirtualApp\x12,.oblique.security.v1.UpdateVirtualAppRequest\x1a\x1f.oblique.security.v1.VirtualApp\"]\xea\xe9\xdb*\x1b\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02*\fvirtual-apps\x82\xd3\xe4\x93\x027:\vvirtual_app2(/api/v1/{virtual_app.name=virtualapps/*}\x12\x9e\x01\n" +
+	"\x10DeleteVirtualApp\x12,.oblique.security.v1.DeleteVirtualAppRequest\x1a\x16.google.protobuf.Empty\"D\xea\xe9\xdb*\x1b\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02*\fvirtual-apps\x82\xd3\xe4\x93\x02\x1e*\x1c/api/v1/{name=virtualapps/*}\x12\x9b\x01\n" +
+	"\x11GetSupportContact\x12-.oblique.security.v1.GetSupportContactRequest\x1a#.oblique.security.v1.SupportContact\"2\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=supportcontacts/*}\x12\xa3\x01\n" +
+	"\x13ListSupportContacts\x12/.oblique.security.v1.ListSupportContactsRequest\x1a0.oblique.security.v1.ListSupportContactsResponse\")\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/supportcontacts\x12\xa9\x01\n" +
+	"\x14CreateSupportContact\x120.oblique.security.v1.CreateSupportContactRequest\x1a#.oblique.security.v1.SupportContact\":\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02*:\x0fsupport_contact\"\x17/api/v1/supportcontacts\x12\x94\x01\n" +
+	"\x14DeleteSupportContact\x120.oblique.security.v1.DeleteSupportContactRequest\x1a\x16.google.protobuf.Empty\"2\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\"* /api/v1/{name=supportcontacts/*}\x12\xb1\x01\n" +
+	"\x16GetAWSIntegrationSetup\x122.oblique.security.v1.GetAWSIntegrationSetupRequest\x1a(.oblique.security.v1.AWSIntegrationSetup\"9\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=awsintegrationsetup}\x12\xa1\x01\n" +
+	"\x11CreateIntegration\x12-.oblique.security.v1.CreateIntegrationRequest\x1a .oblique.security.v1.Integration\";\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x01\"\x01\x02\x82\xd3\xe4\x93\x02#:\vintegration\"\x14/api/v1/integrations\x12\xb6\x01\n" +
+	"\x11UpdateIntegration\x12-.oblique.security.v1.UpdateIntegrationRequest\x1a .oblique.security.v1.Integration\"P\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x03\"\x01\x02\x82\xd3\xe4\x93\x028:\vintegration2)/api/v1/{integration.name=integrations/*}\x12\x93\x01\n" +
+	"\x11DeleteIntegration\x12-.oblique.security.v1.DeleteIntegrationRequest\x1a\x16.google.protobuf.Empty\"7\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02\x1f*\x1d/api/v1/{name=integrations/*}\x12\xd2\x01\n" +
+	"\x1cCreateIntegrationInstallLink\x128.oblique.security.v1.CreateIntegrationInstallLinkRequest\x1a+.oblique.security.v1.IntegrationInstallLink\"K\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02;:\x18integration_install_link\"\x1f/api/v1/integrationinstalllinks\x12\xbb\x01\n" +
+	"\x19GetIntegrationInstallLink\x125.oblique.security.v1.GetIntegrationInstallLinkRequest\x1a+.oblique.security.v1.IntegrationInstallLink\":\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02*\x12(/api/v1/{name=integrationinstalllinks/*}\x12\xc3\x01\n" +
+	"\x1bListIntegrationInstallLinks\x127.oblique.security.v1.ListIntegrationInstallLinksRequest\x1a8.oblique.security.v1.ListIntegrationInstallLinksResponse\"1\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/integrationinstalllinks\x12\xbc\x01\n" +
+	"\x17GetIntegrationExecution\x123.oblique.security.v1.GetIntegrationExecutionRequest\x1a).oblique.security.v1.IntegrationExecution\"A\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x03\"\x02\x01\x02\x82\xd3\xe4\x93\x02,\x12*/api/v1/{name=integrations/*/executions/*}\x12\xd1\x01\n" +
+	"\x19ListIntegrationExecutions\x125.oblique.security.v1.ListIntegrationExecutionsRequest\x1a6.oblique.security.v1.ListIntegrationExecutionsResponse\"E\xea\xe9\xdb*\x0e\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x03\"\x02\x01\x02\x82\xd3\xe4\x93\x02,\x12*/api/v1/{parent=integrations/*}/executions\x12\xb4\x01\n" +
+	"\x15GetIntegrationAccount\x121.oblique.security.v1.GetIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\"?\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02*\x12(/api/v1/{name=integrations/*/accounts/*}\x12\xce\x01\n" +
+	"\x18CreateIntegrationAccount\x124.oblique.security.v1.CreateIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\"S\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x03\x82\xd3\xe4\x93\x02?:\x13integration_account\"(/api/v1/{parent=integrations/*}/accounts\x12\xb9\x01\n" +
+	"\x18DeleteIntegrationAccount\x124.oblique.security.v1.DeleteIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\">\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x03\x82\xd3\xe4\x93\x02**(/api/v1/{name=integrations/*/accounts/*}\x12\xe8\x01\n" +
+	"\x1eBatchCreateIntegrationAccounts\x12:.oblique.security.v1.BatchCreateIntegrationAccountsRequest\x1a;.oblique.security.v1.BatchCreateIntegrationAccountsResponse\"M\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x03\x82\xd3\xe4\x93\x029:\x01*\"4/api/v1/{parent=integrations/*}/accounts:batchCreate\x12\xc3\x01\n" +
+	"\x1eBatchDeleteIntegrationAccounts\x12:.oblique.security.v1.BatchDeleteIntegrationAccountsRequest\x1a\x16.google.protobuf.Empty\"M\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x03\x82\xd3\xe4\x93\x029:\x01*\"4/api/v1/{parent=integrations/*}/accounts:batchDelete\x12\xcb\x01\n" +
+	"\x17ListIntegrationAccounts\x123.oblique.security.v1.ListIntegrationAccountsRequest\x1a4.oblique.security.v1.ListIntegrationAccountsResponse\"E\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02*\x12(/api/v1/{parent=integrations/*}/accounts\x12\xbd\x01\n" +
+	"\x16LinkIntegrationAccount\x122.oblique.security.v1.LinkIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\"F\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x022:\x01*\"-/api/v1/{name=integrations/*/accounts/*}:link\x12\xbf\x01\n" +
+	"\x18UnlinkIntegrationAccount\x124.oblique.security.v1.UnlinkIntegrationAccountRequest\x1a'.oblique.security.v1.IntegrationAccount\"D\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x024:\x01*\"//api/v1/{name=integrations/*/accounts/*}:unlink\x12\xa8\x01\n" +
+	"\x12GetIntegrationUser\x12..oblique.security.v1.GetIntegrationUserRequest\x1a$.oblique.security.v1.IntegrationUser\"<\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=integrations/*/users/*}\x12\xbe\x01\n" +
+	"\x14ListIntegrationUsers\x120.oblique.security.v1.ListIntegrationUsersRequest\x1a1.oblique.security.v1.ListIntegrationUsersResponse\"A\xea\xe9\xdb*\x0f\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x04\"\x02\x01\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=integrations/*}/users\x12\xb3\x01\n" +
+	"\x15UnlinkIntegrationUser\x121.oblique.security.v1.UnlinkIntegrationUserRequest\x1a$.oblique.security.v1.IntegrationUser\"A\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x021:\x01*\",/api/v1/{name=integrations/*/users/*}:unlink\x12\xab\x01\n" +
+	"\x14GetIntegrationInvite\x120.oblique.security.v1.GetIntegrationInviteRequest\x1a&.oblique.security.v1.IntegrationInvite\"9\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x03\x82\xd3\xe4\x93\x02)\x12'/api/v1/{name=integrations/*/invites/*}\x12\xbc\x01\n" +
+	"\x16ListIntegrationInvites\x122.oblique.security.v1.ListIntegrationInvitesRequest\x1a3.oblique.security.v1.ListIntegrationInvitesResponse\"9\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x03\x82\xd3\xe4\x93\x02)\x12'/api/v1/{parent=integrations/*}/invites\x12\xa8\x01\n" +
+	"\x12GetIntegrationRole\x12..oblique.security.v1.GetIntegrationRoleRequest\x1a$.oblique.security.v1.IntegrationRole\"<\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=integrations/*/roles/*}\x12\xbf\x01\n" +
+	"\x14ListIntegrationRoles\x120.oblique.security.v1.ListIntegrationRolesRequest\x1a1.oblique.security.v1.ListIntegrationRolesResponse\"B\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=integrations/*}/roles\x12\xbc\x01\n" +
+	"\x17GetIntegrationAttribute\x123.oblique.security.v1.GetIntegrationAttributeRequest\x1a).oblique.security.v1.IntegrationAttribute\"A\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02,\x12*/api/v1/{name=integrations/*/attributes/*}\x12\xd3\x01\n" +
+	"\x19ListIntegrationAttributes\x125.oblique.security.v1.ListIntegrationAttributesRequest\x1a6.oblique.security.v1.ListIntegrationAttributesResponse\"G\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02,\x12*/api/v1/{parent=integrations/*}/attributes\x12\xd5\x01\n" +
+	"\x1bExportIntegrationAttributes\x127.oblique.security.v1.ExportIntegrationAttributesRequest\x1a8.oblique.security.v1.ExportIntegrationAttributesResponse\"C\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x023\x121/api/v1/{parent=integrations/*}/attributes:export\x12\xb2\x01\n" +
+	"\x13GetIntegrationOwner\x12/.oblique.security.v1.GetIntegrationOwnerRequest\x1a%.oblique.security.v1.IntegrationOwner\"C\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02(\x12&/api/v1/{name=integrations/*/owners/*}\x12\xc3\x01\n" +
+	"\x15ListIntegrationOwners\x121.oblique.security.v1.ListIntegrationOwnersRequest\x1a2.oblique.security.v1.ListIntegrationOwnersResponse\"C\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02(\x12&/api/v1/{parent=integrations/*}/owners\x12\xc1\x01\n" +
+	"\x16CreateIntegrationOwner\x122.oblique.security.v1.CreateIntegrationOwnerRequest\x1a%.oblique.security.v1.IntegrationOwner\"L\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02;:\x11integration_owner\"&/api/v1/{parent=integrations/*}/owners\x12\x9f\x01\n" +
+	"\x16DeleteIntegrationOwner\x122.oblique.security.v1.DeleteIntegrationOwnerRequest\x1a\x16.google.protobuf.Empty\"9\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02(*&/api/v1/{name=integrations/*/owners/*}\x12\xcb\x01\n" +
+	"\x1cGetIntegrationSupportContact\x128.oblique.security.v1.GetIntegrationSupportContactRequest\x1a..oblique.security.v1.IntegrationSupportContact\"A\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x021\x12//api/v1/{name=integrations/*/supportcontacts/*}\x12\xdc\x01\n" +
+	"\x1eListIntegrationSupportContacts\x12:.oblique.security.v1.ListIntegrationSupportContactsRequest\x1a;.oblique.security.v1.ListIntegrationSupportContactsResponse\"A\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x021\x12//api/v1/{parent=integrations/*}/supportcontacts\x12\xee\x01\n" +
+	"\x1fCreateIntegrationSupportContact\x12;.oblique.security.v1.CreateIntegrationSupportContactRequest\x1a..oblique.security.v1.IntegrationSupportContact\"^\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02N:\x1bintegration_support_contact\"//api/v1/{parent=integrations/*}/supportcontacts\x12\xb9\x01\n" +
+	"\x1fDeleteIntegrationSupportContact\x12;.oblique.security.v1.DeleteIntegrationSupportContactRequest\x1a\x16.google.protobuf.Empty\"A\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x021*//api/v1/{name=integrations/*/supportcontacts/*}\x12\x92\x01\n" +
+	"\vGetOAuthApp\x12'.oblique.security.v1.GetOAuthAppRequest\x1a\x1d.oblique.security.v1.OAuthApp\";\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02+\x12)/api/v1/{name=integrations/*/oauthApps/*}\x12\xa3\x01\n" +
+	"\rListOAuthApps\x12).oblique.security.v1.ListOAuthAppsRequest\x1a*.oblique.security.v1.ListOAuthAppsResponse\";\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02+\x12)/api/v1/{parent=integrations/*}/oauthApps\x12\x9f\x01\n" +
+	"\x0fGetAWSRoleSetup\x12+.oblique.security.v1.GetAWSRoleSetupRequest\x1a!.oblique.security.v1.AWSRoleSetup\"<\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x03\x82\xd3\xe4\x93\x02,\x12*/api/v1/{name=integrations/*/awsrolesetup}\x12\xbf\x01\n" +
+	"\x17GetAWSOrganizationSetup\x123.oblique.security.v1.GetAWSOrganizationSetupRequest\x1a).oblique.security.v1.AWSOrganizationSetup\"D\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x03\x82\xd3\xe4\x93\x024\x122/api/v1/{name=integrations/*/awsorganizationsetup}\x12\xa3\x01\n" +
+	"\x10GetSlackChannels\x12,.oblique.security.v1.GetSlackChannelsRequest\x1a\".oblique.security.v1.SlackChannels\"=\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x03\x82\xd3\xe4\x93\x02-\x12+/api/v1/{name=integrations/*/slackchannels}\x12\xd3\x01\n" +
+	"\x19SendSlackTestNotification\x125.oblique.security.v1.SendSlackTestNotificationRequest\x1a6.oblique.security.v1.SendSlackTestNotificationResponse\"G\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x03\x82\xd3\xe4\x93\x027:\x01*\"2/api/v1/{name=integrations/*}:sendTestNotification\x12\x8f\x01\n" +
+	"\fExportEntity\x12(.oblique.security.v1.ExportEntityRequest\x1a).oblique.security.v1.ExportEntityResponse\"*\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/v1/entity:export\x12\x8f\x01\n" +
+	"\fExportTenant\x12(.oblique.security.v1.ExportTenantRequest\x1a).oblique.security.v1.ExportTenantResponse\"*\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/v1/tenant:export\x12|\n" +
+	"\bGetGroup\x12$.oblique.security.v1.GetGroupRequest\x1a\x1a.oblique.security.v1.Group\".\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/{name=groups/*}\x12\x8a\x01\n" +
+	"\n" +
+	"ListGroups\x12&.oblique.security.v1.ListGroupsRequest\x1a'.oblique.security.v1.ListGroupsResponse\"+\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/groups\x12\x83\x01\n" +
+	"\vCreateGroup\x12'.oblique.security.v1.CreateGroupRequest\x1a\x1a.oblique.security.v1.Group\"/\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x01\"\x01\x02\x82\xd3\xe4\x93\x02\x17:\x05group\"\x0e/api/v1/groups\x12\x92\x01\n" +
+	"\vUpdateGroup\x12'.oblique.security.v1.UpdateGroupRequest\x1a\x1a.oblique.security.v1.Group\">\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x03\"\x01\x02\x82\xd3\xe4\x93\x02&:\x05group2\x1d/api/v1/{group.name=groups/*}\x12\x85\x01\n" +
+	"\vDeleteGroup\x12'.oblique.security.v1.DeleteGroupRequest\x1a\x1a.oblique.security.v1.Group\"1\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x03\"\x01\x02\x82\xd3\xe4\x93\x02\x19*\x17/api/v1/{name=groups/*}\x12\x88\x01\n" +
+	"\rUndeleteGroup\x12).oblique.security.v1.UndeleteGroupRequest\x1a\x1a.oblique.security.v1.Group\"0\xea\xe9\xdb*\x00\x82\xd3\xe4\x93\x02%:\x01*\" /api/v1/{name=groups/*}:undelete\x12\x9f\x01\n" +
+	"\x0eBatchGetGroups\x12*.oblique.security.v1.BatchGetGroupsRequest\x1a+.oblique.security.v1.BatchGetGroupsResponse\"4\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/groups:batchGet\x12\x9e\x01\n" +
+	"\fPreviewGroup\x12(.oblique.security.v1.PreviewGroupRequest\x1a).oblique.security.v1.PreviewGroupResponse\"9\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02$:\x05group\"\x1b/api/v1/groups:previewGroup\x12\x98\x01\n" +
+	"\x0eGetGroupMember\x12*.oblique.security.v1.GetGroupMemberRequest\x1a .oblique.security.v1.GroupMember\"8\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02#\x12!/api/v1/{name=groups/*/members/*}\x12\xaf\x01\n" +
+	"\x10ListGroupMembers\x12,.oblique.security.v1.ListGroupMembersRequest\x1a-.oblique.security.v1.ListGroupMembersResponse\">\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02#\x12!/api/v1/{parent=groups/*}/members\x12\x94\x01\n" +
+	"\rGetGroupOwner\x12).oblique.security.v1.GetGroupOwnerRequest\x1a\x1f.oblique.security.v1.GroupOwner\"7\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=groups/*/owners/*}\x12\xa3\x01\n" +
+	"\x10CreateGroupOwner\x12,.oblique.security.v1.CreateGroupOwnerRequest\x1a\x1f.oblique.security.v1.GroupOwner\"@\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02/:\vgroup_owner\" /api/v1/{parent=groups/*}/owners\x12\x8d\x01\n" +
+	"\x10DeleteGroupOwner\x12,.oblique.security.v1.DeleteGroupOwnerRequest\x1a\x16.google.protobuf.Empty\"3\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02\"* /api/v1/{name=groups/*/owners/*}\x12\xab\x01\n" +
+	"\x0fListGroupOwners\x12+.oblique.security.v1.ListGroupOwnersRequest\x1a,.oblique.security.v1.ListGroupOwnersResponse\"=\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{parent=groups/*}/owners\x12\xaf\x01\n" +
+	"\x10UpdateGroupOwner\x12,.oblique.security.v1.UpdateGroupOwnerRequest\x1a\x1f.oblique.security.v1.GroupOwner\"L\xea\xe9\xdb*\x06\n" +
+	"\x01\x03\"\x01\x02\x82\xd3\xe4\x93\x02;:\vgroup_owner2,/api/v1/{group_owner.name=groups/*/owners/*}\x12\x91\x01\n" +
+	"\rGetGroupRoles\x12).oblique.security.v1.GetGroupRolesRequest\x1a\x1f.oblique.security.v1.GroupRoles\"4\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x02\x12\x02\x01\x02\x18\x01\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/{name=groups/*/roles}\x12\xb8\x01\n" +
+	"\x16GetGroupEffectiveOwner\x122.oblique.security.v1.GetGroupEffectiveOwnerRequest\x1a(.oblique.security.v1.GroupEffectiveOwner\"@\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02+\x12)/api/v1/{name=groups/*/effectiveowners/*}\x12\xcf\x01\n" +
+	"\x18ListGroupEffectiveOwners\x124.oblique.security.v1.ListGroupEffectiveOwnersRequest\x1a5.oblique.security.v1.ListGroupEffectiveOwnersResponse\"F\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02+\x12)/api/v1/{parent=groups/*}/effectiveowners\x12\x90\x01\n" +
+	"\rGetAuditEvent\x12).oblique.security.v1.GetAuditEventRequest\x1a\x1f.oblique.security.v1.AuditEvent\"3\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x02\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/{name=auditevents/*}\x12\x9c\x01\n" +
+	"\x0fListAuditEvents\x12+.oblique.security.v1.ListAuditEventsRequest\x1a,.oblique.security.v1.ListAuditEventsResponse\".\xea\xe9\xdb*\x0e\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x15\x12\x13/api/v1/auditevents\x12|\n" +
+	"\bGetAdmin\x12$.oblique.security.v1.GetAdminRequest\x1a\x1a.oblique.security.v1.Admin\".\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/{name=admins/*}\x12\x83\x01\n" +
+	"\vCreateAdmin\x12'.oblique.security.v1.CreateAdminRequest\x1a\x1a.oblique.security.v1.Admin\"/\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02\x17:\x05admin\"\x0e/api/v1/admins\x12\x81\x01\n" +
+	"\vDeleteAdmin\x12'.oblique.security.v1.DeleteAdminRequest\x1a\x16.google.protobuf.Empty\"1\xea\xe9\xdb*\r\n" +
+	"\x03\x01\x02\x03\x12\x01\x02\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02\x19*\x17/api/v1/{name=admins/*}\x12\x8a\x01\n" +
+	"\n" +
+	"ListAdmins\x12&.oblique.security.v1.ListAdminsRequest\x1a'.oblique.security.v1.ListAdminsResponse\"+\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/admins\x12\x8e\x01\n" +
+	"\vUpdateAdmin\x12'.oblique.security.v1.UpdateAdminRequest\x1a\x1a.oblique.security.v1.Admin\":\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02&:\x05admin2\x1d/api/v1/{admin.name=admins/*}\x12\x93\x01\n" +
+	"\x0fGetAccessReview\x12+.oblique.security.v1.GetAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"0\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02 \x12\x1e/api/v1/{name=accessreviews/*}\x12\x9f\x01\n" +
+	"\x11ListAccessReviews\x12-.oblique.security.v1.ListAccessReviewsRequest\x1a..oblique.security.v1.ListAccessReviewsResponse\"+\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02\x17\x12\x15/api/v1/accessreviews\x12\x9f\x01\n" +
+	"\x12CreateAccessReview\x12..oblique.security.v1.CreateAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"6\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02&:\raccess_review\"\x15/api/v1/accessreviews\x12\xb6\x01\n" +
+	"\x12UpdateAccessReview\x12..oblique.security.v1.UpdateAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"M\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02=:\raccess_review2,/api/v1/{access_review.name=accessreviews/*}\x12\x8e\x01\n" +
+	"\x12DeleteAccessReview\x12..oblique.security.v1.DeleteAccessReviewRequest\x1a\x16.google.protobuf.Empty\"0\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02 *\x1e/api/v1/{name=accessreviews/*}\x12\xa9\x01\n" +
+	"\x14CompleteAccessReview\x120.oblique.security.v1.CompleteAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\"<\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02,:\x01*\"'/api/v1/{name=accessreviews/*}:complete\x12\xa3\x01\n" +
+	"\x12ReopenAccessReview\x12..oblique.security.v1.ReopenAccessReviewRequest\x1a!.oblique.security.v1.AccessReview\":\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02*:\x01*\"%/api/v1/{name=accessreviews/*}:reopen\x12|\n" +
+	"\tGetPolicy\x12%.oblique.security.v1.GetPolicyRequest\x1a\x1b.oblique.security.v1.Policy\"+\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/{name=policies/*}\x12\x87\x01\n" +
+	"\fListPolicies\x12(.oblique.security.v1.ListPoliciesRequest\x1a).oblique.security.v1.ListPoliciesResponse\"\"\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/policies\x12\xca\x01\n" +
+	"\x16CheckPolicyEligibility\x122.oblique.security.v1.CheckPolicyEligibilityRequest\x1a3.oblique.security.v1.CheckPolicyEligibilityResponse\"G\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x027\x125/api/v1/{resource=resources/*}:checkPolicyEligibility\x12\x81\x01\n" +
+	"\fCreatePolicy\x12(.oblique.security.v1.CreatePolicyRequest\x1a\x1b.oblique.security.v1.Policy\"*\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\x1a:\x06policy\"\x10/api/v1/policies\x12\x91\x01\n" +
+	"\fUpdatePolicy\x12(.oblique.security.v1.UpdatePolicyRequest\x1a\x1b.oblique.security.v1.Policy\":\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02*:\x06policy2 /api/v1/{policy.name=policies/*}\x12\x82\x01\n" +
+	"\fDeletePolicy\x12(.oblique.security.v1.DeletePolicyRequest\x1a\x1b.oblique.security.v1.Policy\"+\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\x1b*\x19/api/v1/{name=policies/*}\x12\x94\x01\n" +
+	"\x0eGetPolicyOwner\x12*.oblique.security.v1.GetPolicyOwnerRequest\x1a .oblique.security.v1.PolicyOwner\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=policies/*/owners/*}\x12\xa5\x01\n" +
+	"\x10ListPolicyOwners\x12,.oblique.security.v1.ListPolicyOwnersRequest\x1a-.oblique.security.v1.ListPolicyOwnersResponse\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{parent=policies/*}/owners\x12\xa8\x01\n" +
+	"\x11CreatePolicyOwner\x12-.oblique.security.v1.CreatePolicyOwnerRequest\x1a .oblique.security.v1.PolicyOwner\"B\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x022:\fpolicy_owner\"\"/api/v1/{parent=policies/*}/owners\x12\x90\x01\n" +
+	"\x11DeletePolicyOwner\x12-.oblique.security.v1.DeletePolicyOwnerRequest\x1a\x16.google.protobuf.Empty\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02$*\"/api/v1/{name=policies/*/owners/*}\x12\xa3\x01\n" +
+	"\x12GetAccessReviewApp\x12..oblique.security.v1.GetAccessReviewAppRequest\x1a$.oblique.security.v1.AccessReviewApp\"7\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=accessreviews/*/apps/*}\x12\xb8\x01\n" +
+	"\x14ListAccessReviewApps\x120.oblique.security.v1.ListAccessReviewAppsRequest\x1a1.oblique.security.v1.ListAccessReviewAppsResponse\";\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=accessreviews/*}/apps\x12\xbc\x01\n" +
+	"\x15CreateAccessReviewApp\x121.oblique.security.v1.CreateAccessReviewAppRequest\x1a$.oblique.security.v1.AccessReviewApp\"J\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02::\x11access_review_app\"%/api/v1/{parent=accessreviews/*}/apps\x12\xd8\x01\n" +
+	"\x1bBatchCreateAccessReviewApps\x127.oblique.security.v1.BatchCreateAccessReviewAppsRequest\x1a8.oblique.security.v1.BatchCreateAccessReviewAppsResponse\"F\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/v1/{parent=accessreviews/*}/apps:batchCreate\x12\xb6\x01\n" +
+	"\x1bBatchDeleteAccessReviewApps\x127.oblique.security.v1.BatchDeleteAccessReviewAppsRequest\x1a\x16.google.protobuf.Empty\"F\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x026:\x01*\"1/api/v1/{parent=accessreviews/*}/apps:batchDelete\x12\xce\x01\n" +
+	"\x15UpdateAccessReviewApp\x121.oblique.security.v1.UpdateAccessReviewAppRequest\x1a$.oblique.security.v1.AccessReviewApp\"\\\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02L:\x11access_review_app27/api/v1/{access_review_app.name=accessreviews/*/apps/*}\x12\x9b\x01\n" +
+	"\x15DeleteAccessReviewApp\x121.oblique.security.v1.DeleteAccessReviewAppRequest\x1a\x16.google.protobuf.Empty\"7\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02'*%/api/v1/{name=accessreviews/*/apps/*}\x12\xba\x01\n" +
+	"\x16GetAccessReviewAccount\x122.oblique.security.v1.GetAccessReviewAccountRequest\x1a(.oblique.security.v1.AccessReviewAccount\"B\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x022\x120/api/v1/{name=accessreviews/*/apps/*/accounts/*}\x12\xcf\x01\n" +
+	"\x18ListAccessReviewAccounts\x124.oblique.security.v1.ListAccessReviewAccountsRequest\x1a5.oblique.security.v1.ListAccessReviewAccountsResponse\"F\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x022\x120/api/v1/{parent=accessreviews/*/apps/*}/accounts\x12\xd7\x01\n" +
+	"\x19CreateAccessReviewAccount\x125.oblique.security.v1.CreateAccessReviewAccountRequest\x1a(.oblique.security.v1.AccessReviewAccount\"Y\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02I:\x15access_review_account\"0/api/v1/{parent=accessreviews/*/apps/*}/accounts\x12\xef\x01\n" +
+	"\x1fBatchCreateAccessReviewAccounts\x12;.oblique.security.v1.BatchCreateAccessReviewAccountsRequest\x1a<.oblique.security.v1.BatchCreateAccessReviewAccountsResponse\"Q\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/{parent=accessreviews/*/apps/*}/accounts:batchCreate\x12\xc9\x01\n" +
+	"\x1fBatchDeleteAccessReviewAccounts\x12;.oblique.security.v1.BatchDeleteAccessReviewAccountsRequest\x1a\x16.google.protobuf.Empty\"Q\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/{parent=accessreviews/*/apps/*}/accounts:batchDelete\x12\xed\x01\n" +
+	"\x19UpdateAccessReviewAccount\x125.oblique.security.v1.UpdateAccessReviewAccountRequest\x1a(.oblique.security.v1.AccessReviewAccount\"o\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02_:\x15access_review_account2F/api/v1/{access_review_account.name=accessreviews/*/apps/*/accounts/*}\x12\xef\x01\n" +
+	"\x1fBatchUpdateAccessReviewAccounts\x12;.oblique.security.v1.BatchUpdateAccessReviewAccountsRequest\x1a<.oblique.security.v1.BatchUpdateAccessReviewAccountsResponse\"Q\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/{parent=accessreviews/*/apps/*}/accounts:batchUpdate\x12\xae\x01\n" +
+	"\x19DeleteAccessReviewAccount\x125.oblique.security.v1.DeleteAccessReviewAccountRequest\x1a\x16.google.protobuf.Empty\"B\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x022*0/api/v1/{name=accessreviews/*/apps/*/accounts/*}\x12\xc6\x01\n" +
+	"\x17GetAccessReviewDecision\x123.oblique.security.v1.GetAccessReviewDecisionRequest\x1a).oblique.security.v1.AccessReviewDecision\"K\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02;\x129/api/v1/{name=accessreviews/*/apps/*/accounts/*/decision}\x12\xde\x01\n" +
+	"\x19ListAccessReviewDecisions\x125.oblique.security.v1.ListAccessReviewDecisionsRequest\x1a6.oblique.security.v1.ListAccessReviewDecisionsResponse\"R\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02>\x12</api/v1/{parent=accessreviews/*/apps/*/accounts/*}/decisions\x12\xfb\x01\n" +
+	"\x1aUpdateAccessReviewDecision\x126.oblique.security.v1.UpdateAccessReviewDecisionRequest\x1a).oblique.security.v1.AccessReviewDecision\"z\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02j:\x16access_review_decision2P/api/v1/{access_review_decision.name=accessreviews/*/apps/*/accounts/*/decision}\x12\xfe\x01\n" +
+	" BatchUpdateAccessReviewDecisions\x12<.oblique.security.v1.BatchUpdateAccessReviewDecisionsRequest\x1a=.oblique.security.v1.BatchUpdateAccessReviewDecisionsResponse\"]\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02M:\x01*\"H/api/v1/{parent=accessreviews/*/apps/*/accounts/*}/decisions:batchUpdate\x12\xa3\x01\n" +
+	"\x13GetAccessScreenshot\x12/.oblique.security.v1.GetAccessScreenshotRequest\x1a%.oblique.security.v1.AccessScreenshot\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=accessscreenshots/*}\x12\xc0\x01\n" +
+	"\x19BatchGetAccessScreenshots\x125.oblique.security.v1.BatchGetAccessScreenshotsRequest\x1a6.oblique.security.v1.BatchGetAccessScreenshotsResponse\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02$\x12\"/api/v1/accessscreenshots:batchGet\x12\xb3\x01\n" +
+	"\x16CreateAccessScreenshot\x122.oblique.security.v1.CreateAccessScreenshotRequest\x1a%.oblique.security.v1.AccessScreenshot\">\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02.:\x11access_screenshot\"\x19/api/v1/accessscreenshots\x12\x9a\x01\n" +
+	"\x16DeleteAccessScreenshot\x122.oblique.security.v1.DeleteAccessScreenshotRequest\x1a\x16.google.protobuf.Empty\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02$*\"/api/v1/{name=accessscreenshots/*}\x12\xab\x01\n" +
+	"\x15ListAccessScreenshots\x121.oblique.security.v1.ListAccessScreenshotsRequest\x1a2.oblique.security.v1.ListAccessScreenshotsResponse\"+\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/accessscreenshots\x12\xc6\x01\n" +
+	"\x19GetAccessReviewScreenshot\x125.oblique.security.v1.GetAccessReviewScreenshotRequest\x1a+.oblique.security.v1.AccessReviewScreenshot\"E\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x025\x123/api/v1/{name=accessreviews/*/apps/*/screenshots/*}\x12\xd7\x01\n" +
+	"\x1bListAccessReviewScreenshots\x127.oblique.security.v1.ListAccessReviewScreenshotsRequest\x1a8.oblique.security.v1.ListAccessReviewScreenshotsResponse\"E\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x025\x123/api/v1/{parent=accessreviews/*/apps/*}/screenshots\x12\xe6\x01\n" +
+	"\x1cCreateAccessReviewScreenshot\x128.oblique.security.v1.CreateAccessReviewScreenshotRequest\x1a+.oblique.security.v1.AccessReviewScreenshot\"_\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02O:\x18access_review_screenshot\"3/api/v1/{parent=accessreviews/*/apps/*}/screenshots\x12\xff\x01\n" +
+	"\x1cUpdateAccessReviewScreenshot\x128.oblique.security.v1.UpdateAccessReviewScreenshotRequest\x1a+.oblique.security.v1.AccessReviewScreenshot\"x\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02h:\x18access_review_screenshot2L/api/v1/{access_review_screenshot.name=accessreviews/*/apps/*/screenshots/*}\x12\xb7\x01\n" +
+	"\x1cDeleteAccessReviewScreenshot\x128.oblique.security.v1.DeleteAccessReviewScreenshotRequest\x1a\x16.google.protobuf.Empty\"E\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x025*3/api/v1/{name=accessreviews/*/apps/*/screenshots/*}\x12\xe9\x01\n" +
+	"\"GetAccessReviewRemediationEvidence\x12>.oblique.security.v1.GetAccessReviewRemediationEvidenceRequest\x1a4.oblique.security.v1.AccessReviewRemediationEvidence\"M\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02=\x12;/api/v1/{name=accessreviews/*/apps/*/remediationEvidence/*}\x12\xf7\x01\n" +
+	"#ListAccessReviewRemediationEvidence\x12?.oblique.security.v1.ListAccessReviewRemediationEvidenceRequest\x1a@.oblique.security.v1.ListAccessReviewRemediationEvidenceResponse\"M\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02=\x12;/api/v1/{parent=accessreviews/*/apps/*}/remediationEvidence\x12\x93\x02\n" +
+	"%CreateAccessReviewRemediationEvidence\x12A.oblique.security.v1.CreateAccessReviewRemediationEvidenceRequest\x1a4.oblique.security.v1.AccessReviewRemediationEvidence\"q\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02a:\"access_review_remediation_evidence\";/api/v1/{parent=accessreviews/*/apps/*}/remediationEvidence\x12\xd1\x01\n" +
+	"%DeleteAccessReviewRemediationEvidence\x12A.oblique.security.v1.DeleteAccessReviewRemediationEvidenceRequest\x1a\x16.google.protobuf.Empty\"M\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02=*;/api/v1/{name=accessreviews/*/apps/*/remediationEvidence/*}\x12y\n" +
+	"\bGetOwner\x12$.oblique.security.v1.GetOwnerRequest\x1a\x1a.oblique.security.v1.Owner\"+\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x16\x12\x14/api/v1/{name=owner}\x12\x8b\x01\n" +
+	"\vUpdateOwner\x12'.oblique.security.v1.UpdateOwnerRequest\x1a\x1a.oblique.security.v1.Owner\"7\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02#:\x05owner2\x1a/api/v1/{owner.name=owner}\x12\xa0\x01\n" +
+	"\x11GetServiceAccount\x12-.oblique.security.v1.GetServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\"7\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=serviceaccounts/*}\x12\xa8\x01\n" +
+	"\x13ListServiceAccounts\x12/.oblique.security.v1.ListServiceAccountsRequest\x1a0.oblique.security.v1.ListServiceAccountsResponse\".\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/serviceaccounts\x12\xa9\x01\n" +
+	"\x14CreateServiceAccount\x120.oblique.security.v1.CreateServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\":\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02*:\x0fservice_account\"\x17/api/v1/serviceaccounts\x12\xa1\x01\n" +
+	"\x14DeleteServiceAccount\x120.oblique.security.v1.DeleteServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\"2\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\"* /api/v1/{name=serviceaccounts/*}\x12\xac\x01\n" +
+	"\x16UndeleteServiceAccount\x122.oblique.security.v1.UndeleteServiceAccountRequest\x1a#.oblique.security.v1.ServiceAccount\"9\xea\xe9\xdb*\x00\x82\xd3\xe4\x93\x02.:\x01*\")/api/v1/{name=serviceaccounts/*}:undelete\x12\x93\x01\n" +
+	"\rGetMCPSession\x12).oblique.security.v1.GetMCPSessionRequest\x1a\x1f.oblique.security.v1.MCPSession\"6\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x04\x82\xd3\xe4\x93\x02&\x12$/api/v1/{name=users/*/mcpsessions/*}\x12\xa4\x01\n" +
+	"\x0fListMCPSessions\x12+.oblique.security.v1.ListMCPSessionsRequest\x1a,.oblique.security.v1.ListMCPSessionsResponse\"6\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x04\x82\xd3\xe4\x93\x02&\x12$/api/v1/{parent=users/*}/mcpsessions\x12\x99\x01\n" +
+	"\x10DeleteMCPSession\x12,.oblique.security.v1.DeleteMCPSessionRequest\x1a\x1f.oblique.security.v1.MCPSession\"6\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x04\x82\xd3\xe4\x93\x02&*$/api/v1/{name=users/*/mcpsessions/*}\x12\x84\x01\n" +
+	"\n" +
+	"GetRequest\x12&.oblique.security.v1.GetRequestRequest\x1a\x1c.oblique.security.v1.Request\"0\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/{name=requests/*}\x12\xa7\x01\n" +
+	"\x10BatchGetRequests\x12,.oblique.security.v1.BatchGetRequestsRequest\x1a-.oblique.security.v1.BatchGetRequestsResponse\"6\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/requests:batchGet\x12\x92\x01\n" +
+	"\fListRequests\x12(.oblique.security.v1.ListRequestsRequest\x1a).oblique.security.v1.ListRequestsResponse\"-\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/requests\x12\x8f\x01\n" +
+	"\rCreateRequest\x12).oblique.security.v1.CreateRequestRequest\x1a\x1c.oblique.security.v1.Request\"5\xea\xe9\xdb*\x0f\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x02\x02\x03\x82\xd3\xe4\x93\x02\x1b:\arequest\"\x10/api/v1/requests\x12\x9a\x01\n" +
+	"\rUpdateRequest\x12).oblique.security.v1.UpdateRequestRequest\x1a\x1c.oblique.security.v1.Request\"@\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x01\"\x01\x02\x82\xd3\xe4\x93\x02,:\arequest2!/api/v1/{request.name=requests/*}\x12\x9f\x01\n" +
+	"\x0ePreviewRequest\x12*.oblique.security.v1.PreviewRequestRequest\x1a+.oblique.security.v1.PreviewRequestResponse\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/requests:previewRequest\x12\xa4\x01\n" +
+	"\x11GetRequestPreview\x12-.oblique.security.v1.GetRequestPreviewRequest\x1a#.oblique.security.v1.RequestPreview\";\xea\xe9\xdb*\r\n" +
+	"\x02\x01\x02\x12\x02\x01\x02\x18\x01\"\x01\x03\x82\xd3\xe4\x93\x02#\x12!/api/v1/{name=requests/*}/preview\x12\xd3\x01\n" +
+	"\x19PreviewSuggestedReviewers\x125.oblique.security.v1.PreviewSuggestedReviewersRequest\x1a6.oblique.security.v1.PreviewSuggestedReviewersResponse\"G\xea\xe9\xdb*\r\n" +
+	"\x02\x01\x02\x12\x02\x01\x02\x18\x01\"\x01\x03\x82\xd3\xe4\x93\x02/:\x01*\"*/api/v1/requests:previewSuggestedReviewers\x12\xbb\x01\n" +
+	"\x15GetSuggestedReviewers\x121.oblique.security.v1.GetSuggestedReviewersRequest\x1a'.oblique.security.v1.SuggestedReviewers\"F\xea\xe9\xdb*\r\n" +
+	"\x02\x01\x02\x12\x02\x01\x02\x18\x01\"\x01\x03\x82\xd3\xe4\x93\x02.\x12,/api/v1/{name=requests/*/suggestedReviewers}\x12\xa8\x01\n" +
+	"\x14EditRequestReviewers\x120.oblique.security.v1.EditRequestReviewersRequest\x1a\x1c.oblique.security.v1.Request\"@\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02,:\x01*\"'/api/v1/{name=requests/*}:editReviewers\x12\xa5\x01\n" +
+	"\x0eApproveRequest\x12*.oblique.security.v1.ApproveRequestRequest\x1a+.oblique.security.v1.ApproveRequestResponse\":\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02&:\x01*\"!/api/v1/{name=requests/*}:approve\x12\x9d\x01\n" +
+	"\fCloseRequest\x12(.oblique.security.v1.CloseRequestRequest\x1a).oblique.security.v1.CloseRequestResponse\"8\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=requests/*}:close\x12\x90\x01\n" +
+	"\fApplyRequest\x12(.oblique.security.v1.ApplyRequestRequest\x1a\x1c.oblique.security.v1.Request\"8\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/v1/{name=requests/*}:apply\x12\x94\x01\n" +
+	"\x0fGetRequestRoles\x12+.oblique.security.v1.GetRequestRolesRequest\x1a!.oblique.security.v1.RequestRoles\"1\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02!\x12\x1f/api/v1/{name=requests/*/roles}\x12\x9c\x01\n" +
+	"\x0fGetRequestEvent\x12+.oblique.security.v1.GetRequestEventRequest\x1a!.oblique.security.v1.RequestEvent\"9\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x01\"\x02\x01\x02\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=requests/*/events/*}\x12\xb3\x01\n" +
+	"\x11ListRequestEvents\x12-.oblique.security.v1.ListRequestEventsRequest\x1a..oblique.security.v1.ListRequestEventsResponse\"?\xea\xe9\xdb*\x10\n" +
+	"\x03\x01\x02\x03\x12\x02\x01\x02\x18\x01\"\x03\x01\x02\x03\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{parent=requests/*}/events\x12\xc3\x01\n" +
+	"\x1aGetRequestPolicyEvaluation\x126.oblique.security.v1.GetRequestPolicyEvaluationRequest\x1a,.oblique.security.v1.RequestPolicyEvaluation\"?\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02/\x12-/api/v1/{name=requests/*/policyEvaluations/*}\x12\xd4\x01\n" +
+	"\x1cListRequestPolicyEvaluations\x128.oblique.security.v1.ListRequestPolicyEvaluationsRequest\x1a9.oblique.security.v1.ListRequestPolicyEvaluationsResponse\"?\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02/\x12-/api/v1/{parent=requests/*}/policyEvaluations\x12\x9b\x01\n" +
+	"\x11GetRecommendation\x12-.oblique.security.v1.GetRecommendationRequest\x1a#.oblique.security.v1.Recommendation\"2\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02\"\x12 /api/v1/{name=recommendations/*}\x12\xbc\x01\n" +
+	"\x17BatchGetRecommendations\x123.oblique.security.v1.BatchGetRecommendationsRequest\x1a4.oblique.security.v1.BatchGetRecommendationsResponse\"6\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02\"\x12 /api/v1/recommendations:batchGet\x12\xa7\x01\n" +
+	"\x13ListRecommendations\x12/.oblique.security.v1.ListRecommendationsRequest\x1a0.oblique.security.v1.ListRecommendationsResponse\"-\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/recommendations\x12\xb7\x01\n" +
+	"\x15IgnoreRecommendations\x121.oblique.security.v1.IgnoreRecommendationsRequest\x1a2.oblique.security.v1.IgnoreRecommendationsResponse\"7\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/v1/recommendations:ignore\x12\xaf\x01\n" +
+	"\x16GetRecommendationGroup\x122.oblique.security.v1.GetRecommendationGroupRequest\x1a(.oblique.security.v1.RecommendationGroup\"7\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/{name=recommendationgroups/*}\x12\xd0\x01\n" +
+	"\x1cBatchGetRecommendationGroups\x128.oblique.security.v1.BatchGetRecommendationGroupsRequest\x1a9.oblique.security.v1.BatchGetRecommendationGroupsResponse\";\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02'\x12%/api/v1/recommendationgroups:batchGet\x12\xbb\x01\n" +
+	"\x18ListRecommendationGroups\x124.oblique.security.v1.ListRecommendationGroupsRequest\x1a5.oblique.security.v1.ListRecommendationGroupsResponse\"2\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x02\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/recommendationgroups\x12s\n" +
+	"\aGetTask\x12#.oblique.security.v1.GetTaskRequest\x1a\x19.oblique.security.v1.Task\"(\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/{name=tasks/*}\x12\x94\x01\n" +
+	"\rBatchGetTasks\x12).oblique.security.v1.BatchGetTasksRequest\x1a*.oblique.security.v1.BatchGetTasksResponse\",\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02\x18\x12\x16/api/v1/tasks:batchGet\x12\x7f\n" +
+	"\tListTasks\x12%.oblique.security.v1.ListTasksRequest\x1a&.oblique.security.v1.ListTasksResponse\"#\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02\x0f\x12\r/api/v1/tasks\x12\x8f\x01\n" +
+	"\vCancelTasks\x12'.oblique.security.v1.CancelTasksRequest\x1a(.oblique.security.v1.CancelTasksResponse\"-\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x02\x12\x01\x02\x18\x01\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/v1/tasks:cancel\x12x\n" +
+	"\tGetConfig\x12%.oblique.security.v1.GetConfigRequest\x1a\x1b.oblique.security.v1.Config\"'\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x17\x12\x15/api/v1/{name=config}\x12\xb1\x01\n" +
+	"\x16GetCoreAttributeConfig\x122.oblique.security.v1.GetCoreAttributeConfigRequest\x1a(.oblique.security.v1.CoreAttributeConfig\"9\xea\xe9\xdb*\n" +
+	"\n" +
+	"\x02\x01\x03\x18\x02\"\x02\x01\x02\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=coreattributeconfig}\x12\xe3\x01\n" +
+	"\x19UpdateCoreAttributeConfig\x125.oblique.security.v1.UpdateCoreAttributeConfigRequest\x1a(.oblique.security.v1.CoreAttributeConfig\"e\xea\xe9\xdb*\t\n" +
+	"\x02\x01\x03\x18\x02\"\x01\x02\x82\xd3\xe4\x93\x02Q:\x15core_attribute_config28/api/v1/{core_attribute_config.name=coreattributeconfig}\x12\x90\x01\n" +
+	"\x0fGetOrganization\x12+.oblique.security.v1.GetOrganizationRequest\x1a!.oblique.security.v1.Organization\"-\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/{name=organization}\x12\xb1\x01\n" +
+	"\x12UpdateOrganization\x12..oblique.security.v1.UpdateOrganizationRequest\x1a!.oblique.security.v1.Organization\"H\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x028:\forganization2(/api/v1/{organization.name=organization}\x12\x7f\n" +
+	"\n" +
+	"GetFeature\x12&.oblique.security.v1.GetFeatureRequest\x1a\x1c.oblique.security.v1.Feature\"+\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/{name=features/*}\x12\x87\x01\n" +
+	"\fListFeatures\x12(.oblique.security.v1.ListFeaturesRequest\x1a).oblique.security.v1.ListFeaturesResponse\"\"\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/features\x12\xa0\x01\n" +
+	"\x12GetFeatureOverride\x12..oblique.security.v1.GetFeatureOverrideRequest\x1a$.oblique.security.v1.FeatureOverride\"4\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/{name=features/*/override}\x12\xb4\x01\n" +
+	"\x14ListFeatureOverrides\x120.oblique.security.v1.ListFeatureOverridesRequest\x1a1.oblique.security.v1.ListFeatureOverridesResponse\"7\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02'\x12%/api/v1/{parent=features/*}/overrides\x12\xc9\x01\n" +
+	"\x15UpdateFeatureOverride\x121.oblique.security.v1.UpdateFeatureOverrideRequest\x1a$.oblique.security.v1.FeatureOverride\"W\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02G:\x10feature_override23/api/v1/{feature_override.name=features/*/override}\x12w\n" +
+	"\bGetEvent\x12$.oblique.security.v1.GetEventRequest\x1a\x1a.oblique.security.v1.Event\")\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/{name=events/*}\x12\x7f\n" +
+	"\n" +
+	"ListEvents\x12&.oblique.security.v1.ListEventsRequest\x1a'.oblique.security.v1.ListEventsResponse\" \xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/events\x12\x87\x01\n" +
+	"\tReportBug\x12%.oblique.security.v1.ReportBugRequest\x1a&.oblique.security.v1.ReportBugResponse\"+\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x01\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/api/v1/bugs:reportBug\x12\xff\x01\n" +
+	"\x16ExtractUserPermissions\x122.oblique.security.v1.ExtractUserPermissionsRequest\x1a\x1d.google.longrunning.Operation\"\x91\x01\xcaA@\n" +
+	"\x1eExtractUserPermissionsResponse\x12\x1eExtractUserPermissionsMetadata\xea\xe9\xdb*\x05\n" +
+	"\x01\x01\x18\x02\x82\xd3\xe4\x93\x02>:\x01*\"9/api/v1/{name=accessscreenshots/*}:extractUserPermissionsB\xd3\x01\n" +
 	"\x17com.oblique.security.v1B\x0eDirectoryProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
 var file_oblique_security_v1_directory_proto_goTypes = []any{
@@ -276,309 +600,382 @@ var file_oblique_security_v1_directory_proto_goTypes = []any{
 	(*UpdateUserRequest)(nil),                            // 24: oblique.security.v1.UpdateUserRequest
 	(*DeleteUserRequest)(nil),                            // 25: oblique.security.v1.DeleteUserRequest
 	(*UndeleteUserRequest)(nil),                          // 26: oblique.security.v1.UndeleteUserRequest
-	(*BatchGetUsersRequest)(nil),                         // 27: oblique.security.v1.BatchGetUsersRequest
-	(*ImpersonateUserRequest)(nil),                       // 28: oblique.security.v1.ImpersonateUserRequest
-	(*GetCurrentUserRequest)(nil),                        // 29: oblique.security.v1.GetCurrentUserRequest
-	(*GetUserSettingsRequest)(nil),                       // 30: oblique.security.v1.GetUserSettingsRequest
-	(*UpdateUserSettingsRequest)(nil),                    // 31: oblique.security.v1.UpdateUserSettingsRequest
-	(*GetUserProfileRequest)(nil),                        // 32: oblique.security.v1.GetUserProfileRequest
-	(*UpdateUserProfileRequest)(nil),                     // 33: oblique.security.v1.UpdateUserProfileRequest
-	(*ListUserProfilesRequest)(nil),                      // 34: oblique.security.v1.ListUserProfilesRequest
-	(*GetUserAttributeRequest)(nil),                      // 35: oblique.security.v1.GetUserAttributeRequest
-	(*ListUserAttributesRequest)(nil),                    // 36: oblique.security.v1.ListUserAttributesRequest
-	(*CreateUserAttributeRequest)(nil),                   // 37: oblique.security.v1.CreateUserAttributeRequest
-	(*UpdateUserAttributeRequest)(nil),                   // 38: oblique.security.v1.UpdateUserAttributeRequest
-	(*DeleteUserAttributeRequest)(nil),                   // 39: oblique.security.v1.DeleteUserAttributeRequest
-	(*GetResourceRequest)(nil),                           // 40: oblique.security.v1.GetResourceRequest
-	(*ListResourcesRequest)(nil),                         // 41: oblique.security.v1.ListResourcesRequest
-	(*BatchGetResourcesRequest)(nil),                     // 42: oblique.security.v1.BatchGetResourcesRequest
-	(*CreateResourceRequest)(nil),                        // 43: oblique.security.v1.CreateResourceRequest
-	(*UpdateResourceRequest)(nil),                        // 44: oblique.security.v1.UpdateResourceRequest
-	(*DeleteResourceRequest)(nil),                        // 45: oblique.security.v1.DeleteResourceRequest
-	(*UndeleteResourceRequest)(nil),                      // 46: oblique.security.v1.UndeleteResourceRequest
-	(*GetResourceOwnerRequest)(nil),                      // 47: oblique.security.v1.GetResourceOwnerRequest
-	(*ListResourceOwnersRequest)(nil),                    // 48: oblique.security.v1.ListResourceOwnersRequest
-	(*CreateResourceOwnerRequest)(nil),                   // 49: oblique.security.v1.CreateResourceOwnerRequest
-	(*UpdateResourceOwnerRequest)(nil),                   // 50: oblique.security.v1.UpdateResourceOwnerRequest
-	(*DeleteResourceOwnerRequest)(nil),                   // 51: oblique.security.v1.DeleteResourceOwnerRequest
-	(*GetResourceEffectiveOwnerRequest)(nil),             // 52: oblique.security.v1.GetResourceEffectiveOwnerRequest
-	(*ListResourceEffectiveOwnersRequest)(nil),           // 53: oblique.security.v1.ListResourceEffectiveOwnersRequest
-	(*GetResourceAttributeRequest)(nil),                  // 54: oblique.security.v1.GetResourceAttributeRequest
-	(*ListResourceAttributesRequest)(nil),                // 55: oblique.security.v1.ListResourceAttributesRequest
-	(*GetEntitlementRequest)(nil),                        // 56: oblique.security.v1.GetEntitlementRequest
-	(*ListEntitlementsRequest)(nil),                      // 57: oblique.security.v1.ListEntitlementsRequest
-	(*CreateEntitlementRequest)(nil),                     // 58: oblique.security.v1.CreateEntitlementRequest
-	(*UpdateEntitlementRequest)(nil),                     // 59: oblique.security.v1.UpdateEntitlementRequest
-	(*DeleteEntitlementRequest)(nil),                     // 60: oblique.security.v1.DeleteEntitlementRequest
-	(*BatchGetEntitlementsRequest)(nil),                  // 61: oblique.security.v1.BatchGetEntitlementsRequest
-	(*BatchCreateEntitlementsRequest)(nil),               // 62: oblique.security.v1.BatchCreateEntitlementsRequest
-	(*GetIntegrationRequest)(nil),                        // 63: oblique.security.v1.GetIntegrationRequest
-	(*BatchGetIntegrationsRequest)(nil),                  // 64: oblique.security.v1.BatchGetIntegrationsRequest
-	(*ListIntegrationsRequest)(nil),                      // 65: oblique.security.v1.ListIntegrationsRequest
-	(*GetIntegrationMetadataRequest)(nil),                // 66: oblique.security.v1.GetIntegrationMetadataRequest
-	(*ListIntegrationMetadataRequest)(nil),               // 67: oblique.security.v1.ListIntegrationMetadataRequest
-	(*CreateIntegrationRequest)(nil),                     // 68: oblique.security.v1.CreateIntegrationRequest
-	(*UpdateIntegrationRequest)(nil),                     // 69: oblique.security.v1.UpdateIntegrationRequest
-	(*DeleteIntegrationRequest)(nil),                     // 70: oblique.security.v1.DeleteIntegrationRequest
-	(*CreateIntegrationInstallLinkRequest)(nil),          // 71: oblique.security.v1.CreateIntegrationInstallLinkRequest
-	(*GetIntegrationInstallLinkRequest)(nil),             // 72: oblique.security.v1.GetIntegrationInstallLinkRequest
-	(*GetIntegrationExecutionRequest)(nil),               // 73: oblique.security.v1.GetIntegrationExecutionRequest
-	(*ListIntegrationExecutionsRequest)(nil),             // 74: oblique.security.v1.ListIntegrationExecutionsRequest
-	(*GetIntegrationAccountRequest)(nil),                 // 75: oblique.security.v1.GetIntegrationAccountRequest
-	(*ListIntegrationAccountsRequest)(nil),               // 76: oblique.security.v1.ListIntegrationAccountsRequest
-	(*LinkIntegrationAccountRequest)(nil),                // 77: oblique.security.v1.LinkIntegrationAccountRequest
-	(*GetIntegrationRoleRequest)(nil),                    // 78: oblique.security.v1.GetIntegrationRoleRequest
-	(*ListIntegrationRolesRequest)(nil),                  // 79: oblique.security.v1.ListIntegrationRolesRequest
-	(*GetIntegrationAttributeRequest)(nil),               // 80: oblique.security.v1.GetIntegrationAttributeRequest
-	(*ListIntegrationAttributesRequest)(nil),             // 81: oblique.security.v1.ListIntegrationAttributesRequest
-	(*ExportIntegrationAttributesRequest)(nil),           // 82: oblique.security.v1.ExportIntegrationAttributesRequest
-	(*GetIntegrationOwnerRequest)(nil),                   // 83: oblique.security.v1.GetIntegrationOwnerRequest
-	(*ListIntegrationOwnersRequest)(nil),                 // 84: oblique.security.v1.ListIntegrationOwnersRequest
-	(*CreateIntegrationOwnerRequest)(nil),                // 85: oblique.security.v1.CreateIntegrationOwnerRequest
-	(*DeleteIntegrationOwnerRequest)(nil),                // 86: oblique.security.v1.DeleteIntegrationOwnerRequest
-	(*GetOAuthAppRequest)(nil),                           // 87: oblique.security.v1.GetOAuthAppRequest
-	(*ListOAuthAppsRequest)(nil),                         // 88: oblique.security.v1.ListOAuthAppsRequest
-	(*GetSlackChannelsRequest)(nil),                      // 89: oblique.security.v1.GetSlackChannelsRequest
-	(*SendSlackTestNotificationRequest)(nil),             // 90: oblique.security.v1.SendSlackTestNotificationRequest
-	(*ExportEntityRequest)(nil),                          // 91: oblique.security.v1.ExportEntityRequest
-	(*ExportTenantRequest)(nil),                          // 92: oblique.security.v1.ExportTenantRequest
-	(*GetGroupRequest)(nil),                              // 93: oblique.security.v1.GetGroupRequest
-	(*ListGroupsRequest)(nil),                            // 94: oblique.security.v1.ListGroupsRequest
-	(*CreateGroupRequest)(nil),                           // 95: oblique.security.v1.CreateGroupRequest
-	(*UpdateGroupRequest)(nil),                           // 96: oblique.security.v1.UpdateGroupRequest
-	(*DeleteGroupRequest)(nil),                           // 97: oblique.security.v1.DeleteGroupRequest
-	(*UndeleteGroupRequest)(nil),                         // 98: oblique.security.v1.UndeleteGroupRequest
-	(*BatchGetGroupsRequest)(nil),                        // 99: oblique.security.v1.BatchGetGroupsRequest
-	(*PreviewGroupRequest)(nil),                          // 100: oblique.security.v1.PreviewGroupRequest
-	(*GetGroupMemberRequest)(nil),                        // 101: oblique.security.v1.GetGroupMemberRequest
-	(*ListGroupMembersRequest)(nil),                      // 102: oblique.security.v1.ListGroupMembersRequest
-	(*GetGroupOwnerRequest)(nil),                         // 103: oblique.security.v1.GetGroupOwnerRequest
-	(*CreateGroupOwnerRequest)(nil),                      // 104: oblique.security.v1.CreateGroupOwnerRequest
-	(*DeleteGroupOwnerRequest)(nil),                      // 105: oblique.security.v1.DeleteGroupOwnerRequest
-	(*ListGroupOwnersRequest)(nil),                       // 106: oblique.security.v1.ListGroupOwnersRequest
-	(*UpdateGroupOwnerRequest)(nil),                      // 107: oblique.security.v1.UpdateGroupOwnerRequest
-	(*GetGroupRolesRequest)(nil),                         // 108: oblique.security.v1.GetGroupRolesRequest
-	(*GetGroupEffectiveOwnerRequest)(nil),                // 109: oblique.security.v1.GetGroupEffectiveOwnerRequest
-	(*ListGroupEffectiveOwnersRequest)(nil),              // 110: oblique.security.v1.ListGroupEffectiveOwnersRequest
-	(*GetAuditEventRequest)(nil),                         // 111: oblique.security.v1.GetAuditEventRequest
-	(*ListAuditEventsRequest)(nil),                       // 112: oblique.security.v1.ListAuditEventsRequest
-	(*GetAdminRequest)(nil),                              // 113: oblique.security.v1.GetAdminRequest
-	(*CreateAdminRequest)(nil),                           // 114: oblique.security.v1.CreateAdminRequest
-	(*DeleteAdminRequest)(nil),                           // 115: oblique.security.v1.DeleteAdminRequest
-	(*ListAdminsRequest)(nil),                            // 116: oblique.security.v1.ListAdminsRequest
-	(*UpdateAdminRequest)(nil),                           // 117: oblique.security.v1.UpdateAdminRequest
-	(*GetAccessReviewRequest)(nil),                       // 118: oblique.security.v1.GetAccessReviewRequest
-	(*ListAccessReviewsRequest)(nil),                     // 119: oblique.security.v1.ListAccessReviewsRequest
-	(*CreateAccessReviewRequest)(nil),                    // 120: oblique.security.v1.CreateAccessReviewRequest
-	(*UpdateAccessReviewRequest)(nil),                    // 121: oblique.security.v1.UpdateAccessReviewRequest
-	(*DeleteAccessReviewRequest)(nil),                    // 122: oblique.security.v1.DeleteAccessReviewRequest
-	(*CompleteAccessReviewRequest)(nil),                  // 123: oblique.security.v1.CompleteAccessReviewRequest
-	(*ReopenAccessReviewRequest)(nil),                    // 124: oblique.security.v1.ReopenAccessReviewRequest
-	(*GetAccessReviewAppRequest)(nil),                    // 125: oblique.security.v1.GetAccessReviewAppRequest
-	(*ListAccessReviewAppsRequest)(nil),                  // 126: oblique.security.v1.ListAccessReviewAppsRequest
-	(*CreateAccessReviewAppRequest)(nil),                 // 127: oblique.security.v1.CreateAccessReviewAppRequest
-	(*BatchCreateAccessReviewAppsRequest)(nil),           // 128: oblique.security.v1.BatchCreateAccessReviewAppsRequest
-	(*BatchDeleteAccessReviewAppsRequest)(nil),           // 129: oblique.security.v1.BatchDeleteAccessReviewAppsRequest
-	(*UpdateAccessReviewAppRequest)(nil),                 // 130: oblique.security.v1.UpdateAccessReviewAppRequest
-	(*DeleteAccessReviewAppRequest)(nil),                 // 131: oblique.security.v1.DeleteAccessReviewAppRequest
-	(*GetAccessReviewAccountRequest)(nil),                // 132: oblique.security.v1.GetAccessReviewAccountRequest
-	(*ListAccessReviewAccountsRequest)(nil),              // 133: oblique.security.v1.ListAccessReviewAccountsRequest
-	(*CreateAccessReviewAccountRequest)(nil),             // 134: oblique.security.v1.CreateAccessReviewAccountRequest
-	(*BatchCreateAccessReviewAccountsRequest)(nil),       // 135: oblique.security.v1.BatchCreateAccessReviewAccountsRequest
-	(*BatchDeleteAccessReviewAccountsRequest)(nil),       // 136: oblique.security.v1.BatchDeleteAccessReviewAccountsRequest
-	(*UpdateAccessReviewAccountRequest)(nil),             // 137: oblique.security.v1.UpdateAccessReviewAccountRequest
-	(*BatchUpdateAccessReviewAccountsRequest)(nil),       // 138: oblique.security.v1.BatchUpdateAccessReviewAccountsRequest
-	(*DeleteAccessReviewAccountRequest)(nil),             // 139: oblique.security.v1.DeleteAccessReviewAccountRequest
-	(*GetAccessReviewDecisionRequest)(nil),               // 140: oblique.security.v1.GetAccessReviewDecisionRequest
-	(*ListAccessReviewDecisionsRequest)(nil),             // 141: oblique.security.v1.ListAccessReviewDecisionsRequest
-	(*UpdateAccessReviewDecisionRequest)(nil),            // 142: oblique.security.v1.UpdateAccessReviewDecisionRequest
-	(*BatchUpdateAccessReviewDecisionsRequest)(nil),      // 143: oblique.security.v1.BatchUpdateAccessReviewDecisionsRequest
-	(*GetAccessScreenshotRequest)(nil),                   // 144: oblique.security.v1.GetAccessScreenshotRequest
-	(*BatchGetAccessScreenshotsRequest)(nil),             // 145: oblique.security.v1.BatchGetAccessScreenshotsRequest
-	(*CreateAccessScreenshotRequest)(nil),                // 146: oblique.security.v1.CreateAccessScreenshotRequest
-	(*DeleteAccessScreenshotRequest)(nil),                // 147: oblique.security.v1.DeleteAccessScreenshotRequest
-	(*ListAccessScreenshotsRequest)(nil),                 // 148: oblique.security.v1.ListAccessScreenshotsRequest
-	(*GetAccessReviewScreenshotRequest)(nil),             // 149: oblique.security.v1.GetAccessReviewScreenshotRequest
-	(*ListAccessReviewScreenshotsRequest)(nil),           // 150: oblique.security.v1.ListAccessReviewScreenshotsRequest
-	(*CreateAccessReviewScreenshotRequest)(nil),          // 151: oblique.security.v1.CreateAccessReviewScreenshotRequest
-	(*UpdateAccessReviewScreenshotRequest)(nil),          // 152: oblique.security.v1.UpdateAccessReviewScreenshotRequest
-	(*DeleteAccessReviewScreenshotRequest)(nil),          // 153: oblique.security.v1.DeleteAccessReviewScreenshotRequest
-	(*GetAccessReviewRemediationEvidenceRequest)(nil),    // 154: oblique.security.v1.GetAccessReviewRemediationEvidenceRequest
-	(*ListAccessReviewRemediationEvidenceRequest)(nil),   // 155: oblique.security.v1.ListAccessReviewRemediationEvidenceRequest
-	(*CreateAccessReviewRemediationEvidenceRequest)(nil), // 156: oblique.security.v1.CreateAccessReviewRemediationEvidenceRequest
-	(*DeleteAccessReviewRemediationEvidenceRequest)(nil), // 157: oblique.security.v1.DeleteAccessReviewRemediationEvidenceRequest
-	(*GetOwnerRequest)(nil),                              // 158: oblique.security.v1.GetOwnerRequest
-	(*UpdateOwnerRequest)(nil),                           // 159: oblique.security.v1.UpdateOwnerRequest
-	(*GetServiceAccountRequest)(nil),                     // 160: oblique.security.v1.GetServiceAccountRequest
-	(*ListServiceAccountsRequest)(nil),                   // 161: oblique.security.v1.ListServiceAccountsRequest
-	(*CreateServiceAccountRequest)(nil),                  // 162: oblique.security.v1.CreateServiceAccountRequest
-	(*DeleteServiceAccountRequest)(nil),                  // 163: oblique.security.v1.DeleteServiceAccountRequest
-	(*UndeleteServiceAccountRequest)(nil),                // 164: oblique.security.v1.UndeleteServiceAccountRequest
-	(*GetMCPSessionRequest)(nil),                         // 165: oblique.security.v1.GetMCPSessionRequest
-	(*ListMCPSessionsRequest)(nil),                       // 166: oblique.security.v1.ListMCPSessionsRequest
-	(*DeleteMCPSessionRequest)(nil),                      // 167: oblique.security.v1.DeleteMCPSessionRequest
-	(*GetRequestRequest)(nil),                            // 168: oblique.security.v1.GetRequestRequest
-	(*BatchGetRequestsRequest)(nil),                      // 169: oblique.security.v1.BatchGetRequestsRequest
-	(*ListRequestsRequest)(nil),                          // 170: oblique.security.v1.ListRequestsRequest
-	(*CreateRequestRequest)(nil),                         // 171: oblique.security.v1.CreateRequestRequest
-	(*UpdateRequestRequest)(nil),                         // 172: oblique.security.v1.UpdateRequestRequest
-	(*PreviewRequestRequest)(nil),                        // 173: oblique.security.v1.PreviewRequestRequest
-	(*GetRequestPreviewRequest)(nil),                     // 174: oblique.security.v1.GetRequestPreviewRequest
-	(*PreviewSuggestedReviewersRequest)(nil),             // 175: oblique.security.v1.PreviewSuggestedReviewersRequest
-	(*GetSuggestedReviewersRequest)(nil),                 // 176: oblique.security.v1.GetSuggestedReviewersRequest
-	(*EditRequestReviewersRequest)(nil),                  // 177: oblique.security.v1.EditRequestReviewersRequest
-	(*ApproveRequestRequest)(nil),                        // 178: oblique.security.v1.ApproveRequestRequest
-	(*CloseRequestRequest)(nil),                          // 179: oblique.security.v1.CloseRequestRequest
-	(*ApplyRequestRequest)(nil),                          // 180: oblique.security.v1.ApplyRequestRequest
-	(*GetRequestRolesRequest)(nil),                       // 181: oblique.security.v1.GetRequestRolesRequest
-	(*GetRequestEventRequest)(nil),                       // 182: oblique.security.v1.GetRequestEventRequest
-	(*ListRequestEventsRequest)(nil),                     // 183: oblique.security.v1.ListRequestEventsRequest
-	(*GetRecommendationRequest)(nil),                     // 184: oblique.security.v1.GetRecommendationRequest
-	(*BatchGetRecommendationsRequest)(nil),               // 185: oblique.security.v1.BatchGetRecommendationsRequest
-	(*ListRecommendationsRequest)(nil),                   // 186: oblique.security.v1.ListRecommendationsRequest
-	(*IgnoreRecommendationsRequest)(nil),                 // 187: oblique.security.v1.IgnoreRecommendationsRequest
-	(*GetRecommendationGroupRequest)(nil),                // 188: oblique.security.v1.GetRecommendationGroupRequest
-	(*BatchGetRecommendationGroupsRequest)(nil),          // 189: oblique.security.v1.BatchGetRecommendationGroupsRequest
-	(*ListRecommendationGroupsRequest)(nil),              // 190: oblique.security.v1.ListRecommendationGroupsRequest
-	(*GetConfigRequest)(nil),                             // 191: oblique.security.v1.GetConfigRequest
-	(*GetCoreAttributeConfigRequest)(nil),                // 192: oblique.security.v1.GetCoreAttributeConfigRequest
-	(*UpdateCoreAttributeConfigRequest)(nil),             // 193: oblique.security.v1.UpdateCoreAttributeConfigRequest
-	(*GetFeatureRequest)(nil),                            // 194: oblique.security.v1.GetFeatureRequest
-	(*ListFeaturesRequest)(nil),                          // 195: oblique.security.v1.ListFeaturesRequest
-	(*GetFeatureOverrideRequest)(nil),                    // 196: oblique.security.v1.GetFeatureOverrideRequest
-	(*ListFeatureOverridesRequest)(nil),                  // 197: oblique.security.v1.ListFeatureOverridesRequest
-	(*UpdateFeatureOverrideRequest)(nil),                 // 198: oblique.security.v1.UpdateFeatureOverrideRequest
-	(*GetEventRequest)(nil),                              // 199: oblique.security.v1.GetEventRequest
-	(*ListEventsRequest)(nil),                            // 200: oblique.security.v1.ListEventsRequest
-	(*ReportBugRequest)(nil),                             // 201: oblique.security.v1.ReportBugRequest
-	(*ExtractUserPermissionsRequest)(nil),                // 202: oblique.security.v1.ExtractUserPermissionsRequest
-	(*Team)(nil),                                         // 203: oblique.security.v1.Team
-	(*BatchGetTeamsResponse)(nil),                        // 204: oblique.security.v1.BatchGetTeamsResponse
-	(*ListTeamsResponse)(nil),                            // 205: oblique.security.v1.ListTeamsResponse
-	(*TeamRoles)(nil),                                    // 206: oblique.security.v1.TeamRoles
-	(*TeamMember)(nil),                                   // 207: oblique.security.v1.TeamMember
-	(*ListTeamMembersResponse)(nil),                      // 208: oblique.security.v1.ListTeamMembersResponse
-	(*emptypb.Empty)(nil),                                // 209: google.protobuf.Empty
-	(*TeamOwner)(nil),                                    // 210: oblique.security.v1.TeamOwner
-	(*ListTeamOwnersResponse)(nil),                       // 211: oblique.security.v1.ListTeamOwnersResponse
-	(*TeamEffectiveOwner)(nil),                           // 212: oblique.security.v1.TeamEffectiveOwner
-	(*ListTeamEffectiveOwnersResponse)(nil),              // 213: oblique.security.v1.ListTeamEffectiveOwnersResponse
-	(*EffectiveMember)(nil),                              // 214: oblique.security.v1.EffectiveMember
-	(*ListEffectiveMembersResponse)(nil),                 // 215: oblique.security.v1.ListEffectiveMembersResponse
-	(*User)(nil),                                         // 216: oblique.security.v1.User
-	(*ListUsersResponse)(nil),                            // 217: oblique.security.v1.ListUsersResponse
-	(*BatchGetUsersResponse)(nil),                        // 218: oblique.security.v1.BatchGetUsersResponse
-	(*ImpersonateUserResponse)(nil),                      // 219: oblique.security.v1.ImpersonateUserResponse
-	(*CurrentUser)(nil),                                  // 220: oblique.security.v1.CurrentUser
-	(*UserSettings)(nil),                                 // 221: oblique.security.v1.UserSettings
-	(*UserProfile)(nil),                                  // 222: oblique.security.v1.UserProfile
-	(*ListUserProfilesResponse)(nil),                     // 223: oblique.security.v1.ListUserProfilesResponse
-	(*UserAttribute)(nil),                                // 224: oblique.security.v1.UserAttribute
-	(*ListUserAttributesResponse)(nil),                   // 225: oblique.security.v1.ListUserAttributesResponse
-	(*Resource)(nil),                                     // 226: oblique.security.v1.Resource
-	(*ListResourcesResponse)(nil),                        // 227: oblique.security.v1.ListResourcesResponse
-	(*BatchGetResourcesResponse)(nil),                    // 228: oblique.security.v1.BatchGetResourcesResponse
-	(*ResourceOwner)(nil),                                // 229: oblique.security.v1.ResourceOwner
-	(*ListResourceOwnersResponse)(nil),                   // 230: oblique.security.v1.ListResourceOwnersResponse
-	(*ResourceEffectiveOwner)(nil),                       // 231: oblique.security.v1.ResourceEffectiveOwner
-	(*ListResourceEffectiveOwnersResponse)(nil),          // 232: oblique.security.v1.ListResourceEffectiveOwnersResponse
-	(*ResourceAttribute)(nil),                            // 233: oblique.security.v1.ResourceAttribute
-	(*ListResourceAttributesResponse)(nil),               // 234: oblique.security.v1.ListResourceAttributesResponse
-	(*Entitlement)(nil),                                  // 235: oblique.security.v1.Entitlement
-	(*ListEntitlementsResponse)(nil),                     // 236: oblique.security.v1.ListEntitlementsResponse
-	(*BatchGetEntitlementsResponse)(nil),                 // 237: oblique.security.v1.BatchGetEntitlementsResponse
-	(*BatchCreateEntitlementsResponse)(nil),              // 238: oblique.security.v1.BatchCreateEntitlementsResponse
-	(*Integration)(nil),                                  // 239: oblique.security.v1.Integration
-	(*BatchGetIntegrationsResponse)(nil),                 // 240: oblique.security.v1.BatchGetIntegrationsResponse
-	(*ListIntegrationsResponse)(nil),                     // 241: oblique.security.v1.ListIntegrationsResponse
-	(*IntegrationMetadata)(nil),                          // 242: oblique.security.v1.IntegrationMetadata
-	(*ListIntegrationMetadataResponse)(nil),              // 243: oblique.security.v1.ListIntegrationMetadataResponse
-	(*IntegrationInstallLink)(nil),                       // 244: oblique.security.v1.IntegrationInstallLink
-	(*IntegrationExecution)(nil),                         // 245: oblique.security.v1.IntegrationExecution
-	(*ListIntegrationExecutionsResponse)(nil),            // 246: oblique.security.v1.ListIntegrationExecutionsResponse
-	(*IntegrationAccount)(nil),                           // 247: oblique.security.v1.IntegrationAccount
-	(*ListIntegrationAccountsResponse)(nil),              // 248: oblique.security.v1.ListIntegrationAccountsResponse
-	(*IntegrationRole)(nil),                              // 249: oblique.security.v1.IntegrationRole
-	(*ListIntegrationRolesResponse)(nil),                 // 250: oblique.security.v1.ListIntegrationRolesResponse
-	(*IntegrationAttribute)(nil),                         // 251: oblique.security.v1.IntegrationAttribute
-	(*ListIntegrationAttributesResponse)(nil),            // 252: oblique.security.v1.ListIntegrationAttributesResponse
-	(*ExportIntegrationAttributesResponse)(nil),          // 253: oblique.security.v1.ExportIntegrationAttributesResponse
-	(*IntegrationOwner)(nil),                             // 254: oblique.security.v1.IntegrationOwner
-	(*ListIntegrationOwnersResponse)(nil),                // 255: oblique.security.v1.ListIntegrationOwnersResponse
-	(*OAuthApp)(nil),                                     // 256: oblique.security.v1.OAuthApp
-	(*ListOAuthAppsResponse)(nil),                        // 257: oblique.security.v1.ListOAuthAppsResponse
-	(*SlackChannels)(nil),                                // 258: oblique.security.v1.SlackChannels
-	(*SendSlackTestNotificationResponse)(nil),            // 259: oblique.security.v1.SendSlackTestNotificationResponse
-	(*ExportEntityResponse)(nil),                         // 260: oblique.security.v1.ExportEntityResponse
-	(*ExportTenantResponse)(nil),                         // 261: oblique.security.v1.ExportTenantResponse
-	(*Group)(nil),                                        // 262: oblique.security.v1.Group
-	(*ListGroupsResponse)(nil),                           // 263: oblique.security.v1.ListGroupsResponse
-	(*BatchGetGroupsResponse)(nil),                       // 264: oblique.security.v1.BatchGetGroupsResponse
-	(*PreviewGroupResponse)(nil),                         // 265: oblique.security.v1.PreviewGroupResponse
-	(*GroupMember)(nil),                                  // 266: oblique.security.v1.GroupMember
-	(*ListGroupMembersResponse)(nil),                     // 267: oblique.security.v1.ListGroupMembersResponse
-	(*GroupOwner)(nil),                                   // 268: oblique.security.v1.GroupOwner
-	(*ListGroupOwnersResponse)(nil),                      // 269: oblique.security.v1.ListGroupOwnersResponse
-	(*GroupRoles)(nil),                                   // 270: oblique.security.v1.GroupRoles
-	(*GroupEffectiveOwner)(nil),                          // 271: oblique.security.v1.GroupEffectiveOwner
-	(*ListGroupEffectiveOwnersResponse)(nil),             // 272: oblique.security.v1.ListGroupEffectiveOwnersResponse
-	(*AuditEvent)(nil),                                   // 273: oblique.security.v1.AuditEvent
-	(*ListAuditEventsResponse)(nil),                      // 274: oblique.security.v1.ListAuditEventsResponse
-	(*Admin)(nil),                                        // 275: oblique.security.v1.Admin
-	(*ListAdminsResponse)(nil),                           // 276: oblique.security.v1.ListAdminsResponse
-	(*AccessReview)(nil),                                 // 277: oblique.security.v1.AccessReview
-	(*ListAccessReviewsResponse)(nil),                    // 278: oblique.security.v1.ListAccessReviewsResponse
-	(*AccessReviewApp)(nil),                              // 279: oblique.security.v1.AccessReviewApp
-	(*ListAccessReviewAppsResponse)(nil),                 // 280: oblique.security.v1.ListAccessReviewAppsResponse
-	(*BatchCreateAccessReviewAppsResponse)(nil),          // 281: oblique.security.v1.BatchCreateAccessReviewAppsResponse
-	(*AccessReviewAccount)(nil),                          // 282: oblique.security.v1.AccessReviewAccount
-	(*ListAccessReviewAccountsResponse)(nil),             // 283: oblique.security.v1.ListAccessReviewAccountsResponse
-	(*BatchCreateAccessReviewAccountsResponse)(nil),      // 284: oblique.security.v1.BatchCreateAccessReviewAccountsResponse
-	(*BatchUpdateAccessReviewAccountsResponse)(nil),      // 285: oblique.security.v1.BatchUpdateAccessReviewAccountsResponse
-	(*AccessReviewDecision)(nil),                         // 286: oblique.security.v1.AccessReviewDecision
-	(*ListAccessReviewDecisionsResponse)(nil),            // 287: oblique.security.v1.ListAccessReviewDecisionsResponse
-	(*BatchUpdateAccessReviewDecisionsResponse)(nil),     // 288: oblique.security.v1.BatchUpdateAccessReviewDecisionsResponse
-	(*AccessScreenshot)(nil),                             // 289: oblique.security.v1.AccessScreenshot
-	(*BatchGetAccessScreenshotsResponse)(nil),            // 290: oblique.security.v1.BatchGetAccessScreenshotsResponse
-	(*ListAccessScreenshotsResponse)(nil),                // 291: oblique.security.v1.ListAccessScreenshotsResponse
-	(*AccessReviewScreenshot)(nil),                       // 292: oblique.security.v1.AccessReviewScreenshot
-	(*ListAccessReviewScreenshotsResponse)(nil),          // 293: oblique.security.v1.ListAccessReviewScreenshotsResponse
-	(*AccessReviewRemediationEvidence)(nil),              // 294: oblique.security.v1.AccessReviewRemediationEvidence
-	(*ListAccessReviewRemediationEvidenceResponse)(nil),  // 295: oblique.security.v1.ListAccessReviewRemediationEvidenceResponse
-	(*Owner)(nil),                                        // 296: oblique.security.v1.Owner
-	(*ServiceAccount)(nil),                               // 297: oblique.security.v1.ServiceAccount
-	(*ListServiceAccountsResponse)(nil),                  // 298: oblique.security.v1.ListServiceAccountsResponse
-	(*MCPSession)(nil),                                   // 299: oblique.security.v1.MCPSession
-	(*ListMCPSessionsResponse)(nil),                      // 300: oblique.security.v1.ListMCPSessionsResponse
-	(*Request)(nil),                                      // 301: oblique.security.v1.Request
-	(*BatchGetRequestsResponse)(nil),                     // 302: oblique.security.v1.BatchGetRequestsResponse
-	(*ListRequestsResponse)(nil),                         // 303: oblique.security.v1.ListRequestsResponse
-	(*PreviewRequestResponse)(nil),                       // 304: oblique.security.v1.PreviewRequestResponse
-	(*RequestPreview)(nil),                               // 305: oblique.security.v1.RequestPreview
-	(*PreviewSuggestedReviewersResponse)(nil),            // 306: oblique.security.v1.PreviewSuggestedReviewersResponse
-	(*SuggestedReviewers)(nil),                           // 307: oblique.security.v1.SuggestedReviewers
-	(*ApproveRequestResponse)(nil),                       // 308: oblique.security.v1.ApproveRequestResponse
-	(*CloseRequestResponse)(nil),                         // 309: oblique.security.v1.CloseRequestResponse
-	(*RequestRoles)(nil),                                 // 310: oblique.security.v1.RequestRoles
-	(*RequestEvent)(nil),                                 // 311: oblique.security.v1.RequestEvent
-	(*ListRequestEventsResponse)(nil),                    // 312: oblique.security.v1.ListRequestEventsResponse
-	(*Recommendation)(nil),                               // 313: oblique.security.v1.Recommendation
-	(*BatchGetRecommendationsResponse)(nil),              // 314: oblique.security.v1.BatchGetRecommendationsResponse
-	(*ListRecommendationsResponse)(nil),                  // 315: oblique.security.v1.ListRecommendationsResponse
-	(*IgnoreRecommendationsResponse)(nil),                // 316: oblique.security.v1.IgnoreRecommendationsResponse
-	(*RecommendationGroup)(nil),                          // 317: oblique.security.v1.RecommendationGroup
-	(*BatchGetRecommendationGroupsResponse)(nil),         // 318: oblique.security.v1.BatchGetRecommendationGroupsResponse
-	(*ListRecommendationGroupsResponse)(nil),             // 319: oblique.security.v1.ListRecommendationGroupsResponse
-	(*Config)(nil),                                       // 320: oblique.security.v1.Config
-	(*CoreAttributeConfig)(nil),                          // 321: oblique.security.v1.CoreAttributeConfig
-	(*Feature)(nil),                                      // 322: oblique.security.v1.Feature
-	(*ListFeaturesResponse)(nil),                         // 323: oblique.security.v1.ListFeaturesResponse
-	(*FeatureOverride)(nil),                              // 324: oblique.security.v1.FeatureOverride
-	(*ListFeatureOverridesResponse)(nil),                 // 325: oblique.security.v1.ListFeatureOverridesResponse
-	(*Event)(nil),                                        // 326: oblique.security.v1.Event
-	(*ListEventsResponse)(nil),                           // 327: oblique.security.v1.ListEventsResponse
-	(*ReportBugResponse)(nil),                            // 328: oblique.security.v1.ReportBugResponse
-	(*longrunningpb.Operation)(nil),                      // 329: google.longrunning.Operation
+	(*MergeUserRequest)(nil),                             // 27: oblique.security.v1.MergeUserRequest
+	(*BatchGetUsersRequest)(nil),                         // 28: oblique.security.v1.BatchGetUsersRequest
+	(*ImpersonateUserRequest)(nil),                       // 29: oblique.security.v1.ImpersonateUserRequest
+	(*GetCurrentUserRequest)(nil),                        // 30: oblique.security.v1.GetCurrentUserRequest
+	(*GetUserSettingsRequest)(nil),                       // 31: oblique.security.v1.GetUserSettingsRequest
+	(*UpdateUserSettingsRequest)(nil),                    // 32: oblique.security.v1.UpdateUserSettingsRequest
+	(*GetUserProfileRequest)(nil),                        // 33: oblique.security.v1.GetUserProfileRequest
+	(*UpdateUserProfileRequest)(nil),                     // 34: oblique.security.v1.UpdateUserProfileRequest
+	(*ListUserProfilesRequest)(nil),                      // 35: oblique.security.v1.ListUserProfilesRequest
+	(*GetUserAttributeRequest)(nil),                      // 36: oblique.security.v1.GetUserAttributeRequest
+	(*ListUserAttributesRequest)(nil),                    // 37: oblique.security.v1.ListUserAttributesRequest
+	(*CreateUserAttributeRequest)(nil),                   // 38: oblique.security.v1.CreateUserAttributeRequest
+	(*UpdateUserAttributeRequest)(nil),                   // 39: oblique.security.v1.UpdateUserAttributeRequest
+	(*DeleteUserAttributeRequest)(nil),                   // 40: oblique.security.v1.DeleteUserAttributeRequest
+	(*GetResourceRequest)(nil),                           // 41: oblique.security.v1.GetResourceRequest
+	(*ListResourcesRequest)(nil),                         // 42: oblique.security.v1.ListResourcesRequest
+	(*BatchGetResourcesRequest)(nil),                     // 43: oblique.security.v1.BatchGetResourcesRequest
+	(*CreateResourceRequest)(nil),                        // 44: oblique.security.v1.CreateResourceRequest
+	(*UpdateResourceRequest)(nil),                        // 45: oblique.security.v1.UpdateResourceRequest
+	(*DeleteResourceRequest)(nil),                        // 46: oblique.security.v1.DeleteResourceRequest
+	(*UndeleteResourceRequest)(nil),                      // 47: oblique.security.v1.UndeleteResourceRequest
+	(*GetResourceOwnerRequest)(nil),                      // 48: oblique.security.v1.GetResourceOwnerRequest
+	(*ListResourceOwnersRequest)(nil),                    // 49: oblique.security.v1.ListResourceOwnersRequest
+	(*CreateResourceOwnerRequest)(nil),                   // 50: oblique.security.v1.CreateResourceOwnerRequest
+	(*UpdateResourceOwnerRequest)(nil),                   // 51: oblique.security.v1.UpdateResourceOwnerRequest
+	(*DeleteResourceOwnerRequest)(nil),                   // 52: oblique.security.v1.DeleteResourceOwnerRequest
+	(*GetResourceEffectiveOwnerRequest)(nil),             // 53: oblique.security.v1.GetResourceEffectiveOwnerRequest
+	(*ListResourceEffectiveOwnersRequest)(nil),           // 54: oblique.security.v1.ListResourceEffectiveOwnersRequest
+	(*GetEntitlementRequest)(nil),                        // 55: oblique.security.v1.GetEntitlementRequest
+	(*ListEntitlementsRequest)(nil),                      // 56: oblique.security.v1.ListEntitlementsRequest
+	(*CreateEntitlementRequest)(nil),                     // 57: oblique.security.v1.CreateEntitlementRequest
+	(*UpdateEntitlementRequest)(nil),                     // 58: oblique.security.v1.UpdateEntitlementRequest
+	(*DeleteEntitlementRequest)(nil),                     // 59: oblique.security.v1.DeleteEntitlementRequest
+	(*BatchGetEntitlementsRequest)(nil),                  // 60: oblique.security.v1.BatchGetEntitlementsRequest
+	(*BatchCreateEntitlementsRequest)(nil),               // 61: oblique.security.v1.BatchCreateEntitlementsRequest
+	(*GetIntegrationRequest)(nil),                        // 62: oblique.security.v1.GetIntegrationRequest
+	(*BatchGetIntegrationsRequest)(nil),                  // 63: oblique.security.v1.BatchGetIntegrationsRequest
+	(*ListIntegrationsRequest)(nil),                      // 64: oblique.security.v1.ListIntegrationsRequest
+	(*GetIntegrationMetadataRequest)(nil),                // 65: oblique.security.v1.GetIntegrationMetadataRequest
+	(*ListIntegrationMetadataRequest)(nil),               // 66: oblique.security.v1.ListIntegrationMetadataRequest
+	(*GetAppMetadataRequest)(nil),                        // 67: oblique.security.v1.GetAppMetadataRequest
+	(*ListAppMetadataRequest)(nil),                       // 68: oblique.security.v1.ListAppMetadataRequest
+	(*GetVirtualAppRequest)(nil),                         // 69: oblique.security.v1.GetVirtualAppRequest
+	(*ListVirtualAppsRequest)(nil),                       // 70: oblique.security.v1.ListVirtualAppsRequest
+	(*CreateVirtualAppRequest)(nil),                      // 71: oblique.security.v1.CreateVirtualAppRequest
+	(*UpdateVirtualAppRequest)(nil),                      // 72: oblique.security.v1.UpdateVirtualAppRequest
+	(*DeleteVirtualAppRequest)(nil),                      // 73: oblique.security.v1.DeleteVirtualAppRequest
+	(*GetSupportContactRequest)(nil),                     // 74: oblique.security.v1.GetSupportContactRequest
+	(*ListSupportContactsRequest)(nil),                   // 75: oblique.security.v1.ListSupportContactsRequest
+	(*CreateSupportContactRequest)(nil),                  // 76: oblique.security.v1.CreateSupportContactRequest
+	(*DeleteSupportContactRequest)(nil),                  // 77: oblique.security.v1.DeleteSupportContactRequest
+	(*GetAWSIntegrationSetupRequest)(nil),                // 78: oblique.security.v1.GetAWSIntegrationSetupRequest
+	(*CreateIntegrationRequest)(nil),                     // 79: oblique.security.v1.CreateIntegrationRequest
+	(*UpdateIntegrationRequest)(nil),                     // 80: oblique.security.v1.UpdateIntegrationRequest
+	(*DeleteIntegrationRequest)(nil),                     // 81: oblique.security.v1.DeleteIntegrationRequest
+	(*CreateIntegrationInstallLinkRequest)(nil),          // 82: oblique.security.v1.CreateIntegrationInstallLinkRequest
+	(*GetIntegrationInstallLinkRequest)(nil),             // 83: oblique.security.v1.GetIntegrationInstallLinkRequest
+	(*ListIntegrationInstallLinksRequest)(nil),           // 84: oblique.security.v1.ListIntegrationInstallLinksRequest
+	(*GetIntegrationExecutionRequest)(nil),               // 85: oblique.security.v1.GetIntegrationExecutionRequest
+	(*ListIntegrationExecutionsRequest)(nil),             // 86: oblique.security.v1.ListIntegrationExecutionsRequest
+	(*GetIntegrationAccountRequest)(nil),                 // 87: oblique.security.v1.GetIntegrationAccountRequest
+	(*CreateIntegrationAccountRequest)(nil),              // 88: oblique.security.v1.CreateIntegrationAccountRequest
+	(*DeleteIntegrationAccountRequest)(nil),              // 89: oblique.security.v1.DeleteIntegrationAccountRequest
+	(*BatchCreateIntegrationAccountsRequest)(nil),        // 90: oblique.security.v1.BatchCreateIntegrationAccountsRequest
+	(*BatchDeleteIntegrationAccountsRequest)(nil),        // 91: oblique.security.v1.BatchDeleteIntegrationAccountsRequest
+	(*ListIntegrationAccountsRequest)(nil),               // 92: oblique.security.v1.ListIntegrationAccountsRequest
+	(*LinkIntegrationAccountRequest)(nil),                // 93: oblique.security.v1.LinkIntegrationAccountRequest
+	(*UnlinkIntegrationAccountRequest)(nil),              // 94: oblique.security.v1.UnlinkIntegrationAccountRequest
+	(*GetIntegrationUserRequest)(nil),                    // 95: oblique.security.v1.GetIntegrationUserRequest
+	(*ListIntegrationUsersRequest)(nil),                  // 96: oblique.security.v1.ListIntegrationUsersRequest
+	(*UnlinkIntegrationUserRequest)(nil),                 // 97: oblique.security.v1.UnlinkIntegrationUserRequest
+	(*GetIntegrationInviteRequest)(nil),                  // 98: oblique.security.v1.GetIntegrationInviteRequest
+	(*ListIntegrationInvitesRequest)(nil),                // 99: oblique.security.v1.ListIntegrationInvitesRequest
+	(*GetIntegrationRoleRequest)(nil),                    // 100: oblique.security.v1.GetIntegrationRoleRequest
+	(*ListIntegrationRolesRequest)(nil),                  // 101: oblique.security.v1.ListIntegrationRolesRequest
+	(*GetIntegrationAttributeRequest)(nil),               // 102: oblique.security.v1.GetIntegrationAttributeRequest
+	(*ListIntegrationAttributesRequest)(nil),             // 103: oblique.security.v1.ListIntegrationAttributesRequest
+	(*ExportIntegrationAttributesRequest)(nil),           // 104: oblique.security.v1.ExportIntegrationAttributesRequest
+	(*GetIntegrationOwnerRequest)(nil),                   // 105: oblique.security.v1.GetIntegrationOwnerRequest
+	(*ListIntegrationOwnersRequest)(nil),                 // 106: oblique.security.v1.ListIntegrationOwnersRequest
+	(*CreateIntegrationOwnerRequest)(nil),                // 107: oblique.security.v1.CreateIntegrationOwnerRequest
+	(*DeleteIntegrationOwnerRequest)(nil),                // 108: oblique.security.v1.DeleteIntegrationOwnerRequest
+	(*GetIntegrationSupportContactRequest)(nil),          // 109: oblique.security.v1.GetIntegrationSupportContactRequest
+	(*ListIntegrationSupportContactsRequest)(nil),        // 110: oblique.security.v1.ListIntegrationSupportContactsRequest
+	(*CreateIntegrationSupportContactRequest)(nil),       // 111: oblique.security.v1.CreateIntegrationSupportContactRequest
+	(*DeleteIntegrationSupportContactRequest)(nil),       // 112: oblique.security.v1.DeleteIntegrationSupportContactRequest
+	(*GetOAuthAppRequest)(nil),                           // 113: oblique.security.v1.GetOAuthAppRequest
+	(*ListOAuthAppsRequest)(nil),                         // 114: oblique.security.v1.ListOAuthAppsRequest
+	(*GetAWSRoleSetupRequest)(nil),                       // 115: oblique.security.v1.GetAWSRoleSetupRequest
+	(*GetAWSOrganizationSetupRequest)(nil),               // 116: oblique.security.v1.GetAWSOrganizationSetupRequest
+	(*GetSlackChannelsRequest)(nil),                      // 117: oblique.security.v1.GetSlackChannelsRequest
+	(*SendSlackTestNotificationRequest)(nil),             // 118: oblique.security.v1.SendSlackTestNotificationRequest
+	(*ExportEntityRequest)(nil),                          // 119: oblique.security.v1.ExportEntityRequest
+	(*ExportTenantRequest)(nil),                          // 120: oblique.security.v1.ExportTenantRequest
+	(*GetGroupRequest)(nil),                              // 121: oblique.security.v1.GetGroupRequest
+	(*ListGroupsRequest)(nil),                            // 122: oblique.security.v1.ListGroupsRequest
+	(*CreateGroupRequest)(nil),                           // 123: oblique.security.v1.CreateGroupRequest
+	(*UpdateGroupRequest)(nil),                           // 124: oblique.security.v1.UpdateGroupRequest
+	(*DeleteGroupRequest)(nil),                           // 125: oblique.security.v1.DeleteGroupRequest
+	(*UndeleteGroupRequest)(nil),                         // 126: oblique.security.v1.UndeleteGroupRequest
+	(*BatchGetGroupsRequest)(nil),                        // 127: oblique.security.v1.BatchGetGroupsRequest
+	(*PreviewGroupRequest)(nil),                          // 128: oblique.security.v1.PreviewGroupRequest
+	(*GetGroupMemberRequest)(nil),                        // 129: oblique.security.v1.GetGroupMemberRequest
+	(*ListGroupMembersRequest)(nil),                      // 130: oblique.security.v1.ListGroupMembersRequest
+	(*GetGroupOwnerRequest)(nil),                         // 131: oblique.security.v1.GetGroupOwnerRequest
+	(*CreateGroupOwnerRequest)(nil),                      // 132: oblique.security.v1.CreateGroupOwnerRequest
+	(*DeleteGroupOwnerRequest)(nil),                      // 133: oblique.security.v1.DeleteGroupOwnerRequest
+	(*ListGroupOwnersRequest)(nil),                       // 134: oblique.security.v1.ListGroupOwnersRequest
+	(*UpdateGroupOwnerRequest)(nil),                      // 135: oblique.security.v1.UpdateGroupOwnerRequest
+	(*GetGroupRolesRequest)(nil),                         // 136: oblique.security.v1.GetGroupRolesRequest
+	(*GetGroupEffectiveOwnerRequest)(nil),                // 137: oblique.security.v1.GetGroupEffectiveOwnerRequest
+	(*ListGroupEffectiveOwnersRequest)(nil),              // 138: oblique.security.v1.ListGroupEffectiveOwnersRequest
+	(*GetAuditEventRequest)(nil),                         // 139: oblique.security.v1.GetAuditEventRequest
+	(*ListAuditEventsRequest)(nil),                       // 140: oblique.security.v1.ListAuditEventsRequest
+	(*GetAdminRequest)(nil),                              // 141: oblique.security.v1.GetAdminRequest
+	(*CreateAdminRequest)(nil),                           // 142: oblique.security.v1.CreateAdminRequest
+	(*DeleteAdminRequest)(nil),                           // 143: oblique.security.v1.DeleteAdminRequest
+	(*ListAdminsRequest)(nil),                            // 144: oblique.security.v1.ListAdminsRequest
+	(*UpdateAdminRequest)(nil),                           // 145: oblique.security.v1.UpdateAdminRequest
+	(*GetAccessReviewRequest)(nil),                       // 146: oblique.security.v1.GetAccessReviewRequest
+	(*ListAccessReviewsRequest)(nil),                     // 147: oblique.security.v1.ListAccessReviewsRequest
+	(*CreateAccessReviewRequest)(nil),                    // 148: oblique.security.v1.CreateAccessReviewRequest
+	(*UpdateAccessReviewRequest)(nil),                    // 149: oblique.security.v1.UpdateAccessReviewRequest
+	(*DeleteAccessReviewRequest)(nil),                    // 150: oblique.security.v1.DeleteAccessReviewRequest
+	(*CompleteAccessReviewRequest)(nil),                  // 151: oblique.security.v1.CompleteAccessReviewRequest
+	(*ReopenAccessReviewRequest)(nil),                    // 152: oblique.security.v1.ReopenAccessReviewRequest
+	(*GetPolicyRequest)(nil),                             // 153: oblique.security.v1.GetPolicyRequest
+	(*ListPoliciesRequest)(nil),                          // 154: oblique.security.v1.ListPoliciesRequest
+	(*CheckPolicyEligibilityRequest)(nil),                // 155: oblique.security.v1.CheckPolicyEligibilityRequest
+	(*CreatePolicyRequest)(nil),                          // 156: oblique.security.v1.CreatePolicyRequest
+	(*UpdatePolicyRequest)(nil),                          // 157: oblique.security.v1.UpdatePolicyRequest
+	(*DeletePolicyRequest)(nil),                          // 158: oblique.security.v1.DeletePolicyRequest
+	(*GetPolicyOwnerRequest)(nil),                        // 159: oblique.security.v1.GetPolicyOwnerRequest
+	(*ListPolicyOwnersRequest)(nil),                      // 160: oblique.security.v1.ListPolicyOwnersRequest
+	(*CreatePolicyOwnerRequest)(nil),                     // 161: oblique.security.v1.CreatePolicyOwnerRequest
+	(*DeletePolicyOwnerRequest)(nil),                     // 162: oblique.security.v1.DeletePolicyOwnerRequest
+	(*GetAccessReviewAppRequest)(nil),                    // 163: oblique.security.v1.GetAccessReviewAppRequest
+	(*ListAccessReviewAppsRequest)(nil),                  // 164: oblique.security.v1.ListAccessReviewAppsRequest
+	(*CreateAccessReviewAppRequest)(nil),                 // 165: oblique.security.v1.CreateAccessReviewAppRequest
+	(*BatchCreateAccessReviewAppsRequest)(nil),           // 166: oblique.security.v1.BatchCreateAccessReviewAppsRequest
+	(*BatchDeleteAccessReviewAppsRequest)(nil),           // 167: oblique.security.v1.BatchDeleteAccessReviewAppsRequest
+	(*UpdateAccessReviewAppRequest)(nil),                 // 168: oblique.security.v1.UpdateAccessReviewAppRequest
+	(*DeleteAccessReviewAppRequest)(nil),                 // 169: oblique.security.v1.DeleteAccessReviewAppRequest
+	(*GetAccessReviewAccountRequest)(nil),                // 170: oblique.security.v1.GetAccessReviewAccountRequest
+	(*ListAccessReviewAccountsRequest)(nil),              // 171: oblique.security.v1.ListAccessReviewAccountsRequest
+	(*CreateAccessReviewAccountRequest)(nil),             // 172: oblique.security.v1.CreateAccessReviewAccountRequest
+	(*BatchCreateAccessReviewAccountsRequest)(nil),       // 173: oblique.security.v1.BatchCreateAccessReviewAccountsRequest
+	(*BatchDeleteAccessReviewAccountsRequest)(nil),       // 174: oblique.security.v1.BatchDeleteAccessReviewAccountsRequest
+	(*UpdateAccessReviewAccountRequest)(nil),             // 175: oblique.security.v1.UpdateAccessReviewAccountRequest
+	(*BatchUpdateAccessReviewAccountsRequest)(nil),       // 176: oblique.security.v1.BatchUpdateAccessReviewAccountsRequest
+	(*DeleteAccessReviewAccountRequest)(nil),             // 177: oblique.security.v1.DeleteAccessReviewAccountRequest
+	(*GetAccessReviewDecisionRequest)(nil),               // 178: oblique.security.v1.GetAccessReviewDecisionRequest
+	(*ListAccessReviewDecisionsRequest)(nil),             // 179: oblique.security.v1.ListAccessReviewDecisionsRequest
+	(*UpdateAccessReviewDecisionRequest)(nil),            // 180: oblique.security.v1.UpdateAccessReviewDecisionRequest
+	(*BatchUpdateAccessReviewDecisionsRequest)(nil),      // 181: oblique.security.v1.BatchUpdateAccessReviewDecisionsRequest
+	(*GetAccessScreenshotRequest)(nil),                   // 182: oblique.security.v1.GetAccessScreenshotRequest
+	(*BatchGetAccessScreenshotsRequest)(nil),             // 183: oblique.security.v1.BatchGetAccessScreenshotsRequest
+	(*CreateAccessScreenshotRequest)(nil),                // 184: oblique.security.v1.CreateAccessScreenshotRequest
+	(*DeleteAccessScreenshotRequest)(nil),                // 185: oblique.security.v1.DeleteAccessScreenshotRequest
+	(*ListAccessScreenshotsRequest)(nil),                 // 186: oblique.security.v1.ListAccessScreenshotsRequest
+	(*GetAccessReviewScreenshotRequest)(nil),             // 187: oblique.security.v1.GetAccessReviewScreenshotRequest
+	(*ListAccessReviewScreenshotsRequest)(nil),           // 188: oblique.security.v1.ListAccessReviewScreenshotsRequest
+	(*CreateAccessReviewScreenshotRequest)(nil),          // 189: oblique.security.v1.CreateAccessReviewScreenshotRequest
+	(*UpdateAccessReviewScreenshotRequest)(nil),          // 190: oblique.security.v1.UpdateAccessReviewScreenshotRequest
+	(*DeleteAccessReviewScreenshotRequest)(nil),          // 191: oblique.security.v1.DeleteAccessReviewScreenshotRequest
+	(*GetAccessReviewRemediationEvidenceRequest)(nil),    // 192: oblique.security.v1.GetAccessReviewRemediationEvidenceRequest
+	(*ListAccessReviewRemediationEvidenceRequest)(nil),   // 193: oblique.security.v1.ListAccessReviewRemediationEvidenceRequest
+	(*CreateAccessReviewRemediationEvidenceRequest)(nil), // 194: oblique.security.v1.CreateAccessReviewRemediationEvidenceRequest
+	(*DeleteAccessReviewRemediationEvidenceRequest)(nil), // 195: oblique.security.v1.DeleteAccessReviewRemediationEvidenceRequest
+	(*GetOwnerRequest)(nil),                              // 196: oblique.security.v1.GetOwnerRequest
+	(*UpdateOwnerRequest)(nil),                           // 197: oblique.security.v1.UpdateOwnerRequest
+	(*GetServiceAccountRequest)(nil),                     // 198: oblique.security.v1.GetServiceAccountRequest
+	(*ListServiceAccountsRequest)(nil),                   // 199: oblique.security.v1.ListServiceAccountsRequest
+	(*CreateServiceAccountRequest)(nil),                  // 200: oblique.security.v1.CreateServiceAccountRequest
+	(*DeleteServiceAccountRequest)(nil),                  // 201: oblique.security.v1.DeleteServiceAccountRequest
+	(*UndeleteServiceAccountRequest)(nil),                // 202: oblique.security.v1.UndeleteServiceAccountRequest
+	(*GetMCPSessionRequest)(nil),                         // 203: oblique.security.v1.GetMCPSessionRequest
+	(*ListMCPSessionsRequest)(nil),                       // 204: oblique.security.v1.ListMCPSessionsRequest
+	(*DeleteMCPSessionRequest)(nil),                      // 205: oblique.security.v1.DeleteMCPSessionRequest
+	(*GetRequestRequest)(nil),                            // 206: oblique.security.v1.GetRequestRequest
+	(*BatchGetRequestsRequest)(nil),                      // 207: oblique.security.v1.BatchGetRequestsRequest
+	(*ListRequestsRequest)(nil),                          // 208: oblique.security.v1.ListRequestsRequest
+	(*CreateRequestRequest)(nil),                         // 209: oblique.security.v1.CreateRequestRequest
+	(*UpdateRequestRequest)(nil),                         // 210: oblique.security.v1.UpdateRequestRequest
+	(*PreviewRequestRequest)(nil),                        // 211: oblique.security.v1.PreviewRequestRequest
+	(*GetRequestPreviewRequest)(nil),                     // 212: oblique.security.v1.GetRequestPreviewRequest
+	(*PreviewSuggestedReviewersRequest)(nil),             // 213: oblique.security.v1.PreviewSuggestedReviewersRequest
+	(*GetSuggestedReviewersRequest)(nil),                 // 214: oblique.security.v1.GetSuggestedReviewersRequest
+	(*EditRequestReviewersRequest)(nil),                  // 215: oblique.security.v1.EditRequestReviewersRequest
+	(*ApproveRequestRequest)(nil),                        // 216: oblique.security.v1.ApproveRequestRequest
+	(*CloseRequestRequest)(nil),                          // 217: oblique.security.v1.CloseRequestRequest
+	(*ApplyRequestRequest)(nil),                          // 218: oblique.security.v1.ApplyRequestRequest
+	(*GetRequestRolesRequest)(nil),                       // 219: oblique.security.v1.GetRequestRolesRequest
+	(*GetRequestEventRequest)(nil),                       // 220: oblique.security.v1.GetRequestEventRequest
+	(*ListRequestEventsRequest)(nil),                     // 221: oblique.security.v1.ListRequestEventsRequest
+	(*GetRequestPolicyEvaluationRequest)(nil),            // 222: oblique.security.v1.GetRequestPolicyEvaluationRequest
+	(*ListRequestPolicyEvaluationsRequest)(nil),          // 223: oblique.security.v1.ListRequestPolicyEvaluationsRequest
+	(*GetRecommendationRequest)(nil),                     // 224: oblique.security.v1.GetRecommendationRequest
+	(*BatchGetRecommendationsRequest)(nil),               // 225: oblique.security.v1.BatchGetRecommendationsRequest
+	(*ListRecommendationsRequest)(nil),                   // 226: oblique.security.v1.ListRecommendationsRequest
+	(*IgnoreRecommendationsRequest)(nil),                 // 227: oblique.security.v1.IgnoreRecommendationsRequest
+	(*GetRecommendationGroupRequest)(nil),                // 228: oblique.security.v1.GetRecommendationGroupRequest
+	(*BatchGetRecommendationGroupsRequest)(nil),          // 229: oblique.security.v1.BatchGetRecommendationGroupsRequest
+	(*ListRecommendationGroupsRequest)(nil),              // 230: oblique.security.v1.ListRecommendationGroupsRequest
+	(*GetTaskRequest)(nil),                               // 231: oblique.security.v1.GetTaskRequest
+	(*BatchGetTasksRequest)(nil),                         // 232: oblique.security.v1.BatchGetTasksRequest
+	(*ListTasksRequest)(nil),                             // 233: oblique.security.v1.ListTasksRequest
+	(*CancelTasksRequest)(nil),                           // 234: oblique.security.v1.CancelTasksRequest
+	(*GetConfigRequest)(nil),                             // 235: oblique.security.v1.GetConfigRequest
+	(*GetCoreAttributeConfigRequest)(nil),                // 236: oblique.security.v1.GetCoreAttributeConfigRequest
+	(*UpdateCoreAttributeConfigRequest)(nil),             // 237: oblique.security.v1.UpdateCoreAttributeConfigRequest
+	(*GetOrganizationRequest)(nil),                       // 238: oblique.security.v1.GetOrganizationRequest
+	(*UpdateOrganizationRequest)(nil),                    // 239: oblique.security.v1.UpdateOrganizationRequest
+	(*GetFeatureRequest)(nil),                            // 240: oblique.security.v1.GetFeatureRequest
+	(*ListFeaturesRequest)(nil),                          // 241: oblique.security.v1.ListFeaturesRequest
+	(*GetFeatureOverrideRequest)(nil),                    // 242: oblique.security.v1.GetFeatureOverrideRequest
+	(*ListFeatureOverridesRequest)(nil),                  // 243: oblique.security.v1.ListFeatureOverridesRequest
+	(*UpdateFeatureOverrideRequest)(nil),                 // 244: oblique.security.v1.UpdateFeatureOverrideRequest
+	(*GetEventRequest)(nil),                              // 245: oblique.security.v1.GetEventRequest
+	(*ListEventsRequest)(nil),                            // 246: oblique.security.v1.ListEventsRequest
+	(*ReportBugRequest)(nil),                             // 247: oblique.security.v1.ReportBugRequest
+	(*ExtractUserPermissionsRequest)(nil),                // 248: oblique.security.v1.ExtractUserPermissionsRequest
+	(*Team)(nil),                                         // 249: oblique.security.v1.Team
+	(*BatchGetTeamsResponse)(nil),                        // 250: oblique.security.v1.BatchGetTeamsResponse
+	(*ListTeamsResponse)(nil),                            // 251: oblique.security.v1.ListTeamsResponse
+	(*TeamRoles)(nil),                                    // 252: oblique.security.v1.TeamRoles
+	(*TeamMember)(nil),                                   // 253: oblique.security.v1.TeamMember
+	(*ListTeamMembersResponse)(nil),                      // 254: oblique.security.v1.ListTeamMembersResponse
+	(*emptypb.Empty)(nil),                                // 255: google.protobuf.Empty
+	(*TeamOwner)(nil),                                    // 256: oblique.security.v1.TeamOwner
+	(*ListTeamOwnersResponse)(nil),                       // 257: oblique.security.v1.ListTeamOwnersResponse
+	(*TeamEffectiveOwner)(nil),                           // 258: oblique.security.v1.TeamEffectiveOwner
+	(*ListTeamEffectiveOwnersResponse)(nil),              // 259: oblique.security.v1.ListTeamEffectiveOwnersResponse
+	(*EffectiveMember)(nil),                              // 260: oblique.security.v1.EffectiveMember
+	(*ListEffectiveMembersResponse)(nil),                 // 261: oblique.security.v1.ListEffectiveMembersResponse
+	(*User)(nil),                                         // 262: oblique.security.v1.User
+	(*ListUsersResponse)(nil),                            // 263: oblique.security.v1.ListUsersResponse
+	(*BatchGetUsersResponse)(nil),                        // 264: oblique.security.v1.BatchGetUsersResponse
+	(*ImpersonateUserResponse)(nil),                      // 265: oblique.security.v1.ImpersonateUserResponse
+	(*CurrentUser)(nil),                                  // 266: oblique.security.v1.CurrentUser
+	(*UserSettings)(nil),                                 // 267: oblique.security.v1.UserSettings
+	(*UserProfile)(nil),                                  // 268: oblique.security.v1.UserProfile
+	(*ListUserProfilesResponse)(nil),                     // 269: oblique.security.v1.ListUserProfilesResponse
+	(*UserAttribute)(nil),                                // 270: oblique.security.v1.UserAttribute
+	(*ListUserAttributesResponse)(nil),                   // 271: oblique.security.v1.ListUserAttributesResponse
+	(*Resource)(nil),                                     // 272: oblique.security.v1.Resource
+	(*ListResourcesResponse)(nil),                        // 273: oblique.security.v1.ListResourcesResponse
+	(*BatchGetResourcesResponse)(nil),                    // 274: oblique.security.v1.BatchGetResourcesResponse
+	(*ResourceOwner)(nil),                                // 275: oblique.security.v1.ResourceOwner
+	(*ListResourceOwnersResponse)(nil),                   // 276: oblique.security.v1.ListResourceOwnersResponse
+	(*ResourceEffectiveOwner)(nil),                       // 277: oblique.security.v1.ResourceEffectiveOwner
+	(*ListResourceEffectiveOwnersResponse)(nil),          // 278: oblique.security.v1.ListResourceEffectiveOwnersResponse
+	(*Entitlement)(nil),                                  // 279: oblique.security.v1.Entitlement
+	(*ListEntitlementsResponse)(nil),                     // 280: oblique.security.v1.ListEntitlementsResponse
+	(*BatchGetEntitlementsResponse)(nil),                 // 281: oblique.security.v1.BatchGetEntitlementsResponse
+	(*BatchCreateEntitlementsResponse)(nil),              // 282: oblique.security.v1.BatchCreateEntitlementsResponse
+	(*Integration)(nil),                                  // 283: oblique.security.v1.Integration
+	(*BatchGetIntegrationsResponse)(nil),                 // 284: oblique.security.v1.BatchGetIntegrationsResponse
+	(*ListIntegrationsResponse)(nil),                     // 285: oblique.security.v1.ListIntegrationsResponse
+	(*IntegrationMetadata)(nil),                          // 286: oblique.security.v1.IntegrationMetadata
+	(*ListIntegrationMetadataResponse)(nil),              // 287: oblique.security.v1.ListIntegrationMetadataResponse
+	(*AppMetadata)(nil),                                  // 288: oblique.security.v1.AppMetadata
+	(*ListAppMetadataResponse)(nil),                      // 289: oblique.security.v1.ListAppMetadataResponse
+	(*VirtualApp)(nil),                                   // 290: oblique.security.v1.VirtualApp
+	(*ListVirtualAppsResponse)(nil),                      // 291: oblique.security.v1.ListVirtualAppsResponse
+	(*SupportContact)(nil),                               // 292: oblique.security.v1.SupportContact
+	(*ListSupportContactsResponse)(nil),                  // 293: oblique.security.v1.ListSupportContactsResponse
+	(*AWSIntegrationSetup)(nil),                          // 294: oblique.security.v1.AWSIntegrationSetup
+	(*IntegrationInstallLink)(nil),                       // 295: oblique.security.v1.IntegrationInstallLink
+	(*ListIntegrationInstallLinksResponse)(nil),          // 296: oblique.security.v1.ListIntegrationInstallLinksResponse
+	(*IntegrationExecution)(nil),                         // 297: oblique.security.v1.IntegrationExecution
+	(*ListIntegrationExecutionsResponse)(nil),            // 298: oblique.security.v1.ListIntegrationExecutionsResponse
+	(*IntegrationAccount)(nil),                           // 299: oblique.security.v1.IntegrationAccount
+	(*BatchCreateIntegrationAccountsResponse)(nil),       // 300: oblique.security.v1.BatchCreateIntegrationAccountsResponse
+	(*ListIntegrationAccountsResponse)(nil),              // 301: oblique.security.v1.ListIntegrationAccountsResponse
+	(*IntegrationUser)(nil),                              // 302: oblique.security.v1.IntegrationUser
+	(*ListIntegrationUsersResponse)(nil),                 // 303: oblique.security.v1.ListIntegrationUsersResponse
+	(*IntegrationInvite)(nil),                            // 304: oblique.security.v1.IntegrationInvite
+	(*ListIntegrationInvitesResponse)(nil),               // 305: oblique.security.v1.ListIntegrationInvitesResponse
+	(*IntegrationRole)(nil),                              // 306: oblique.security.v1.IntegrationRole
+	(*ListIntegrationRolesResponse)(nil),                 // 307: oblique.security.v1.ListIntegrationRolesResponse
+	(*IntegrationAttribute)(nil),                         // 308: oblique.security.v1.IntegrationAttribute
+	(*ListIntegrationAttributesResponse)(nil),            // 309: oblique.security.v1.ListIntegrationAttributesResponse
+	(*ExportIntegrationAttributesResponse)(nil),          // 310: oblique.security.v1.ExportIntegrationAttributesResponse
+	(*IntegrationOwner)(nil),                             // 311: oblique.security.v1.IntegrationOwner
+	(*ListIntegrationOwnersResponse)(nil),                // 312: oblique.security.v1.ListIntegrationOwnersResponse
+	(*IntegrationSupportContact)(nil),                    // 313: oblique.security.v1.IntegrationSupportContact
+	(*ListIntegrationSupportContactsResponse)(nil),       // 314: oblique.security.v1.ListIntegrationSupportContactsResponse
+	(*OAuthApp)(nil),                                     // 315: oblique.security.v1.OAuthApp
+	(*ListOAuthAppsResponse)(nil),                        // 316: oblique.security.v1.ListOAuthAppsResponse
+	(*AWSRoleSetup)(nil),                                 // 317: oblique.security.v1.AWSRoleSetup
+	(*AWSOrganizationSetup)(nil),                         // 318: oblique.security.v1.AWSOrganizationSetup
+	(*SlackChannels)(nil),                                // 319: oblique.security.v1.SlackChannels
+	(*SendSlackTestNotificationResponse)(nil),            // 320: oblique.security.v1.SendSlackTestNotificationResponse
+	(*ExportEntityResponse)(nil),                         // 321: oblique.security.v1.ExportEntityResponse
+	(*ExportTenantResponse)(nil),                         // 322: oblique.security.v1.ExportTenantResponse
+	(*Group)(nil),                                        // 323: oblique.security.v1.Group
+	(*ListGroupsResponse)(nil),                           // 324: oblique.security.v1.ListGroupsResponse
+	(*BatchGetGroupsResponse)(nil),                       // 325: oblique.security.v1.BatchGetGroupsResponse
+	(*PreviewGroupResponse)(nil),                         // 326: oblique.security.v1.PreviewGroupResponse
+	(*GroupMember)(nil),                                  // 327: oblique.security.v1.GroupMember
+	(*ListGroupMembersResponse)(nil),                     // 328: oblique.security.v1.ListGroupMembersResponse
+	(*GroupOwner)(nil),                                   // 329: oblique.security.v1.GroupOwner
+	(*ListGroupOwnersResponse)(nil),                      // 330: oblique.security.v1.ListGroupOwnersResponse
+	(*GroupRoles)(nil),                                   // 331: oblique.security.v1.GroupRoles
+	(*GroupEffectiveOwner)(nil),                          // 332: oblique.security.v1.GroupEffectiveOwner
+	(*ListGroupEffectiveOwnersResponse)(nil),             // 333: oblique.security.v1.ListGroupEffectiveOwnersResponse
+	(*AuditEvent)(nil),                                   // 334: oblique.security.v1.AuditEvent
+	(*ListAuditEventsResponse)(nil),                      // 335: oblique.security.v1.ListAuditEventsResponse
+	(*Admin)(nil),                                        // 336: oblique.security.v1.Admin
+	(*ListAdminsResponse)(nil),                           // 337: oblique.security.v1.ListAdminsResponse
+	(*AccessReview)(nil),                                 // 338: oblique.security.v1.AccessReview
+	(*ListAccessReviewsResponse)(nil),                    // 339: oblique.security.v1.ListAccessReviewsResponse
+	(*Policy)(nil),                                       // 340: oblique.security.v1.Policy
+	(*ListPoliciesResponse)(nil),                         // 341: oblique.security.v1.ListPoliciesResponse
+	(*CheckPolicyEligibilityResponse)(nil),               // 342: oblique.security.v1.CheckPolicyEligibilityResponse
+	(*PolicyOwner)(nil),                                  // 343: oblique.security.v1.PolicyOwner
+	(*ListPolicyOwnersResponse)(nil),                     // 344: oblique.security.v1.ListPolicyOwnersResponse
+	(*AccessReviewApp)(nil),                              // 345: oblique.security.v1.AccessReviewApp
+	(*ListAccessReviewAppsResponse)(nil),                 // 346: oblique.security.v1.ListAccessReviewAppsResponse
+	(*BatchCreateAccessReviewAppsResponse)(nil),          // 347: oblique.security.v1.BatchCreateAccessReviewAppsResponse
+	(*AccessReviewAccount)(nil),                          // 348: oblique.security.v1.AccessReviewAccount
+	(*ListAccessReviewAccountsResponse)(nil),             // 349: oblique.security.v1.ListAccessReviewAccountsResponse
+	(*BatchCreateAccessReviewAccountsResponse)(nil),      // 350: oblique.security.v1.BatchCreateAccessReviewAccountsResponse
+	(*BatchUpdateAccessReviewAccountsResponse)(nil),      // 351: oblique.security.v1.BatchUpdateAccessReviewAccountsResponse
+	(*AccessReviewDecision)(nil),                         // 352: oblique.security.v1.AccessReviewDecision
+	(*ListAccessReviewDecisionsResponse)(nil),            // 353: oblique.security.v1.ListAccessReviewDecisionsResponse
+	(*BatchUpdateAccessReviewDecisionsResponse)(nil),     // 354: oblique.security.v1.BatchUpdateAccessReviewDecisionsResponse
+	(*AccessScreenshot)(nil),                             // 355: oblique.security.v1.AccessScreenshot
+	(*BatchGetAccessScreenshotsResponse)(nil),            // 356: oblique.security.v1.BatchGetAccessScreenshotsResponse
+	(*ListAccessScreenshotsResponse)(nil),                // 357: oblique.security.v1.ListAccessScreenshotsResponse
+	(*AccessReviewScreenshot)(nil),                       // 358: oblique.security.v1.AccessReviewScreenshot
+	(*ListAccessReviewScreenshotsResponse)(nil),          // 359: oblique.security.v1.ListAccessReviewScreenshotsResponse
+	(*AccessReviewRemediationEvidence)(nil),              // 360: oblique.security.v1.AccessReviewRemediationEvidence
+	(*ListAccessReviewRemediationEvidenceResponse)(nil),  // 361: oblique.security.v1.ListAccessReviewRemediationEvidenceResponse
+	(*Owner)(nil),                                        // 362: oblique.security.v1.Owner
+	(*ServiceAccount)(nil),                               // 363: oblique.security.v1.ServiceAccount
+	(*ListServiceAccountsResponse)(nil),                  // 364: oblique.security.v1.ListServiceAccountsResponse
+	(*MCPSession)(nil),                                   // 365: oblique.security.v1.MCPSession
+	(*ListMCPSessionsResponse)(nil),                      // 366: oblique.security.v1.ListMCPSessionsResponse
+	(*Request)(nil),                                      // 367: oblique.security.v1.Request
+	(*BatchGetRequestsResponse)(nil),                     // 368: oblique.security.v1.BatchGetRequestsResponse
+	(*ListRequestsResponse)(nil),                         // 369: oblique.security.v1.ListRequestsResponse
+	(*PreviewRequestResponse)(nil),                       // 370: oblique.security.v1.PreviewRequestResponse
+	(*RequestPreview)(nil),                               // 371: oblique.security.v1.RequestPreview
+	(*PreviewSuggestedReviewersResponse)(nil),            // 372: oblique.security.v1.PreviewSuggestedReviewersResponse
+	(*SuggestedReviewers)(nil),                           // 373: oblique.security.v1.SuggestedReviewers
+	(*ApproveRequestResponse)(nil),                       // 374: oblique.security.v1.ApproveRequestResponse
+	(*CloseRequestResponse)(nil),                         // 375: oblique.security.v1.CloseRequestResponse
+	(*RequestRoles)(nil),                                 // 376: oblique.security.v1.RequestRoles
+	(*RequestEvent)(nil),                                 // 377: oblique.security.v1.RequestEvent
+	(*ListRequestEventsResponse)(nil),                    // 378: oblique.security.v1.ListRequestEventsResponse
+	(*RequestPolicyEvaluation)(nil),                      // 379: oblique.security.v1.RequestPolicyEvaluation
+	(*ListRequestPolicyEvaluationsResponse)(nil),         // 380: oblique.security.v1.ListRequestPolicyEvaluationsResponse
+	(*Recommendation)(nil),                               // 381: oblique.security.v1.Recommendation
+	(*BatchGetRecommendationsResponse)(nil),              // 382: oblique.security.v1.BatchGetRecommendationsResponse
+	(*ListRecommendationsResponse)(nil),                  // 383: oblique.security.v1.ListRecommendationsResponse
+	(*IgnoreRecommendationsResponse)(nil),                // 384: oblique.security.v1.IgnoreRecommendationsResponse
+	(*RecommendationGroup)(nil),                          // 385: oblique.security.v1.RecommendationGroup
+	(*BatchGetRecommendationGroupsResponse)(nil),         // 386: oblique.security.v1.BatchGetRecommendationGroupsResponse
+	(*ListRecommendationGroupsResponse)(nil),             // 387: oblique.security.v1.ListRecommendationGroupsResponse
+	(*Task)(nil),                                         // 388: oblique.security.v1.Task
+	(*BatchGetTasksResponse)(nil),                        // 389: oblique.security.v1.BatchGetTasksResponse
+	(*ListTasksResponse)(nil),                            // 390: oblique.security.v1.ListTasksResponse
+	(*CancelTasksResponse)(nil),                          // 391: oblique.security.v1.CancelTasksResponse
+	(*Config)(nil),                                       // 392: oblique.security.v1.Config
+	(*CoreAttributeConfig)(nil),                          // 393: oblique.security.v1.CoreAttributeConfig
+	(*Organization)(nil),                                 // 394: oblique.security.v1.Organization
+	(*Feature)(nil),                                      // 395: oblique.security.v1.Feature
+	(*ListFeaturesResponse)(nil),                         // 396: oblique.security.v1.ListFeaturesResponse
+	(*FeatureOverride)(nil),                              // 397: oblique.security.v1.FeatureOverride
+	(*ListFeatureOverridesResponse)(nil),                 // 398: oblique.security.v1.ListFeatureOverridesResponse
+	(*Event)(nil),                                        // 399: oblique.security.v1.Event
+	(*ListEventsResponse)(nil),                           // 400: oblique.security.v1.ListEventsResponse
+	(*ReportBugResponse)(nil),                            // 401: oblique.security.v1.ReportBugResponse
+	(*longrunningpb.Operation)(nil),                      // 402: google.longrunning.Operation
 }
 var file_oblique_security_v1_directory_proto_depIdxs = []int32{
 	0,   // 0: oblique.security.v1.Oblique.GetTeam:input_type -> oblique.security.v1.GetTeamRequest
@@ -608,387 +1005,479 @@ var file_oblique_security_v1_directory_proto_depIdxs = []int32{
 	24,  // 24: oblique.security.v1.Oblique.UpdateUser:input_type -> oblique.security.v1.UpdateUserRequest
 	25,  // 25: oblique.security.v1.Oblique.DeleteUser:input_type -> oblique.security.v1.DeleteUserRequest
 	26,  // 26: oblique.security.v1.Oblique.UndeleteUser:input_type -> oblique.security.v1.UndeleteUserRequest
-	27,  // 27: oblique.security.v1.Oblique.BatchGetUsers:input_type -> oblique.security.v1.BatchGetUsersRequest
-	28,  // 28: oblique.security.v1.Oblique.ImpersonateUser:input_type -> oblique.security.v1.ImpersonateUserRequest
-	29,  // 29: oblique.security.v1.Oblique.GetCurrentUser:input_type -> oblique.security.v1.GetCurrentUserRequest
-	30,  // 30: oblique.security.v1.Oblique.GetUserSettings:input_type -> oblique.security.v1.GetUserSettingsRequest
-	31,  // 31: oblique.security.v1.Oblique.UpdateUserSettings:input_type -> oblique.security.v1.UpdateUserSettingsRequest
-	32,  // 32: oblique.security.v1.Oblique.GetUserProfile:input_type -> oblique.security.v1.GetUserProfileRequest
-	33,  // 33: oblique.security.v1.Oblique.UpdateUserProfile:input_type -> oblique.security.v1.UpdateUserProfileRequest
-	34,  // 34: oblique.security.v1.Oblique.ListUserProfiles:input_type -> oblique.security.v1.ListUserProfilesRequest
-	35,  // 35: oblique.security.v1.Oblique.GetUserAttribute:input_type -> oblique.security.v1.GetUserAttributeRequest
-	36,  // 36: oblique.security.v1.Oblique.ListUserAttributes:input_type -> oblique.security.v1.ListUserAttributesRequest
-	37,  // 37: oblique.security.v1.Oblique.CreateUserAttribute:input_type -> oblique.security.v1.CreateUserAttributeRequest
-	38,  // 38: oblique.security.v1.Oblique.UpdateUserAttribute:input_type -> oblique.security.v1.UpdateUserAttributeRequest
-	39,  // 39: oblique.security.v1.Oblique.DeleteUserAttribute:input_type -> oblique.security.v1.DeleteUserAttributeRequest
-	40,  // 40: oblique.security.v1.Oblique.GetResource:input_type -> oblique.security.v1.GetResourceRequest
-	41,  // 41: oblique.security.v1.Oblique.ListResources:input_type -> oblique.security.v1.ListResourcesRequest
-	42,  // 42: oblique.security.v1.Oblique.BatchGetResources:input_type -> oblique.security.v1.BatchGetResourcesRequest
-	43,  // 43: oblique.security.v1.Oblique.CreateResource:input_type -> oblique.security.v1.CreateResourceRequest
-	44,  // 44: oblique.security.v1.Oblique.UpdateResource:input_type -> oblique.security.v1.UpdateResourceRequest
-	45,  // 45: oblique.security.v1.Oblique.DeleteResource:input_type -> oblique.security.v1.DeleteResourceRequest
-	46,  // 46: oblique.security.v1.Oblique.UndeleteResource:input_type -> oblique.security.v1.UndeleteResourceRequest
-	47,  // 47: oblique.security.v1.Oblique.GetResourceOwner:input_type -> oblique.security.v1.GetResourceOwnerRequest
-	48,  // 48: oblique.security.v1.Oblique.ListResourceOwners:input_type -> oblique.security.v1.ListResourceOwnersRequest
-	49,  // 49: oblique.security.v1.Oblique.CreateResourceOwner:input_type -> oblique.security.v1.CreateResourceOwnerRequest
-	50,  // 50: oblique.security.v1.Oblique.UpdateResourceOwner:input_type -> oblique.security.v1.UpdateResourceOwnerRequest
-	51,  // 51: oblique.security.v1.Oblique.DeleteResourceOwner:input_type -> oblique.security.v1.DeleteResourceOwnerRequest
-	52,  // 52: oblique.security.v1.Oblique.GetResourceEffectiveOwner:input_type -> oblique.security.v1.GetResourceEffectiveOwnerRequest
-	53,  // 53: oblique.security.v1.Oblique.ListResourceEffectiveOwners:input_type -> oblique.security.v1.ListResourceEffectiveOwnersRequest
-	54,  // 54: oblique.security.v1.Oblique.GetResourceAttribute:input_type -> oblique.security.v1.GetResourceAttributeRequest
-	55,  // 55: oblique.security.v1.Oblique.ListResourceAttributes:input_type -> oblique.security.v1.ListResourceAttributesRequest
-	56,  // 56: oblique.security.v1.Oblique.GetEntitlement:input_type -> oblique.security.v1.GetEntitlementRequest
-	57,  // 57: oblique.security.v1.Oblique.ListEntitlements:input_type -> oblique.security.v1.ListEntitlementsRequest
-	58,  // 58: oblique.security.v1.Oblique.CreateEntitlement:input_type -> oblique.security.v1.CreateEntitlementRequest
-	59,  // 59: oblique.security.v1.Oblique.UpdateEntitlement:input_type -> oblique.security.v1.UpdateEntitlementRequest
-	60,  // 60: oblique.security.v1.Oblique.DeleteEntitlement:input_type -> oblique.security.v1.DeleteEntitlementRequest
-	61,  // 61: oblique.security.v1.Oblique.BatchGetEntitlements:input_type -> oblique.security.v1.BatchGetEntitlementsRequest
-	62,  // 62: oblique.security.v1.Oblique.BatchCreateEntitlements:input_type -> oblique.security.v1.BatchCreateEntitlementsRequest
-	63,  // 63: oblique.security.v1.Oblique.GetIntegration:input_type -> oblique.security.v1.GetIntegrationRequest
-	64,  // 64: oblique.security.v1.Oblique.BatchGetIntegrations:input_type -> oblique.security.v1.BatchGetIntegrationsRequest
-	65,  // 65: oblique.security.v1.Oblique.ListIntegrations:input_type -> oblique.security.v1.ListIntegrationsRequest
-	66,  // 66: oblique.security.v1.Oblique.GetIntegrationMetadata:input_type -> oblique.security.v1.GetIntegrationMetadataRequest
-	67,  // 67: oblique.security.v1.Oblique.ListIntegrationMetadata:input_type -> oblique.security.v1.ListIntegrationMetadataRequest
-	68,  // 68: oblique.security.v1.Oblique.CreateIntegration:input_type -> oblique.security.v1.CreateIntegrationRequest
-	69,  // 69: oblique.security.v1.Oblique.UpdateIntegration:input_type -> oblique.security.v1.UpdateIntegrationRequest
-	70,  // 70: oblique.security.v1.Oblique.DeleteIntegration:input_type -> oblique.security.v1.DeleteIntegrationRequest
-	71,  // 71: oblique.security.v1.Oblique.CreateIntegrationInstallLink:input_type -> oblique.security.v1.CreateIntegrationInstallLinkRequest
-	72,  // 72: oblique.security.v1.Oblique.GetIntegrationInstallLink:input_type -> oblique.security.v1.GetIntegrationInstallLinkRequest
-	73,  // 73: oblique.security.v1.Oblique.GetIntegrationExecution:input_type -> oblique.security.v1.GetIntegrationExecutionRequest
-	74,  // 74: oblique.security.v1.Oblique.ListIntegrationExecutions:input_type -> oblique.security.v1.ListIntegrationExecutionsRequest
-	75,  // 75: oblique.security.v1.Oblique.GetIntegrationAccount:input_type -> oblique.security.v1.GetIntegrationAccountRequest
-	76,  // 76: oblique.security.v1.Oblique.ListIntegrationAccounts:input_type -> oblique.security.v1.ListIntegrationAccountsRequest
-	77,  // 77: oblique.security.v1.Oblique.LinkIntegrationAccount:input_type -> oblique.security.v1.LinkIntegrationAccountRequest
-	78,  // 78: oblique.security.v1.Oblique.GetIntegrationRole:input_type -> oblique.security.v1.GetIntegrationRoleRequest
-	79,  // 79: oblique.security.v1.Oblique.ListIntegrationRoles:input_type -> oblique.security.v1.ListIntegrationRolesRequest
-	80,  // 80: oblique.security.v1.Oblique.GetIntegrationAttribute:input_type -> oblique.security.v1.GetIntegrationAttributeRequest
-	81,  // 81: oblique.security.v1.Oblique.ListIntegrationAttributes:input_type -> oblique.security.v1.ListIntegrationAttributesRequest
-	82,  // 82: oblique.security.v1.Oblique.ExportIntegrationAttributes:input_type -> oblique.security.v1.ExportIntegrationAttributesRequest
-	83,  // 83: oblique.security.v1.Oblique.GetIntegrationOwner:input_type -> oblique.security.v1.GetIntegrationOwnerRequest
-	84,  // 84: oblique.security.v1.Oblique.ListIntegrationOwners:input_type -> oblique.security.v1.ListIntegrationOwnersRequest
-	85,  // 85: oblique.security.v1.Oblique.CreateIntegrationOwner:input_type -> oblique.security.v1.CreateIntegrationOwnerRequest
-	86,  // 86: oblique.security.v1.Oblique.DeleteIntegrationOwner:input_type -> oblique.security.v1.DeleteIntegrationOwnerRequest
-	87,  // 87: oblique.security.v1.Oblique.GetOAuthApp:input_type -> oblique.security.v1.GetOAuthAppRequest
-	88,  // 88: oblique.security.v1.Oblique.ListOAuthApps:input_type -> oblique.security.v1.ListOAuthAppsRequest
-	89,  // 89: oblique.security.v1.Oblique.GetSlackChannels:input_type -> oblique.security.v1.GetSlackChannelsRequest
-	90,  // 90: oblique.security.v1.Oblique.SendSlackTestNotification:input_type -> oblique.security.v1.SendSlackTestNotificationRequest
-	91,  // 91: oblique.security.v1.Oblique.ExportEntity:input_type -> oblique.security.v1.ExportEntityRequest
-	92,  // 92: oblique.security.v1.Oblique.ExportTenant:input_type -> oblique.security.v1.ExportTenantRequest
-	93,  // 93: oblique.security.v1.Oblique.GetGroup:input_type -> oblique.security.v1.GetGroupRequest
-	94,  // 94: oblique.security.v1.Oblique.ListGroups:input_type -> oblique.security.v1.ListGroupsRequest
-	95,  // 95: oblique.security.v1.Oblique.CreateGroup:input_type -> oblique.security.v1.CreateGroupRequest
-	96,  // 96: oblique.security.v1.Oblique.UpdateGroup:input_type -> oblique.security.v1.UpdateGroupRequest
-	97,  // 97: oblique.security.v1.Oblique.DeleteGroup:input_type -> oblique.security.v1.DeleteGroupRequest
-	98,  // 98: oblique.security.v1.Oblique.UndeleteGroup:input_type -> oblique.security.v1.UndeleteGroupRequest
-	99,  // 99: oblique.security.v1.Oblique.BatchGetGroups:input_type -> oblique.security.v1.BatchGetGroupsRequest
-	100, // 100: oblique.security.v1.Oblique.PreviewGroup:input_type -> oblique.security.v1.PreviewGroupRequest
-	101, // 101: oblique.security.v1.Oblique.GetGroupMember:input_type -> oblique.security.v1.GetGroupMemberRequest
-	102, // 102: oblique.security.v1.Oblique.ListGroupMembers:input_type -> oblique.security.v1.ListGroupMembersRequest
-	103, // 103: oblique.security.v1.Oblique.GetGroupOwner:input_type -> oblique.security.v1.GetGroupOwnerRequest
-	104, // 104: oblique.security.v1.Oblique.CreateGroupOwner:input_type -> oblique.security.v1.CreateGroupOwnerRequest
-	105, // 105: oblique.security.v1.Oblique.DeleteGroupOwner:input_type -> oblique.security.v1.DeleteGroupOwnerRequest
-	106, // 106: oblique.security.v1.Oblique.ListGroupOwners:input_type -> oblique.security.v1.ListGroupOwnersRequest
-	107, // 107: oblique.security.v1.Oblique.UpdateGroupOwner:input_type -> oblique.security.v1.UpdateGroupOwnerRequest
-	108, // 108: oblique.security.v1.Oblique.GetGroupRoles:input_type -> oblique.security.v1.GetGroupRolesRequest
-	109, // 109: oblique.security.v1.Oblique.GetGroupEffectiveOwner:input_type -> oblique.security.v1.GetGroupEffectiveOwnerRequest
-	110, // 110: oblique.security.v1.Oblique.ListGroupEffectiveOwners:input_type -> oblique.security.v1.ListGroupEffectiveOwnersRequest
-	111, // 111: oblique.security.v1.Oblique.GetAuditEvent:input_type -> oblique.security.v1.GetAuditEventRequest
-	112, // 112: oblique.security.v1.Oblique.ListAuditEvents:input_type -> oblique.security.v1.ListAuditEventsRequest
-	113, // 113: oblique.security.v1.Oblique.GetAdmin:input_type -> oblique.security.v1.GetAdminRequest
-	114, // 114: oblique.security.v1.Oblique.CreateAdmin:input_type -> oblique.security.v1.CreateAdminRequest
-	115, // 115: oblique.security.v1.Oblique.DeleteAdmin:input_type -> oblique.security.v1.DeleteAdminRequest
-	116, // 116: oblique.security.v1.Oblique.ListAdmins:input_type -> oblique.security.v1.ListAdminsRequest
-	117, // 117: oblique.security.v1.Oblique.UpdateAdmin:input_type -> oblique.security.v1.UpdateAdminRequest
-	118, // 118: oblique.security.v1.Oblique.GetAccessReview:input_type -> oblique.security.v1.GetAccessReviewRequest
-	119, // 119: oblique.security.v1.Oblique.ListAccessReviews:input_type -> oblique.security.v1.ListAccessReviewsRequest
-	120, // 120: oblique.security.v1.Oblique.CreateAccessReview:input_type -> oblique.security.v1.CreateAccessReviewRequest
-	121, // 121: oblique.security.v1.Oblique.UpdateAccessReview:input_type -> oblique.security.v1.UpdateAccessReviewRequest
-	122, // 122: oblique.security.v1.Oblique.DeleteAccessReview:input_type -> oblique.security.v1.DeleteAccessReviewRequest
-	123, // 123: oblique.security.v1.Oblique.CompleteAccessReview:input_type -> oblique.security.v1.CompleteAccessReviewRequest
-	124, // 124: oblique.security.v1.Oblique.ReopenAccessReview:input_type -> oblique.security.v1.ReopenAccessReviewRequest
-	125, // 125: oblique.security.v1.Oblique.GetAccessReviewApp:input_type -> oblique.security.v1.GetAccessReviewAppRequest
-	126, // 126: oblique.security.v1.Oblique.ListAccessReviewApps:input_type -> oblique.security.v1.ListAccessReviewAppsRequest
-	127, // 127: oblique.security.v1.Oblique.CreateAccessReviewApp:input_type -> oblique.security.v1.CreateAccessReviewAppRequest
-	128, // 128: oblique.security.v1.Oblique.BatchCreateAccessReviewApps:input_type -> oblique.security.v1.BatchCreateAccessReviewAppsRequest
-	129, // 129: oblique.security.v1.Oblique.BatchDeleteAccessReviewApps:input_type -> oblique.security.v1.BatchDeleteAccessReviewAppsRequest
-	130, // 130: oblique.security.v1.Oblique.UpdateAccessReviewApp:input_type -> oblique.security.v1.UpdateAccessReviewAppRequest
-	131, // 131: oblique.security.v1.Oblique.DeleteAccessReviewApp:input_type -> oblique.security.v1.DeleteAccessReviewAppRequest
-	132, // 132: oblique.security.v1.Oblique.GetAccessReviewAccount:input_type -> oblique.security.v1.GetAccessReviewAccountRequest
-	133, // 133: oblique.security.v1.Oblique.ListAccessReviewAccounts:input_type -> oblique.security.v1.ListAccessReviewAccountsRequest
-	134, // 134: oblique.security.v1.Oblique.CreateAccessReviewAccount:input_type -> oblique.security.v1.CreateAccessReviewAccountRequest
-	135, // 135: oblique.security.v1.Oblique.BatchCreateAccessReviewAccounts:input_type -> oblique.security.v1.BatchCreateAccessReviewAccountsRequest
-	136, // 136: oblique.security.v1.Oblique.BatchDeleteAccessReviewAccounts:input_type -> oblique.security.v1.BatchDeleteAccessReviewAccountsRequest
-	137, // 137: oblique.security.v1.Oblique.UpdateAccessReviewAccount:input_type -> oblique.security.v1.UpdateAccessReviewAccountRequest
-	138, // 138: oblique.security.v1.Oblique.BatchUpdateAccessReviewAccounts:input_type -> oblique.security.v1.BatchUpdateAccessReviewAccountsRequest
-	139, // 139: oblique.security.v1.Oblique.DeleteAccessReviewAccount:input_type -> oblique.security.v1.DeleteAccessReviewAccountRequest
-	140, // 140: oblique.security.v1.Oblique.GetAccessReviewDecision:input_type -> oblique.security.v1.GetAccessReviewDecisionRequest
-	141, // 141: oblique.security.v1.Oblique.ListAccessReviewDecisions:input_type -> oblique.security.v1.ListAccessReviewDecisionsRequest
-	142, // 142: oblique.security.v1.Oblique.UpdateAccessReviewDecision:input_type -> oblique.security.v1.UpdateAccessReviewDecisionRequest
-	143, // 143: oblique.security.v1.Oblique.BatchUpdateAccessReviewDecisions:input_type -> oblique.security.v1.BatchUpdateAccessReviewDecisionsRequest
-	144, // 144: oblique.security.v1.Oblique.GetAccessScreenshot:input_type -> oblique.security.v1.GetAccessScreenshotRequest
-	145, // 145: oblique.security.v1.Oblique.BatchGetAccessScreenshots:input_type -> oblique.security.v1.BatchGetAccessScreenshotsRequest
-	146, // 146: oblique.security.v1.Oblique.CreateAccessScreenshot:input_type -> oblique.security.v1.CreateAccessScreenshotRequest
-	147, // 147: oblique.security.v1.Oblique.DeleteAccessScreenshot:input_type -> oblique.security.v1.DeleteAccessScreenshotRequest
-	148, // 148: oblique.security.v1.Oblique.ListAccessScreenshots:input_type -> oblique.security.v1.ListAccessScreenshotsRequest
-	149, // 149: oblique.security.v1.Oblique.GetAccessReviewScreenshot:input_type -> oblique.security.v1.GetAccessReviewScreenshotRequest
-	150, // 150: oblique.security.v1.Oblique.ListAccessReviewScreenshots:input_type -> oblique.security.v1.ListAccessReviewScreenshotsRequest
-	151, // 151: oblique.security.v1.Oblique.CreateAccessReviewScreenshot:input_type -> oblique.security.v1.CreateAccessReviewScreenshotRequest
-	152, // 152: oblique.security.v1.Oblique.UpdateAccessReviewScreenshot:input_type -> oblique.security.v1.UpdateAccessReviewScreenshotRequest
-	153, // 153: oblique.security.v1.Oblique.DeleteAccessReviewScreenshot:input_type -> oblique.security.v1.DeleteAccessReviewScreenshotRequest
-	154, // 154: oblique.security.v1.Oblique.GetAccessReviewRemediationEvidence:input_type -> oblique.security.v1.GetAccessReviewRemediationEvidenceRequest
-	155, // 155: oblique.security.v1.Oblique.ListAccessReviewRemediationEvidence:input_type -> oblique.security.v1.ListAccessReviewRemediationEvidenceRequest
-	156, // 156: oblique.security.v1.Oblique.CreateAccessReviewRemediationEvidence:input_type -> oblique.security.v1.CreateAccessReviewRemediationEvidenceRequest
-	157, // 157: oblique.security.v1.Oblique.DeleteAccessReviewRemediationEvidence:input_type -> oblique.security.v1.DeleteAccessReviewRemediationEvidenceRequest
-	158, // 158: oblique.security.v1.Oblique.GetOwner:input_type -> oblique.security.v1.GetOwnerRequest
-	159, // 159: oblique.security.v1.Oblique.UpdateOwner:input_type -> oblique.security.v1.UpdateOwnerRequest
-	160, // 160: oblique.security.v1.Oblique.GetServiceAccount:input_type -> oblique.security.v1.GetServiceAccountRequest
-	161, // 161: oblique.security.v1.Oblique.ListServiceAccounts:input_type -> oblique.security.v1.ListServiceAccountsRequest
-	162, // 162: oblique.security.v1.Oblique.CreateServiceAccount:input_type -> oblique.security.v1.CreateServiceAccountRequest
-	163, // 163: oblique.security.v1.Oblique.DeleteServiceAccount:input_type -> oblique.security.v1.DeleteServiceAccountRequest
-	164, // 164: oblique.security.v1.Oblique.UndeleteServiceAccount:input_type -> oblique.security.v1.UndeleteServiceAccountRequest
-	165, // 165: oblique.security.v1.Oblique.GetMCPSession:input_type -> oblique.security.v1.GetMCPSessionRequest
-	166, // 166: oblique.security.v1.Oblique.ListMCPSessions:input_type -> oblique.security.v1.ListMCPSessionsRequest
-	167, // 167: oblique.security.v1.Oblique.DeleteMCPSession:input_type -> oblique.security.v1.DeleteMCPSessionRequest
-	168, // 168: oblique.security.v1.Oblique.GetRequest:input_type -> oblique.security.v1.GetRequestRequest
-	169, // 169: oblique.security.v1.Oblique.BatchGetRequests:input_type -> oblique.security.v1.BatchGetRequestsRequest
-	170, // 170: oblique.security.v1.Oblique.ListRequests:input_type -> oblique.security.v1.ListRequestsRequest
-	171, // 171: oblique.security.v1.Oblique.CreateRequest:input_type -> oblique.security.v1.CreateRequestRequest
-	172, // 172: oblique.security.v1.Oblique.UpdateRequest:input_type -> oblique.security.v1.UpdateRequestRequest
-	173, // 173: oblique.security.v1.Oblique.PreviewRequest:input_type -> oblique.security.v1.PreviewRequestRequest
-	174, // 174: oblique.security.v1.Oblique.GetRequestPreview:input_type -> oblique.security.v1.GetRequestPreviewRequest
-	175, // 175: oblique.security.v1.Oblique.PreviewSuggestedReviewers:input_type -> oblique.security.v1.PreviewSuggestedReviewersRequest
-	176, // 176: oblique.security.v1.Oblique.GetSuggestedReviewers:input_type -> oblique.security.v1.GetSuggestedReviewersRequest
-	177, // 177: oblique.security.v1.Oblique.EditRequestReviewers:input_type -> oblique.security.v1.EditRequestReviewersRequest
-	178, // 178: oblique.security.v1.Oblique.ApproveRequest:input_type -> oblique.security.v1.ApproveRequestRequest
-	179, // 179: oblique.security.v1.Oblique.CloseRequest:input_type -> oblique.security.v1.CloseRequestRequest
-	180, // 180: oblique.security.v1.Oblique.ApplyRequest:input_type -> oblique.security.v1.ApplyRequestRequest
-	181, // 181: oblique.security.v1.Oblique.GetRequestRoles:input_type -> oblique.security.v1.GetRequestRolesRequest
-	182, // 182: oblique.security.v1.Oblique.GetRequestEvent:input_type -> oblique.security.v1.GetRequestEventRequest
-	183, // 183: oblique.security.v1.Oblique.ListRequestEvents:input_type -> oblique.security.v1.ListRequestEventsRequest
-	184, // 184: oblique.security.v1.Oblique.GetRecommendation:input_type -> oblique.security.v1.GetRecommendationRequest
-	185, // 185: oblique.security.v1.Oblique.BatchGetRecommendations:input_type -> oblique.security.v1.BatchGetRecommendationsRequest
-	186, // 186: oblique.security.v1.Oblique.ListRecommendations:input_type -> oblique.security.v1.ListRecommendationsRequest
-	187, // 187: oblique.security.v1.Oblique.IgnoreRecommendations:input_type -> oblique.security.v1.IgnoreRecommendationsRequest
-	188, // 188: oblique.security.v1.Oblique.GetRecommendationGroup:input_type -> oblique.security.v1.GetRecommendationGroupRequest
-	189, // 189: oblique.security.v1.Oblique.BatchGetRecommendationGroups:input_type -> oblique.security.v1.BatchGetRecommendationGroupsRequest
-	190, // 190: oblique.security.v1.Oblique.ListRecommendationGroups:input_type -> oblique.security.v1.ListRecommendationGroupsRequest
-	191, // 191: oblique.security.v1.Oblique.GetConfig:input_type -> oblique.security.v1.GetConfigRequest
-	192, // 192: oblique.security.v1.Oblique.GetCoreAttributeConfig:input_type -> oblique.security.v1.GetCoreAttributeConfigRequest
-	193, // 193: oblique.security.v1.Oblique.UpdateCoreAttributeConfig:input_type -> oblique.security.v1.UpdateCoreAttributeConfigRequest
-	194, // 194: oblique.security.v1.Oblique.GetFeature:input_type -> oblique.security.v1.GetFeatureRequest
-	195, // 195: oblique.security.v1.Oblique.ListFeatures:input_type -> oblique.security.v1.ListFeaturesRequest
-	196, // 196: oblique.security.v1.Oblique.GetFeatureOverride:input_type -> oblique.security.v1.GetFeatureOverrideRequest
-	197, // 197: oblique.security.v1.Oblique.ListFeatureOverrides:input_type -> oblique.security.v1.ListFeatureOverridesRequest
-	198, // 198: oblique.security.v1.Oblique.UpdateFeatureOverride:input_type -> oblique.security.v1.UpdateFeatureOverrideRequest
-	199, // 199: oblique.security.v1.Oblique.GetEvent:input_type -> oblique.security.v1.GetEventRequest
-	200, // 200: oblique.security.v1.Oblique.ListEvents:input_type -> oblique.security.v1.ListEventsRequest
-	201, // 201: oblique.security.v1.Oblique.ReportBug:input_type -> oblique.security.v1.ReportBugRequest
-	202, // 202: oblique.security.v1.Oblique.ExtractUserPermissions:input_type -> oblique.security.v1.ExtractUserPermissionsRequest
-	203, // 203: oblique.security.v1.Oblique.GetTeam:output_type -> oblique.security.v1.Team
-	204, // 204: oblique.security.v1.Oblique.BatchGetTeams:output_type -> oblique.security.v1.BatchGetTeamsResponse
-	205, // 205: oblique.security.v1.Oblique.ListTeams:output_type -> oblique.security.v1.ListTeamsResponse
-	203, // 206: oblique.security.v1.Oblique.CreateTeam:output_type -> oblique.security.v1.Team
-	203, // 207: oblique.security.v1.Oblique.UpdateTeam:output_type -> oblique.security.v1.Team
-	203, // 208: oblique.security.v1.Oblique.DeleteTeam:output_type -> oblique.security.v1.Team
-	203, // 209: oblique.security.v1.Oblique.UndeleteTeam:output_type -> oblique.security.v1.Team
-	206, // 210: oblique.security.v1.Oblique.GetTeamRoles:output_type -> oblique.security.v1.TeamRoles
-	207, // 211: oblique.security.v1.Oblique.GetTeamMember:output_type -> oblique.security.v1.TeamMember
-	208, // 212: oblique.security.v1.Oblique.ListTeamMembers:output_type -> oblique.security.v1.ListTeamMembersResponse
-	207, // 213: oblique.security.v1.Oblique.CreateTeamMember:output_type -> oblique.security.v1.TeamMember
-	209, // 214: oblique.security.v1.Oblique.DeleteTeamMember:output_type -> google.protobuf.Empty
-	210, // 215: oblique.security.v1.Oblique.GetTeamOwner:output_type -> oblique.security.v1.TeamOwner
-	210, // 216: oblique.security.v1.Oblique.CreateTeamOwner:output_type -> oblique.security.v1.TeamOwner
-	209, // 217: oblique.security.v1.Oblique.DeleteTeamOwner:output_type -> google.protobuf.Empty
-	211, // 218: oblique.security.v1.Oblique.ListTeamOwners:output_type -> oblique.security.v1.ListTeamOwnersResponse
-	210, // 219: oblique.security.v1.Oblique.UpdateTeamOwner:output_type -> oblique.security.v1.TeamOwner
-	212, // 220: oblique.security.v1.Oblique.GetTeamEffectiveOwner:output_type -> oblique.security.v1.TeamEffectiveOwner
-	213, // 221: oblique.security.v1.Oblique.ListTeamEffectiveOwners:output_type -> oblique.security.v1.ListTeamEffectiveOwnersResponse
-	214, // 222: oblique.security.v1.Oblique.GetEffectiveMember:output_type -> oblique.security.v1.EffectiveMember
-	215, // 223: oblique.security.v1.Oblique.ListEffectiveMembers:output_type -> oblique.security.v1.ListEffectiveMembersResponse
-	216, // 224: oblique.security.v1.Oblique.GetUser:output_type -> oblique.security.v1.User
-	217, // 225: oblique.security.v1.Oblique.ListUsers:output_type -> oblique.security.v1.ListUsersResponse
-	216, // 226: oblique.security.v1.Oblique.CreateUser:output_type -> oblique.security.v1.User
-	216, // 227: oblique.security.v1.Oblique.UpdateUser:output_type -> oblique.security.v1.User
-	216, // 228: oblique.security.v1.Oblique.DeleteUser:output_type -> oblique.security.v1.User
-	216, // 229: oblique.security.v1.Oblique.UndeleteUser:output_type -> oblique.security.v1.User
-	218, // 230: oblique.security.v1.Oblique.BatchGetUsers:output_type -> oblique.security.v1.BatchGetUsersResponse
-	219, // 231: oblique.security.v1.Oblique.ImpersonateUser:output_type -> oblique.security.v1.ImpersonateUserResponse
-	220, // 232: oblique.security.v1.Oblique.GetCurrentUser:output_type -> oblique.security.v1.CurrentUser
-	221, // 233: oblique.security.v1.Oblique.GetUserSettings:output_type -> oblique.security.v1.UserSettings
-	221, // 234: oblique.security.v1.Oblique.UpdateUserSettings:output_type -> oblique.security.v1.UserSettings
-	222, // 235: oblique.security.v1.Oblique.GetUserProfile:output_type -> oblique.security.v1.UserProfile
-	222, // 236: oblique.security.v1.Oblique.UpdateUserProfile:output_type -> oblique.security.v1.UserProfile
-	223, // 237: oblique.security.v1.Oblique.ListUserProfiles:output_type -> oblique.security.v1.ListUserProfilesResponse
-	224, // 238: oblique.security.v1.Oblique.GetUserAttribute:output_type -> oblique.security.v1.UserAttribute
-	225, // 239: oblique.security.v1.Oblique.ListUserAttributes:output_type -> oblique.security.v1.ListUserAttributesResponse
-	224, // 240: oblique.security.v1.Oblique.CreateUserAttribute:output_type -> oblique.security.v1.UserAttribute
-	224, // 241: oblique.security.v1.Oblique.UpdateUserAttribute:output_type -> oblique.security.v1.UserAttribute
-	209, // 242: oblique.security.v1.Oblique.DeleteUserAttribute:output_type -> google.protobuf.Empty
-	226, // 243: oblique.security.v1.Oblique.GetResource:output_type -> oblique.security.v1.Resource
-	227, // 244: oblique.security.v1.Oblique.ListResources:output_type -> oblique.security.v1.ListResourcesResponse
-	228, // 245: oblique.security.v1.Oblique.BatchGetResources:output_type -> oblique.security.v1.BatchGetResourcesResponse
-	226, // 246: oblique.security.v1.Oblique.CreateResource:output_type -> oblique.security.v1.Resource
-	226, // 247: oblique.security.v1.Oblique.UpdateResource:output_type -> oblique.security.v1.Resource
-	226, // 248: oblique.security.v1.Oblique.DeleteResource:output_type -> oblique.security.v1.Resource
-	226, // 249: oblique.security.v1.Oblique.UndeleteResource:output_type -> oblique.security.v1.Resource
-	229, // 250: oblique.security.v1.Oblique.GetResourceOwner:output_type -> oblique.security.v1.ResourceOwner
-	230, // 251: oblique.security.v1.Oblique.ListResourceOwners:output_type -> oblique.security.v1.ListResourceOwnersResponse
-	229, // 252: oblique.security.v1.Oblique.CreateResourceOwner:output_type -> oblique.security.v1.ResourceOwner
-	229, // 253: oblique.security.v1.Oblique.UpdateResourceOwner:output_type -> oblique.security.v1.ResourceOwner
-	209, // 254: oblique.security.v1.Oblique.DeleteResourceOwner:output_type -> google.protobuf.Empty
-	231, // 255: oblique.security.v1.Oblique.GetResourceEffectiveOwner:output_type -> oblique.security.v1.ResourceEffectiveOwner
-	232, // 256: oblique.security.v1.Oblique.ListResourceEffectiveOwners:output_type -> oblique.security.v1.ListResourceEffectiveOwnersResponse
-	233, // 257: oblique.security.v1.Oblique.GetResourceAttribute:output_type -> oblique.security.v1.ResourceAttribute
-	234, // 258: oblique.security.v1.Oblique.ListResourceAttributes:output_type -> oblique.security.v1.ListResourceAttributesResponse
-	235, // 259: oblique.security.v1.Oblique.GetEntitlement:output_type -> oblique.security.v1.Entitlement
-	236, // 260: oblique.security.v1.Oblique.ListEntitlements:output_type -> oblique.security.v1.ListEntitlementsResponse
-	235, // 261: oblique.security.v1.Oblique.CreateEntitlement:output_type -> oblique.security.v1.Entitlement
-	235, // 262: oblique.security.v1.Oblique.UpdateEntitlement:output_type -> oblique.security.v1.Entitlement
-	209, // 263: oblique.security.v1.Oblique.DeleteEntitlement:output_type -> google.protobuf.Empty
-	237, // 264: oblique.security.v1.Oblique.BatchGetEntitlements:output_type -> oblique.security.v1.BatchGetEntitlementsResponse
-	238, // 265: oblique.security.v1.Oblique.BatchCreateEntitlements:output_type -> oblique.security.v1.BatchCreateEntitlementsResponse
-	239, // 266: oblique.security.v1.Oblique.GetIntegration:output_type -> oblique.security.v1.Integration
-	240, // 267: oblique.security.v1.Oblique.BatchGetIntegrations:output_type -> oblique.security.v1.BatchGetIntegrationsResponse
-	241, // 268: oblique.security.v1.Oblique.ListIntegrations:output_type -> oblique.security.v1.ListIntegrationsResponse
-	242, // 269: oblique.security.v1.Oblique.GetIntegrationMetadata:output_type -> oblique.security.v1.IntegrationMetadata
-	243, // 270: oblique.security.v1.Oblique.ListIntegrationMetadata:output_type -> oblique.security.v1.ListIntegrationMetadataResponse
-	239, // 271: oblique.security.v1.Oblique.CreateIntegration:output_type -> oblique.security.v1.Integration
-	239, // 272: oblique.security.v1.Oblique.UpdateIntegration:output_type -> oblique.security.v1.Integration
-	209, // 273: oblique.security.v1.Oblique.DeleteIntegration:output_type -> google.protobuf.Empty
-	244, // 274: oblique.security.v1.Oblique.CreateIntegrationInstallLink:output_type -> oblique.security.v1.IntegrationInstallLink
-	244, // 275: oblique.security.v1.Oblique.GetIntegrationInstallLink:output_type -> oblique.security.v1.IntegrationInstallLink
-	245, // 276: oblique.security.v1.Oblique.GetIntegrationExecution:output_type -> oblique.security.v1.IntegrationExecution
-	246, // 277: oblique.security.v1.Oblique.ListIntegrationExecutions:output_type -> oblique.security.v1.ListIntegrationExecutionsResponse
-	247, // 278: oblique.security.v1.Oblique.GetIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
-	248, // 279: oblique.security.v1.Oblique.ListIntegrationAccounts:output_type -> oblique.security.v1.ListIntegrationAccountsResponse
-	247, // 280: oblique.security.v1.Oblique.LinkIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
-	249, // 281: oblique.security.v1.Oblique.GetIntegrationRole:output_type -> oblique.security.v1.IntegrationRole
-	250, // 282: oblique.security.v1.Oblique.ListIntegrationRoles:output_type -> oblique.security.v1.ListIntegrationRolesResponse
-	251, // 283: oblique.security.v1.Oblique.GetIntegrationAttribute:output_type -> oblique.security.v1.IntegrationAttribute
-	252, // 284: oblique.security.v1.Oblique.ListIntegrationAttributes:output_type -> oblique.security.v1.ListIntegrationAttributesResponse
-	253, // 285: oblique.security.v1.Oblique.ExportIntegrationAttributes:output_type -> oblique.security.v1.ExportIntegrationAttributesResponse
-	254, // 286: oblique.security.v1.Oblique.GetIntegrationOwner:output_type -> oblique.security.v1.IntegrationOwner
-	255, // 287: oblique.security.v1.Oblique.ListIntegrationOwners:output_type -> oblique.security.v1.ListIntegrationOwnersResponse
-	254, // 288: oblique.security.v1.Oblique.CreateIntegrationOwner:output_type -> oblique.security.v1.IntegrationOwner
-	209, // 289: oblique.security.v1.Oblique.DeleteIntegrationOwner:output_type -> google.protobuf.Empty
-	256, // 290: oblique.security.v1.Oblique.GetOAuthApp:output_type -> oblique.security.v1.OAuthApp
-	257, // 291: oblique.security.v1.Oblique.ListOAuthApps:output_type -> oblique.security.v1.ListOAuthAppsResponse
-	258, // 292: oblique.security.v1.Oblique.GetSlackChannels:output_type -> oblique.security.v1.SlackChannels
-	259, // 293: oblique.security.v1.Oblique.SendSlackTestNotification:output_type -> oblique.security.v1.SendSlackTestNotificationResponse
-	260, // 294: oblique.security.v1.Oblique.ExportEntity:output_type -> oblique.security.v1.ExportEntityResponse
-	261, // 295: oblique.security.v1.Oblique.ExportTenant:output_type -> oblique.security.v1.ExportTenantResponse
-	262, // 296: oblique.security.v1.Oblique.GetGroup:output_type -> oblique.security.v1.Group
-	263, // 297: oblique.security.v1.Oblique.ListGroups:output_type -> oblique.security.v1.ListGroupsResponse
-	262, // 298: oblique.security.v1.Oblique.CreateGroup:output_type -> oblique.security.v1.Group
-	262, // 299: oblique.security.v1.Oblique.UpdateGroup:output_type -> oblique.security.v1.Group
-	262, // 300: oblique.security.v1.Oblique.DeleteGroup:output_type -> oblique.security.v1.Group
-	262, // 301: oblique.security.v1.Oblique.UndeleteGroup:output_type -> oblique.security.v1.Group
-	264, // 302: oblique.security.v1.Oblique.BatchGetGroups:output_type -> oblique.security.v1.BatchGetGroupsResponse
-	265, // 303: oblique.security.v1.Oblique.PreviewGroup:output_type -> oblique.security.v1.PreviewGroupResponse
-	266, // 304: oblique.security.v1.Oblique.GetGroupMember:output_type -> oblique.security.v1.GroupMember
-	267, // 305: oblique.security.v1.Oblique.ListGroupMembers:output_type -> oblique.security.v1.ListGroupMembersResponse
-	268, // 306: oblique.security.v1.Oblique.GetGroupOwner:output_type -> oblique.security.v1.GroupOwner
-	268, // 307: oblique.security.v1.Oblique.CreateGroupOwner:output_type -> oblique.security.v1.GroupOwner
-	209, // 308: oblique.security.v1.Oblique.DeleteGroupOwner:output_type -> google.protobuf.Empty
-	269, // 309: oblique.security.v1.Oblique.ListGroupOwners:output_type -> oblique.security.v1.ListGroupOwnersResponse
-	268, // 310: oblique.security.v1.Oblique.UpdateGroupOwner:output_type -> oblique.security.v1.GroupOwner
-	270, // 311: oblique.security.v1.Oblique.GetGroupRoles:output_type -> oblique.security.v1.GroupRoles
-	271, // 312: oblique.security.v1.Oblique.GetGroupEffectiveOwner:output_type -> oblique.security.v1.GroupEffectiveOwner
-	272, // 313: oblique.security.v1.Oblique.ListGroupEffectiveOwners:output_type -> oblique.security.v1.ListGroupEffectiveOwnersResponse
-	273, // 314: oblique.security.v1.Oblique.GetAuditEvent:output_type -> oblique.security.v1.AuditEvent
-	274, // 315: oblique.security.v1.Oblique.ListAuditEvents:output_type -> oblique.security.v1.ListAuditEventsResponse
-	275, // 316: oblique.security.v1.Oblique.GetAdmin:output_type -> oblique.security.v1.Admin
-	275, // 317: oblique.security.v1.Oblique.CreateAdmin:output_type -> oblique.security.v1.Admin
-	209, // 318: oblique.security.v1.Oblique.DeleteAdmin:output_type -> google.protobuf.Empty
-	276, // 319: oblique.security.v1.Oblique.ListAdmins:output_type -> oblique.security.v1.ListAdminsResponse
-	275, // 320: oblique.security.v1.Oblique.UpdateAdmin:output_type -> oblique.security.v1.Admin
-	277, // 321: oblique.security.v1.Oblique.GetAccessReview:output_type -> oblique.security.v1.AccessReview
-	278, // 322: oblique.security.v1.Oblique.ListAccessReviews:output_type -> oblique.security.v1.ListAccessReviewsResponse
-	277, // 323: oblique.security.v1.Oblique.CreateAccessReview:output_type -> oblique.security.v1.AccessReview
-	277, // 324: oblique.security.v1.Oblique.UpdateAccessReview:output_type -> oblique.security.v1.AccessReview
-	209, // 325: oblique.security.v1.Oblique.DeleteAccessReview:output_type -> google.protobuf.Empty
-	277, // 326: oblique.security.v1.Oblique.CompleteAccessReview:output_type -> oblique.security.v1.AccessReview
-	277, // 327: oblique.security.v1.Oblique.ReopenAccessReview:output_type -> oblique.security.v1.AccessReview
-	279, // 328: oblique.security.v1.Oblique.GetAccessReviewApp:output_type -> oblique.security.v1.AccessReviewApp
-	280, // 329: oblique.security.v1.Oblique.ListAccessReviewApps:output_type -> oblique.security.v1.ListAccessReviewAppsResponse
-	279, // 330: oblique.security.v1.Oblique.CreateAccessReviewApp:output_type -> oblique.security.v1.AccessReviewApp
-	281, // 331: oblique.security.v1.Oblique.BatchCreateAccessReviewApps:output_type -> oblique.security.v1.BatchCreateAccessReviewAppsResponse
-	209, // 332: oblique.security.v1.Oblique.BatchDeleteAccessReviewApps:output_type -> google.protobuf.Empty
-	279, // 333: oblique.security.v1.Oblique.UpdateAccessReviewApp:output_type -> oblique.security.v1.AccessReviewApp
-	209, // 334: oblique.security.v1.Oblique.DeleteAccessReviewApp:output_type -> google.protobuf.Empty
-	282, // 335: oblique.security.v1.Oblique.GetAccessReviewAccount:output_type -> oblique.security.v1.AccessReviewAccount
-	283, // 336: oblique.security.v1.Oblique.ListAccessReviewAccounts:output_type -> oblique.security.v1.ListAccessReviewAccountsResponse
-	282, // 337: oblique.security.v1.Oblique.CreateAccessReviewAccount:output_type -> oblique.security.v1.AccessReviewAccount
-	284, // 338: oblique.security.v1.Oblique.BatchCreateAccessReviewAccounts:output_type -> oblique.security.v1.BatchCreateAccessReviewAccountsResponse
-	209, // 339: oblique.security.v1.Oblique.BatchDeleteAccessReviewAccounts:output_type -> google.protobuf.Empty
-	282, // 340: oblique.security.v1.Oblique.UpdateAccessReviewAccount:output_type -> oblique.security.v1.AccessReviewAccount
-	285, // 341: oblique.security.v1.Oblique.BatchUpdateAccessReviewAccounts:output_type -> oblique.security.v1.BatchUpdateAccessReviewAccountsResponse
-	209, // 342: oblique.security.v1.Oblique.DeleteAccessReviewAccount:output_type -> google.protobuf.Empty
-	286, // 343: oblique.security.v1.Oblique.GetAccessReviewDecision:output_type -> oblique.security.v1.AccessReviewDecision
-	287, // 344: oblique.security.v1.Oblique.ListAccessReviewDecisions:output_type -> oblique.security.v1.ListAccessReviewDecisionsResponse
-	286, // 345: oblique.security.v1.Oblique.UpdateAccessReviewDecision:output_type -> oblique.security.v1.AccessReviewDecision
-	288, // 346: oblique.security.v1.Oblique.BatchUpdateAccessReviewDecisions:output_type -> oblique.security.v1.BatchUpdateAccessReviewDecisionsResponse
-	289, // 347: oblique.security.v1.Oblique.GetAccessScreenshot:output_type -> oblique.security.v1.AccessScreenshot
-	290, // 348: oblique.security.v1.Oblique.BatchGetAccessScreenshots:output_type -> oblique.security.v1.BatchGetAccessScreenshotsResponse
-	289, // 349: oblique.security.v1.Oblique.CreateAccessScreenshot:output_type -> oblique.security.v1.AccessScreenshot
-	209, // 350: oblique.security.v1.Oblique.DeleteAccessScreenshot:output_type -> google.protobuf.Empty
-	291, // 351: oblique.security.v1.Oblique.ListAccessScreenshots:output_type -> oblique.security.v1.ListAccessScreenshotsResponse
-	292, // 352: oblique.security.v1.Oblique.GetAccessReviewScreenshot:output_type -> oblique.security.v1.AccessReviewScreenshot
-	293, // 353: oblique.security.v1.Oblique.ListAccessReviewScreenshots:output_type -> oblique.security.v1.ListAccessReviewScreenshotsResponse
-	292, // 354: oblique.security.v1.Oblique.CreateAccessReviewScreenshot:output_type -> oblique.security.v1.AccessReviewScreenshot
-	292, // 355: oblique.security.v1.Oblique.UpdateAccessReviewScreenshot:output_type -> oblique.security.v1.AccessReviewScreenshot
-	209, // 356: oblique.security.v1.Oblique.DeleteAccessReviewScreenshot:output_type -> google.protobuf.Empty
-	294, // 357: oblique.security.v1.Oblique.GetAccessReviewRemediationEvidence:output_type -> oblique.security.v1.AccessReviewRemediationEvidence
-	295, // 358: oblique.security.v1.Oblique.ListAccessReviewRemediationEvidence:output_type -> oblique.security.v1.ListAccessReviewRemediationEvidenceResponse
-	294, // 359: oblique.security.v1.Oblique.CreateAccessReviewRemediationEvidence:output_type -> oblique.security.v1.AccessReviewRemediationEvidence
-	209, // 360: oblique.security.v1.Oblique.DeleteAccessReviewRemediationEvidence:output_type -> google.protobuf.Empty
-	296, // 361: oblique.security.v1.Oblique.GetOwner:output_type -> oblique.security.v1.Owner
-	296, // 362: oblique.security.v1.Oblique.UpdateOwner:output_type -> oblique.security.v1.Owner
-	297, // 363: oblique.security.v1.Oblique.GetServiceAccount:output_type -> oblique.security.v1.ServiceAccount
-	298, // 364: oblique.security.v1.Oblique.ListServiceAccounts:output_type -> oblique.security.v1.ListServiceAccountsResponse
-	297, // 365: oblique.security.v1.Oblique.CreateServiceAccount:output_type -> oblique.security.v1.ServiceAccount
-	297, // 366: oblique.security.v1.Oblique.DeleteServiceAccount:output_type -> oblique.security.v1.ServiceAccount
-	297, // 367: oblique.security.v1.Oblique.UndeleteServiceAccount:output_type -> oblique.security.v1.ServiceAccount
-	299, // 368: oblique.security.v1.Oblique.GetMCPSession:output_type -> oblique.security.v1.MCPSession
-	300, // 369: oblique.security.v1.Oblique.ListMCPSessions:output_type -> oblique.security.v1.ListMCPSessionsResponse
-	299, // 370: oblique.security.v1.Oblique.DeleteMCPSession:output_type -> oblique.security.v1.MCPSession
-	301, // 371: oblique.security.v1.Oblique.GetRequest:output_type -> oblique.security.v1.Request
-	302, // 372: oblique.security.v1.Oblique.BatchGetRequests:output_type -> oblique.security.v1.BatchGetRequestsResponse
-	303, // 373: oblique.security.v1.Oblique.ListRequests:output_type -> oblique.security.v1.ListRequestsResponse
-	301, // 374: oblique.security.v1.Oblique.CreateRequest:output_type -> oblique.security.v1.Request
-	301, // 375: oblique.security.v1.Oblique.UpdateRequest:output_type -> oblique.security.v1.Request
-	304, // 376: oblique.security.v1.Oblique.PreviewRequest:output_type -> oblique.security.v1.PreviewRequestResponse
-	305, // 377: oblique.security.v1.Oblique.GetRequestPreview:output_type -> oblique.security.v1.RequestPreview
-	306, // 378: oblique.security.v1.Oblique.PreviewSuggestedReviewers:output_type -> oblique.security.v1.PreviewSuggestedReviewersResponse
-	307, // 379: oblique.security.v1.Oblique.GetSuggestedReviewers:output_type -> oblique.security.v1.SuggestedReviewers
-	301, // 380: oblique.security.v1.Oblique.EditRequestReviewers:output_type -> oblique.security.v1.Request
-	308, // 381: oblique.security.v1.Oblique.ApproveRequest:output_type -> oblique.security.v1.ApproveRequestResponse
-	309, // 382: oblique.security.v1.Oblique.CloseRequest:output_type -> oblique.security.v1.CloseRequestResponse
-	301, // 383: oblique.security.v1.Oblique.ApplyRequest:output_type -> oblique.security.v1.Request
-	310, // 384: oblique.security.v1.Oblique.GetRequestRoles:output_type -> oblique.security.v1.RequestRoles
-	311, // 385: oblique.security.v1.Oblique.GetRequestEvent:output_type -> oblique.security.v1.RequestEvent
-	312, // 386: oblique.security.v1.Oblique.ListRequestEvents:output_type -> oblique.security.v1.ListRequestEventsResponse
-	313, // 387: oblique.security.v1.Oblique.GetRecommendation:output_type -> oblique.security.v1.Recommendation
-	314, // 388: oblique.security.v1.Oblique.BatchGetRecommendations:output_type -> oblique.security.v1.BatchGetRecommendationsResponse
-	315, // 389: oblique.security.v1.Oblique.ListRecommendations:output_type -> oblique.security.v1.ListRecommendationsResponse
-	316, // 390: oblique.security.v1.Oblique.IgnoreRecommendations:output_type -> oblique.security.v1.IgnoreRecommendationsResponse
-	317, // 391: oblique.security.v1.Oblique.GetRecommendationGroup:output_type -> oblique.security.v1.RecommendationGroup
-	318, // 392: oblique.security.v1.Oblique.BatchGetRecommendationGroups:output_type -> oblique.security.v1.BatchGetRecommendationGroupsResponse
-	319, // 393: oblique.security.v1.Oblique.ListRecommendationGroups:output_type -> oblique.security.v1.ListRecommendationGroupsResponse
-	320, // 394: oblique.security.v1.Oblique.GetConfig:output_type -> oblique.security.v1.Config
-	321, // 395: oblique.security.v1.Oblique.GetCoreAttributeConfig:output_type -> oblique.security.v1.CoreAttributeConfig
-	321, // 396: oblique.security.v1.Oblique.UpdateCoreAttributeConfig:output_type -> oblique.security.v1.CoreAttributeConfig
-	322, // 397: oblique.security.v1.Oblique.GetFeature:output_type -> oblique.security.v1.Feature
-	323, // 398: oblique.security.v1.Oblique.ListFeatures:output_type -> oblique.security.v1.ListFeaturesResponse
-	324, // 399: oblique.security.v1.Oblique.GetFeatureOverride:output_type -> oblique.security.v1.FeatureOverride
-	325, // 400: oblique.security.v1.Oblique.ListFeatureOverrides:output_type -> oblique.security.v1.ListFeatureOverridesResponse
-	324, // 401: oblique.security.v1.Oblique.UpdateFeatureOverride:output_type -> oblique.security.v1.FeatureOverride
-	326, // 402: oblique.security.v1.Oblique.GetEvent:output_type -> oblique.security.v1.Event
-	327, // 403: oblique.security.v1.Oblique.ListEvents:output_type -> oblique.security.v1.ListEventsResponse
-	328, // 404: oblique.security.v1.Oblique.ReportBug:output_type -> oblique.security.v1.ReportBugResponse
-	329, // 405: oblique.security.v1.Oblique.ExtractUserPermissions:output_type -> google.longrunning.Operation
-	203, // [203:406] is the sub-list for method output_type
-	0,   // [0:203] is the sub-list for method input_type
+	27,  // 27: oblique.security.v1.Oblique.MergeUser:input_type -> oblique.security.v1.MergeUserRequest
+	28,  // 28: oblique.security.v1.Oblique.BatchGetUsers:input_type -> oblique.security.v1.BatchGetUsersRequest
+	29,  // 29: oblique.security.v1.Oblique.ImpersonateUser:input_type -> oblique.security.v1.ImpersonateUserRequest
+	30,  // 30: oblique.security.v1.Oblique.GetCurrentUser:input_type -> oblique.security.v1.GetCurrentUserRequest
+	31,  // 31: oblique.security.v1.Oblique.GetUserSettings:input_type -> oblique.security.v1.GetUserSettingsRequest
+	32,  // 32: oblique.security.v1.Oblique.UpdateUserSettings:input_type -> oblique.security.v1.UpdateUserSettingsRequest
+	33,  // 33: oblique.security.v1.Oblique.GetUserProfile:input_type -> oblique.security.v1.GetUserProfileRequest
+	34,  // 34: oblique.security.v1.Oblique.UpdateUserProfile:input_type -> oblique.security.v1.UpdateUserProfileRequest
+	35,  // 35: oblique.security.v1.Oblique.ListUserProfiles:input_type -> oblique.security.v1.ListUserProfilesRequest
+	36,  // 36: oblique.security.v1.Oblique.GetUserAttribute:input_type -> oblique.security.v1.GetUserAttributeRequest
+	37,  // 37: oblique.security.v1.Oblique.ListUserAttributes:input_type -> oblique.security.v1.ListUserAttributesRequest
+	38,  // 38: oblique.security.v1.Oblique.CreateUserAttribute:input_type -> oblique.security.v1.CreateUserAttributeRequest
+	39,  // 39: oblique.security.v1.Oblique.UpdateUserAttribute:input_type -> oblique.security.v1.UpdateUserAttributeRequest
+	40,  // 40: oblique.security.v1.Oblique.DeleteUserAttribute:input_type -> oblique.security.v1.DeleteUserAttributeRequest
+	41,  // 41: oblique.security.v1.Oblique.GetResource:input_type -> oblique.security.v1.GetResourceRequest
+	42,  // 42: oblique.security.v1.Oblique.ListResources:input_type -> oblique.security.v1.ListResourcesRequest
+	43,  // 43: oblique.security.v1.Oblique.BatchGetResources:input_type -> oblique.security.v1.BatchGetResourcesRequest
+	44,  // 44: oblique.security.v1.Oblique.CreateResource:input_type -> oblique.security.v1.CreateResourceRequest
+	45,  // 45: oblique.security.v1.Oblique.UpdateResource:input_type -> oblique.security.v1.UpdateResourceRequest
+	46,  // 46: oblique.security.v1.Oblique.DeleteResource:input_type -> oblique.security.v1.DeleteResourceRequest
+	47,  // 47: oblique.security.v1.Oblique.UndeleteResource:input_type -> oblique.security.v1.UndeleteResourceRequest
+	48,  // 48: oblique.security.v1.Oblique.GetResourceOwner:input_type -> oblique.security.v1.GetResourceOwnerRequest
+	49,  // 49: oblique.security.v1.Oblique.ListResourceOwners:input_type -> oblique.security.v1.ListResourceOwnersRequest
+	50,  // 50: oblique.security.v1.Oblique.CreateResourceOwner:input_type -> oblique.security.v1.CreateResourceOwnerRequest
+	51,  // 51: oblique.security.v1.Oblique.UpdateResourceOwner:input_type -> oblique.security.v1.UpdateResourceOwnerRequest
+	52,  // 52: oblique.security.v1.Oblique.DeleteResourceOwner:input_type -> oblique.security.v1.DeleteResourceOwnerRequest
+	53,  // 53: oblique.security.v1.Oblique.GetResourceEffectiveOwner:input_type -> oblique.security.v1.GetResourceEffectiveOwnerRequest
+	54,  // 54: oblique.security.v1.Oblique.ListResourceEffectiveOwners:input_type -> oblique.security.v1.ListResourceEffectiveOwnersRequest
+	55,  // 55: oblique.security.v1.Oblique.GetEntitlement:input_type -> oblique.security.v1.GetEntitlementRequest
+	56,  // 56: oblique.security.v1.Oblique.ListEntitlements:input_type -> oblique.security.v1.ListEntitlementsRequest
+	57,  // 57: oblique.security.v1.Oblique.CreateEntitlement:input_type -> oblique.security.v1.CreateEntitlementRequest
+	58,  // 58: oblique.security.v1.Oblique.UpdateEntitlement:input_type -> oblique.security.v1.UpdateEntitlementRequest
+	59,  // 59: oblique.security.v1.Oblique.DeleteEntitlement:input_type -> oblique.security.v1.DeleteEntitlementRequest
+	60,  // 60: oblique.security.v1.Oblique.BatchGetEntitlements:input_type -> oblique.security.v1.BatchGetEntitlementsRequest
+	61,  // 61: oblique.security.v1.Oblique.BatchCreateEntitlements:input_type -> oblique.security.v1.BatchCreateEntitlementsRequest
+	62,  // 62: oblique.security.v1.Oblique.GetIntegration:input_type -> oblique.security.v1.GetIntegrationRequest
+	63,  // 63: oblique.security.v1.Oblique.BatchGetIntegrations:input_type -> oblique.security.v1.BatchGetIntegrationsRequest
+	64,  // 64: oblique.security.v1.Oblique.ListIntegrations:input_type -> oblique.security.v1.ListIntegrationsRequest
+	65,  // 65: oblique.security.v1.Oblique.GetIntegrationMetadata:input_type -> oblique.security.v1.GetIntegrationMetadataRequest
+	66,  // 66: oblique.security.v1.Oblique.ListIntegrationMetadata:input_type -> oblique.security.v1.ListIntegrationMetadataRequest
+	67,  // 67: oblique.security.v1.Oblique.GetAppMetadata:input_type -> oblique.security.v1.GetAppMetadataRequest
+	68,  // 68: oblique.security.v1.Oblique.ListAppMetadata:input_type -> oblique.security.v1.ListAppMetadataRequest
+	69,  // 69: oblique.security.v1.Oblique.GetVirtualApp:input_type -> oblique.security.v1.GetVirtualAppRequest
+	70,  // 70: oblique.security.v1.Oblique.ListVirtualApps:input_type -> oblique.security.v1.ListVirtualAppsRequest
+	71,  // 71: oblique.security.v1.Oblique.CreateVirtualApp:input_type -> oblique.security.v1.CreateVirtualAppRequest
+	72,  // 72: oblique.security.v1.Oblique.UpdateVirtualApp:input_type -> oblique.security.v1.UpdateVirtualAppRequest
+	73,  // 73: oblique.security.v1.Oblique.DeleteVirtualApp:input_type -> oblique.security.v1.DeleteVirtualAppRequest
+	74,  // 74: oblique.security.v1.Oblique.GetSupportContact:input_type -> oblique.security.v1.GetSupportContactRequest
+	75,  // 75: oblique.security.v1.Oblique.ListSupportContacts:input_type -> oblique.security.v1.ListSupportContactsRequest
+	76,  // 76: oblique.security.v1.Oblique.CreateSupportContact:input_type -> oblique.security.v1.CreateSupportContactRequest
+	77,  // 77: oblique.security.v1.Oblique.DeleteSupportContact:input_type -> oblique.security.v1.DeleteSupportContactRequest
+	78,  // 78: oblique.security.v1.Oblique.GetAWSIntegrationSetup:input_type -> oblique.security.v1.GetAWSIntegrationSetupRequest
+	79,  // 79: oblique.security.v1.Oblique.CreateIntegration:input_type -> oblique.security.v1.CreateIntegrationRequest
+	80,  // 80: oblique.security.v1.Oblique.UpdateIntegration:input_type -> oblique.security.v1.UpdateIntegrationRequest
+	81,  // 81: oblique.security.v1.Oblique.DeleteIntegration:input_type -> oblique.security.v1.DeleteIntegrationRequest
+	82,  // 82: oblique.security.v1.Oblique.CreateIntegrationInstallLink:input_type -> oblique.security.v1.CreateIntegrationInstallLinkRequest
+	83,  // 83: oblique.security.v1.Oblique.GetIntegrationInstallLink:input_type -> oblique.security.v1.GetIntegrationInstallLinkRequest
+	84,  // 84: oblique.security.v1.Oblique.ListIntegrationInstallLinks:input_type -> oblique.security.v1.ListIntegrationInstallLinksRequest
+	85,  // 85: oblique.security.v1.Oblique.GetIntegrationExecution:input_type -> oblique.security.v1.GetIntegrationExecutionRequest
+	86,  // 86: oblique.security.v1.Oblique.ListIntegrationExecutions:input_type -> oblique.security.v1.ListIntegrationExecutionsRequest
+	87,  // 87: oblique.security.v1.Oblique.GetIntegrationAccount:input_type -> oblique.security.v1.GetIntegrationAccountRequest
+	88,  // 88: oblique.security.v1.Oblique.CreateIntegrationAccount:input_type -> oblique.security.v1.CreateIntegrationAccountRequest
+	89,  // 89: oblique.security.v1.Oblique.DeleteIntegrationAccount:input_type -> oblique.security.v1.DeleteIntegrationAccountRequest
+	90,  // 90: oblique.security.v1.Oblique.BatchCreateIntegrationAccounts:input_type -> oblique.security.v1.BatchCreateIntegrationAccountsRequest
+	91,  // 91: oblique.security.v1.Oblique.BatchDeleteIntegrationAccounts:input_type -> oblique.security.v1.BatchDeleteIntegrationAccountsRequest
+	92,  // 92: oblique.security.v1.Oblique.ListIntegrationAccounts:input_type -> oblique.security.v1.ListIntegrationAccountsRequest
+	93,  // 93: oblique.security.v1.Oblique.LinkIntegrationAccount:input_type -> oblique.security.v1.LinkIntegrationAccountRequest
+	94,  // 94: oblique.security.v1.Oblique.UnlinkIntegrationAccount:input_type -> oblique.security.v1.UnlinkIntegrationAccountRequest
+	95,  // 95: oblique.security.v1.Oblique.GetIntegrationUser:input_type -> oblique.security.v1.GetIntegrationUserRequest
+	96,  // 96: oblique.security.v1.Oblique.ListIntegrationUsers:input_type -> oblique.security.v1.ListIntegrationUsersRequest
+	97,  // 97: oblique.security.v1.Oblique.UnlinkIntegrationUser:input_type -> oblique.security.v1.UnlinkIntegrationUserRequest
+	98,  // 98: oblique.security.v1.Oblique.GetIntegrationInvite:input_type -> oblique.security.v1.GetIntegrationInviteRequest
+	99,  // 99: oblique.security.v1.Oblique.ListIntegrationInvites:input_type -> oblique.security.v1.ListIntegrationInvitesRequest
+	100, // 100: oblique.security.v1.Oblique.GetIntegrationRole:input_type -> oblique.security.v1.GetIntegrationRoleRequest
+	101, // 101: oblique.security.v1.Oblique.ListIntegrationRoles:input_type -> oblique.security.v1.ListIntegrationRolesRequest
+	102, // 102: oblique.security.v1.Oblique.GetIntegrationAttribute:input_type -> oblique.security.v1.GetIntegrationAttributeRequest
+	103, // 103: oblique.security.v1.Oblique.ListIntegrationAttributes:input_type -> oblique.security.v1.ListIntegrationAttributesRequest
+	104, // 104: oblique.security.v1.Oblique.ExportIntegrationAttributes:input_type -> oblique.security.v1.ExportIntegrationAttributesRequest
+	105, // 105: oblique.security.v1.Oblique.GetIntegrationOwner:input_type -> oblique.security.v1.GetIntegrationOwnerRequest
+	106, // 106: oblique.security.v1.Oblique.ListIntegrationOwners:input_type -> oblique.security.v1.ListIntegrationOwnersRequest
+	107, // 107: oblique.security.v1.Oblique.CreateIntegrationOwner:input_type -> oblique.security.v1.CreateIntegrationOwnerRequest
+	108, // 108: oblique.security.v1.Oblique.DeleteIntegrationOwner:input_type -> oblique.security.v1.DeleteIntegrationOwnerRequest
+	109, // 109: oblique.security.v1.Oblique.GetIntegrationSupportContact:input_type -> oblique.security.v1.GetIntegrationSupportContactRequest
+	110, // 110: oblique.security.v1.Oblique.ListIntegrationSupportContacts:input_type -> oblique.security.v1.ListIntegrationSupportContactsRequest
+	111, // 111: oblique.security.v1.Oblique.CreateIntegrationSupportContact:input_type -> oblique.security.v1.CreateIntegrationSupportContactRequest
+	112, // 112: oblique.security.v1.Oblique.DeleteIntegrationSupportContact:input_type -> oblique.security.v1.DeleteIntegrationSupportContactRequest
+	113, // 113: oblique.security.v1.Oblique.GetOAuthApp:input_type -> oblique.security.v1.GetOAuthAppRequest
+	114, // 114: oblique.security.v1.Oblique.ListOAuthApps:input_type -> oblique.security.v1.ListOAuthAppsRequest
+	115, // 115: oblique.security.v1.Oblique.GetAWSRoleSetup:input_type -> oblique.security.v1.GetAWSRoleSetupRequest
+	116, // 116: oblique.security.v1.Oblique.GetAWSOrganizationSetup:input_type -> oblique.security.v1.GetAWSOrganizationSetupRequest
+	117, // 117: oblique.security.v1.Oblique.GetSlackChannels:input_type -> oblique.security.v1.GetSlackChannelsRequest
+	118, // 118: oblique.security.v1.Oblique.SendSlackTestNotification:input_type -> oblique.security.v1.SendSlackTestNotificationRequest
+	119, // 119: oblique.security.v1.Oblique.ExportEntity:input_type -> oblique.security.v1.ExportEntityRequest
+	120, // 120: oblique.security.v1.Oblique.ExportTenant:input_type -> oblique.security.v1.ExportTenantRequest
+	121, // 121: oblique.security.v1.Oblique.GetGroup:input_type -> oblique.security.v1.GetGroupRequest
+	122, // 122: oblique.security.v1.Oblique.ListGroups:input_type -> oblique.security.v1.ListGroupsRequest
+	123, // 123: oblique.security.v1.Oblique.CreateGroup:input_type -> oblique.security.v1.CreateGroupRequest
+	124, // 124: oblique.security.v1.Oblique.UpdateGroup:input_type -> oblique.security.v1.UpdateGroupRequest
+	125, // 125: oblique.security.v1.Oblique.DeleteGroup:input_type -> oblique.security.v1.DeleteGroupRequest
+	126, // 126: oblique.security.v1.Oblique.UndeleteGroup:input_type -> oblique.security.v1.UndeleteGroupRequest
+	127, // 127: oblique.security.v1.Oblique.BatchGetGroups:input_type -> oblique.security.v1.BatchGetGroupsRequest
+	128, // 128: oblique.security.v1.Oblique.PreviewGroup:input_type -> oblique.security.v1.PreviewGroupRequest
+	129, // 129: oblique.security.v1.Oblique.GetGroupMember:input_type -> oblique.security.v1.GetGroupMemberRequest
+	130, // 130: oblique.security.v1.Oblique.ListGroupMembers:input_type -> oblique.security.v1.ListGroupMembersRequest
+	131, // 131: oblique.security.v1.Oblique.GetGroupOwner:input_type -> oblique.security.v1.GetGroupOwnerRequest
+	132, // 132: oblique.security.v1.Oblique.CreateGroupOwner:input_type -> oblique.security.v1.CreateGroupOwnerRequest
+	133, // 133: oblique.security.v1.Oblique.DeleteGroupOwner:input_type -> oblique.security.v1.DeleteGroupOwnerRequest
+	134, // 134: oblique.security.v1.Oblique.ListGroupOwners:input_type -> oblique.security.v1.ListGroupOwnersRequest
+	135, // 135: oblique.security.v1.Oblique.UpdateGroupOwner:input_type -> oblique.security.v1.UpdateGroupOwnerRequest
+	136, // 136: oblique.security.v1.Oblique.GetGroupRoles:input_type -> oblique.security.v1.GetGroupRolesRequest
+	137, // 137: oblique.security.v1.Oblique.GetGroupEffectiveOwner:input_type -> oblique.security.v1.GetGroupEffectiveOwnerRequest
+	138, // 138: oblique.security.v1.Oblique.ListGroupEffectiveOwners:input_type -> oblique.security.v1.ListGroupEffectiveOwnersRequest
+	139, // 139: oblique.security.v1.Oblique.GetAuditEvent:input_type -> oblique.security.v1.GetAuditEventRequest
+	140, // 140: oblique.security.v1.Oblique.ListAuditEvents:input_type -> oblique.security.v1.ListAuditEventsRequest
+	141, // 141: oblique.security.v1.Oblique.GetAdmin:input_type -> oblique.security.v1.GetAdminRequest
+	142, // 142: oblique.security.v1.Oblique.CreateAdmin:input_type -> oblique.security.v1.CreateAdminRequest
+	143, // 143: oblique.security.v1.Oblique.DeleteAdmin:input_type -> oblique.security.v1.DeleteAdminRequest
+	144, // 144: oblique.security.v1.Oblique.ListAdmins:input_type -> oblique.security.v1.ListAdminsRequest
+	145, // 145: oblique.security.v1.Oblique.UpdateAdmin:input_type -> oblique.security.v1.UpdateAdminRequest
+	146, // 146: oblique.security.v1.Oblique.GetAccessReview:input_type -> oblique.security.v1.GetAccessReviewRequest
+	147, // 147: oblique.security.v1.Oblique.ListAccessReviews:input_type -> oblique.security.v1.ListAccessReviewsRequest
+	148, // 148: oblique.security.v1.Oblique.CreateAccessReview:input_type -> oblique.security.v1.CreateAccessReviewRequest
+	149, // 149: oblique.security.v1.Oblique.UpdateAccessReview:input_type -> oblique.security.v1.UpdateAccessReviewRequest
+	150, // 150: oblique.security.v1.Oblique.DeleteAccessReview:input_type -> oblique.security.v1.DeleteAccessReviewRequest
+	151, // 151: oblique.security.v1.Oblique.CompleteAccessReview:input_type -> oblique.security.v1.CompleteAccessReviewRequest
+	152, // 152: oblique.security.v1.Oblique.ReopenAccessReview:input_type -> oblique.security.v1.ReopenAccessReviewRequest
+	153, // 153: oblique.security.v1.Oblique.GetPolicy:input_type -> oblique.security.v1.GetPolicyRequest
+	154, // 154: oblique.security.v1.Oblique.ListPolicies:input_type -> oblique.security.v1.ListPoliciesRequest
+	155, // 155: oblique.security.v1.Oblique.CheckPolicyEligibility:input_type -> oblique.security.v1.CheckPolicyEligibilityRequest
+	156, // 156: oblique.security.v1.Oblique.CreatePolicy:input_type -> oblique.security.v1.CreatePolicyRequest
+	157, // 157: oblique.security.v1.Oblique.UpdatePolicy:input_type -> oblique.security.v1.UpdatePolicyRequest
+	158, // 158: oblique.security.v1.Oblique.DeletePolicy:input_type -> oblique.security.v1.DeletePolicyRequest
+	159, // 159: oblique.security.v1.Oblique.GetPolicyOwner:input_type -> oblique.security.v1.GetPolicyOwnerRequest
+	160, // 160: oblique.security.v1.Oblique.ListPolicyOwners:input_type -> oblique.security.v1.ListPolicyOwnersRequest
+	161, // 161: oblique.security.v1.Oblique.CreatePolicyOwner:input_type -> oblique.security.v1.CreatePolicyOwnerRequest
+	162, // 162: oblique.security.v1.Oblique.DeletePolicyOwner:input_type -> oblique.security.v1.DeletePolicyOwnerRequest
+	163, // 163: oblique.security.v1.Oblique.GetAccessReviewApp:input_type -> oblique.security.v1.GetAccessReviewAppRequest
+	164, // 164: oblique.security.v1.Oblique.ListAccessReviewApps:input_type -> oblique.security.v1.ListAccessReviewAppsRequest
+	165, // 165: oblique.security.v1.Oblique.CreateAccessReviewApp:input_type -> oblique.security.v1.CreateAccessReviewAppRequest
+	166, // 166: oblique.security.v1.Oblique.BatchCreateAccessReviewApps:input_type -> oblique.security.v1.BatchCreateAccessReviewAppsRequest
+	167, // 167: oblique.security.v1.Oblique.BatchDeleteAccessReviewApps:input_type -> oblique.security.v1.BatchDeleteAccessReviewAppsRequest
+	168, // 168: oblique.security.v1.Oblique.UpdateAccessReviewApp:input_type -> oblique.security.v1.UpdateAccessReviewAppRequest
+	169, // 169: oblique.security.v1.Oblique.DeleteAccessReviewApp:input_type -> oblique.security.v1.DeleteAccessReviewAppRequest
+	170, // 170: oblique.security.v1.Oblique.GetAccessReviewAccount:input_type -> oblique.security.v1.GetAccessReviewAccountRequest
+	171, // 171: oblique.security.v1.Oblique.ListAccessReviewAccounts:input_type -> oblique.security.v1.ListAccessReviewAccountsRequest
+	172, // 172: oblique.security.v1.Oblique.CreateAccessReviewAccount:input_type -> oblique.security.v1.CreateAccessReviewAccountRequest
+	173, // 173: oblique.security.v1.Oblique.BatchCreateAccessReviewAccounts:input_type -> oblique.security.v1.BatchCreateAccessReviewAccountsRequest
+	174, // 174: oblique.security.v1.Oblique.BatchDeleteAccessReviewAccounts:input_type -> oblique.security.v1.BatchDeleteAccessReviewAccountsRequest
+	175, // 175: oblique.security.v1.Oblique.UpdateAccessReviewAccount:input_type -> oblique.security.v1.UpdateAccessReviewAccountRequest
+	176, // 176: oblique.security.v1.Oblique.BatchUpdateAccessReviewAccounts:input_type -> oblique.security.v1.BatchUpdateAccessReviewAccountsRequest
+	177, // 177: oblique.security.v1.Oblique.DeleteAccessReviewAccount:input_type -> oblique.security.v1.DeleteAccessReviewAccountRequest
+	178, // 178: oblique.security.v1.Oblique.GetAccessReviewDecision:input_type -> oblique.security.v1.GetAccessReviewDecisionRequest
+	179, // 179: oblique.security.v1.Oblique.ListAccessReviewDecisions:input_type -> oblique.security.v1.ListAccessReviewDecisionsRequest
+	180, // 180: oblique.security.v1.Oblique.UpdateAccessReviewDecision:input_type -> oblique.security.v1.UpdateAccessReviewDecisionRequest
+	181, // 181: oblique.security.v1.Oblique.BatchUpdateAccessReviewDecisions:input_type -> oblique.security.v1.BatchUpdateAccessReviewDecisionsRequest
+	182, // 182: oblique.security.v1.Oblique.GetAccessScreenshot:input_type -> oblique.security.v1.GetAccessScreenshotRequest
+	183, // 183: oblique.security.v1.Oblique.BatchGetAccessScreenshots:input_type -> oblique.security.v1.BatchGetAccessScreenshotsRequest
+	184, // 184: oblique.security.v1.Oblique.CreateAccessScreenshot:input_type -> oblique.security.v1.CreateAccessScreenshotRequest
+	185, // 185: oblique.security.v1.Oblique.DeleteAccessScreenshot:input_type -> oblique.security.v1.DeleteAccessScreenshotRequest
+	186, // 186: oblique.security.v1.Oblique.ListAccessScreenshots:input_type -> oblique.security.v1.ListAccessScreenshotsRequest
+	187, // 187: oblique.security.v1.Oblique.GetAccessReviewScreenshot:input_type -> oblique.security.v1.GetAccessReviewScreenshotRequest
+	188, // 188: oblique.security.v1.Oblique.ListAccessReviewScreenshots:input_type -> oblique.security.v1.ListAccessReviewScreenshotsRequest
+	189, // 189: oblique.security.v1.Oblique.CreateAccessReviewScreenshot:input_type -> oblique.security.v1.CreateAccessReviewScreenshotRequest
+	190, // 190: oblique.security.v1.Oblique.UpdateAccessReviewScreenshot:input_type -> oblique.security.v1.UpdateAccessReviewScreenshotRequest
+	191, // 191: oblique.security.v1.Oblique.DeleteAccessReviewScreenshot:input_type -> oblique.security.v1.DeleteAccessReviewScreenshotRequest
+	192, // 192: oblique.security.v1.Oblique.GetAccessReviewRemediationEvidence:input_type -> oblique.security.v1.GetAccessReviewRemediationEvidenceRequest
+	193, // 193: oblique.security.v1.Oblique.ListAccessReviewRemediationEvidence:input_type -> oblique.security.v1.ListAccessReviewRemediationEvidenceRequest
+	194, // 194: oblique.security.v1.Oblique.CreateAccessReviewRemediationEvidence:input_type -> oblique.security.v1.CreateAccessReviewRemediationEvidenceRequest
+	195, // 195: oblique.security.v1.Oblique.DeleteAccessReviewRemediationEvidence:input_type -> oblique.security.v1.DeleteAccessReviewRemediationEvidenceRequest
+	196, // 196: oblique.security.v1.Oblique.GetOwner:input_type -> oblique.security.v1.GetOwnerRequest
+	197, // 197: oblique.security.v1.Oblique.UpdateOwner:input_type -> oblique.security.v1.UpdateOwnerRequest
+	198, // 198: oblique.security.v1.Oblique.GetServiceAccount:input_type -> oblique.security.v1.GetServiceAccountRequest
+	199, // 199: oblique.security.v1.Oblique.ListServiceAccounts:input_type -> oblique.security.v1.ListServiceAccountsRequest
+	200, // 200: oblique.security.v1.Oblique.CreateServiceAccount:input_type -> oblique.security.v1.CreateServiceAccountRequest
+	201, // 201: oblique.security.v1.Oblique.DeleteServiceAccount:input_type -> oblique.security.v1.DeleteServiceAccountRequest
+	202, // 202: oblique.security.v1.Oblique.UndeleteServiceAccount:input_type -> oblique.security.v1.UndeleteServiceAccountRequest
+	203, // 203: oblique.security.v1.Oblique.GetMCPSession:input_type -> oblique.security.v1.GetMCPSessionRequest
+	204, // 204: oblique.security.v1.Oblique.ListMCPSessions:input_type -> oblique.security.v1.ListMCPSessionsRequest
+	205, // 205: oblique.security.v1.Oblique.DeleteMCPSession:input_type -> oblique.security.v1.DeleteMCPSessionRequest
+	206, // 206: oblique.security.v1.Oblique.GetRequest:input_type -> oblique.security.v1.GetRequestRequest
+	207, // 207: oblique.security.v1.Oblique.BatchGetRequests:input_type -> oblique.security.v1.BatchGetRequestsRequest
+	208, // 208: oblique.security.v1.Oblique.ListRequests:input_type -> oblique.security.v1.ListRequestsRequest
+	209, // 209: oblique.security.v1.Oblique.CreateRequest:input_type -> oblique.security.v1.CreateRequestRequest
+	210, // 210: oblique.security.v1.Oblique.UpdateRequest:input_type -> oblique.security.v1.UpdateRequestRequest
+	211, // 211: oblique.security.v1.Oblique.PreviewRequest:input_type -> oblique.security.v1.PreviewRequestRequest
+	212, // 212: oblique.security.v1.Oblique.GetRequestPreview:input_type -> oblique.security.v1.GetRequestPreviewRequest
+	213, // 213: oblique.security.v1.Oblique.PreviewSuggestedReviewers:input_type -> oblique.security.v1.PreviewSuggestedReviewersRequest
+	214, // 214: oblique.security.v1.Oblique.GetSuggestedReviewers:input_type -> oblique.security.v1.GetSuggestedReviewersRequest
+	215, // 215: oblique.security.v1.Oblique.EditRequestReviewers:input_type -> oblique.security.v1.EditRequestReviewersRequest
+	216, // 216: oblique.security.v1.Oblique.ApproveRequest:input_type -> oblique.security.v1.ApproveRequestRequest
+	217, // 217: oblique.security.v1.Oblique.CloseRequest:input_type -> oblique.security.v1.CloseRequestRequest
+	218, // 218: oblique.security.v1.Oblique.ApplyRequest:input_type -> oblique.security.v1.ApplyRequestRequest
+	219, // 219: oblique.security.v1.Oblique.GetRequestRoles:input_type -> oblique.security.v1.GetRequestRolesRequest
+	220, // 220: oblique.security.v1.Oblique.GetRequestEvent:input_type -> oblique.security.v1.GetRequestEventRequest
+	221, // 221: oblique.security.v1.Oblique.ListRequestEvents:input_type -> oblique.security.v1.ListRequestEventsRequest
+	222, // 222: oblique.security.v1.Oblique.GetRequestPolicyEvaluation:input_type -> oblique.security.v1.GetRequestPolicyEvaluationRequest
+	223, // 223: oblique.security.v1.Oblique.ListRequestPolicyEvaluations:input_type -> oblique.security.v1.ListRequestPolicyEvaluationsRequest
+	224, // 224: oblique.security.v1.Oblique.GetRecommendation:input_type -> oblique.security.v1.GetRecommendationRequest
+	225, // 225: oblique.security.v1.Oblique.BatchGetRecommendations:input_type -> oblique.security.v1.BatchGetRecommendationsRequest
+	226, // 226: oblique.security.v1.Oblique.ListRecommendations:input_type -> oblique.security.v1.ListRecommendationsRequest
+	227, // 227: oblique.security.v1.Oblique.IgnoreRecommendations:input_type -> oblique.security.v1.IgnoreRecommendationsRequest
+	228, // 228: oblique.security.v1.Oblique.GetRecommendationGroup:input_type -> oblique.security.v1.GetRecommendationGroupRequest
+	229, // 229: oblique.security.v1.Oblique.BatchGetRecommendationGroups:input_type -> oblique.security.v1.BatchGetRecommendationGroupsRequest
+	230, // 230: oblique.security.v1.Oblique.ListRecommendationGroups:input_type -> oblique.security.v1.ListRecommendationGroupsRequest
+	231, // 231: oblique.security.v1.Oblique.GetTask:input_type -> oblique.security.v1.GetTaskRequest
+	232, // 232: oblique.security.v1.Oblique.BatchGetTasks:input_type -> oblique.security.v1.BatchGetTasksRequest
+	233, // 233: oblique.security.v1.Oblique.ListTasks:input_type -> oblique.security.v1.ListTasksRequest
+	234, // 234: oblique.security.v1.Oblique.CancelTasks:input_type -> oblique.security.v1.CancelTasksRequest
+	235, // 235: oblique.security.v1.Oblique.GetConfig:input_type -> oblique.security.v1.GetConfigRequest
+	236, // 236: oblique.security.v1.Oblique.GetCoreAttributeConfig:input_type -> oblique.security.v1.GetCoreAttributeConfigRequest
+	237, // 237: oblique.security.v1.Oblique.UpdateCoreAttributeConfig:input_type -> oblique.security.v1.UpdateCoreAttributeConfigRequest
+	238, // 238: oblique.security.v1.Oblique.GetOrganization:input_type -> oblique.security.v1.GetOrganizationRequest
+	239, // 239: oblique.security.v1.Oblique.UpdateOrganization:input_type -> oblique.security.v1.UpdateOrganizationRequest
+	240, // 240: oblique.security.v1.Oblique.GetFeature:input_type -> oblique.security.v1.GetFeatureRequest
+	241, // 241: oblique.security.v1.Oblique.ListFeatures:input_type -> oblique.security.v1.ListFeaturesRequest
+	242, // 242: oblique.security.v1.Oblique.GetFeatureOverride:input_type -> oblique.security.v1.GetFeatureOverrideRequest
+	243, // 243: oblique.security.v1.Oblique.ListFeatureOverrides:input_type -> oblique.security.v1.ListFeatureOverridesRequest
+	244, // 244: oblique.security.v1.Oblique.UpdateFeatureOverride:input_type -> oblique.security.v1.UpdateFeatureOverrideRequest
+	245, // 245: oblique.security.v1.Oblique.GetEvent:input_type -> oblique.security.v1.GetEventRequest
+	246, // 246: oblique.security.v1.Oblique.ListEvents:input_type -> oblique.security.v1.ListEventsRequest
+	247, // 247: oblique.security.v1.Oblique.ReportBug:input_type -> oblique.security.v1.ReportBugRequest
+	248, // 248: oblique.security.v1.Oblique.ExtractUserPermissions:input_type -> oblique.security.v1.ExtractUserPermissionsRequest
+	249, // 249: oblique.security.v1.Oblique.GetTeam:output_type -> oblique.security.v1.Team
+	250, // 250: oblique.security.v1.Oblique.BatchGetTeams:output_type -> oblique.security.v1.BatchGetTeamsResponse
+	251, // 251: oblique.security.v1.Oblique.ListTeams:output_type -> oblique.security.v1.ListTeamsResponse
+	249, // 252: oblique.security.v1.Oblique.CreateTeam:output_type -> oblique.security.v1.Team
+	249, // 253: oblique.security.v1.Oblique.UpdateTeam:output_type -> oblique.security.v1.Team
+	249, // 254: oblique.security.v1.Oblique.DeleteTeam:output_type -> oblique.security.v1.Team
+	249, // 255: oblique.security.v1.Oblique.UndeleteTeam:output_type -> oblique.security.v1.Team
+	252, // 256: oblique.security.v1.Oblique.GetTeamRoles:output_type -> oblique.security.v1.TeamRoles
+	253, // 257: oblique.security.v1.Oblique.GetTeamMember:output_type -> oblique.security.v1.TeamMember
+	254, // 258: oblique.security.v1.Oblique.ListTeamMembers:output_type -> oblique.security.v1.ListTeamMembersResponse
+	253, // 259: oblique.security.v1.Oblique.CreateTeamMember:output_type -> oblique.security.v1.TeamMember
+	255, // 260: oblique.security.v1.Oblique.DeleteTeamMember:output_type -> google.protobuf.Empty
+	256, // 261: oblique.security.v1.Oblique.GetTeamOwner:output_type -> oblique.security.v1.TeamOwner
+	256, // 262: oblique.security.v1.Oblique.CreateTeamOwner:output_type -> oblique.security.v1.TeamOwner
+	255, // 263: oblique.security.v1.Oblique.DeleteTeamOwner:output_type -> google.protobuf.Empty
+	257, // 264: oblique.security.v1.Oblique.ListTeamOwners:output_type -> oblique.security.v1.ListTeamOwnersResponse
+	256, // 265: oblique.security.v1.Oblique.UpdateTeamOwner:output_type -> oblique.security.v1.TeamOwner
+	258, // 266: oblique.security.v1.Oblique.GetTeamEffectiveOwner:output_type -> oblique.security.v1.TeamEffectiveOwner
+	259, // 267: oblique.security.v1.Oblique.ListTeamEffectiveOwners:output_type -> oblique.security.v1.ListTeamEffectiveOwnersResponse
+	260, // 268: oblique.security.v1.Oblique.GetEffectiveMember:output_type -> oblique.security.v1.EffectiveMember
+	261, // 269: oblique.security.v1.Oblique.ListEffectiveMembers:output_type -> oblique.security.v1.ListEffectiveMembersResponse
+	262, // 270: oblique.security.v1.Oblique.GetUser:output_type -> oblique.security.v1.User
+	263, // 271: oblique.security.v1.Oblique.ListUsers:output_type -> oblique.security.v1.ListUsersResponse
+	262, // 272: oblique.security.v1.Oblique.CreateUser:output_type -> oblique.security.v1.User
+	262, // 273: oblique.security.v1.Oblique.UpdateUser:output_type -> oblique.security.v1.User
+	262, // 274: oblique.security.v1.Oblique.DeleteUser:output_type -> oblique.security.v1.User
+	262, // 275: oblique.security.v1.Oblique.UndeleteUser:output_type -> oblique.security.v1.User
+	262, // 276: oblique.security.v1.Oblique.MergeUser:output_type -> oblique.security.v1.User
+	264, // 277: oblique.security.v1.Oblique.BatchGetUsers:output_type -> oblique.security.v1.BatchGetUsersResponse
+	265, // 278: oblique.security.v1.Oblique.ImpersonateUser:output_type -> oblique.security.v1.ImpersonateUserResponse
+	266, // 279: oblique.security.v1.Oblique.GetCurrentUser:output_type -> oblique.security.v1.CurrentUser
+	267, // 280: oblique.security.v1.Oblique.GetUserSettings:output_type -> oblique.security.v1.UserSettings
+	267, // 281: oblique.security.v1.Oblique.UpdateUserSettings:output_type -> oblique.security.v1.UserSettings
+	268, // 282: oblique.security.v1.Oblique.GetUserProfile:output_type -> oblique.security.v1.UserProfile
+	268, // 283: oblique.security.v1.Oblique.UpdateUserProfile:output_type -> oblique.security.v1.UserProfile
+	269, // 284: oblique.security.v1.Oblique.ListUserProfiles:output_type -> oblique.security.v1.ListUserProfilesResponse
+	270, // 285: oblique.security.v1.Oblique.GetUserAttribute:output_type -> oblique.security.v1.UserAttribute
+	271, // 286: oblique.security.v1.Oblique.ListUserAttributes:output_type -> oblique.security.v1.ListUserAttributesResponse
+	270, // 287: oblique.security.v1.Oblique.CreateUserAttribute:output_type -> oblique.security.v1.UserAttribute
+	270, // 288: oblique.security.v1.Oblique.UpdateUserAttribute:output_type -> oblique.security.v1.UserAttribute
+	255, // 289: oblique.security.v1.Oblique.DeleteUserAttribute:output_type -> google.protobuf.Empty
+	272, // 290: oblique.security.v1.Oblique.GetResource:output_type -> oblique.security.v1.Resource
+	273, // 291: oblique.security.v1.Oblique.ListResources:output_type -> oblique.security.v1.ListResourcesResponse
+	274, // 292: oblique.security.v1.Oblique.BatchGetResources:output_type -> oblique.security.v1.BatchGetResourcesResponse
+	272, // 293: oblique.security.v1.Oblique.CreateResource:output_type -> oblique.security.v1.Resource
+	272, // 294: oblique.security.v1.Oblique.UpdateResource:output_type -> oblique.security.v1.Resource
+	272, // 295: oblique.security.v1.Oblique.DeleteResource:output_type -> oblique.security.v1.Resource
+	272, // 296: oblique.security.v1.Oblique.UndeleteResource:output_type -> oblique.security.v1.Resource
+	275, // 297: oblique.security.v1.Oblique.GetResourceOwner:output_type -> oblique.security.v1.ResourceOwner
+	276, // 298: oblique.security.v1.Oblique.ListResourceOwners:output_type -> oblique.security.v1.ListResourceOwnersResponse
+	275, // 299: oblique.security.v1.Oblique.CreateResourceOwner:output_type -> oblique.security.v1.ResourceOwner
+	275, // 300: oblique.security.v1.Oblique.UpdateResourceOwner:output_type -> oblique.security.v1.ResourceOwner
+	255, // 301: oblique.security.v1.Oblique.DeleteResourceOwner:output_type -> google.protobuf.Empty
+	277, // 302: oblique.security.v1.Oblique.GetResourceEffectiveOwner:output_type -> oblique.security.v1.ResourceEffectiveOwner
+	278, // 303: oblique.security.v1.Oblique.ListResourceEffectiveOwners:output_type -> oblique.security.v1.ListResourceEffectiveOwnersResponse
+	279, // 304: oblique.security.v1.Oblique.GetEntitlement:output_type -> oblique.security.v1.Entitlement
+	280, // 305: oblique.security.v1.Oblique.ListEntitlements:output_type -> oblique.security.v1.ListEntitlementsResponse
+	279, // 306: oblique.security.v1.Oblique.CreateEntitlement:output_type -> oblique.security.v1.Entitlement
+	279, // 307: oblique.security.v1.Oblique.UpdateEntitlement:output_type -> oblique.security.v1.Entitlement
+	255, // 308: oblique.security.v1.Oblique.DeleteEntitlement:output_type -> google.protobuf.Empty
+	281, // 309: oblique.security.v1.Oblique.BatchGetEntitlements:output_type -> oblique.security.v1.BatchGetEntitlementsResponse
+	282, // 310: oblique.security.v1.Oblique.BatchCreateEntitlements:output_type -> oblique.security.v1.BatchCreateEntitlementsResponse
+	283, // 311: oblique.security.v1.Oblique.GetIntegration:output_type -> oblique.security.v1.Integration
+	284, // 312: oblique.security.v1.Oblique.BatchGetIntegrations:output_type -> oblique.security.v1.BatchGetIntegrationsResponse
+	285, // 313: oblique.security.v1.Oblique.ListIntegrations:output_type -> oblique.security.v1.ListIntegrationsResponse
+	286, // 314: oblique.security.v1.Oblique.GetIntegrationMetadata:output_type -> oblique.security.v1.IntegrationMetadata
+	287, // 315: oblique.security.v1.Oblique.ListIntegrationMetadata:output_type -> oblique.security.v1.ListIntegrationMetadataResponse
+	288, // 316: oblique.security.v1.Oblique.GetAppMetadata:output_type -> oblique.security.v1.AppMetadata
+	289, // 317: oblique.security.v1.Oblique.ListAppMetadata:output_type -> oblique.security.v1.ListAppMetadataResponse
+	290, // 318: oblique.security.v1.Oblique.GetVirtualApp:output_type -> oblique.security.v1.VirtualApp
+	291, // 319: oblique.security.v1.Oblique.ListVirtualApps:output_type -> oblique.security.v1.ListVirtualAppsResponse
+	290, // 320: oblique.security.v1.Oblique.CreateVirtualApp:output_type -> oblique.security.v1.VirtualApp
+	290, // 321: oblique.security.v1.Oblique.UpdateVirtualApp:output_type -> oblique.security.v1.VirtualApp
+	255, // 322: oblique.security.v1.Oblique.DeleteVirtualApp:output_type -> google.protobuf.Empty
+	292, // 323: oblique.security.v1.Oblique.GetSupportContact:output_type -> oblique.security.v1.SupportContact
+	293, // 324: oblique.security.v1.Oblique.ListSupportContacts:output_type -> oblique.security.v1.ListSupportContactsResponse
+	292, // 325: oblique.security.v1.Oblique.CreateSupportContact:output_type -> oblique.security.v1.SupportContact
+	255, // 326: oblique.security.v1.Oblique.DeleteSupportContact:output_type -> google.protobuf.Empty
+	294, // 327: oblique.security.v1.Oblique.GetAWSIntegrationSetup:output_type -> oblique.security.v1.AWSIntegrationSetup
+	283, // 328: oblique.security.v1.Oblique.CreateIntegration:output_type -> oblique.security.v1.Integration
+	283, // 329: oblique.security.v1.Oblique.UpdateIntegration:output_type -> oblique.security.v1.Integration
+	255, // 330: oblique.security.v1.Oblique.DeleteIntegration:output_type -> google.protobuf.Empty
+	295, // 331: oblique.security.v1.Oblique.CreateIntegrationInstallLink:output_type -> oblique.security.v1.IntegrationInstallLink
+	295, // 332: oblique.security.v1.Oblique.GetIntegrationInstallLink:output_type -> oblique.security.v1.IntegrationInstallLink
+	296, // 333: oblique.security.v1.Oblique.ListIntegrationInstallLinks:output_type -> oblique.security.v1.ListIntegrationInstallLinksResponse
+	297, // 334: oblique.security.v1.Oblique.GetIntegrationExecution:output_type -> oblique.security.v1.IntegrationExecution
+	298, // 335: oblique.security.v1.Oblique.ListIntegrationExecutions:output_type -> oblique.security.v1.ListIntegrationExecutionsResponse
+	299, // 336: oblique.security.v1.Oblique.GetIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
+	299, // 337: oblique.security.v1.Oblique.CreateIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
+	299, // 338: oblique.security.v1.Oblique.DeleteIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
+	300, // 339: oblique.security.v1.Oblique.BatchCreateIntegrationAccounts:output_type -> oblique.security.v1.BatchCreateIntegrationAccountsResponse
+	255, // 340: oblique.security.v1.Oblique.BatchDeleteIntegrationAccounts:output_type -> google.protobuf.Empty
+	301, // 341: oblique.security.v1.Oblique.ListIntegrationAccounts:output_type -> oblique.security.v1.ListIntegrationAccountsResponse
+	299, // 342: oblique.security.v1.Oblique.LinkIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
+	299, // 343: oblique.security.v1.Oblique.UnlinkIntegrationAccount:output_type -> oblique.security.v1.IntegrationAccount
+	302, // 344: oblique.security.v1.Oblique.GetIntegrationUser:output_type -> oblique.security.v1.IntegrationUser
+	303, // 345: oblique.security.v1.Oblique.ListIntegrationUsers:output_type -> oblique.security.v1.ListIntegrationUsersResponse
+	302, // 346: oblique.security.v1.Oblique.UnlinkIntegrationUser:output_type -> oblique.security.v1.IntegrationUser
+	304, // 347: oblique.security.v1.Oblique.GetIntegrationInvite:output_type -> oblique.security.v1.IntegrationInvite
+	305, // 348: oblique.security.v1.Oblique.ListIntegrationInvites:output_type -> oblique.security.v1.ListIntegrationInvitesResponse
+	306, // 349: oblique.security.v1.Oblique.GetIntegrationRole:output_type -> oblique.security.v1.IntegrationRole
+	307, // 350: oblique.security.v1.Oblique.ListIntegrationRoles:output_type -> oblique.security.v1.ListIntegrationRolesResponse
+	308, // 351: oblique.security.v1.Oblique.GetIntegrationAttribute:output_type -> oblique.security.v1.IntegrationAttribute
+	309, // 352: oblique.security.v1.Oblique.ListIntegrationAttributes:output_type -> oblique.security.v1.ListIntegrationAttributesResponse
+	310, // 353: oblique.security.v1.Oblique.ExportIntegrationAttributes:output_type -> oblique.security.v1.ExportIntegrationAttributesResponse
+	311, // 354: oblique.security.v1.Oblique.GetIntegrationOwner:output_type -> oblique.security.v1.IntegrationOwner
+	312, // 355: oblique.security.v1.Oblique.ListIntegrationOwners:output_type -> oblique.security.v1.ListIntegrationOwnersResponse
+	311, // 356: oblique.security.v1.Oblique.CreateIntegrationOwner:output_type -> oblique.security.v1.IntegrationOwner
+	255, // 357: oblique.security.v1.Oblique.DeleteIntegrationOwner:output_type -> google.protobuf.Empty
+	313, // 358: oblique.security.v1.Oblique.GetIntegrationSupportContact:output_type -> oblique.security.v1.IntegrationSupportContact
+	314, // 359: oblique.security.v1.Oblique.ListIntegrationSupportContacts:output_type -> oblique.security.v1.ListIntegrationSupportContactsResponse
+	313, // 360: oblique.security.v1.Oblique.CreateIntegrationSupportContact:output_type -> oblique.security.v1.IntegrationSupportContact
+	255, // 361: oblique.security.v1.Oblique.DeleteIntegrationSupportContact:output_type -> google.protobuf.Empty
+	315, // 362: oblique.security.v1.Oblique.GetOAuthApp:output_type -> oblique.security.v1.OAuthApp
+	316, // 363: oblique.security.v1.Oblique.ListOAuthApps:output_type -> oblique.security.v1.ListOAuthAppsResponse
+	317, // 364: oblique.security.v1.Oblique.GetAWSRoleSetup:output_type -> oblique.security.v1.AWSRoleSetup
+	318, // 365: oblique.security.v1.Oblique.GetAWSOrganizationSetup:output_type -> oblique.security.v1.AWSOrganizationSetup
+	319, // 366: oblique.security.v1.Oblique.GetSlackChannels:output_type -> oblique.security.v1.SlackChannels
+	320, // 367: oblique.security.v1.Oblique.SendSlackTestNotification:output_type -> oblique.security.v1.SendSlackTestNotificationResponse
+	321, // 368: oblique.security.v1.Oblique.ExportEntity:output_type -> oblique.security.v1.ExportEntityResponse
+	322, // 369: oblique.security.v1.Oblique.ExportTenant:output_type -> oblique.security.v1.ExportTenantResponse
+	323, // 370: oblique.security.v1.Oblique.GetGroup:output_type -> oblique.security.v1.Group
+	324, // 371: oblique.security.v1.Oblique.ListGroups:output_type -> oblique.security.v1.ListGroupsResponse
+	323, // 372: oblique.security.v1.Oblique.CreateGroup:output_type -> oblique.security.v1.Group
+	323, // 373: oblique.security.v1.Oblique.UpdateGroup:output_type -> oblique.security.v1.Group
+	323, // 374: oblique.security.v1.Oblique.DeleteGroup:output_type -> oblique.security.v1.Group
+	323, // 375: oblique.security.v1.Oblique.UndeleteGroup:output_type -> oblique.security.v1.Group
+	325, // 376: oblique.security.v1.Oblique.BatchGetGroups:output_type -> oblique.security.v1.BatchGetGroupsResponse
+	326, // 377: oblique.security.v1.Oblique.PreviewGroup:output_type -> oblique.security.v1.PreviewGroupResponse
+	327, // 378: oblique.security.v1.Oblique.GetGroupMember:output_type -> oblique.security.v1.GroupMember
+	328, // 379: oblique.security.v1.Oblique.ListGroupMembers:output_type -> oblique.security.v1.ListGroupMembersResponse
+	329, // 380: oblique.security.v1.Oblique.GetGroupOwner:output_type -> oblique.security.v1.GroupOwner
+	329, // 381: oblique.security.v1.Oblique.CreateGroupOwner:output_type -> oblique.security.v1.GroupOwner
+	255, // 382: oblique.security.v1.Oblique.DeleteGroupOwner:output_type -> google.protobuf.Empty
+	330, // 383: oblique.security.v1.Oblique.ListGroupOwners:output_type -> oblique.security.v1.ListGroupOwnersResponse
+	329, // 384: oblique.security.v1.Oblique.UpdateGroupOwner:output_type -> oblique.security.v1.GroupOwner
+	331, // 385: oblique.security.v1.Oblique.GetGroupRoles:output_type -> oblique.security.v1.GroupRoles
+	332, // 386: oblique.security.v1.Oblique.GetGroupEffectiveOwner:output_type -> oblique.security.v1.GroupEffectiveOwner
+	333, // 387: oblique.security.v1.Oblique.ListGroupEffectiveOwners:output_type -> oblique.security.v1.ListGroupEffectiveOwnersResponse
+	334, // 388: oblique.security.v1.Oblique.GetAuditEvent:output_type -> oblique.security.v1.AuditEvent
+	335, // 389: oblique.security.v1.Oblique.ListAuditEvents:output_type -> oblique.security.v1.ListAuditEventsResponse
+	336, // 390: oblique.security.v1.Oblique.GetAdmin:output_type -> oblique.security.v1.Admin
+	336, // 391: oblique.security.v1.Oblique.CreateAdmin:output_type -> oblique.security.v1.Admin
+	255, // 392: oblique.security.v1.Oblique.DeleteAdmin:output_type -> google.protobuf.Empty
+	337, // 393: oblique.security.v1.Oblique.ListAdmins:output_type -> oblique.security.v1.ListAdminsResponse
+	336, // 394: oblique.security.v1.Oblique.UpdateAdmin:output_type -> oblique.security.v1.Admin
+	338, // 395: oblique.security.v1.Oblique.GetAccessReview:output_type -> oblique.security.v1.AccessReview
+	339, // 396: oblique.security.v1.Oblique.ListAccessReviews:output_type -> oblique.security.v1.ListAccessReviewsResponse
+	338, // 397: oblique.security.v1.Oblique.CreateAccessReview:output_type -> oblique.security.v1.AccessReview
+	338, // 398: oblique.security.v1.Oblique.UpdateAccessReview:output_type -> oblique.security.v1.AccessReview
+	255, // 399: oblique.security.v1.Oblique.DeleteAccessReview:output_type -> google.protobuf.Empty
+	338, // 400: oblique.security.v1.Oblique.CompleteAccessReview:output_type -> oblique.security.v1.AccessReview
+	338, // 401: oblique.security.v1.Oblique.ReopenAccessReview:output_type -> oblique.security.v1.AccessReview
+	340, // 402: oblique.security.v1.Oblique.GetPolicy:output_type -> oblique.security.v1.Policy
+	341, // 403: oblique.security.v1.Oblique.ListPolicies:output_type -> oblique.security.v1.ListPoliciesResponse
+	342, // 404: oblique.security.v1.Oblique.CheckPolicyEligibility:output_type -> oblique.security.v1.CheckPolicyEligibilityResponse
+	340, // 405: oblique.security.v1.Oblique.CreatePolicy:output_type -> oblique.security.v1.Policy
+	340, // 406: oblique.security.v1.Oblique.UpdatePolicy:output_type -> oblique.security.v1.Policy
+	340, // 407: oblique.security.v1.Oblique.DeletePolicy:output_type -> oblique.security.v1.Policy
+	343, // 408: oblique.security.v1.Oblique.GetPolicyOwner:output_type -> oblique.security.v1.PolicyOwner
+	344, // 409: oblique.security.v1.Oblique.ListPolicyOwners:output_type -> oblique.security.v1.ListPolicyOwnersResponse
+	343, // 410: oblique.security.v1.Oblique.CreatePolicyOwner:output_type -> oblique.security.v1.PolicyOwner
+	255, // 411: oblique.security.v1.Oblique.DeletePolicyOwner:output_type -> google.protobuf.Empty
+	345, // 412: oblique.security.v1.Oblique.GetAccessReviewApp:output_type -> oblique.security.v1.AccessReviewApp
+	346, // 413: oblique.security.v1.Oblique.ListAccessReviewApps:output_type -> oblique.security.v1.ListAccessReviewAppsResponse
+	345, // 414: oblique.security.v1.Oblique.CreateAccessReviewApp:output_type -> oblique.security.v1.AccessReviewApp
+	347, // 415: oblique.security.v1.Oblique.BatchCreateAccessReviewApps:output_type -> oblique.security.v1.BatchCreateAccessReviewAppsResponse
+	255, // 416: oblique.security.v1.Oblique.BatchDeleteAccessReviewApps:output_type -> google.protobuf.Empty
+	345, // 417: oblique.security.v1.Oblique.UpdateAccessReviewApp:output_type -> oblique.security.v1.AccessReviewApp
+	255, // 418: oblique.security.v1.Oblique.DeleteAccessReviewApp:output_type -> google.protobuf.Empty
+	348, // 419: oblique.security.v1.Oblique.GetAccessReviewAccount:output_type -> oblique.security.v1.AccessReviewAccount
+	349, // 420: oblique.security.v1.Oblique.ListAccessReviewAccounts:output_type -> oblique.security.v1.ListAccessReviewAccountsResponse
+	348, // 421: oblique.security.v1.Oblique.CreateAccessReviewAccount:output_type -> oblique.security.v1.AccessReviewAccount
+	350, // 422: oblique.security.v1.Oblique.BatchCreateAccessReviewAccounts:output_type -> oblique.security.v1.BatchCreateAccessReviewAccountsResponse
+	255, // 423: oblique.security.v1.Oblique.BatchDeleteAccessReviewAccounts:output_type -> google.protobuf.Empty
+	348, // 424: oblique.security.v1.Oblique.UpdateAccessReviewAccount:output_type -> oblique.security.v1.AccessReviewAccount
+	351, // 425: oblique.security.v1.Oblique.BatchUpdateAccessReviewAccounts:output_type -> oblique.security.v1.BatchUpdateAccessReviewAccountsResponse
+	255, // 426: oblique.security.v1.Oblique.DeleteAccessReviewAccount:output_type -> google.protobuf.Empty
+	352, // 427: oblique.security.v1.Oblique.GetAccessReviewDecision:output_type -> oblique.security.v1.AccessReviewDecision
+	353, // 428: oblique.security.v1.Oblique.ListAccessReviewDecisions:output_type -> oblique.security.v1.ListAccessReviewDecisionsResponse
+	352, // 429: oblique.security.v1.Oblique.UpdateAccessReviewDecision:output_type -> oblique.security.v1.AccessReviewDecision
+	354, // 430: oblique.security.v1.Oblique.BatchUpdateAccessReviewDecisions:output_type -> oblique.security.v1.BatchUpdateAccessReviewDecisionsResponse
+	355, // 431: oblique.security.v1.Oblique.GetAccessScreenshot:output_type -> oblique.security.v1.AccessScreenshot
+	356, // 432: oblique.security.v1.Oblique.BatchGetAccessScreenshots:output_type -> oblique.security.v1.BatchGetAccessScreenshotsResponse
+	355, // 433: oblique.security.v1.Oblique.CreateAccessScreenshot:output_type -> oblique.security.v1.AccessScreenshot
+	255, // 434: oblique.security.v1.Oblique.DeleteAccessScreenshot:output_type -> google.protobuf.Empty
+	357, // 435: oblique.security.v1.Oblique.ListAccessScreenshots:output_type -> oblique.security.v1.ListAccessScreenshotsResponse
+	358, // 436: oblique.security.v1.Oblique.GetAccessReviewScreenshot:output_type -> oblique.security.v1.AccessReviewScreenshot
+	359, // 437: oblique.security.v1.Oblique.ListAccessReviewScreenshots:output_type -> oblique.security.v1.ListAccessReviewScreenshotsResponse
+	358, // 438: oblique.security.v1.Oblique.CreateAccessReviewScreenshot:output_type -> oblique.security.v1.AccessReviewScreenshot
+	358, // 439: oblique.security.v1.Oblique.UpdateAccessReviewScreenshot:output_type -> oblique.security.v1.AccessReviewScreenshot
+	255, // 440: oblique.security.v1.Oblique.DeleteAccessReviewScreenshot:output_type -> google.protobuf.Empty
+	360, // 441: oblique.security.v1.Oblique.GetAccessReviewRemediationEvidence:output_type -> oblique.security.v1.AccessReviewRemediationEvidence
+	361, // 442: oblique.security.v1.Oblique.ListAccessReviewRemediationEvidence:output_type -> oblique.security.v1.ListAccessReviewRemediationEvidenceResponse
+	360, // 443: oblique.security.v1.Oblique.CreateAccessReviewRemediationEvidence:output_type -> oblique.security.v1.AccessReviewRemediationEvidence
+	255, // 444: oblique.security.v1.Oblique.DeleteAccessReviewRemediationEvidence:output_type -> google.protobuf.Empty
+	362, // 445: oblique.security.v1.Oblique.GetOwner:output_type -> oblique.security.v1.Owner
+	362, // 446: oblique.security.v1.Oblique.UpdateOwner:output_type -> oblique.security.v1.Owner
+	363, // 447: oblique.security.v1.Oblique.GetServiceAccount:output_type -> oblique.security.v1.ServiceAccount
+	364, // 448: oblique.security.v1.Oblique.ListServiceAccounts:output_type -> oblique.security.v1.ListServiceAccountsResponse
+	363, // 449: oblique.security.v1.Oblique.CreateServiceAccount:output_type -> oblique.security.v1.ServiceAccount
+	363, // 450: oblique.security.v1.Oblique.DeleteServiceAccount:output_type -> oblique.security.v1.ServiceAccount
+	363, // 451: oblique.security.v1.Oblique.UndeleteServiceAccount:output_type -> oblique.security.v1.ServiceAccount
+	365, // 452: oblique.security.v1.Oblique.GetMCPSession:output_type -> oblique.security.v1.MCPSession
+	366, // 453: oblique.security.v1.Oblique.ListMCPSessions:output_type -> oblique.security.v1.ListMCPSessionsResponse
+	365, // 454: oblique.security.v1.Oblique.DeleteMCPSession:output_type -> oblique.security.v1.MCPSession
+	367, // 455: oblique.security.v1.Oblique.GetRequest:output_type -> oblique.security.v1.Request
+	368, // 456: oblique.security.v1.Oblique.BatchGetRequests:output_type -> oblique.security.v1.BatchGetRequestsResponse
+	369, // 457: oblique.security.v1.Oblique.ListRequests:output_type -> oblique.security.v1.ListRequestsResponse
+	367, // 458: oblique.security.v1.Oblique.CreateRequest:output_type -> oblique.security.v1.Request
+	367, // 459: oblique.security.v1.Oblique.UpdateRequest:output_type -> oblique.security.v1.Request
+	370, // 460: oblique.security.v1.Oblique.PreviewRequest:output_type -> oblique.security.v1.PreviewRequestResponse
+	371, // 461: oblique.security.v1.Oblique.GetRequestPreview:output_type -> oblique.security.v1.RequestPreview
+	372, // 462: oblique.security.v1.Oblique.PreviewSuggestedReviewers:output_type -> oblique.security.v1.PreviewSuggestedReviewersResponse
+	373, // 463: oblique.security.v1.Oblique.GetSuggestedReviewers:output_type -> oblique.security.v1.SuggestedReviewers
+	367, // 464: oblique.security.v1.Oblique.EditRequestReviewers:output_type -> oblique.security.v1.Request
+	374, // 465: oblique.security.v1.Oblique.ApproveRequest:output_type -> oblique.security.v1.ApproveRequestResponse
+	375, // 466: oblique.security.v1.Oblique.CloseRequest:output_type -> oblique.security.v1.CloseRequestResponse
+	367, // 467: oblique.security.v1.Oblique.ApplyRequest:output_type -> oblique.security.v1.Request
+	376, // 468: oblique.security.v1.Oblique.GetRequestRoles:output_type -> oblique.security.v1.RequestRoles
+	377, // 469: oblique.security.v1.Oblique.GetRequestEvent:output_type -> oblique.security.v1.RequestEvent
+	378, // 470: oblique.security.v1.Oblique.ListRequestEvents:output_type -> oblique.security.v1.ListRequestEventsResponse
+	379, // 471: oblique.security.v1.Oblique.GetRequestPolicyEvaluation:output_type -> oblique.security.v1.RequestPolicyEvaluation
+	380, // 472: oblique.security.v1.Oblique.ListRequestPolicyEvaluations:output_type -> oblique.security.v1.ListRequestPolicyEvaluationsResponse
+	381, // 473: oblique.security.v1.Oblique.GetRecommendation:output_type -> oblique.security.v1.Recommendation
+	382, // 474: oblique.security.v1.Oblique.BatchGetRecommendations:output_type -> oblique.security.v1.BatchGetRecommendationsResponse
+	383, // 475: oblique.security.v1.Oblique.ListRecommendations:output_type -> oblique.security.v1.ListRecommendationsResponse
+	384, // 476: oblique.security.v1.Oblique.IgnoreRecommendations:output_type -> oblique.security.v1.IgnoreRecommendationsResponse
+	385, // 477: oblique.security.v1.Oblique.GetRecommendationGroup:output_type -> oblique.security.v1.RecommendationGroup
+	386, // 478: oblique.security.v1.Oblique.BatchGetRecommendationGroups:output_type -> oblique.security.v1.BatchGetRecommendationGroupsResponse
+	387, // 479: oblique.security.v1.Oblique.ListRecommendationGroups:output_type -> oblique.security.v1.ListRecommendationGroupsResponse
+	388, // 480: oblique.security.v1.Oblique.GetTask:output_type -> oblique.security.v1.Task
+	389, // 481: oblique.security.v1.Oblique.BatchGetTasks:output_type -> oblique.security.v1.BatchGetTasksResponse
+	390, // 482: oblique.security.v1.Oblique.ListTasks:output_type -> oblique.security.v1.ListTasksResponse
+	391, // 483: oblique.security.v1.Oblique.CancelTasks:output_type -> oblique.security.v1.CancelTasksResponse
+	392, // 484: oblique.security.v1.Oblique.GetConfig:output_type -> oblique.security.v1.Config
+	393, // 485: oblique.security.v1.Oblique.GetCoreAttributeConfig:output_type -> oblique.security.v1.CoreAttributeConfig
+	393, // 486: oblique.security.v1.Oblique.UpdateCoreAttributeConfig:output_type -> oblique.security.v1.CoreAttributeConfig
+	394, // 487: oblique.security.v1.Oblique.GetOrganization:output_type -> oblique.security.v1.Organization
+	394, // 488: oblique.security.v1.Oblique.UpdateOrganization:output_type -> oblique.security.v1.Organization
+	395, // 489: oblique.security.v1.Oblique.GetFeature:output_type -> oblique.security.v1.Feature
+	396, // 490: oblique.security.v1.Oblique.ListFeatures:output_type -> oblique.security.v1.ListFeaturesResponse
+	397, // 491: oblique.security.v1.Oblique.GetFeatureOverride:output_type -> oblique.security.v1.FeatureOverride
+	398, // 492: oblique.security.v1.Oblique.ListFeatureOverrides:output_type -> oblique.security.v1.ListFeatureOverridesResponse
+	397, // 493: oblique.security.v1.Oblique.UpdateFeatureOverride:output_type -> oblique.security.v1.FeatureOverride
+	399, // 494: oblique.security.v1.Oblique.GetEvent:output_type -> oblique.security.v1.Event
+	400, // 495: oblique.security.v1.Oblique.ListEvents:output_type -> oblique.security.v1.ListEventsResponse
+	401, // 496: oblique.security.v1.Oblique.ReportBug:output_type -> oblique.security.v1.ReportBugResponse
+	402, // 497: oblique.security.v1.Oblique.ExtractUserPermissions:output_type -> google.longrunning.Operation
+	249, // [249:498] is the sub-list for method output_type
+	0,   // [0:249] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name
@@ -1013,13 +1502,17 @@ func file_oblique_security_v1_directory_proto_init() {
 	file_oblique_security_v1_groups_proto_init()
 	file_oblique_security_v1_integrations_proto_init()
 	file_oblique_security_v1_mcp_proto_init()
+	file_oblique_security_v1_policies_proto_init()
 	file_oblique_security_v1_recommendations_proto_init()
 	file_oblique_security_v1_requests_proto_init()
 	file_oblique_security_v1_resources_proto_init()
 	file_oblique_security_v1_screenshot_proto_init()
 	file_oblique_security_v1_service_accounts_proto_init()
+	file_oblique_security_v1_support_contacts_proto_init()
+	file_oblique_security_v1_tasks_proto_init()
 	file_oblique_security_v1_teams_proto_init()
 	file_oblique_security_v1_users_proto_init()
+	file_oblique_security_v1_virtual_apps_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

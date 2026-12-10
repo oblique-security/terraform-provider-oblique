@@ -23,9 +23,9 @@ const (
 )
 
 // A recommendation is a suggested access change produced by Oblique, such as
-// removing redundant direct access or consolidating shared access into a
-// group. Recommendations are immutable once created; acting on a
-// recommendation is modeled by creating a Request that references it.
+// removing redundant direct access or consolidating shared access into a group.
+// Recommendations are immutable once created; acting on one is modeled by
+// creating a Request that references the recommendation.
 type Recommendation struct {
 	state                     protoimpl.MessageState          `protogen:"opaque.v1"`
 	xxx_hidden_Name           *string                         `protobuf:"bytes,1,opt,name=name"`
@@ -1076,7 +1076,7 @@ type RecommendationGroup_builder struct {
 	// Format: `recommendations/{recommendation}`
 	Recommendations []string
 	// The resource the group's recommendations are about. Recommendations are
-	// grouped by resource, so they all share it.
+	// grouped by resource, so they all share one resource.
 	Resource *string
 }
 
@@ -1455,12 +1455,14 @@ type ListRecommendationsRequest_builder struct {
 	//
 	// Currently supported filters are:
 	//
-	// - `ignored_offset=<duration>` return recommendations that have been ignored
-	//    for at least the specified duration, e.g. `ignored_offset > 72h` (only
-	//    return recommendations ignored for more than 72 hours)
-	// - `applied_offset=<duration>` return recommendations that have been applied
-	//    for at least the specified duration, e.g. `applied_offset > 72h` (only return
-	//    recommendations applied for more than 72 hours)
+	// - `ignored_offset="<duration>"` returns recommendations that have been
+	//   ignored for at least the duration. For example, `ignored_offset="72h"`
+	//   returns recommendations ignored more than 72 hours ago.
+	// - `applied_offset="<duration>"` returns recommendations that have been
+	//   applied for at least the duration. For example, `applied_offset="72h"`
+	//   returns recommendations applied more than 72 hours ago.
+	//
+	// Only one of the two can be given.
 	Filter *string
 }
 

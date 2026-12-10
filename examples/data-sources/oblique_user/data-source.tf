@@ -11,7 +11,6 @@ data "oblique_user" "manager" {
 
 # Use the data source to reference the user in other resources.
 resource "oblique_group" "managers_reports" {
-  display_name = "Manager's Reports"
   reporting = {
     manager = data.oblique_user.manager.name
   }

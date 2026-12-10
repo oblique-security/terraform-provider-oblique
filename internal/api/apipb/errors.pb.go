@@ -28,7 +28,11 @@ const (
 	// Generic authn error
 	FrontendError_AUTHENTICATION FrontendError = 1
 	// Generic integration error
-	FrontendError_INTEGRATION FrontendError = 2 // more specific error codes to come
+	FrontendError_INTEGRATION FrontendError = 2
+	// An integration's connection can't do what Oblique needs of it. The
+	// redirect's detail lists what it can't do one per line, and its integration
+	// parameter names the Integration field of the integration.
+	FrontendError_INTEGRATION_PERMISSIONS FrontendError = 3 // more specific error codes to come
 )
 
 // Enum value maps for FrontendError.
@@ -37,11 +41,13 @@ var (
 		0: "FRONTEND_ERROR_UNSPECIFIED",
 		1: "AUTHENTICATION",
 		2: "INTEGRATION",
+		3: "INTEGRATION_PERMISSIONS",
 	}
 	FrontendError_value = map[string]int32{
 		"FRONTEND_ERROR_UNSPECIFIED": 0,
 		"AUTHENTICATION":             1,
 		"INTEGRATION":                2,
+		"INTEGRATION_PERMISSIONS":    3,
 	}
 )
 
@@ -71,11 +77,12 @@ var File_oblique_security_v1_errors_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_errors_proto_rawDesc = "" +
 	"\n" +
-	" oblique/security/v1/errors.proto\x12\x13oblique.security.v1*T\n" +
+	" oblique/security/v1/errors.proto\x12\x13oblique.security.v1*q\n" +
 	"\rFrontendError\x12\x1e\n" +
 	"\x1aFRONTEND_ERROR_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eAUTHENTICATION\x10\x01\x12\x0f\n" +
-	"\vINTEGRATION\x10\x02B\xd0\x01\n" +
+	"\vINTEGRATION\x10\x02\x12\x1b\n" +
+	"\x17INTEGRATION_PERMISSIONS\x10\x03B\xd0\x01\n" +
 	"\x17com.oblique.security.v1B\vErrorsProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
 var file_oblique_security_v1_errors_proto_enumTypes = make([]protoimpl.EnumInfo, 1)

@@ -62,12 +62,12 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // Google drives a fake Google Workspace: one customer, holding a primary
-// domain and any number of secondary ones. A listing reports the domain it
+// domain and any number of secondary domains. A listing reports the domain it
 // asks for.
 type GoogleClient interface {
 	// A domain is named by its domain name. The customer always holds exactly
 	// one primary domain, so it can't be deleted, and a secondary domain can be
-	// deleted only once no user or group holds an address in it.
+	// deleted only once no user or group holds an address in that domain.
 	CreateDomain(ctx context.Context, in *GoogleCreateDomainRequest, opts ...grpc.CallOption) (*GoogleDomain, error)
 	GetDomain(ctx context.Context, in *GoogleGetDomainRequest, opts ...grpc.CallOption) (*GoogleDomain, error)
 	ListDomains(ctx context.Context, in *GoogleListDomainsRequest, opts ...grpc.CallOption) (*GoogleListDomainsResponse, error)
@@ -109,7 +109,7 @@ type GoogleClient interface {
 	GetOrgUnit(ctx context.Context, in *GoogleGetOrgUnitRequest, opts ...grpc.CallOption) (*GoogleOrgUnit, error)
 	ListOrgUnits(ctx context.Context, in *GoogleListOrgUnitsRequest, opts ...grpc.CallOption) (*GoogleListOrgUnitsResponse, error)
 	// Renaming or moving a unit moves the units below it and the users filed
-	// under any of them along with it.
+	// under any of them along with the unit.
 	UpdateOrgUnit(ctx context.Context, in *GoogleUpdateOrgUnitRequest, opts ...grpc.CallOption) (*GoogleOrgUnit, error)
 	// Deleting a unit fails while it still holds units or users, as it does in
 	// Google.
@@ -488,12 +488,12 @@ func (c *googleClient) UpdateRateLimit(ctx context.Context, in *GoogleUpdateRate
 // for forward compatibility.
 //
 // Google drives a fake Google Workspace: one customer, holding a primary
-// domain and any number of secondary ones. A listing reports the domain it
+// domain and any number of secondary domains. A listing reports the domain it
 // asks for.
 type GoogleServer interface {
 	// A domain is named by its domain name. The customer always holds exactly
 	// one primary domain, so it can't be deleted, and a secondary domain can be
-	// deleted only once no user or group holds an address in it.
+	// deleted only once no user or group holds an address in that domain.
 	CreateDomain(context.Context, *GoogleCreateDomainRequest) (*GoogleDomain, error)
 	GetDomain(context.Context, *GoogleGetDomainRequest) (*GoogleDomain, error)
 	ListDomains(context.Context, *GoogleListDomainsRequest) (*GoogleListDomainsResponse, error)
@@ -535,7 +535,7 @@ type GoogleServer interface {
 	GetOrgUnit(context.Context, *GoogleGetOrgUnitRequest) (*GoogleOrgUnit, error)
 	ListOrgUnits(context.Context, *GoogleListOrgUnitsRequest) (*GoogleListOrgUnitsResponse, error)
 	// Renaming or moving a unit moves the units below it and the users filed
-	// under any of them along with it.
+	// under any of them along with the unit.
 	UpdateOrgUnit(context.Context, *GoogleUpdateOrgUnitRequest) (*GoogleOrgUnit, error)
 	// Deleting a unit fails while it still holds units or users, as it does in
 	// Google.

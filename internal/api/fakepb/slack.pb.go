@@ -520,7 +520,7 @@ type SlackTeam_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	// The workspace's ID. The access token was issued for it, so an update
-	// can't change it.
+	// can't change the ID.
 	Id *string
 	// The name the workspace shows its members.
 	Name *string
@@ -1710,8 +1710,9 @@ type SlackChannel_builder struct {
 	Name *string
 	// The channel's stated purpose.
 	Purpose *string
-	// Whether only the channel's members can see it. Slack reports only the
-	// private channels the app was added to; the fake reports all of them.
+	// Whether the channel is visible only to its members. Slack reports only the
+	// private channels the app was added to; the fake reports every private
+	// channel.
 	PrivateChannel *bool
 	// Whether the channel has been closed to new messages. A sync leaves an
 	// archived channel out.
@@ -2773,8 +2774,7 @@ func (b0 SlackDeleteUserGroupRequest_builder) Build() *SlackDeleteUserGroupReque
 	return m0
 }
 
-// SlackMessage is a message the Oblique app posted, as its last update left
-// it.
+// SlackMessage is a message the Oblique app posted, as of its last update.
 //
 // https://docs.slack.dev/reference/methods/chat.postMessage/
 type SlackMessage struct {

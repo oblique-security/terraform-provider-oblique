@@ -135,6 +135,51 @@ func (x TenantDeletionEvent_Action) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+type TenantFeature_Override int32
+
+const (
+	// The tenant follows the feature's default.
+	TenantFeature_OVERRIDE_UNSPECIFIED TenantFeature_Override = 0
+	TenantFeature_ENABLED              TenantFeature_Override = 1
+	TenantFeature_DISABLED             TenantFeature_Override = 2
+)
+
+// Enum value maps for TenantFeature_Override.
+var (
+	TenantFeature_Override_name = map[int32]string{
+		0: "OVERRIDE_UNSPECIFIED",
+		1: "ENABLED",
+		2: "DISABLED",
+	}
+	TenantFeature_Override_value = map[string]int32{
+		"OVERRIDE_UNSPECIFIED": 0,
+		"ENABLED":              1,
+		"DISABLED":             2,
+	}
+)
+
+func (x TenantFeature_Override) Enum() *TenantFeature_Override {
+	p := new(TenantFeature_Override)
+	*p = x
+	return p
+}
+
+func (x TenantFeature_Override) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TenantFeature_Override) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_admin_v1_tenant_proto_enumTypes[2].Descriptor()
+}
+
+func (TenantFeature_Override) Type() protoreflect.EnumType {
+	return &file_oblique_security_admin_v1_tenant_proto_enumTypes[2]
+}
+
+func (x TenantFeature_Override) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 type Tenant struct {
 	state                                protoimpl.MessageState      `protogen:"opaque.v1"`
 	xxx_hidden_Name                      *string                     `protobuf:"bytes,1,opt,name=name"`
@@ -3580,7 +3625,7 @@ type TenantIntegration_builder struct {
 	// The number of accounts the integration reports, deactivated accounts
 	// included.
 	AccountCount *int32
-	// Whether the integration can push to at least one of the objects it reports.
+	// Whether the integration can write to at least one of the objects it reports.
 	SupportsPush *bool
 }
 
@@ -3853,6 +3898,1101 @@ func (b0 ListTenantIntegrationsResponse_builder) Build() *ListTenantIntegrations
 	return m0
 }
 
+type SummarizeTenantAgentUsageRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_StartTime   *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=start_time,json=startTime"`
+	xxx_hidden_EndTime     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=end_time,json=endTime"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *SummarizeTenantAgentUsageRequest) Reset() {
+	*x = SummarizeTenantAgentUsageRequest{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SummarizeTenantAgentUsageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SummarizeTenantAgentUsageRequest) ProtoMessage() {}
+
+func (x *SummarizeTenantAgentUsageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *SummarizeTenantAgentUsageRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *SummarizeTenantAgentUsageRequest) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_StartTime
+	}
+	return nil
+}
+
+func (x *SummarizeTenantAgentUsageRequest) GetEndTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_EndTime
+	}
+	return nil
+}
+
+func (x *SummarizeTenantAgentUsageRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *SummarizeTenantAgentUsageRequest) SetStartTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_StartTime = v
+}
+
+func (x *SummarizeTenantAgentUsageRequest) SetEndTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_EndTime = v
+}
+
+func (x *SummarizeTenantAgentUsageRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *SummarizeTenantAgentUsageRequest) HasStartTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_StartTime != nil
+}
+
+func (x *SummarizeTenantAgentUsageRequest) HasEndTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_EndTime != nil
+}
+
+func (x *SummarizeTenantAgentUsageRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *SummarizeTenantAgentUsageRequest) ClearStartTime() {
+	x.xxx_hidden_StartTime = nil
+}
+
+func (x *SummarizeTenantAgentUsageRequest) ClearEndTime() {
+	x.xxx_hidden_EndTime = nil
+}
+
+type SummarizeTenantAgentUsageRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the tenant, of the format "tenants/{tenant}".
+	Name *string
+	// The start of the span, inclusive.
+	StartTime *timestamppb.Timestamp
+	// The end of the span, exclusive. Defaults to now.
+	EndTime *timestamppb.Timestamp
+}
+
+func (b0 SummarizeTenantAgentUsageRequest_builder) Build() *SummarizeTenantAgentUsageRequest {
+	m0 := &SummarizeTenantAgentUsageRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Name = b.Name
+	}
+	x.xxx_hidden_StartTime = b.StartTime
+	x.xxx_hidden_EndTime = b.EndTime
+	return m0
+}
+
+type SummarizeTenantAgentUsageResponse struct {
+	state            protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Usage *[]*AgentUsage         `protobuf:"bytes,1,rep,name=usage"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SummarizeTenantAgentUsageResponse) Reset() {
+	*x = SummarizeTenantAgentUsageResponse{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SummarizeTenantAgentUsageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SummarizeTenantAgentUsageResponse) ProtoMessage() {}
+
+func (x *SummarizeTenantAgentUsageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *SummarizeTenantAgentUsageResponse) GetUsage() []*AgentUsage {
+	if x != nil {
+		if x.xxx_hidden_Usage != nil {
+			return *x.xxx_hidden_Usage
+		}
+	}
+	return nil
+}
+
+func (x *SummarizeTenantAgentUsageResponse) SetUsage(v []*AgentUsage) {
+	x.xxx_hidden_Usage = &v
+}
+
+type SummarizeTenantAgentUsageResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// What each agent used on each model, by agent and then model.
+	Usage []*AgentUsage
+}
+
+func (b0 SummarizeTenantAgentUsageResponse_builder) Build() *SummarizeTenantAgentUsageResponse {
+	m0 := &SummarizeTenantAgentUsageResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Usage = &b.Usage
+	return m0
+}
+
+// AgentUsage is what one agent used on one model over a span of time.
+type AgentUsage struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Agent            *string                `protobuf:"bytes,1,opt,name=agent"`
+	xxx_hidden_Provider         *string                `protobuf:"bytes,2,opt,name=provider"`
+	xxx_hidden_Model            *string                `protobuf:"bytes,3,opt,name=model"`
+	xxx_hidden_Calls            int64                  `protobuf:"varint,4,opt,name=calls"`
+	xxx_hidden_InputTokens      int64                  `protobuf:"varint,5,opt,name=input_tokens,json=inputTokens"`
+	xxx_hidden_CacheReadTokens  int64                  `protobuf:"varint,6,opt,name=cache_read_tokens,json=cacheReadTokens"`
+	xxx_hidden_CacheWriteTokens int64                  `protobuf:"varint,7,opt,name=cache_write_tokens,json=cacheWriteTokens"`
+	xxx_hidden_OutputTokens     int64                  `protobuf:"varint,8,opt,name=output_tokens,json=outputTokens"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *AgentUsage) Reset() {
+	*x = AgentUsage{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentUsage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentUsage) ProtoMessage() {}
+
+func (x *AgentUsage) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AgentUsage) GetAgent() string {
+	if x != nil {
+		if x.xxx_hidden_Agent != nil {
+			return *x.xxx_hidden_Agent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AgentUsage) GetProvider() string {
+	if x != nil {
+		if x.xxx_hidden_Provider != nil {
+			return *x.xxx_hidden_Provider
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AgentUsage) GetModel() string {
+	if x != nil {
+		if x.xxx_hidden_Model != nil {
+			return *x.xxx_hidden_Model
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AgentUsage) GetCalls() int64 {
+	if x != nil {
+		return x.xxx_hidden_Calls
+	}
+	return 0
+}
+
+func (x *AgentUsage) GetInputTokens() int64 {
+	if x != nil {
+		return x.xxx_hidden_InputTokens
+	}
+	return 0
+}
+
+func (x *AgentUsage) GetCacheReadTokens() int64 {
+	if x != nil {
+		return x.xxx_hidden_CacheReadTokens
+	}
+	return 0
+}
+
+func (x *AgentUsage) GetCacheWriteTokens() int64 {
+	if x != nil {
+		return x.xxx_hidden_CacheWriteTokens
+	}
+	return 0
+}
+
+func (x *AgentUsage) GetOutputTokens() int64 {
+	if x != nil {
+		return x.xxx_hidden_OutputTokens
+	}
+	return 0
+}
+
+func (x *AgentUsage) SetAgent(v string) {
+	x.xxx_hidden_Agent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
+}
+
+func (x *AgentUsage) SetProvider(v string) {
+	x.xxx_hidden_Provider = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
+}
+
+func (x *AgentUsage) SetModel(v string) {
+	x.xxx_hidden_Model = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
+}
+
+func (x *AgentUsage) SetCalls(v int64) {
+	x.xxx_hidden_Calls = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
+}
+
+func (x *AgentUsage) SetInputTokens(v int64) {
+	x.xxx_hidden_InputTokens = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 8)
+}
+
+func (x *AgentUsage) SetCacheReadTokens(v int64) {
+	x.xxx_hidden_CacheReadTokens = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 8)
+}
+
+func (x *AgentUsage) SetCacheWriteTokens(v int64) {
+	x.xxx_hidden_CacheWriteTokens = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+}
+
+func (x *AgentUsage) SetOutputTokens(v int64) {
+	x.xxx_hidden_OutputTokens = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 8)
+}
+
+func (x *AgentUsage) HasAgent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AgentUsage) HasProvider() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AgentUsage) HasModel() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AgentUsage) HasCalls() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *AgentUsage) HasInputTokens() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *AgentUsage) HasCacheReadTokens() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *AgentUsage) HasCacheWriteTokens() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *AgentUsage) HasOutputTokens() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
+func (x *AgentUsage) ClearAgent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Agent = nil
+}
+
+func (x *AgentUsage) ClearProvider() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Provider = nil
+}
+
+func (x *AgentUsage) ClearModel() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Model = nil
+}
+
+func (x *AgentUsage) ClearCalls() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Calls = 0
+}
+
+func (x *AgentUsage) ClearInputTokens() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_InputTokens = 0
+}
+
+func (x *AgentUsage) ClearCacheReadTokens() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_CacheReadTokens = 0
+}
+
+func (x *AgentUsage) ClearCacheWriteTokens() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_CacheWriteTokens = 0
+}
+
+func (x *AgentUsage) ClearOutputTokens() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_OutputTokens = 0
+}
+
+type AgentUsage_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The name of the agent, such as "slack-access".
+	Agent *string
+	// The provider of the model, such as "anthropic" or "gemini".
+	Provider *string
+	// The model, such as "claude-sonnet-5-5".
+	Model *string
+	// The number of model calls.
+	Calls *int64
+	// The prompt tokens neither read from nor written to the provider's cache.
+	InputTokens *int64
+	// The prompt tokens read from the provider's cache.
+	CacheReadTokens *int64
+	// The prompt tokens written to the provider's cache.
+	CacheWriteTokens *int64
+	// The response tokens, thinking included.
+	OutputTokens *int64
+}
+
+func (b0 AgentUsage_builder) Build() *AgentUsage {
+	m0 := &AgentUsage{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Agent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
+		x.xxx_hidden_Agent = b.Agent
+	}
+	if b.Provider != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
+		x.xxx_hidden_Provider = b.Provider
+	}
+	if b.Model != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
+		x.xxx_hidden_Model = b.Model
+	}
+	if b.Calls != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
+		x.xxx_hidden_Calls = *b.Calls
+	}
+	if b.InputTokens != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 8)
+		x.xxx_hidden_InputTokens = *b.InputTokens
+	}
+	if b.CacheReadTokens != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 8)
+		x.xxx_hidden_CacheReadTokens = *b.CacheReadTokens
+	}
+	if b.CacheWriteTokens != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
+		x.xxx_hidden_CacheWriteTokens = *b.CacheWriteTokens
+	}
+	if b.OutputTokens != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 8)
+		x.xxx_hidden_OutputTokens = *b.OutputTokens
+	}
+	return m0
+}
+
+// TenantFeature is a feature flag that can be overridden for a tenant.
+type TenantFeature struct {
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name           *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_DisplayName    *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
+	xxx_hidden_Description    *string                `protobuf:"bytes,3,opt,name=description"`
+	xxx_hidden_Enabled        bool                   `protobuf:"varint,4,opt,name=enabled"`
+	xxx_hidden_DefaultEnabled bool                   `protobuf:"varint,5,opt,name=default_enabled,json=defaultEnabled"`
+	xxx_hidden_Override       TenantFeature_Override `protobuf:"varint,6,opt,name=override,enum=oblique.security.admin.v1.TenantFeature_Override"`
+	xxx_hidden_UpdateTime     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=update_time,json=updateTime"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *TenantFeature) Reset() {
+	*x = TenantFeature{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFeature) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFeature) ProtoMessage() {}
+
+func (x *TenantFeature) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *TenantFeature) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *TenantFeature) GetDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayName != nil {
+			return *x.xxx_hidden_DisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *TenantFeature) GetDescription() string {
+	if x != nil {
+		if x.xxx_hidden_Description != nil {
+			return *x.xxx_hidden_Description
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *TenantFeature) GetEnabled() bool {
+	if x != nil {
+		return x.xxx_hidden_Enabled
+	}
+	return false
+}
+
+func (x *TenantFeature) GetDefaultEnabled() bool {
+	if x != nil {
+		return x.xxx_hidden_DefaultEnabled
+	}
+	return false
+}
+
+func (x *TenantFeature) GetOverride() TenantFeature_Override {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 5) {
+			return x.xxx_hidden_Override
+		}
+	}
+	return TenantFeature_OVERRIDE_UNSPECIFIED
+}
+
+func (x *TenantFeature) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_UpdateTime
+	}
+	return nil
+}
+
+func (x *TenantFeature) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+}
+
+func (x *TenantFeature) SetDisplayName(v string) {
+	x.xxx_hidden_DisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+}
+
+func (x *TenantFeature) SetDescription(v string) {
+	x.xxx_hidden_Description = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
+}
+
+func (x *TenantFeature) SetEnabled(v bool) {
+	x.xxx_hidden_Enabled = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+}
+
+func (x *TenantFeature) SetDefaultEnabled(v bool) {
+	x.xxx_hidden_DefaultEnabled = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 7)
+}
+
+func (x *TenantFeature) SetOverride(v TenantFeature_Override) {
+	x.xxx_hidden_Override = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+}
+
+func (x *TenantFeature) SetUpdateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_UpdateTime = v
+}
+
+func (x *TenantFeature) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *TenantFeature) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *TenantFeature) HasDescription() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *TenantFeature) HasEnabled() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *TenantFeature) HasDefaultEnabled() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *TenantFeature) HasOverride() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *TenantFeature) HasUpdateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_UpdateTime != nil
+}
+
+func (x *TenantFeature) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *TenantFeature) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_DisplayName = nil
+}
+
+func (x *TenantFeature) ClearDescription() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Description = nil
+}
+
+func (x *TenantFeature) ClearEnabled() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Enabled = false
+}
+
+func (x *TenantFeature) ClearDefaultEnabled() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_DefaultEnabled = false
+}
+
+func (x *TenantFeature) ClearOverride() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_Override = TenantFeature_OVERRIDE_UNSPECIFIED
+}
+
+func (x *TenantFeature) ClearUpdateTime() {
+	x.xxx_hidden_UpdateTime = nil
+}
+
+type TenantFeature_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the feature of the format "tenants/{tenant}/features/{feature}".
+	Name *string
+	// The display name of the feature.
+	DisplayName *string
+	// The description of the feature.
+	Description *string
+	// Whether the feature is enabled for the tenant. A user of the tenant can
+	// still override this for themselves.
+	Enabled *bool
+	// Whether the feature is enabled for tenants with no override.
+	DefaultEnabled *bool
+	// The tenant's override of the feature's default.
+	Override *TenantFeature_Override
+	// When the override was last changed. Unset if it never has been.
+	UpdateTime *timestamppb.Timestamp
+}
+
+func (b0 TenantFeature_builder) Build() *TenantFeature {
+	m0 := &TenantFeature{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.DisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		x.xxx_hidden_DisplayName = b.DisplayName
+	}
+	if b.Description != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		x.xxx_hidden_Description = b.Description
+	}
+	if b.Enabled != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		x.xxx_hidden_Enabled = *b.Enabled
+	}
+	if b.DefaultEnabled != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 7)
+		x.xxx_hidden_DefaultEnabled = *b.DefaultEnabled
+	}
+	if b.Override != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		x.xxx_hidden_Override = *b.Override
+	}
+	x.xxx_hidden_UpdateTime = b.UpdateTime
+	return m0
+}
+
+type ListTenantFeaturesRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Parent      *string                `protobuf:"bytes,1,opt,name=parent"`
+	xxx_hidden_PageSize    int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize"`
+	xxx_hidden_PageToken   *string                `protobuf:"bytes,3,opt,name=page_token,json=pageToken"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ListTenantFeaturesRequest) Reset() {
+	*x = ListTenantFeaturesRequest{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTenantFeaturesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTenantFeaturesRequest) ProtoMessage() {}
+
+func (x *ListTenantFeaturesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListTenantFeaturesRequest) GetParent() string {
+	if x != nil {
+		if x.xxx_hidden_Parent != nil {
+			return *x.xxx_hidden_Parent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListTenantFeaturesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.xxx_hidden_PageSize
+	}
+	return 0
+}
+
+func (x *ListTenantFeaturesRequest) GetPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_PageToken != nil {
+			return *x.xxx_hidden_PageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListTenantFeaturesRequest) SetParent(v string) {
+	x.xxx_hidden_Parent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *ListTenantFeaturesRequest) SetPageSize(v int32) {
+	x.xxx_hidden_PageSize = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *ListTenantFeaturesRequest) SetPageToken(v string) {
+	x.xxx_hidden_PageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *ListTenantFeaturesRequest) HasParent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ListTenantFeaturesRequest) HasPageSize() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListTenantFeaturesRequest) HasPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ListTenantFeaturesRequest) ClearParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Parent = nil
+}
+
+func (x *ListTenantFeaturesRequest) ClearPageSize() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PageSize = 0
+}
+
+func (x *ListTenantFeaturesRequest) ClearPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_PageToken = nil
+}
+
+type ListTenantFeaturesRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the tenant to list features for, of the format "tenants/{tenant}".
+	Parent    *string
+	PageSize  *int32
+	PageToken *string
+}
+
+func (b0 ListTenantFeaturesRequest_builder) Build() *ListTenantFeaturesRequest {
+	m0 := &ListTenantFeaturesRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Parent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Parent = b.Parent
+	}
+	if b.PageSize != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_PageSize = *b.PageSize
+	}
+	if b.PageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_PageToken = b.PageToken
+	}
+	return m0
+}
+
+type ListTenantFeaturesResponse struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Features      *[]*TenantFeature      `protobuf:"bytes,1,rep,name=features"`
+	xxx_hidden_NextPageToken *string                `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ListTenantFeaturesResponse) Reset() {
+	*x = ListTenantFeaturesResponse{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTenantFeaturesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTenantFeaturesResponse) ProtoMessage() {}
+
+func (x *ListTenantFeaturesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListTenantFeaturesResponse) GetFeatures() []*TenantFeature {
+	if x != nil {
+		if x.xxx_hidden_Features != nil {
+			return *x.xxx_hidden_Features
+		}
+	}
+	return nil
+}
+
+func (x *ListTenantFeaturesResponse) GetNextPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_NextPageToken != nil {
+			return *x.xxx_hidden_NextPageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListTenantFeaturesResponse) SetFeatures(v []*TenantFeature) {
+	x.xxx_hidden_Features = &v
+}
+
+func (x *ListTenantFeaturesResponse) SetNextPageToken(v string) {
+	x.xxx_hidden_NextPageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ListTenantFeaturesResponse) HasNextPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListTenantFeaturesResponse) ClearNextPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_NextPageToken = nil
+}
+
+type ListTenantFeaturesResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Features      []*TenantFeature
+	NextPageToken *string
+}
+
+func (b0 ListTenantFeaturesResponse_builder) Build() *ListTenantFeaturesResponse {
+	m0 := &ListTenantFeaturesResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Features = &b.Features
+	if b.NextPageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_NextPageToken = b.NextPageToken
+	}
+	return m0
+}
+
+type UpdateTenantFeatureRequest struct {
+	state                 protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Feature    *TenantFeature         `protobuf:"bytes,1,opt,name=feature"`
+	xxx_hidden_UpdateMask *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *UpdateTenantFeatureRequest) Reset() {
+	*x = UpdateTenantFeatureRequest{}
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateTenantFeatureRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateTenantFeatureRequest) ProtoMessage() {}
+
+func (x *UpdateTenantFeatureRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UpdateTenantFeatureRequest) GetFeature() *TenantFeature {
+	if x != nil {
+		return x.xxx_hidden_Feature
+	}
+	return nil
+}
+
+func (x *UpdateTenantFeatureRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.xxx_hidden_UpdateMask
+	}
+	return nil
+}
+
+func (x *UpdateTenantFeatureRequest) SetFeature(v *TenantFeature) {
+	x.xxx_hidden_Feature = v
+}
+
+func (x *UpdateTenantFeatureRequest) SetUpdateMask(v *fieldmaskpb.FieldMask) {
+	x.xxx_hidden_UpdateMask = v
+}
+
+func (x *UpdateTenantFeatureRequest) HasFeature() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Feature != nil
+}
+
+func (x *UpdateTenantFeatureRequest) HasUpdateMask() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_UpdateMask != nil
+}
+
+func (x *UpdateTenantFeatureRequest) ClearFeature() {
+	x.xxx_hidden_Feature = nil
+}
+
+func (x *UpdateTenantFeatureRequest) ClearUpdateMask() {
+	x.xxx_hidden_UpdateMask = nil
+}
+
+type UpdateTenantFeatureRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The feature to be updated, identified by the name.
+	Feature *TenantFeature
+	// The list of fields to update.
+	UpdateMask *fieldmaskpb.FieldMask
+}
+
+func (b0 UpdateTenantFeatureRequest_builder) Build() *UpdateTenantFeatureRequest {
+	m0 := &UpdateTenantFeatureRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Feature = b.Feature
+	x.xxx_hidden_UpdateMask = b.UpdateMask
+	return m0
+}
+
 // Login through Oblique's shared Google client, which needs no configuration
 // of its own.
 type Tenant_GoogleConfiguration struct {
@@ -3863,7 +5003,7 @@ type Tenant_GoogleConfiguration struct {
 
 func (x *Tenant_GoogleConfiguration) Reset() {
 	*x = Tenant_GoogleConfiguration{}
-	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[26]
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3875,7 +5015,7 @@ func (x *Tenant_GoogleConfiguration) String() string {
 func (*Tenant_GoogleConfiguration) ProtoMessage() {}
 
 func (x *Tenant_GoogleConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[26]
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3913,7 +5053,7 @@ type Tenant_OidcConfiguration struct {
 
 func (x *Tenant_OidcConfiguration) Reset() {
 	*x = Tenant_OidcConfiguration{}
-	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[27]
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3925,7 +5065,7 @@ func (x *Tenant_OidcConfiguration) String() string {
 func (*Tenant_OidcConfiguration) ProtoMessage() {}
 
 func (x *Tenant_OidcConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[27]
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4055,7 +5195,7 @@ type Tenant_PasswordConfiguration struct {
 
 func (x *Tenant_PasswordConfiguration) Reset() {
 	*x = Tenant_PasswordConfiguration{}
-	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[28]
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4067,7 +5207,7 @@ func (x *Tenant_PasswordConfiguration) String() string {
 func (*Tenant_PasswordConfiguration) ProtoMessage() {}
 
 func (x *Tenant_PasswordConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[28]
+	mi := &file_oblique_security_admin_v1_tenant_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4094,7 +5234,7 @@ var File_oblique_security_admin_v1_tenant_proto protoreflect.FileDescriptor
 
 const file_oblique_security_admin_v1_tenant_proto_rawDesc = "" +
 	"\n" +
-	"&oblique/security/admin/v1/tenant.proto\x12\x19oblique.security.admin.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8a\x0e\n" +
+	"&oblique/security/admin/v1/tenant.proto\x12\x19oblique.security.admin.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x99\r\n" +
 	"\x06Tenant\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x02R\vdisplayName\x12@\n" +
@@ -4134,7 +5274,7 @@ const file_oblique_security_admin_v1_tenant_proto_rawDesc = "" +
 	"\x10PENDING_APPROVAL\x10\x01\x12\x14\n" +
 	"\x10PENDING_DELETION\x10\x02:6\xeaA3\n" +
 	"\x1foblique.security.adminv1/Tenant\x12\x10tenants/{tenant}B\x15\n" +
-	"\x13login_configurationJ\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\b\x10\tJ\x04\b\v\x10\fJ\x04\b\f\x10\rR\x14login_oidc_client_idR\x18login_oidc_client_secretR\x15login_oidc_issuer_uriR\x10login_use_googleR\x16google_allowed_domains\"\x91\x02\n" +
+	"\x13login_configurationJ\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\b\x10\tJ\x04\b\v\x10\fJ\x04\b\f\x10\r\"\x91\x02\n" +
 	"\vTenantAdmin\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x19\n" +
 	"\x05email\x18\x02 \x01(\tB\x03\xe0A\x02R\x05email\x12@\n" +
@@ -4248,77 +5388,137 @@ const file_oblique_security_admin_v1_tenant_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\"\x9a\x01\n" +
 	"\x1eListTenantIntegrationsResponse\x12P\n" +
 	"\fintegrations\x18\x01 \x03(\v2,.oblique.security.admin.v1.TenantIntegrationR\fintegrations\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenB\xf1\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xdb\x01\n" +
+	" SummarizeTenantAgentUsageRequest\x12;\n" +
+	"\x04name\x18\x01 \x01(\tB'\xe0A\x02\xfaA!\n" +
+	"\x1foblique.security.adminv1/TenantR\x04name\x12>\n" +
+	"\n" +
+	"start_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x02R\tstartTime\x12:\n" +
+	"\bend_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x01R\aendTime\"`\n" +
+	"!SummarizeTenantAgentUsageResponse\x12;\n" +
+	"\x05usage\x18\x01 \x03(\v2%.oblique.security.admin.v1.AgentUsageR\x05usage\"\x8c\x02\n" +
+	"\n" +
+	"AgentUsage\x12\x14\n" +
+	"\x05agent\x18\x01 \x01(\tR\x05agent\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x14\n" +
+	"\x05model\x18\x03 \x01(\tR\x05model\x12\x14\n" +
+	"\x05calls\x18\x04 \x01(\x03R\x05calls\x12!\n" +
+	"\finput_tokens\x18\x05 \x01(\x03R\vinputTokens\x12*\n" +
+	"\x11cache_read_tokens\x18\x06 \x01(\x03R\x0fcacheReadTokens\x12,\n" +
+	"\x12cache_write_tokens\x18\a \x01(\x03R\x10cacheWriteTokens\x12#\n" +
+	"\routput_tokens\x18\b \x01(\x03R\foutputTokens\"\xed\x03\n" +
+	"\rTenantFeature\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12%\n" +
+	"\vdescription\x18\x03 \x01(\tB\x03\xe0A\x03R\vdescription\x12\x1d\n" +
+	"\aenabled\x18\x04 \x01(\bB\x03\xe0A\x03R\aenabled\x12,\n" +
+	"\x0fdefault_enabled\x18\x05 \x01(\bB\x03\xe0A\x03R\x0edefaultEnabled\x12R\n" +
+	"\boverride\x18\x06 \x01(\x0e21.oblique.security.admin.v1.TenantFeature.OverrideB\x03\xe0A\x01R\boverride\x12@\n" +
+	"\vupdate_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"updateTime\"?\n" +
+	"\bOverride\x12\x18\n" +
+	"\x14OVERRIDE_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aENABLED\x10\x01\x12\f\n" +
+	"\bDISABLED\x10\x02:P\xeaAM\n" +
+	"&oblique.security.adminv1/TenantFeature\x12#tenants/{tenant}/features/{feature}\"\xa9\x01\n" +
+	"\x19ListTenantFeaturesRequest\x12F\n" +
+	"\x06parent\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\x12&oblique.security.adminv1/TenantFeatureR\x06parent\x12 \n" +
+	"\tpage_size\x18\x02 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\"\x8a\x01\n" +
+	"\x1aListTenantFeaturesResponse\x12D\n" +
+	"\bfeatures\x18\x01 \x03(\v2(.oblique.security.admin.v1.TenantFeatureR\bfeatures\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xa7\x01\n" +
+	"\x1aUpdateTenantFeatureRequest\x12G\n" +
+	"\afeature\x18\x01 \x01(\v2(.oblique.security.admin.v1.TenantFeatureB\x03\xe0A\x02R\afeature\x12@\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x03\xe0A\x01R\n" +
+	"updateMaskB\xf1\x01\n" +
 	"\x1dcom.oblique.security.admin.v1B\vTenantProtoP\x01Z<github.com/oblique-security/web/backend/internal/api/adminpb\xa2\x02\x03OSA\xaa\x02\x19Oblique.Security.Admin.V1\xca\x02\x19Oblique\\Security\\Admin\\V1\xe2\x02%Oblique\\Security\\Admin\\V1\\GPBMetadata\xea\x02\x1cOblique::Security::Admin::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_admin_v1_tenant_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_oblique_security_admin_v1_tenant_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_oblique_security_admin_v1_tenant_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_oblique_security_admin_v1_tenant_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
 var file_oblique_security_admin_v1_tenant_proto_goTypes = []any{
-	(Tenant_DeletionState)(0),                // 0: oblique.security.admin.v1.Tenant.DeletionState
-	(TenantDeletionEvent_Action)(0),          // 1: oblique.security.admin.v1.TenantDeletionEvent.Action
-	(*Tenant)(nil),                           // 2: oblique.security.admin.v1.Tenant
-	(*TenantAdmin)(nil),                      // 3: oblique.security.admin.v1.TenantAdmin
-	(*GetTenantRequest)(nil),                 // 4: oblique.security.admin.v1.GetTenantRequest
-	(*UpdateTenantRequest)(nil),              // 5: oblique.security.admin.v1.UpdateTenantRequest
-	(*CreateTenantRequest)(nil),              // 6: oblique.security.admin.v1.CreateTenantRequest
-	(*ListTenantsRequest)(nil),               // 7: oblique.security.admin.v1.ListTenantsRequest
-	(*ListTenantsResponse)(nil),              // 8: oblique.security.admin.v1.ListTenantsResponse
-	(*GetTenantAdminRequest)(nil),            // 9: oblique.security.admin.v1.GetTenantAdminRequest
-	(*ListTenantAdminsRequest)(nil),          // 10: oblique.security.admin.v1.ListTenantAdminsRequest
-	(*ListTenantAdminsResponse)(nil),         // 11: oblique.security.admin.v1.ListTenantAdminsResponse
-	(*CreateTenantAdminRequest)(nil),         // 12: oblique.security.admin.v1.CreateTenantAdminRequest
-	(*DeleteTenantAdminRequest)(nil),         // 13: oblique.security.admin.v1.DeleteTenantAdminRequest
-	(*DeleteTenantRequest)(nil),              // 14: oblique.security.admin.v1.DeleteTenantRequest
-	(*RequestTenantDeletionRequest)(nil),     // 15: oblique.security.admin.v1.RequestTenantDeletionRequest
-	(*ApproveTenantDeletionRequest)(nil),     // 16: oblique.security.admin.v1.ApproveTenantDeletionRequest
-	(*CancelTenantDeletionRequest)(nil),      // 17: oblique.security.admin.v1.CancelTenantDeletionRequest
-	(*TenantDeletionEvent)(nil),              // 18: oblique.security.admin.v1.TenantDeletionEvent
-	(*ListTenantDeletionEventsRequest)(nil),  // 19: oblique.security.admin.v1.ListTenantDeletionEventsRequest
-	(*ListTenantDeletionEventsResponse)(nil), // 20: oblique.security.admin.v1.ListTenantDeletionEventsResponse
-	(*IssueTenantUserPasswordRequest)(nil),   // 21: oblique.security.admin.v1.IssueTenantUserPasswordRequest
-	(*IssueTenantUserPasswordResponse)(nil),  // 22: oblique.security.admin.v1.IssueTenantUserPasswordResponse
-	(*LoginTenantRequest)(nil),               // 23: oblique.security.admin.v1.LoginTenantRequest
-	(*LoginTenantResponse)(nil),              // 24: oblique.security.admin.v1.LoginTenantResponse
-	(*TenantIntegration)(nil),                // 25: oblique.security.admin.v1.TenantIntegration
-	(*ListTenantIntegrationsRequest)(nil),    // 26: oblique.security.admin.v1.ListTenantIntegrationsRequest
-	(*ListTenantIntegrationsResponse)(nil),   // 27: oblique.security.admin.v1.ListTenantIntegrationsResponse
-	(*Tenant_GoogleConfiguration)(nil),       // 28: oblique.security.admin.v1.Tenant.GoogleConfiguration
-	(*Tenant_OidcConfiguration)(nil),         // 29: oblique.security.admin.v1.Tenant.OidcConfiguration
-	(*Tenant_PasswordConfiguration)(nil),     // 30: oblique.security.admin.v1.Tenant.PasswordConfiguration
-	(*timestamppb.Timestamp)(nil),            // 31: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),            // 32: google.protobuf.FieldMask
+	(Tenant_DeletionState)(0),                 // 0: oblique.security.admin.v1.Tenant.DeletionState
+	(TenantDeletionEvent_Action)(0),           // 1: oblique.security.admin.v1.TenantDeletionEvent.Action
+	(TenantFeature_Override)(0),               // 2: oblique.security.admin.v1.TenantFeature.Override
+	(*Tenant)(nil),                            // 3: oblique.security.admin.v1.Tenant
+	(*TenantAdmin)(nil),                       // 4: oblique.security.admin.v1.TenantAdmin
+	(*GetTenantRequest)(nil),                  // 5: oblique.security.admin.v1.GetTenantRequest
+	(*UpdateTenantRequest)(nil),               // 6: oblique.security.admin.v1.UpdateTenantRequest
+	(*CreateTenantRequest)(nil),               // 7: oblique.security.admin.v1.CreateTenantRequest
+	(*ListTenantsRequest)(nil),                // 8: oblique.security.admin.v1.ListTenantsRequest
+	(*ListTenantsResponse)(nil),               // 9: oblique.security.admin.v1.ListTenantsResponse
+	(*GetTenantAdminRequest)(nil),             // 10: oblique.security.admin.v1.GetTenantAdminRequest
+	(*ListTenantAdminsRequest)(nil),           // 11: oblique.security.admin.v1.ListTenantAdminsRequest
+	(*ListTenantAdminsResponse)(nil),          // 12: oblique.security.admin.v1.ListTenantAdminsResponse
+	(*CreateTenantAdminRequest)(nil),          // 13: oblique.security.admin.v1.CreateTenantAdminRequest
+	(*DeleteTenantAdminRequest)(nil),          // 14: oblique.security.admin.v1.DeleteTenantAdminRequest
+	(*DeleteTenantRequest)(nil),               // 15: oblique.security.admin.v1.DeleteTenantRequest
+	(*RequestTenantDeletionRequest)(nil),      // 16: oblique.security.admin.v1.RequestTenantDeletionRequest
+	(*ApproveTenantDeletionRequest)(nil),      // 17: oblique.security.admin.v1.ApproveTenantDeletionRequest
+	(*CancelTenantDeletionRequest)(nil),       // 18: oblique.security.admin.v1.CancelTenantDeletionRequest
+	(*TenantDeletionEvent)(nil),               // 19: oblique.security.admin.v1.TenantDeletionEvent
+	(*ListTenantDeletionEventsRequest)(nil),   // 20: oblique.security.admin.v1.ListTenantDeletionEventsRequest
+	(*ListTenantDeletionEventsResponse)(nil),  // 21: oblique.security.admin.v1.ListTenantDeletionEventsResponse
+	(*IssueTenantUserPasswordRequest)(nil),    // 22: oblique.security.admin.v1.IssueTenantUserPasswordRequest
+	(*IssueTenantUserPasswordResponse)(nil),   // 23: oblique.security.admin.v1.IssueTenantUserPasswordResponse
+	(*LoginTenantRequest)(nil),                // 24: oblique.security.admin.v1.LoginTenantRequest
+	(*LoginTenantResponse)(nil),               // 25: oblique.security.admin.v1.LoginTenantResponse
+	(*TenantIntegration)(nil),                 // 26: oblique.security.admin.v1.TenantIntegration
+	(*ListTenantIntegrationsRequest)(nil),     // 27: oblique.security.admin.v1.ListTenantIntegrationsRequest
+	(*ListTenantIntegrationsResponse)(nil),    // 28: oblique.security.admin.v1.ListTenantIntegrationsResponse
+	(*SummarizeTenantAgentUsageRequest)(nil),  // 29: oblique.security.admin.v1.SummarizeTenantAgentUsageRequest
+	(*SummarizeTenantAgentUsageResponse)(nil), // 30: oblique.security.admin.v1.SummarizeTenantAgentUsageResponse
+	(*AgentUsage)(nil),                        // 31: oblique.security.admin.v1.AgentUsage
+	(*TenantFeature)(nil),                     // 32: oblique.security.admin.v1.TenantFeature
+	(*ListTenantFeaturesRequest)(nil),         // 33: oblique.security.admin.v1.ListTenantFeaturesRequest
+	(*ListTenantFeaturesResponse)(nil),        // 34: oblique.security.admin.v1.ListTenantFeaturesResponse
+	(*UpdateTenantFeatureRequest)(nil),        // 35: oblique.security.admin.v1.UpdateTenantFeatureRequest
+	(*Tenant_GoogleConfiguration)(nil),        // 36: oblique.security.admin.v1.Tenant.GoogleConfiguration
+	(*Tenant_OidcConfiguration)(nil),          // 37: oblique.security.admin.v1.Tenant.OidcConfiguration
+	(*Tenant_PasswordConfiguration)(nil),      // 38: oblique.security.admin.v1.Tenant.PasswordConfiguration
+	(*timestamppb.Timestamp)(nil),             // 39: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),             // 40: google.protobuf.FieldMask
 }
 var file_oblique_security_admin_v1_tenant_proto_depIdxs = []int32{
-	31, // 0: oblique.security.admin.v1.Tenant.create_time:type_name -> google.protobuf.Timestamp
-	31, // 1: oblique.security.admin.v1.Tenant.update_time:type_name -> google.protobuf.Timestamp
-	28, // 2: oblique.security.admin.v1.Tenant.google:type_name -> oblique.security.admin.v1.Tenant.GoogleConfiguration
-	29, // 3: oblique.security.admin.v1.Tenant.oidc:type_name -> oblique.security.admin.v1.Tenant.OidcConfiguration
-	30, // 4: oblique.security.admin.v1.Tenant.password:type_name -> oblique.security.admin.v1.Tenant.PasswordConfiguration
+	39, // 0: oblique.security.admin.v1.Tenant.create_time:type_name -> google.protobuf.Timestamp
+	39, // 1: oblique.security.admin.v1.Tenant.update_time:type_name -> google.protobuf.Timestamp
+	36, // 2: oblique.security.admin.v1.Tenant.google:type_name -> oblique.security.admin.v1.Tenant.GoogleConfiguration
+	37, // 3: oblique.security.admin.v1.Tenant.oidc:type_name -> oblique.security.admin.v1.Tenant.OidcConfiguration
+	38, // 4: oblique.security.admin.v1.Tenant.password:type_name -> oblique.security.admin.v1.Tenant.PasswordConfiguration
 	0,  // 5: oblique.security.admin.v1.Tenant.deletion_state:type_name -> oblique.security.admin.v1.Tenant.DeletionState
-	31, // 6: oblique.security.admin.v1.Tenant.deletion_request_time:type_name -> google.protobuf.Timestamp
-	31, // 7: oblique.security.admin.v1.Tenant.deletion_request_expiry_time:type_name -> google.protobuf.Timestamp
-	31, // 8: oblique.security.admin.v1.Tenant.delete_time:type_name -> google.protobuf.Timestamp
-	31, // 9: oblique.security.admin.v1.Tenant.purge_time:type_name -> google.protobuf.Timestamp
-	31, // 10: oblique.security.admin.v1.Tenant.last_login_time:type_name -> google.protobuf.Timestamp
-	31, // 11: oblique.security.admin.v1.Tenant.expire_time:type_name -> google.protobuf.Timestamp
-	31, // 12: oblique.security.admin.v1.TenantAdmin.create_time:type_name -> google.protobuf.Timestamp
-	31, // 13: oblique.security.admin.v1.TenantAdmin.update_time:type_name -> google.protobuf.Timestamp
-	2,  // 14: oblique.security.admin.v1.UpdateTenantRequest.tenant:type_name -> oblique.security.admin.v1.Tenant
-	32, // 15: oblique.security.admin.v1.UpdateTenantRequest.update_mask:type_name -> google.protobuf.FieldMask
-	2,  // 16: oblique.security.admin.v1.CreateTenantRequest.tenant:type_name -> oblique.security.admin.v1.Tenant
-	2,  // 17: oblique.security.admin.v1.ListTenantsResponse.tenants:type_name -> oblique.security.admin.v1.Tenant
-	3,  // 18: oblique.security.admin.v1.ListTenantAdminsResponse.admins:type_name -> oblique.security.admin.v1.TenantAdmin
-	3,  // 19: oblique.security.admin.v1.CreateTenantAdminRequest.admin:type_name -> oblique.security.admin.v1.TenantAdmin
+	39, // 6: oblique.security.admin.v1.Tenant.deletion_request_time:type_name -> google.protobuf.Timestamp
+	39, // 7: oblique.security.admin.v1.Tenant.deletion_request_expiry_time:type_name -> google.protobuf.Timestamp
+	39, // 8: oblique.security.admin.v1.Tenant.delete_time:type_name -> google.protobuf.Timestamp
+	39, // 9: oblique.security.admin.v1.Tenant.purge_time:type_name -> google.protobuf.Timestamp
+	39, // 10: oblique.security.admin.v1.Tenant.last_login_time:type_name -> google.protobuf.Timestamp
+	39, // 11: oblique.security.admin.v1.Tenant.expire_time:type_name -> google.protobuf.Timestamp
+	39, // 12: oblique.security.admin.v1.TenantAdmin.create_time:type_name -> google.protobuf.Timestamp
+	39, // 13: oblique.security.admin.v1.TenantAdmin.update_time:type_name -> google.protobuf.Timestamp
+	3,  // 14: oblique.security.admin.v1.UpdateTenantRequest.tenant:type_name -> oblique.security.admin.v1.Tenant
+	40, // 15: oblique.security.admin.v1.UpdateTenantRequest.update_mask:type_name -> google.protobuf.FieldMask
+	3,  // 16: oblique.security.admin.v1.CreateTenantRequest.tenant:type_name -> oblique.security.admin.v1.Tenant
+	3,  // 17: oblique.security.admin.v1.ListTenantsResponse.tenants:type_name -> oblique.security.admin.v1.Tenant
+	4,  // 18: oblique.security.admin.v1.ListTenantAdminsResponse.admins:type_name -> oblique.security.admin.v1.TenantAdmin
+	4,  // 19: oblique.security.admin.v1.CreateTenantAdminRequest.admin:type_name -> oblique.security.admin.v1.TenantAdmin
 	1,  // 20: oblique.security.admin.v1.TenantDeletionEvent.action:type_name -> oblique.security.admin.v1.TenantDeletionEvent.Action
-	31, // 21: oblique.security.admin.v1.TenantDeletionEvent.create_time:type_name -> google.protobuf.Timestamp
-	18, // 22: oblique.security.admin.v1.ListTenantDeletionEventsResponse.deletion_events:type_name -> oblique.security.admin.v1.TenantDeletionEvent
-	31, // 23: oblique.security.admin.v1.TenantIntegration.create_time:type_name -> google.protobuf.Timestamp
-	25, // 24: oblique.security.admin.v1.ListTenantIntegrationsResponse.integrations:type_name -> oblique.security.admin.v1.TenantIntegration
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	39, // 21: oblique.security.admin.v1.TenantDeletionEvent.create_time:type_name -> google.protobuf.Timestamp
+	19, // 22: oblique.security.admin.v1.ListTenantDeletionEventsResponse.deletion_events:type_name -> oblique.security.admin.v1.TenantDeletionEvent
+	39, // 23: oblique.security.admin.v1.TenantIntegration.create_time:type_name -> google.protobuf.Timestamp
+	26, // 24: oblique.security.admin.v1.ListTenantIntegrationsResponse.integrations:type_name -> oblique.security.admin.v1.TenantIntegration
+	39, // 25: oblique.security.admin.v1.SummarizeTenantAgentUsageRequest.start_time:type_name -> google.protobuf.Timestamp
+	39, // 26: oblique.security.admin.v1.SummarizeTenantAgentUsageRequest.end_time:type_name -> google.protobuf.Timestamp
+	31, // 27: oblique.security.admin.v1.SummarizeTenantAgentUsageResponse.usage:type_name -> oblique.security.admin.v1.AgentUsage
+	2,  // 28: oblique.security.admin.v1.TenantFeature.override:type_name -> oblique.security.admin.v1.TenantFeature.Override
+	39, // 29: oblique.security.admin.v1.TenantFeature.update_time:type_name -> google.protobuf.Timestamp
+	32, // 30: oblique.security.admin.v1.ListTenantFeaturesResponse.features:type_name -> oblique.security.admin.v1.TenantFeature
+	32, // 31: oblique.security.admin.v1.UpdateTenantFeatureRequest.feature:type_name -> oblique.security.admin.v1.TenantFeature
+	40, // 32: oblique.security.admin.v1.UpdateTenantFeatureRequest.update_mask:type_name -> google.protobuf.FieldMask
+	33, // [33:33] is the sub-list for method output_type
+	33, // [33:33] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_admin_v1_tenant_proto_init() }
@@ -4336,8 +5536,8 @@ func file_oblique_security_admin_v1_tenant_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_admin_v1_tenant_proto_rawDesc), len(file_oblique_security_admin_v1_tenant_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   29,
+			NumEnums:      3,
+			NumMessages:   36,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

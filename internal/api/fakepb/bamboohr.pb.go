@@ -796,7 +796,7 @@ type BambooHREmployee_builder struct {
 	EmploymentStatus *string
 	// Whether the employee has left. BambooHR reports one who hasn't as
 	// "Active", and Oblique holds a departed employee as a soft-deleted record
-	// rather than dropping them.
+	// rather than dropping the employee.
 	Inactive *bool
 	// Fields the authorization can't read, named as the API names them, which
 	// BambooHR reports as null and lists on the record. Setting one is how a

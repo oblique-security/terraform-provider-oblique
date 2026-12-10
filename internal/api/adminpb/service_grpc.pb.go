@@ -20,27 +20,31 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ObliqueAdmin_GetCurrentUser_FullMethodName           = "/oblique.security.admin.v1.ObliqueAdmin/GetCurrentUser"
-	ObliqueAdmin_UpdateTenant_FullMethodName             = "/oblique.security.admin.v1.ObliqueAdmin/UpdateTenant"
-	ObliqueAdmin_CreateTenant_FullMethodName             = "/oblique.security.admin.v1.ObliqueAdmin/CreateTenant"
-	ObliqueAdmin_GetTenant_FullMethodName                = "/oblique.security.admin.v1.ObliqueAdmin/GetTenant"
-	ObliqueAdmin_ListTenants_FullMethodName              = "/oblique.security.admin.v1.ObliqueAdmin/ListTenants"
-	ObliqueAdmin_DeleteTenant_FullMethodName             = "/oblique.security.admin.v1.ObliqueAdmin/DeleteTenant"
-	ObliqueAdmin_RequestTenantDeletion_FullMethodName    = "/oblique.security.admin.v1.ObliqueAdmin/RequestTenantDeletion"
-	ObliqueAdmin_ApproveTenantDeletion_FullMethodName    = "/oblique.security.admin.v1.ObliqueAdmin/ApproveTenantDeletion"
-	ObliqueAdmin_CancelTenantDeletion_FullMethodName     = "/oblique.security.admin.v1.ObliqueAdmin/CancelTenantDeletion"
-	ObliqueAdmin_ListTenantDeletionEvents_FullMethodName = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantDeletionEvents"
-	ObliqueAdmin_ListTenantIntegrations_FullMethodName   = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantIntegrations"
-	ObliqueAdmin_GetTenantAdmin_FullMethodName           = "/oblique.security.admin.v1.ObliqueAdmin/GetTenantAdmin"
-	ObliqueAdmin_ListTenantAdmins_FullMethodName         = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantAdmins"
-	ObliqueAdmin_CreateTenantAdmin_FullMethodName        = "/oblique.security.admin.v1.ObliqueAdmin/CreateTenantAdmin"
-	ObliqueAdmin_DeleteTenantAdmin_FullMethodName        = "/oblique.security.admin.v1.ObliqueAdmin/DeleteTenantAdmin"
-	ObliqueAdmin_IssueTenantUserPassword_FullMethodName  = "/oblique.security.admin.v1.ObliqueAdmin/IssueTenantUserPassword"
-	ObliqueAdmin_LoginTenant_FullMethodName              = "/oblique.security.admin.v1.ObliqueAdmin/LoginTenant"
-	ObliqueAdmin_GetConfig_FullMethodName                = "/oblique.security.admin.v1.ObliqueAdmin/GetConfig"
-	ObliqueAdmin_GetLinearConfig_FullMethodName          = "/oblique.security.admin.v1.ObliqueAdmin/GetLinearConfig"
-	ObliqueAdmin_GetFeature_FullMethodName               = "/oblique.security.admin.v1.ObliqueAdmin/GetFeature"
-	ObliqueAdmin_ListFeatures_FullMethodName             = "/oblique.security.admin.v1.ObliqueAdmin/ListFeatures"
+	ObliqueAdmin_GetCurrentUser_FullMethodName            = "/oblique.security.admin.v1.ObliqueAdmin/GetCurrentUser"
+	ObliqueAdmin_UpdateTenant_FullMethodName              = "/oblique.security.admin.v1.ObliqueAdmin/UpdateTenant"
+	ObliqueAdmin_CreateTenant_FullMethodName              = "/oblique.security.admin.v1.ObliqueAdmin/CreateTenant"
+	ObliqueAdmin_GetTenant_FullMethodName                 = "/oblique.security.admin.v1.ObliqueAdmin/GetTenant"
+	ObliqueAdmin_ListTenants_FullMethodName               = "/oblique.security.admin.v1.ObliqueAdmin/ListTenants"
+	ObliqueAdmin_DeleteTenant_FullMethodName              = "/oblique.security.admin.v1.ObliqueAdmin/DeleteTenant"
+	ObliqueAdmin_RequestTenantDeletion_FullMethodName     = "/oblique.security.admin.v1.ObliqueAdmin/RequestTenantDeletion"
+	ObliqueAdmin_ApproveTenantDeletion_FullMethodName     = "/oblique.security.admin.v1.ObliqueAdmin/ApproveTenantDeletion"
+	ObliqueAdmin_CancelTenantDeletion_FullMethodName      = "/oblique.security.admin.v1.ObliqueAdmin/CancelTenantDeletion"
+	ObliqueAdmin_ListTenantDeletionEvents_FullMethodName  = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantDeletionEvents"
+	ObliqueAdmin_ListTenantIntegrations_FullMethodName    = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantIntegrations"
+	ObliqueAdmin_SummarizeTenantAgentUsage_FullMethodName = "/oblique.security.admin.v1.ObliqueAdmin/SummarizeTenantAgentUsage"
+	ObliqueAdmin_ListTenantFeatures_FullMethodName        = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantFeatures"
+	ObliqueAdmin_UpdateTenantFeature_FullMethodName       = "/oblique.security.admin.v1.ObliqueAdmin/UpdateTenantFeature"
+	ObliqueAdmin_GetTenantAdmin_FullMethodName            = "/oblique.security.admin.v1.ObliqueAdmin/GetTenantAdmin"
+	ObliqueAdmin_ListTenantAdmins_FullMethodName          = "/oblique.security.admin.v1.ObliqueAdmin/ListTenantAdmins"
+	ObliqueAdmin_CreateTenantAdmin_FullMethodName         = "/oblique.security.admin.v1.ObliqueAdmin/CreateTenantAdmin"
+	ObliqueAdmin_DeleteTenantAdmin_FullMethodName         = "/oblique.security.admin.v1.ObliqueAdmin/DeleteTenantAdmin"
+	ObliqueAdmin_IssueTenantUserPassword_FullMethodName   = "/oblique.security.admin.v1.ObliqueAdmin/IssueTenantUserPassword"
+	ObliqueAdmin_LoginTenant_FullMethodName               = "/oblique.security.admin.v1.ObliqueAdmin/LoginTenant"
+	ObliqueAdmin_ListAuditEvents_FullMethodName           = "/oblique.security.admin.v1.ObliqueAdmin/ListAuditEvents"
+	ObliqueAdmin_GetConfig_FullMethodName                 = "/oblique.security.admin.v1.ObliqueAdmin/GetConfig"
+	ObliqueAdmin_GetLinearConfig_FullMethodName           = "/oblique.security.admin.v1.ObliqueAdmin/GetLinearConfig"
+	ObliqueAdmin_GetFeature_FullMethodName                = "/oblique.security.admin.v1.ObliqueAdmin/GetFeature"
+	ObliqueAdmin_ListFeatures_FullMethodName              = "/oblique.security.admin.v1.ObliqueAdmin/ListFeatures"
 )
 
 // ObliqueAdminClient is the client API for ObliqueAdmin service.
@@ -61,8 +65,8 @@ type ObliqueAdminClient interface {
 	// ApproveTenantDeletion before the tenant is actually purged.
 	RequestTenantDeletion(ctx context.Context, in *RequestTenantDeletionRequest, opts ...grpc.CallOption) (*Tenant, error)
 	// Approve a pending tenant deletion. Must be called by a different admin than
-	// the one who requested it. This schedules the tenant for permanent deletion
-	// after a grace period.
+	// the one who requested the deletion. This schedules the tenant for permanent
+	// deletion after a grace period.
 	ApproveTenantDeletion(ctx context.Context, in *ApproveTenantDeletionRequest, opts ...grpc.CallOption) (*Tenant, error)
 	// Cancel a pending tenant deletion, returning the tenant to normal operation.
 	// Valid at any point before the tenant has been permanently purged.
@@ -74,6 +78,14 @@ type ObliqueAdminClient interface {
 	// List the integrations installed in a tenant, newest first. Deleted
 	// integrations are omitted.
 	ListTenantIntegrations(ctx context.Context, in *ListTenantIntegrationsRequest, opts ...grpc.CallOption) (*ListTenantIntegrationsResponse, error)
+	// Summarize what a tenant's agents used on model calls over a span of time,
+	// by agent and model.
+	SummarizeTenantAgentUsage(ctx context.Context, in *SummarizeTenantAgentUsageRequest, opts ...grpc.CallOption) (*SummarizeTenantAgentUsageResponse, error)
+	// List the feature flags that can be overridden for a tenant.
+	ListTenantFeatures(ctx context.Context, in *ListTenantFeaturesRequest, opts ...grpc.CallOption) (*ListTenantFeaturesResponse, error)
+	// Set or clear a tenant's override of a feature flag. Only available for
+	// features that allow tenant overrides.
+	UpdateTenantFeature(ctx context.Context, in *UpdateTenantFeatureRequest, opts ...grpc.CallOption) (*TenantFeature, error)
 	GetTenantAdmin(ctx context.Context, in *GetTenantAdminRequest, opts ...grpc.CallOption) (*TenantAdmin, error)
 	ListTenantAdmins(ctx context.Context, in *ListTenantAdminsRequest, opts ...grpc.CallOption) (*ListTenantAdminsResponse, error)
 	CreateTenantAdmin(ctx context.Context, in *CreateTenantAdminRequest, opts ...grpc.CallOption) (*TenantAdmin, error)
@@ -81,12 +93,15 @@ type ObliqueAdminClient interface {
 	// Issue a password to a user of a tenant that signs in with passwords,
 	// creating the user if the tenant doesn't have one with that email yet. The
 	// generated password is returned once and never again. Only available
-	// outside production. Issue a new password to replace a lost one.
+	// outside production. Call this again to replace a lost password.
 	IssueTenantUserPassword(ctx context.Context, in *IssueTenantUserPasswordRequest, opts ...grpc.CallOption) (*IssueTenantUserPasswordResponse, error)
 	// Sign the calling admin in to a demo tenant, creating a user for the admin's
 	// email if the tenant doesn't have one yet. The session is returned as a
 	// cookie. Only available for demo tenants.
 	LoginTenant(ctx context.Context, in *LoginTenantRequest, opts ...grpc.CallOption) (*LoginTenantResponse, error)
+	// List the changes made through the admin API, newest first. Events outlive
+	// the tenant they describe.
+	ListAuditEvents(ctx context.Context, in *ListAuditEventsRequest, opts ...grpc.CallOption) (*ListAuditEventsResponse, error)
 	GetConfig(ctx context.Context, in *GetConfigRequest, opts ...grpc.CallOption) (*Config, error)
 	GetLinearConfig(ctx context.Context, in *GetLinearConfigRequest, opts ...grpc.CallOption) (*LinearConfig, error)
 	// Feature flags.
@@ -212,6 +227,36 @@ func (c *obliqueAdminClient) ListTenantIntegrations(ctx context.Context, in *Lis
 	return out, nil
 }
 
+func (c *obliqueAdminClient) SummarizeTenantAgentUsage(ctx context.Context, in *SummarizeTenantAgentUsageRequest, opts ...grpc.CallOption) (*SummarizeTenantAgentUsageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SummarizeTenantAgentUsageResponse)
+	err := c.cc.Invoke(ctx, ObliqueAdmin_SummarizeTenantAgentUsage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueAdminClient) ListTenantFeatures(ctx context.Context, in *ListTenantFeaturesRequest, opts ...grpc.CallOption) (*ListTenantFeaturesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTenantFeaturesResponse)
+	err := c.cc.Invoke(ctx, ObliqueAdmin_ListTenantFeatures_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueAdminClient) UpdateTenantFeature(ctx context.Context, in *UpdateTenantFeatureRequest, opts ...grpc.CallOption) (*TenantFeature, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantFeature)
+	err := c.cc.Invoke(ctx, ObliqueAdmin_UpdateTenantFeature_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueAdminClient) GetTenantAdmin(ctx context.Context, in *GetTenantAdminRequest, opts ...grpc.CallOption) (*TenantAdmin, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TenantAdmin)
@@ -266,6 +311,16 @@ func (c *obliqueAdminClient) LoginTenant(ctx context.Context, in *LoginTenantReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(LoginTenantResponse)
 	err := c.cc.Invoke(ctx, ObliqueAdmin_LoginTenant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueAdminClient) ListAuditEvents(ctx context.Context, in *ListAuditEventsRequest, opts ...grpc.CallOption) (*ListAuditEventsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAuditEventsResponse)
+	err := c.cc.Invoke(ctx, ObliqueAdmin_ListAuditEvents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -330,8 +385,8 @@ type ObliqueAdminServer interface {
 	// ApproveTenantDeletion before the tenant is actually purged.
 	RequestTenantDeletion(context.Context, *RequestTenantDeletionRequest) (*Tenant, error)
 	// Approve a pending tenant deletion. Must be called by a different admin than
-	// the one who requested it. This schedules the tenant for permanent deletion
-	// after a grace period.
+	// the one who requested the deletion. This schedules the tenant for permanent
+	// deletion after a grace period.
 	ApproveTenantDeletion(context.Context, *ApproveTenantDeletionRequest) (*Tenant, error)
 	// Cancel a pending tenant deletion, returning the tenant to normal operation.
 	// Valid at any point before the tenant has been permanently purged.
@@ -343,6 +398,14 @@ type ObliqueAdminServer interface {
 	// List the integrations installed in a tenant, newest first. Deleted
 	// integrations are omitted.
 	ListTenantIntegrations(context.Context, *ListTenantIntegrationsRequest) (*ListTenantIntegrationsResponse, error)
+	// Summarize what a tenant's agents used on model calls over a span of time,
+	// by agent and model.
+	SummarizeTenantAgentUsage(context.Context, *SummarizeTenantAgentUsageRequest) (*SummarizeTenantAgentUsageResponse, error)
+	// List the feature flags that can be overridden for a tenant.
+	ListTenantFeatures(context.Context, *ListTenantFeaturesRequest) (*ListTenantFeaturesResponse, error)
+	// Set or clear a tenant's override of a feature flag. Only available for
+	// features that allow tenant overrides.
+	UpdateTenantFeature(context.Context, *UpdateTenantFeatureRequest) (*TenantFeature, error)
 	GetTenantAdmin(context.Context, *GetTenantAdminRequest) (*TenantAdmin, error)
 	ListTenantAdmins(context.Context, *ListTenantAdminsRequest) (*ListTenantAdminsResponse, error)
 	CreateTenantAdmin(context.Context, *CreateTenantAdminRequest) (*TenantAdmin, error)
@@ -350,12 +413,15 @@ type ObliqueAdminServer interface {
 	// Issue a password to a user of a tenant that signs in with passwords,
 	// creating the user if the tenant doesn't have one with that email yet. The
 	// generated password is returned once and never again. Only available
-	// outside production. Issue a new password to replace a lost one.
+	// outside production. Call this again to replace a lost password.
 	IssueTenantUserPassword(context.Context, *IssueTenantUserPasswordRequest) (*IssueTenantUserPasswordResponse, error)
 	// Sign the calling admin in to a demo tenant, creating a user for the admin's
 	// email if the tenant doesn't have one yet. The session is returned as a
 	// cookie. Only available for demo tenants.
 	LoginTenant(context.Context, *LoginTenantRequest) (*LoginTenantResponse, error)
+	// List the changes made through the admin API, newest first. Events outlive
+	// the tenant they describe.
+	ListAuditEvents(context.Context, *ListAuditEventsRequest) (*ListAuditEventsResponse, error)
 	GetConfig(context.Context, *GetConfigRequest) (*Config, error)
 	GetLinearConfig(context.Context, *GetLinearConfigRequest) (*LinearConfig, error)
 	// Feature flags.
@@ -404,6 +470,15 @@ func (UnimplementedObliqueAdminServer) ListTenantDeletionEvents(context.Context,
 func (UnimplementedObliqueAdminServer) ListTenantIntegrations(context.Context, *ListTenantIntegrationsRequest) (*ListTenantIntegrationsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTenantIntegrations not implemented")
 }
+func (UnimplementedObliqueAdminServer) SummarizeTenantAgentUsage(context.Context, *SummarizeTenantAgentUsageRequest) (*SummarizeTenantAgentUsageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SummarizeTenantAgentUsage not implemented")
+}
+func (UnimplementedObliqueAdminServer) ListTenantFeatures(context.Context, *ListTenantFeaturesRequest) (*ListTenantFeaturesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTenantFeatures not implemented")
+}
+func (UnimplementedObliqueAdminServer) UpdateTenantFeature(context.Context, *UpdateTenantFeatureRequest) (*TenantFeature, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateTenantFeature not implemented")
+}
 func (UnimplementedObliqueAdminServer) GetTenantAdmin(context.Context, *GetTenantAdminRequest) (*TenantAdmin, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTenantAdmin not implemented")
 }
@@ -421,6 +496,9 @@ func (UnimplementedObliqueAdminServer) IssueTenantUserPassword(context.Context, 
 }
 func (UnimplementedObliqueAdminServer) LoginTenant(context.Context, *LoginTenantRequest) (*LoginTenantResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method LoginTenant not implemented")
+}
+func (UnimplementedObliqueAdminServer) ListAuditEvents(context.Context, *ListAuditEventsRequest) (*ListAuditEventsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAuditEvents not implemented")
 }
 func (UnimplementedObliqueAdminServer) GetConfig(context.Context, *GetConfigRequest) (*Config, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetConfig not implemented")
@@ -653,6 +731,60 @@ func _ObliqueAdmin_ListTenantIntegrations_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ObliqueAdmin_SummarizeTenantAgentUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SummarizeTenantAgentUsageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueAdminServer).SummarizeTenantAgentUsage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObliqueAdmin_SummarizeTenantAgentUsage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueAdminServer).SummarizeTenantAgentUsage(ctx, req.(*SummarizeTenantAgentUsageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObliqueAdmin_ListTenantFeatures_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTenantFeaturesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueAdminServer).ListTenantFeatures(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObliqueAdmin_ListTenantFeatures_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueAdminServer).ListTenantFeatures(ctx, req.(*ListTenantFeaturesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObliqueAdmin_UpdateTenantFeature_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateTenantFeatureRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueAdminServer).UpdateTenantFeature(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObliqueAdmin_UpdateTenantFeature_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueAdminServer).UpdateTenantFeature(ctx, req.(*UpdateTenantFeatureRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ObliqueAdmin_GetTenantAdmin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetTenantAdminRequest)
 	if err := dec(in); err != nil {
@@ -757,6 +889,24 @@ func _ObliqueAdmin_LoginTenant_Handler(srv interface{}, ctx context.Context, dec
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ObliqueAdminServer).LoginTenant(ctx, req.(*LoginTenantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ObliqueAdmin_ListAuditEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAuditEventsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueAdminServer).ListAuditEvents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ObliqueAdmin_ListAuditEvents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueAdminServer).ListAuditEvents(ctx, req.(*ListAuditEventsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -885,6 +1035,18 @@ var ObliqueAdmin_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ObliqueAdmin_ListTenantIntegrations_Handler,
 		},
 		{
+			MethodName: "SummarizeTenantAgentUsage",
+			Handler:    _ObliqueAdmin_SummarizeTenantAgentUsage_Handler,
+		},
+		{
+			MethodName: "ListTenantFeatures",
+			Handler:    _ObliqueAdmin_ListTenantFeatures_Handler,
+		},
+		{
+			MethodName: "UpdateTenantFeature",
+			Handler:    _ObliqueAdmin_UpdateTenantFeature_Handler,
+		},
+		{
 			MethodName: "GetTenantAdmin",
 			Handler:    _ObliqueAdmin_GetTenantAdmin_Handler,
 		},
@@ -907,6 +1069,10 @@ var ObliqueAdmin_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LoginTenant",
 			Handler:    _ObliqueAdmin_LoginTenant_Handler,
+		},
+		{
+			MethodName: "ListAuditEvents",
+			Handler:    _ObliqueAdmin_ListAuditEvents_Handler,
 		},
 		{
 			MethodName: "GetConfig",

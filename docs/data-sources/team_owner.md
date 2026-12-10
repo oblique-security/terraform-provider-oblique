@@ -31,7 +31,7 @@ data "oblique_team_owner" "janedoe_engineering" {
 
 - `create_time` (String)
 - `id` (String) The ID is a computed type that always matches 'name'.
-- `management` (Attributes) How this ownership is managed. Inherited from the parent team: owners of Terraform-managed teams are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent team to change this. Omitted from responses when the parent team is manually managed (the default). (see [below for nested schema](#nestedatt--management))
+- `management` (Attributes) How this ownership is managed. Inherited from the parent team: owners of Terraform-managed teams are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent team to change this field. Omitted from responses when the parent team is manually managed (the default). (see [below for nested schema](#nestedatt--management))
 - `owner` (String) The name of the owner. This can be a user, team, or group.
 
 Format: `users/{user}`, `teams/{team}`, `groups/{group}`

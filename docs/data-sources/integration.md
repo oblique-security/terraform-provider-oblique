@@ -3,19 +3,19 @@
 page_title: "oblique_integration Data Source - oblique"
 subcategory: ""
 description: |-
-  Integrations connect Oblique with external systems in your organization. Oblique can both pull information from and push access decisions back to integrations.
+  Integrations connect Oblique with external systems in your organization. Oblique can both read information from and write access decisions back to integrations.
 ---
 
 # oblique_integration (Data Source)
 
-Integrations connect Oblique with external systems in your organization. Oblique can both pull information from and push access decisions back to integrations.
+Integrations connect Oblique with external systems in your organization. Oblique can both read information from and write access decisions back to integrations.
 
 ## Example Usage
 
 ```terraform
 # Look up an existing integration by its resource name. Useful for
 # referencing an integration that is managed in another Terraform module
-# (for example, to attach a resource to it).
+# (for example, to attach a resource to that integration).
 data "oblique_integration" "okta" {
   name = "integrations/okta"
 }
@@ -30,44 +30,88 @@ data "oblique_integration" "okta" {
 
 ### Read-Only
 
-- `account_count` (Number) The number of accounts the integration reports, deactivated accounts included. Matches what ListIntegrationAccounts returns for it.
+- `account_count` (Number) The number of accounts the integration reports, deactivated accounts included. Matches what ListIntegrationAccounts returns for the integration.
+- `admin_uri` (String) The provider's admin console for the integration's tenant, where an admin manages its members and settings. Unset when the provider's console can't be addressed from what the integration knows about its tenant.
+- `apollo` (Attributes) (see [below for nested schema](#nestedatt--apollo))
+- `app_slug` (String) The slug of the app the integration connects, matching that app's slug in the app catalog, such as "claude-console". For a manual integration, the slug of the app it tracks.
+- `attio` (Attributes) (see [below for nested schema](#nestedatt--attio))
 - `attribute_count` (Number) The number of user attributes the integration syncs.
+- `aws` (Attributes) (see [below for nested schema](#nestedatt--aws))
 - `bamboohr` (Attributes) (see [below for nested schema](#nestedatt--bamboohr))
+- `buildkite` (Attributes) (see [below for nested schema](#nestedatt--buildkite))
+- `calendly` (Attributes) (see [below for nested schema](#nestedatt--calendly))
 - `claude_console` (Attributes) (see [below for nested schema](#nestedatt--claude_console))
+- `clickhouse` (Attributes) (see [below for nested schema](#nestedatt--clickhouse))
 - `client_id` (String) The ID of the OAuth client the integration authenticates with for integrations like Tailscale and 1Password. Required when such an integration is created, rejected for other types. Provide alongside client_secret to rotate client.
 - `cloudflare` (Attributes) (see [below for nested schema](#nestedatt--cloudflare))
 - `connector` (String) The user who last connected new credentials for the integration, at credential_update_time. Unset if they were connected by something other than a user, such as a service account.
 
 Format: `users/{user}`
 - `create_time` (String) Create and update timestamps.
-- `credential_update_time` (String) The time a person last connected new credentials for the integration, for example by adding it, reauthorizing it, or reinstalling its app. Automatic token refreshes don't change it.
+- `credential_update_time` (String) The time a person last connected new credentials for the integration, for example by adding it, reauthorizing it, or reinstalling its app. Automatic token refreshes don't change this time.
 - `delete_time` (String) The time when the integration was deleted.
 - `display_name` (String) A human readable name of the integration. For example "Okta Test".
+- `fivetran` (Attributes) (see [below for nested schema](#nestedatt--fivetran))
 - `github` (Attributes) (see [below for nested schema](#nestedatt--github))
 - `gong` (Attributes) (see [below for nested schema](#nestedatt--gong))
 - `google` (Attributes) (see [below for nested schema](#nestedatt--google))
+- `hex` (Attributes) (see [below for nested schema](#nestedatt--hex))
+- `hubspot` (Attributes) (see [below for nested schema](#nestedatt--hubspot))
 - `id` (String) The ID is a computed type that always matches 'name'.
 - `linear` (Attributes) (see [below for nested schema](#nestedatt--linear))
 - `management` (Attributes) How this integration is managed. Set automatically by the server based on the calling client. Omitted from responses when the integration is manually managed (the default). (see [below for nested schema](#nestedatt--management))
-- `needs_reauth` (Boolean) Whether the integration is missing access that Oblique asks for, which is granted by reconnecting it. Re-evaluated on every sync.
-- `next_sync_time` (String) When Oblique expects to sync the integration again, recorded at the end of every sync. An integration is synced again once its interval has passed, the part of the request budget its last sync spent has come back, and any rate limit that sync hit has reset, so a large organization or a busy API pushes this further out.
+- `manual` (Attributes) (see [below for nested schema](#nestedatt--manual))
+- `members_uri` (String) The provider's list of the members of the integration's tenant. Unset when it can't be addressed from what the integration knows about its tenant.
+- `mode` (String) Whether Oblique reads from or also writes to the external system. Determined by the access the integration was granted, and re-evaluated on every sync.
+- `needs_reauth` (Boolean) Whether the integration is missing access that Oblique asks for, which is granted by reconnecting the integration. Re-evaluated on every sync.
+- `next_sync_time` (String) When Oblique expects to sync the integration again. Some integrations are synced in parts, such as their users and accounts or a kind of resource, each on its own schedule, and this is the earliest of them. A part is synced again once the sync interval has passed and the integration's rate limits have room for another sync, so a large organization or a busy API pushes this further out. Each execution reports when its own part syncs again.
 
 Unset until the integration has synced once, and for the integrations whose syncers don't report a schedule.
 - `notion` (Attributes) (see [below for nested schema](#nestedatt--notion))
 - `okta` (Attributes) (see [below for nested schema](#nestedatt--okta))
 - `onepassword` (Attributes) (see [below for nested schema](#nestedatt--onepassword))
+- `openai` (Attributes) (see [below for nested schema](#nestedatt--openai))
 - `posthog` (Attributes) (see [below for nested schema](#nestedatt--posthog))
 - `ramp` (Attributes) (see [below for nested schema](#nestedatt--ramp))
 - `resource_count` (Number) The number of resources that the system manages.
-- `resource_pull_count` (Number) The number of resources that have been pulled from the integration.
-- `resource_push_count` (Number) The number of resources that have been pushed to the integration.
+- `sentry` (Attributes) (see [below for nested schema](#nestedatt--sentry))
 - `slack` (Attributes) (see [below for nested schema](#nestedatt--slack))
-- `supports_push` (Boolean) Whether the integration can push to at least one of the objects it reports. Some of its write capabilities may still be unavailable. Determined by the access the integration was granted, and re-evaluated on every sync.
-- `syncs_user_attributes` (Boolean) Whether the integration is a source of directory users and the attributes held against them. Only such an integration may be named the source of a core attribute. Reported by the integration's syncer, so it is unset until the integration has synced once.
-- `syncs_user_pictures` (Boolean) Whether the integration reports users' profile photos. Only such an integration may be named the source of profile photos. Reported by the integration's syncer, so it is unset until the integration has synced once.
+- `supabase` (Attributes) (see [below for nested schema](#nestedatt--supabase))
+- `syncs_user_attributes` (Boolean) Whether the integration is a source of directory users and the attributes held against those users. Only such an integration may be named the source of a core attribute. Reported by the integration's syncer, so it is unset until the integration has synced once.
+- `syncs_user_pictures` (Boolean) Whether the integration reports users' profile pictures. Only such an integration may be named the source of profile pictures. Reported by the integration's syncer, so it is unset until the integration has synced once.
 - `tailscale` (Attributes) (see [below for nested schema](#nestedatt--tailscale))
 - `update_time` (String)
+- `uri` (String) Link to the integration's page in the Oblique app, for example "https://us.oblique.security/integrations/abc".
 - `user_count` (Number) The number of users that the system contains.
+- `vercel` (Attributes) (see [below for nested schema](#nestedatt--vercel))
+
+<a id="nestedatt--apollo"></a>
+### Nested Schema for `apollo`
+
+Read-Only:
+
+- `domain` (String) The domain of the email of the user who connected the integration, such as `example.com`. Apollo reports no name for a workspace, so the integration is named by this domain.
+- `workspace_id` (String) The ID of the Apollo workspace that users are synced from, which Apollo's API calls a team. Determined by the workspace of the user who connects the integration, and not editable afterwards.
+
+
+<a id="nestedatt--attio"></a>
+### Nested Schema for `attio`
+
+Read-Only:
+
+- `workspace_id` (String) The ID of the Attio workspace that members, lists and teams are synced from. Determined by the workspace the admin grants access to when connecting, and not editable afterwards.
+- `workspace_name` (String) The human readable name of the Attio workspace, read from Attio when the integration is connected.
+- `workspace_slug` (String) The slug of the Attio workspace, used to build links into Attio. For example `oblique` for `https://app.attio.com/oblique`.
+
+
+<a id="nestedatt--aws"></a>
+### Nested Schema for `aws`
+
+Read-Only:
+
+- `account_id` (String) The 12-digit ID of the AWS account the role belongs to. Determined by the role, and not editable afterwards.
+- `role_arn` (String) The ARN of the IAM role Oblique assumes to read the AWS account, such as `arn:aws:iam::123456789012:role/ObliqueIntegration`. In an account that manages its organization's IAM Identity Center, as the management account or a delegated administrator, the role also reads the organization's accounts and Identity Center. The role's trust policy names Oblique's AWS principal and requires the tenant's external ID, both of which the app shows when connecting the integration.
+
 
 <a id="nestedatt--bamboohr"></a>
 ### Nested Schema for `bamboohr`
@@ -77,13 +121,41 @@ Read-Only:
 - `subdomain` (String) The subdomain of the BambooHR account that employees are synced from: "acme" for an account reached at https://acme.bamboohr.com. BambooHR serves each account's authorization endpoints from its own subdomain, so this is provided by the admin when connecting and is not editable afterwards.
 
 
+<a id="nestedatt--buildkite"></a>
+### Nested Schema for `buildkite`
+
+Read-Only:
+
+- `organization_id` (String) The UUID Buildkite assigns the organization that members and teams are synced from, such as `0198f1c2-6b4f-4a3e-9d21-5c7e8a9b0c1d`. Determined by the organization the API access token reaches, and not editable afterwards.
+- `organization_name` (String) The human readable name of the Buildkite organization, read from Buildkite when the integration is connected and on every sync.
+- `organization_slug` (String) The organization's slug, such as `acme-inc` for an organization reached at https://buildkite.com/acme-inc, read from Buildkite when the integration is connected and on every sync.
+
+
+<a id="nestedatt--calendly"></a>
+### Nested Schema for `calendly`
+
+Read-Only:
+
+- `organization_id` (String) The UUID of the Calendly organization that users are synced from. Determined by the organization of the user who connects the integration, and not editable afterwards.
+- `organization_name` (String) The human readable name of the Calendly organization, read from Calendly when the integration is connected and on every sync. It defaults to the name of the organization's owner.
+
+
 <a id="nestedatt--claude_console"></a>
 ### Nested Schema for `claude_console`
 
 Read-Only:
 
-- `organization_id` (String) The ID of the Anthropic organization that members and workspaces are synced from. Determined by the organization the API key belongs to, and not editable afterwards.
-- `organization_name` (String) The human readable name of the Anthropic organization, read from Anthropic when the integration is connected.
+- `organization_id` (String) The ID of the Claude Console organization that members and workspaces are synced from. Determined by the organization the API key belongs to, and not editable afterwards.
+- `organization_name` (String) The human readable name of the Claude Console organization, read from Claude Console when the integration is connected.
+
+
+<a id="nestedatt--clickhouse"></a>
+### Nested Schema for `clickhouse`
+
+Read-Only:
+
+- `organization_id` (String) The ID of the ClickHouse Cloud organization that members are synced from, a UUID. Determined by the organization the API key belongs to, and not editable afterwards.
+- `organization_name` (String) The human readable name of the ClickHouse Cloud organization, read from ClickHouse when the integration is connected.
 
 
 <a id="nestedatt--cloudflare"></a>
@@ -93,6 +165,15 @@ Read-Only:
 
 - `account_id` (String) The ID of the Cloudflare account that members and policies are synced from. Determined by the account the admin grants access to when connecting, and not editable afterwards.
 - `account_name` (String) The human readable name of the Cloudflare account, read from Cloudflare when the integration is connected. Empty if Cloudflare reports the account without a name.
+
+
+<a id="nestedatt--fivetran"></a>
+### Nested Schema for `fivetran`
+
+Read-Only:
+
+- `account_id` (String) The ID Fivetran assigns the account that users and connections are synced from, such as `befallen_structural`. Determined by the account the API key belongs to, and not editable afterwards.
+- `account_name` (String) The account's name, such as `Acme`, read from Fivetran when the integration is connected and on every sync.
 
 
 <a id="nestedatt--github"></a>
@@ -105,7 +186,7 @@ Read-Only:
 - `org_id` (String) The immutable GitHub organization ID.
 - `read_only` (Boolean) Whether Oblique asks GitHub only for the access to read the organization. The Oblique GitHub App is installed with the permissions to manage organization membership, teams and repository access, so this keeps a connection read-only without changing the app.
 
-GitHub enforces it: every access token Oblique uses for the organization holds the app's permissions at read access only. The app itself keeps the permissions it was installed with.
+GitHub enforces the setting: every access token Oblique uses for the organization holds the app's permissions at read access only. The app itself keeps the permissions it was installed with.
 
 A read-only integration can be made read-write by clearing this, which takes effect from the next sync. A read-write integration can't be made read-only: remove the integration and connect it again instead.
 
@@ -116,6 +197,7 @@ A read-only integration can be made read-write by clearing this, which takes eff
 Read-Only:
 
 - `base_uri` (String) The API base URL Gong serves the company's data from, such as `https://company-17.api.gong.io`. Gong reports it when the admin connects, since every company is served from a host of its own, and it is not editable afterwards.
+- `domain` (String) The email domain most of the company's users share, such as `example.com`. Gong reports no name for a company, so the integration is named by this domain, which is recorded when the admin connects.
 
 
 <a id="nestedatt--google"></a>
@@ -126,6 +208,25 @@ Read-Only:
 - `connected_account_email` (String) The email of the Workspace administrator who authorized the connection.
 - `domain` (String) The domain to query for groups and memberships.
 - `missing_reports_scopes` (Boolean) Whether the connection is missing the Google OAuth scopes required to sync sign-in reports from the Google Workspace audit logs.
+
+
+<a id="nestedatt--hex"></a>
+### Nested Schema for `hex`
+
+Read-Only:
+
+- `workspace_id` (String) The ID Hex assigns the workspace that users and groups are synced from, such as `01a239c9-8d58-71b2-a09f-3a7ba331708e`. Determined by the workspace the token belongs to, and not editable afterwards.
+- `workspace_name` (String) The workspace's name, such as `Acme`. Hex's API doesn't report it, so it's guessed when the integration is connected from the email domain most of the workspace's users share, as Hex names a new workspace, and can differ from the name Hex shows.
+
+
+<a id="nestedatt--hubspot"></a>
+### Nested Schema for `hubspot`
+
+Read-Only:
+
+- `account_name` (String) The human readable name of the HubSpot account, read from HubSpot when the integration is connected. Empty when the account has no name.
+- `hub_id` (String) The ID of the HubSpot account that users and teams are synced from, which HubSpot also calls the hub ID or portal ID. For example `12345678`. Determined by the account the admin installs the app in, and not editable afterwards.
+- `ui_domain` (String) The host HubSpot serves the account's web app from, which depends on where the account's data is hosted. For example `app.hubspot.com` or `app-eu1.hubspot.com`.
 
 
 <a id="nestedatt--linear"></a>
@@ -148,6 +249,14 @@ Read-Only:
 - `repo_uri` (String) URI of the VCS repository that holds the Terraform configuration for this API object. Populated by the Oblique Terraform provider.
 
 
+<a id="nestedatt--manual"></a>
+### Nested Schema for `manual`
+
+Read-Only:
+
+- `app` (String) The ID of an app in the app catalog, the last segment of its AppMetadata name, such as `figma`. Required.
+
+
 <a id="nestedatt--notion"></a>
 ### Nested Schema for `notion`
 
@@ -163,15 +272,13 @@ Read-Only:
 Read-Only:
 
 - `client_id` (String) The client ID issued when the Oblique app is installed from the Okta Integration Network catalog, which Oblique authenticates to Okta as. Required when the integration is created, together with client_secret.
-- `display_name` (String) Will be removed in the future in favor of top level `display_name`.
 - `domain_base_uri` (String) Full base URL of the Okta domain, including the schema. For example: `https://dev-45752433-admin.okta.com`
-- `manage_resources` (Boolean) Whether Oblique manages the org's groups and applications, creating groups and changing membership and assignments, which a resource in push mode needs. False when the connection is read-only, either because read_only holds Oblique to reading or because the Oblique app in Okta wasn't granted the scopes to manage them. Either way the connection imports users, groups, applications, and their memberships, and writes nothing back to Okta.
 - `organization_id` (String) The tenant ID of the Okta organization. This is detected on first creation of the integration and is not editable.
-- `read_only` (Boolean) Whether Oblique asks Okta only for the access to read the org. The Oblique app is installed with the scopes to manage groups and applications, so this keeps a connection read-only without editing the app's grants in Okta. Set when the integration is created and not editable afterwards: create the integration again to change it.
+- `read_only` (Boolean) Whether Oblique asks Okta only for the access to read the org. The Oblique app is installed with the scopes to manage groups and applications, so this keeps a connection read-only without editing the app's grants in Okta. Set when the integration is created and not editable afterwards: create the integration again to change this setting.
 
 Oblique won't write to Okta while this is set, but it is Oblique's own setting rather than a limit Okta enforces: the app keeps the scopes it was installed with.
 
-A connection that leaves this unset can still be read-only, when the Oblique app wasn't granted those scopes. Either way, manage_resources reports whether the connection writes to Okta.
+A connection that leaves this unset can still be read-only, when the Oblique app wasn't granted those scopes. Either way, the integration's mode reports whether the connection writes to Okta.
 
 
 <a id="nestedatt--onepassword"></a>
@@ -181,6 +288,15 @@ Read-Only:
 
 - `account_id` (String) The 1Password account that users are synced from, such as `ABYALEX3KZF3ZD4DJVBKARRNPY`. 1Password reports no account for an OAuth client, so this is provided by the admin when connecting: it's the string between `/app#/` and `/AllItems` in the address of the account's vault items page.
 - `domain` (String) The domain of the account's sign-in address, such as `acme.1password.com`, provided by the admin when connecting. The domain it's under, one of 1password.com, 1password.ca, 1password.eu, or ent.1password.com, decides the region whose API the integration reads.
+
+
+<a id="nestedatt--openai"></a>
+### Nested Schema for `openai`
+
+Read-Only:
+
+- `organization_id` (String) The ID of the OpenAI organization that members, projects and groups are synced from, such as `org-…`. Determined by the organization the API key belongs to, and not editable afterwards.
+- `organization_name` (String) The human readable name of the OpenAI organization, read from OpenAI when the integration is connected.
 
 
 <a id="nestedatt--posthog"></a>
@@ -199,7 +315,19 @@ Read-Only:
 Read-Only:
 
 - `business_id` (String) The ID of the Ramp business that users are synced from. Determined by the business the admin grants access to when connecting, and not editable afterwards.
-- `business_name` (String) The legal name of the Ramp business, read from Ramp when the integration is connected. Empty if Ramp reports the business without one.
+- `business_name` (String) The legal name of the Ramp business, read from Ramp when the integration is connected. Empty if Ramp reports the business without a legal name.
+
+
+<a id="nestedatt--sentry"></a>
+### Nested Schema for `sentry`
+
+Read-Only:
+
+- `installation_id` (String) The ID of the installation Sentry records for the integration on the organization, such as `23ead6e4-864c-4cf5-9d58-4435f3a48410`. Syncs refresh their access tokens through this installation. Uninstalling the integration invalidates it, and reconnecting after a reinstall records the new one.
+- `organization_id` (String) The ID of the Sentry organization that members and teams are synced from, such as `4512523978997760`. Determined by the organization the admin installs the integration on, and not editable afterwards.
+- `organization_name` (String) The human readable name of the Sentry organization, read from Sentry when the integration is connected.
+- `organization_slug` (String) The organization's slug, such as `acme` for an organization reached at https://acme.sentry.io, read from Sentry when the integration is connected.
+- `region_uri` (String) The URL of the Sentry region that stores the organization's data, such as `https://us.sentry.io` or `https://de.sentry.io`, which syncs read the organization from.
 
 
 <a id="nestedatt--slack"></a>
@@ -207,12 +335,24 @@ Read-Only:
 
 Read-Only:
 
+- `access_request_channel_id` (String) A public channel people are pointed to when they ask for access to a resource Oblique can't grant, in place of messaging its owners. Unset by default. Setting a private or unknown channel is rejected.
+- `access_request_channel_name` (String) The name of access_request_channel_id, as Slack reported it when the channel was set.
 - `allow_approval_workflow` (Boolean) Whether reviewers can approve requests directly from the Slack notification. This is true by default.
 - `channel_ids` (List of String) Channels to send notifications to.
 - `dm_disabled` (Boolean) Whether DM notifications are disabled. This is false by default.
 - `domain_base_uri` (String) The domain base URI of the Slack instance, including the schema. This is detected on creation and is not editable. For example: `https://myworkspace.slack.com`
+- `mentions_granted` (Boolean) Whether the workspace lets Oblique's Slack app read mentions of it and the threads they're in, which the app answers where Oblique's agent is available. A workspace connected before then has to be reconnected to grant it.
 - `team_id` (String) The team ID that has been configured for notifications.
 - `team_name` (String) The human readable name of the team that has been configured for notifications.
+
+
+<a id="nestedatt--supabase"></a>
+### Nested Schema for `supabase`
+
+Read-Only:
+
+- `organization_name` (String) The human readable name of the Supabase organization, read from Supabase when the integration is connected.
+- `organization_slug` (String) The slug of the Supabase organization that members and projects are synced from, which Supabase also uses as the organization's ID. Determined by the organization the member chooses when connecting, and not editable afterwards.
 
 
 <a id="nestedatt--tailscale"></a>
@@ -221,4 +361,15 @@ Read-Only:
 Read-Only:
 
 - `tailnet_id` (String) The tailnet that users are synced from, as Tailscale reports it on the tailnet's users, such as `5139383669875648`. Determined by the default tailnet of the OAuth client's tokens when the integration is connected, and not editable afterwards.
-- `tailnet_name` (String) The human readable name of the tailnet, read from Tailscale when the integration is connected: the name of the organization's earliest created tailnet. Empty when the OAuth client lacks the `tailnets:read` scope.
+- `tailnet_name` (String) The human readable name of the tailnet, read from Tailscale when the integration is connected and refreshed on each sync: the name of the organization's earliest created tailnet. Empty when the OAuth client lacks the `tailnets:read` scope.
+
+
+<a id="nestedatt--vercel"></a>
+### Nested Schema for `vercel`
+
+Read-Only:
+
+- `configuration_id` (String) The ID of the installation Vercel records for the integration on the team, such as `icfg_3bwCLgxL8qt5kjRLcv2Dit7F`. Syncs mint access tokens for this installation. Uninstalling the integration invalidates it, and reconnecting after a reinstall records the new one.
+- `team_id` (String) The ID of the Vercel team that members and projects are synced from, such as `team_nllPyCtREAqxxdyFKbbMDlxd`. Determined by the team the admin installs the integration on, and not editable afterwards.
+- `team_name` (String) The human readable name of the Vercel team, read from Vercel when the integration is connected.
+- `team_slug` (String) The team's URL slug, such as `acme` for a team reached at https://vercel.com/acme, read from Vercel when the integration is connected.

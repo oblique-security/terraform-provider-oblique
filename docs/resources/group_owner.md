@@ -23,8 +23,7 @@ data "oblique_user" "manager" {
 }
 
 resource "oblique_group" "engineering_lead" {
-  name         = "groups/engineering-lead"
-  display_name = "Engineering Leads"
+  name = "groups/engineering-lead"
   reporting = {
     manager = data.oblique_user.manager.name
   }
@@ -65,7 +64,7 @@ resource "oblique_group_owner" "engineering_lead_johndoe" {
 
 - `create_time` (String) The time when this object was created.
 - `id` (String) The ID is a computed type that always matches 'name'. This exists to enable Terraform import.
-- `management` (Attributes) How this ownership is managed. Inherited from the parent group: owners of Terraform-managed groups are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent group to change this. Omitted from responses when the parent group is manually managed (the default). (see [below for nested schema](#nestedatt--management))
+- `management` (Attributes) How this ownership is managed. Inherited from the parent group: owners of Terraform-managed groups are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent group to change this field. Omitted from responses when the parent group is manually managed (the default). (see [below for nested schema](#nestedatt--management))
 - `update_time` (String) The time when this object was last updated.
 
 <a id="nestedatt--management"></a>

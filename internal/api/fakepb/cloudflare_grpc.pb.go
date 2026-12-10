@@ -49,14 +49,14 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CloudflareClient interface {
 	// The account is a singleton: a Cloudflare API token is scoped to exactly
-	// one account, so a fake instance holds exactly one.
+	// one account, so a fake instance holds exactly one account.
 	GetAccount(ctx context.Context, in *CloudflareGetAccountRequest, opts ...grpc.CallOption) (*CloudflareAccount, error)
 	UpdateAccount(ctx context.Context, in *CloudflareUpdateAccountRequest, opts ...grpc.CallOption) (*CloudflareAccount, error)
 	CreateMember(ctx context.Context, in *CloudflareCreateMemberRequest, opts ...grpc.CallOption) (*CloudflareMember, error)
 	GetMember(ctx context.Context, in *CloudflareGetMemberRequest, opts ...grpc.CallOption) (*CloudflareMember, error)
 	ListMembers(ctx context.Context, in *CloudflareListMembersRequest, opts ...grpc.CallOption) (*CloudflareListMembersResponse, error)
 	UpdateMember(ctx context.Context, in *CloudflareUpdateMemberRequest, opts ...grpc.CallOption) (*CloudflareMember, error)
-	// Deleting a member also drops it from the user groups holding it.
+	// Deleting a member also drops it from its user groups.
 	DeleteMember(ctx context.Context, in *CloudflareDeleteMemberRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	CreateUserGroup(ctx context.Context, in *CloudflareCreateUserGroupRequest, opts ...grpc.CallOption) (*CloudflareUserGroup, error)
 	GetUserGroup(ctx context.Context, in *CloudflareGetUserGroupRequest, opts ...grpc.CallOption) (*CloudflareUserGroup, error)
@@ -312,14 +312,14 @@ func (c *cloudflareClient) DeletePermissionGroup(ctx context.Context, in *Cloudf
 // for forward compatibility.
 type CloudflareServer interface {
 	// The account is a singleton: a Cloudflare API token is scoped to exactly
-	// one account, so a fake instance holds exactly one.
+	// one account, so a fake instance holds exactly one account.
 	GetAccount(context.Context, *CloudflareGetAccountRequest) (*CloudflareAccount, error)
 	UpdateAccount(context.Context, *CloudflareUpdateAccountRequest) (*CloudflareAccount, error)
 	CreateMember(context.Context, *CloudflareCreateMemberRequest) (*CloudflareMember, error)
 	GetMember(context.Context, *CloudflareGetMemberRequest) (*CloudflareMember, error)
 	ListMembers(context.Context, *CloudflareListMembersRequest) (*CloudflareListMembersResponse, error)
 	UpdateMember(context.Context, *CloudflareUpdateMemberRequest) (*CloudflareMember, error)
-	// Deleting a member also drops it from the user groups holding it.
+	// Deleting a member also drops it from its user groups.
 	DeleteMember(context.Context, *CloudflareDeleteMemberRequest) (*emptypb.Empty, error)
 	CreateUserGroup(context.Context, *CloudflareCreateUserGroupRequest) (*CloudflareUserGroup, error)
 	GetUserGroup(context.Context, *CloudflareGetUserGroupRequest) (*CloudflareUserGroup, error)

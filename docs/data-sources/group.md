@@ -32,13 +32,14 @@ data "oblique_group" "engineering" {
 
 - `attributes` (Attributes) Attributes defines attribute based selection of members of a group, matching users with a given set of attributes. (see [below for nested schema](#nestedatt--attributes))
 - `create_time` (String) The time when this group was created.
-- `delete_time` (String) Groups can only be soft-deleted to preserve logs and history. If this field is present, the group has been deleted and won't be returned in lists.
-- `display_name` (String) Human readable name of the group.
+- `delete_time` (String) Groups can only be soft-deleted to preserve logs and history. If this field is present, the group has been deleted and won't be returned in lists, but can still be fetched by name.
+- `display_name` (String) Human readable name of the group. Required, except for reporting groups: Oblique names a reporting group after its manager, such as "Ada’s direct reports", and keeps the name current, replacing any name it's given.
 - `id` (String) The ID is a computed type that always matches 'name'.
 - `management` (Attributes) How this group is managed. Set automatically by the server based on the calling client. Omitted from responses when the group is manually managed (the default). (see [below for nested schema](#nestedatt--management))
 - `member_count` (Number) The number of members in the group.
 - `reporting` (Attributes) Reporting matches members of a group based on their reporting line. The selection is set when the group is created and can't be changed; create a new group to use a different manager or scope. (see [below for nested schema](#nestedatt--reporting))
 - `update_time` (String) The time when this object was last updated. This does not correspond to any membership changes of this group.
+- `uri` (String) Link to the group's page in the Oblique app, for example "https://us.oblique.security/groups/abc".
 - `users` (List of String) List of users that are members of this group. This is only populated for get or update requests, not during lists.
 
 <a id="nestedatt--attributes"></a>

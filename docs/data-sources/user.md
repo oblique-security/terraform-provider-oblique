@@ -26,7 +26,6 @@ data "oblique_user" "manager" {
 
 # Use the data source to reference the user in other resources.
 resource "oblique_group" "managers_reports" {
-  display_name = "Manager's Reports"
   reporting = {
     manager = data.oblique_user.manager.name
   }
@@ -38,19 +37,23 @@ resource "oblique_group" "managers_reports" {
 
 ### Optional
 
-- `email` (String) Primary email of the user.
+- `email` (String) Primary email of the user. Required for active users.
 - `name` (String) Format: `users/{id}`
 
 ### Read-Only
 
 - `create_time` (String) Create and update timestamps.
-- `delete_time` (String) Users can only be soft-deleted to preserve logs and history.
+- `delete_time` (String) Users can only be soft-deleted to preserve logs and history. If this field is present, the user has been deleted and won't be returned in lists, but can still be fetched by name.
 - `direct_report_count` (Number) Number of direct reports to this user.
 - `display_name` (String) Primary display name of the user.
+- `first_login_time` (String) The time the user first logged in. Not set if the user has never logged in.
 - `id` (String) The ID is a computed type that always matches 'name'.
 - `last_login_time` (String) The time the user last logged in. Not set if the user has never logged in.
 - `login_created` (Boolean) Whether the user was created by signing in, rather than by an integration.
 - `manager` (String) Optional manager of the user.
+
+Format: `users/{user}`
+- `merged_user` (String) The user this user was merged into. Set when the user was deleted by a merge, and names the user that remains and now holds this user's email addresses.
 
 Format: `users/{user}`
 - `picture_uri` (String) URI for the user's profile picture. This can either be an `https://` scheme, or an absolute path (`/imgs/foo.png`).
@@ -58,3 +61,4 @@ Format: `users/{user}`
 - `title` (String) Self reported role. "VP of Engineering", "Senior Frontend Engineer", "Engineering Director, Frontend".
 - `total_report_count` (Number) Number of total reports to this user.
 - `update_time` (String)
+- `uri` (String) Link to the user's page in the Oblique app, for example "https://us.oblique.security/people/abc".

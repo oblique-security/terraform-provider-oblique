@@ -48,6 +48,7 @@ const (
 	Oblique_UpdateUser_FullMethodName                            = "/oblique.security.v1.Oblique/UpdateUser"
 	Oblique_DeleteUser_FullMethodName                            = "/oblique.security.v1.Oblique/DeleteUser"
 	Oblique_UndeleteUser_FullMethodName                          = "/oblique.security.v1.Oblique/UndeleteUser"
+	Oblique_MergeUser_FullMethodName                             = "/oblique.security.v1.Oblique/MergeUser"
 	Oblique_BatchGetUsers_FullMethodName                         = "/oblique.security.v1.Oblique/BatchGetUsers"
 	Oblique_ImpersonateUser_FullMethodName                       = "/oblique.security.v1.Oblique/ImpersonateUser"
 	Oblique_GetCurrentUser_FullMethodName                        = "/oblique.security.v1.Oblique/GetCurrentUser"
@@ -75,8 +76,6 @@ const (
 	Oblique_DeleteResourceOwner_FullMethodName                   = "/oblique.security.v1.Oblique/DeleteResourceOwner"
 	Oblique_GetResourceEffectiveOwner_FullMethodName             = "/oblique.security.v1.Oblique/GetResourceEffectiveOwner"
 	Oblique_ListResourceEffectiveOwners_FullMethodName           = "/oblique.security.v1.Oblique/ListResourceEffectiveOwners"
-	Oblique_GetResourceAttribute_FullMethodName                  = "/oblique.security.v1.Oblique/GetResourceAttribute"
-	Oblique_ListResourceAttributes_FullMethodName                = "/oblique.security.v1.Oblique/ListResourceAttributes"
 	Oblique_GetEntitlement_FullMethodName                        = "/oblique.security.v1.Oblique/GetEntitlement"
 	Oblique_ListEntitlements_FullMethodName                      = "/oblique.security.v1.Oblique/ListEntitlements"
 	Oblique_CreateEntitlement_FullMethodName                     = "/oblique.security.v1.Oblique/CreateEntitlement"
@@ -89,16 +88,39 @@ const (
 	Oblique_ListIntegrations_FullMethodName                      = "/oblique.security.v1.Oblique/ListIntegrations"
 	Oblique_GetIntegrationMetadata_FullMethodName                = "/oblique.security.v1.Oblique/GetIntegrationMetadata"
 	Oblique_ListIntegrationMetadata_FullMethodName               = "/oblique.security.v1.Oblique/ListIntegrationMetadata"
+	Oblique_GetAppMetadata_FullMethodName                        = "/oblique.security.v1.Oblique/GetAppMetadata"
+	Oblique_ListAppMetadata_FullMethodName                       = "/oblique.security.v1.Oblique/ListAppMetadata"
+	Oblique_GetVirtualApp_FullMethodName                         = "/oblique.security.v1.Oblique/GetVirtualApp"
+	Oblique_ListVirtualApps_FullMethodName                       = "/oblique.security.v1.Oblique/ListVirtualApps"
+	Oblique_CreateVirtualApp_FullMethodName                      = "/oblique.security.v1.Oblique/CreateVirtualApp"
+	Oblique_UpdateVirtualApp_FullMethodName                      = "/oblique.security.v1.Oblique/UpdateVirtualApp"
+	Oblique_DeleteVirtualApp_FullMethodName                      = "/oblique.security.v1.Oblique/DeleteVirtualApp"
+	Oblique_GetSupportContact_FullMethodName                     = "/oblique.security.v1.Oblique/GetSupportContact"
+	Oblique_ListSupportContacts_FullMethodName                   = "/oblique.security.v1.Oblique/ListSupportContacts"
+	Oblique_CreateSupportContact_FullMethodName                  = "/oblique.security.v1.Oblique/CreateSupportContact"
+	Oblique_DeleteSupportContact_FullMethodName                  = "/oblique.security.v1.Oblique/DeleteSupportContact"
+	Oblique_GetAWSIntegrationSetup_FullMethodName                = "/oblique.security.v1.Oblique/GetAWSIntegrationSetup"
 	Oblique_CreateIntegration_FullMethodName                     = "/oblique.security.v1.Oblique/CreateIntegration"
 	Oblique_UpdateIntegration_FullMethodName                     = "/oblique.security.v1.Oblique/UpdateIntegration"
 	Oblique_DeleteIntegration_FullMethodName                     = "/oblique.security.v1.Oblique/DeleteIntegration"
 	Oblique_CreateIntegrationInstallLink_FullMethodName          = "/oblique.security.v1.Oblique/CreateIntegrationInstallLink"
 	Oblique_GetIntegrationInstallLink_FullMethodName             = "/oblique.security.v1.Oblique/GetIntegrationInstallLink"
+	Oblique_ListIntegrationInstallLinks_FullMethodName           = "/oblique.security.v1.Oblique/ListIntegrationInstallLinks"
 	Oblique_GetIntegrationExecution_FullMethodName               = "/oblique.security.v1.Oblique/GetIntegrationExecution"
 	Oblique_ListIntegrationExecutions_FullMethodName             = "/oblique.security.v1.Oblique/ListIntegrationExecutions"
 	Oblique_GetIntegrationAccount_FullMethodName                 = "/oblique.security.v1.Oblique/GetIntegrationAccount"
+	Oblique_CreateIntegrationAccount_FullMethodName              = "/oblique.security.v1.Oblique/CreateIntegrationAccount"
+	Oblique_DeleteIntegrationAccount_FullMethodName              = "/oblique.security.v1.Oblique/DeleteIntegrationAccount"
+	Oblique_BatchCreateIntegrationAccounts_FullMethodName        = "/oblique.security.v1.Oblique/BatchCreateIntegrationAccounts"
+	Oblique_BatchDeleteIntegrationAccounts_FullMethodName        = "/oblique.security.v1.Oblique/BatchDeleteIntegrationAccounts"
 	Oblique_ListIntegrationAccounts_FullMethodName               = "/oblique.security.v1.Oblique/ListIntegrationAccounts"
 	Oblique_LinkIntegrationAccount_FullMethodName                = "/oblique.security.v1.Oblique/LinkIntegrationAccount"
+	Oblique_UnlinkIntegrationAccount_FullMethodName              = "/oblique.security.v1.Oblique/UnlinkIntegrationAccount"
+	Oblique_GetIntegrationUser_FullMethodName                    = "/oblique.security.v1.Oblique/GetIntegrationUser"
+	Oblique_ListIntegrationUsers_FullMethodName                  = "/oblique.security.v1.Oblique/ListIntegrationUsers"
+	Oblique_UnlinkIntegrationUser_FullMethodName                 = "/oblique.security.v1.Oblique/UnlinkIntegrationUser"
+	Oblique_GetIntegrationInvite_FullMethodName                  = "/oblique.security.v1.Oblique/GetIntegrationInvite"
+	Oblique_ListIntegrationInvites_FullMethodName                = "/oblique.security.v1.Oblique/ListIntegrationInvites"
 	Oblique_GetIntegrationRole_FullMethodName                    = "/oblique.security.v1.Oblique/GetIntegrationRole"
 	Oblique_ListIntegrationRoles_FullMethodName                  = "/oblique.security.v1.Oblique/ListIntegrationRoles"
 	Oblique_GetIntegrationAttribute_FullMethodName               = "/oblique.security.v1.Oblique/GetIntegrationAttribute"
@@ -108,8 +130,14 @@ const (
 	Oblique_ListIntegrationOwners_FullMethodName                 = "/oblique.security.v1.Oblique/ListIntegrationOwners"
 	Oblique_CreateIntegrationOwner_FullMethodName                = "/oblique.security.v1.Oblique/CreateIntegrationOwner"
 	Oblique_DeleteIntegrationOwner_FullMethodName                = "/oblique.security.v1.Oblique/DeleteIntegrationOwner"
+	Oblique_GetIntegrationSupportContact_FullMethodName          = "/oblique.security.v1.Oblique/GetIntegrationSupportContact"
+	Oblique_ListIntegrationSupportContacts_FullMethodName        = "/oblique.security.v1.Oblique/ListIntegrationSupportContacts"
+	Oblique_CreateIntegrationSupportContact_FullMethodName       = "/oblique.security.v1.Oblique/CreateIntegrationSupportContact"
+	Oblique_DeleteIntegrationSupportContact_FullMethodName       = "/oblique.security.v1.Oblique/DeleteIntegrationSupportContact"
 	Oblique_GetOAuthApp_FullMethodName                           = "/oblique.security.v1.Oblique/GetOAuthApp"
 	Oblique_ListOAuthApps_FullMethodName                         = "/oblique.security.v1.Oblique/ListOAuthApps"
+	Oblique_GetAWSRoleSetup_FullMethodName                       = "/oblique.security.v1.Oblique/GetAWSRoleSetup"
+	Oblique_GetAWSOrganizationSetup_FullMethodName               = "/oblique.security.v1.Oblique/GetAWSOrganizationSetup"
 	Oblique_GetSlackChannels_FullMethodName                      = "/oblique.security.v1.Oblique/GetSlackChannels"
 	Oblique_SendSlackTestNotification_FullMethodName             = "/oblique.security.v1.Oblique/SendSlackTestNotification"
 	Oblique_ExportEntity_FullMethodName                          = "/oblique.security.v1.Oblique/ExportEntity"
@@ -146,6 +174,16 @@ const (
 	Oblique_DeleteAccessReview_FullMethodName                    = "/oblique.security.v1.Oblique/DeleteAccessReview"
 	Oblique_CompleteAccessReview_FullMethodName                  = "/oblique.security.v1.Oblique/CompleteAccessReview"
 	Oblique_ReopenAccessReview_FullMethodName                    = "/oblique.security.v1.Oblique/ReopenAccessReview"
+	Oblique_GetPolicy_FullMethodName                             = "/oblique.security.v1.Oblique/GetPolicy"
+	Oblique_ListPolicies_FullMethodName                          = "/oblique.security.v1.Oblique/ListPolicies"
+	Oblique_CheckPolicyEligibility_FullMethodName                = "/oblique.security.v1.Oblique/CheckPolicyEligibility"
+	Oblique_CreatePolicy_FullMethodName                          = "/oblique.security.v1.Oblique/CreatePolicy"
+	Oblique_UpdatePolicy_FullMethodName                          = "/oblique.security.v1.Oblique/UpdatePolicy"
+	Oblique_DeletePolicy_FullMethodName                          = "/oblique.security.v1.Oblique/DeletePolicy"
+	Oblique_GetPolicyOwner_FullMethodName                        = "/oblique.security.v1.Oblique/GetPolicyOwner"
+	Oblique_ListPolicyOwners_FullMethodName                      = "/oblique.security.v1.Oblique/ListPolicyOwners"
+	Oblique_CreatePolicyOwner_FullMethodName                     = "/oblique.security.v1.Oblique/CreatePolicyOwner"
+	Oblique_DeletePolicyOwner_FullMethodName                     = "/oblique.security.v1.Oblique/DeletePolicyOwner"
 	Oblique_GetAccessReviewApp_FullMethodName                    = "/oblique.security.v1.Oblique/GetAccessReviewApp"
 	Oblique_ListAccessReviewApps_FullMethodName                  = "/oblique.security.v1.Oblique/ListAccessReviewApps"
 	Oblique_CreateAccessReviewApp_FullMethodName                 = "/oblique.security.v1.Oblique/CreateAccessReviewApp"
@@ -205,6 +243,8 @@ const (
 	Oblique_GetRequestRoles_FullMethodName                       = "/oblique.security.v1.Oblique/GetRequestRoles"
 	Oblique_GetRequestEvent_FullMethodName                       = "/oblique.security.v1.Oblique/GetRequestEvent"
 	Oblique_ListRequestEvents_FullMethodName                     = "/oblique.security.v1.Oblique/ListRequestEvents"
+	Oblique_GetRequestPolicyEvaluation_FullMethodName            = "/oblique.security.v1.Oblique/GetRequestPolicyEvaluation"
+	Oblique_ListRequestPolicyEvaluations_FullMethodName          = "/oblique.security.v1.Oblique/ListRequestPolicyEvaluations"
 	Oblique_GetRecommendation_FullMethodName                     = "/oblique.security.v1.Oblique/GetRecommendation"
 	Oblique_BatchGetRecommendations_FullMethodName               = "/oblique.security.v1.Oblique/BatchGetRecommendations"
 	Oblique_ListRecommendations_FullMethodName                   = "/oblique.security.v1.Oblique/ListRecommendations"
@@ -212,9 +252,15 @@ const (
 	Oblique_GetRecommendationGroup_FullMethodName                = "/oblique.security.v1.Oblique/GetRecommendationGroup"
 	Oblique_BatchGetRecommendationGroups_FullMethodName          = "/oblique.security.v1.Oblique/BatchGetRecommendationGroups"
 	Oblique_ListRecommendationGroups_FullMethodName              = "/oblique.security.v1.Oblique/ListRecommendationGroups"
+	Oblique_GetTask_FullMethodName                               = "/oblique.security.v1.Oblique/GetTask"
+	Oblique_BatchGetTasks_FullMethodName                         = "/oblique.security.v1.Oblique/BatchGetTasks"
+	Oblique_ListTasks_FullMethodName                             = "/oblique.security.v1.Oblique/ListTasks"
+	Oblique_CancelTasks_FullMethodName                           = "/oblique.security.v1.Oblique/CancelTasks"
 	Oblique_GetConfig_FullMethodName                             = "/oblique.security.v1.Oblique/GetConfig"
 	Oblique_GetCoreAttributeConfig_FullMethodName                = "/oblique.security.v1.Oblique/GetCoreAttributeConfig"
 	Oblique_UpdateCoreAttributeConfig_FullMethodName             = "/oblique.security.v1.Oblique/UpdateCoreAttributeConfig"
+	Oblique_GetOrganization_FullMethodName                       = "/oblique.security.v1.Oblique/GetOrganization"
+	Oblique_UpdateOrganization_FullMethodName                    = "/oblique.security.v1.Oblique/UpdateOrganization"
 	Oblique_GetFeature_FullMethodName                            = "/oblique.security.v1.Oblique/GetFeature"
 	Oblique_ListFeatures_FullMethodName                          = "/oblique.security.v1.Oblique/ListFeatures"
 	Oblique_GetFeatureOverride_FullMethodName                    = "/oblique.security.v1.Oblique/GetFeatureOverride"
@@ -229,11 +275,6 @@ const (
 // ObliqueClient is the client API for Oblique service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// (-- api-linter: core::0121::resource-must-support-list=disabled
-//
-//	aip.dev/not-precedent: IntegrationInstallLink has no List, since a link's
-//	name is the secret that grants it. --)
 type ObliqueClient interface {
 	// Fetch a team by name.
 	GetTeam(ctx context.Context, in *GetTeamRequest, opts ...grpc.CallOption) (*Team, error)
@@ -249,8 +290,8 @@ type ObliqueClient interface {
 	CreateTeam(ctx context.Context, in *CreateTeamRequest, opts ...grpc.CallOption) (*Team, error)
 	// Update metadata about a team such as a team's description.
 	UpdateTeam(ctx context.Context, in *UpdateTeamRequest, opts ...grpc.CallOption) (*Team, error)
-	// Delete a team, keeping it for a grace period so that it can be undeleted.
-	// Its members and owners go with it.
+	// Delete a team along with its members and owners. The team is soft deleted
+	// so that it can still be referred to in the audit log.
 	DeleteTeam(ctx context.Context, in *DeleteTeamRequest, opts ...grpc.CallOption) (*Team, error)
 	UndeleteTeam(ctx context.Context, in *UndeleteTeamRequest, opts ...grpc.CallOption) (*Team, error)
 	// Fetch what the calling principal may do on a team.
@@ -261,11 +302,12 @@ type ObliqueClient interface {
 	ListTeamMembers(ctx context.Context, in *ListTeamMembersRequest, opts ...grpc.CallOption) (*ListTeamMembersResponse, error)
 	// Add a user to a team, which grants them everything the team has access to.
 	CreateTeamMember(ctx context.Context, in *CreateTeamMemberRequest, opts ...grpc.CallOption) (*TeamMember, error)
-	// Remove a user from a team, revoking the access the team gave them.
+	// Remove a user from a team, revoking the access the team gave the user.
 	DeleteTeamMember(ctx context.Context, in *DeleteTeamMemberRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Fetch one owner of a team.
 	GetTeamOwner(ctx context.Context, in *GetTeamOwnerRequest, opts ...grpc.CallOption) (*TeamOwner, error)
-	// Add an owner to a team. Owners manage the team and approve access to it.
+	// Add an owner to a team. Owners manage the team and approve its access
+	// requests.
 	CreateTeamOwner(ctx context.Context, in *CreateTeamOwnerRequest, opts ...grpc.CallOption) (*TeamOwner, error)
 	// Remove an owner from a team.
 	DeleteTeamOwner(ctx context.Context, in *DeleteTeamOwnerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -277,8 +319,8 @@ type ObliqueClient interface {
 	ListTeamOwners(ctx context.Context, in *ListTeamOwnersRequest, opts ...grpc.CallOption) (*ListTeamOwnersResponse, error)
 	// Update a team ownership, such as when it expires.
 	UpdateTeamOwner(ctx context.Context, in *UpdateTeamOwnerRequest, opts ...grpc.CallOption) (*TeamOwner, error)
-	// Fetch one effective owner of a team: a user who owns it outright, or
-	// through a team or group that owns it.
+	// Fetch one effective owner of a team: a user who owns the team outright, or
+	// through an owning team or group.
 	GetTeamEffectiveOwner(ctx context.Context, in *GetTeamEffectiveOwnerRequest, opts ...grpc.CallOption) (*TeamEffectiveOwner, error)
 	// List the flattened set of users who are direct or indirect owners of a
 	// team.
@@ -299,10 +341,21 @@ type ObliqueClient interface {
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*User, error)
 	// Update a user. Fields an integration owns are overwritten on its next sync.
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*User, error)
-	// Delete a user, keeping them for a grace period so that they can be undeleted.
-	// Their access goes with them.
+	// Delete a user along with their access. The user is soft deleted so that
+	// they can still be referred to in the audit log.
 	DeleteUser(ctx context.Context, in *DeleteUserRequest, opts ...grpc.CallOption) (*User, error)
 	UndeleteUser(ctx context.Context, in *UndeleteUserRequest, opts ...grpc.CallOption) (*User, error)
+	// Merge one user into another. This is intended for cases where different
+	// syncers have accidentally created the same user twice.
+	//
+	// Merging attempts to reconcile everything about the two users. Their emails,
+	// accounts, attributes, group membership, and access. The other user is
+	// soft-deleted.
+	//
+	// This API will reject merging users with different users in the same IDP or
+	// HRIS. For example, a "janedoe@example.com" and a
+	// "janedoe-admin@example.com" in the same Google Workspace.
+	MergeUser(ctx context.Context, in *MergeUserRequest, opts ...grpc.CallOption) (*User, error)
 	// Translate a set of names "users/{id}" to user objects.
 	BatchGetUsers(ctx context.Context, in *BatchGetUsersRequest, opts ...grpc.CallOption) (*BatchGetUsersResponse, error)
 	// Impersonate a user in a development environment for debugging. This is
@@ -343,8 +396,9 @@ type ObliqueClient interface {
 	CreateResource(ctx context.Context, in *CreateResourceRequest, opts ...grpc.CallOption) (*Resource, error)
 	// Update a resource, such as its description or how it syncs.
 	UpdateResource(ctx context.Context, in *UpdateResourceRequest, opts ...grpc.CallOption) (*Resource, error)
-	// Delete a resource, keeping it for a grace period so that it can be undeleted.
-	// The entitlements granting access to it go with it.
+	// Delete a resource along with the entitlements granting access to it. The
+	// resource is soft deleted so that it can still be referred to in the audit
+	// log.
 	DeleteResource(ctx context.Context, in *DeleteResourceRequest, opts ...grpc.CallOption) (*Resource, error)
 	UndeleteResource(ctx context.Context, in *UndeleteResourceRequest, opts ...grpc.CallOption) (*Resource, error)
 	// Fetch one owner of a resource by name.
@@ -360,17 +414,12 @@ type ObliqueClient interface {
 	UpdateResourceOwner(ctx context.Context, in *UpdateResourceOwnerRequest, opts ...grpc.CallOption) (*ResourceOwner, error)
 	// Remove an owner from a resource.
 	DeleteResourceOwner(ctx context.Context, in *DeleteResourceOwnerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
-	// Fetch one effective owner of a resource: a user who owns it outright, or
-	// through a team or group that owns it.
+	// Fetch one effective owner of a resource: a user who owns the resource
+	// outright, or through an owning team or group.
 	GetResourceEffectiveOwner(ctx context.Context, in *GetResourceEffectiveOwnerRequest, opts ...grpc.CallOption) (*ResourceEffectiveOwner, error)
 	// List the flattened set of users who are direct or indirect owners of a
 	// resource.
 	ListResourceEffectiveOwners(ctx context.Context, in *ListResourceEffectiveOwnersRequest, opts ...grpc.CallOption) (*ListResourceEffectiveOwnersResponse, error)
-	// Fetch one attribute of a resource by name.
-	GetResourceAttribute(ctx context.Context, in *GetResourceAttributeRequest, opts ...grpc.CallOption) (*ResourceAttribute, error)
-	// List attributes for a given resource. Attributes are sourced from external
-	// systems such as Okta.
-	ListResourceAttributes(ctx context.Context, in *ListResourceAttributesRequest, opts ...grpc.CallOption) (*ListResourceAttributesResponse, error)
 	// Fetch an entitlement by name.
 	GetEntitlement(ctx context.Context, in *GetEntitlementRequest, opts ...grpc.CallOption) (*Entitlement, error)
 	// List or search for the underlying set of access that a user, group, or team
@@ -388,11 +437,12 @@ type ObliqueClient interface {
 	DeleteEntitlement(ctx context.Context, in *DeleteEntitlementRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Translate entitlement names "entitlements/{id}" to a set of entitlements.
 	BatchGetEntitlements(ctx context.Context, in *BatchGetEntitlementsRequest, opts ...grpc.CallOption) (*BatchGetEntitlementsResponse, error)
+	// Grant multiple subjects access to resources.
 	BatchCreateEntitlements(ctx context.Context, in *BatchCreateEntitlementsRequest, opts ...grpc.CallOption) (*BatchCreateEntitlementsResponse, error)
 	// Fetch an integration by name.
 	GetIntegration(ctx context.Context, in *GetIntegrationRequest, opts ...grpc.CallOption) (*Integration, error)
 	// Translate a set of integration names "integrations/{id}" to integrations,
-	// including soft-deleted ones.
+	// including soft-deleted integrations.
 	BatchGetIntegrations(ctx context.Context, in *BatchGetIntegrationsRequest, opts ...grpc.CallOption) (*BatchGetIntegrationsResponse, error)
 	// List the integrations connected to this organization.
 	ListIntegrations(ctx context.Context, in *ListIntegrationsRequest, opts ...grpc.CallOption) (*ListIntegrationsResponse, error)
@@ -400,6 +450,32 @@ type ObliqueClient interface {
 	GetIntegrationMetadata(ctx context.Context, in *GetIntegrationMetadataRequest, opts ...grpc.CallOption) (*IntegrationMetadata, error)
 	// List the kinds of integrations Oblique offers.
 	ListIntegrationMetadata(ctx context.Context, in *ListIntegrationMetadataRequest, opts ...grpc.CallOption) (*ListIntegrationMetadataResponse, error)
+	// Get an app in Oblique's app catalog.
+	GetAppMetadata(ctx context.Context, in *GetAppMetadataRequest, opts ...grpc.CallOption) (*AppMetadata, error)
+	// List the apps in Oblique's app catalog.
+	ListAppMetadata(ctx context.Context, in *ListAppMetadataRequest, opts ...grpc.CallOption) (*ListAppMetadataResponse, error)
+	// Fetch a virtual app by name.
+	GetVirtualApp(ctx context.Context, in *GetVirtualAppRequest, opts ...grpc.CallOption) (*VirtualApp, error)
+	// List the virtual apps of this organization.
+	ListVirtualApps(ctx context.Context, in *ListVirtualAppsRequest, opts ...grpc.CallOption) (*ListVirtualAppsResponse, error)
+	// Create a virtual app.
+	CreateVirtualApp(ctx context.Context, in *CreateVirtualAppRequest, opts ...grpc.CallOption) (*VirtualApp, error)
+	// Update a virtual app.
+	UpdateVirtualApp(ctx context.Context, in *UpdateVirtualAppRequest, opts ...grpc.CallOption) (*VirtualApp, error)
+	// Delete a virtual app. The resources of its roles are unaffected.
+	DeleteVirtualApp(ctx context.Context, in *DeleteVirtualAppRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Fetch a support contact by name.
+	GetSupportContact(ctx context.Context, in *GetSupportContactRequest, opts ...grpc.CallOption) (*SupportContact, error)
+	// List the support contacts of this organization, where people are sent
+	// for help when an integration has no support contacts of its own.
+	ListSupportContacts(ctx context.Context, in *ListSupportContactsRequest, opts ...grpc.CallOption) (*ListSupportContactsResponse, error)
+	// Create a support contact.
+	CreateSupportContact(ctx context.Context, in *CreateSupportContactRequest, opts ...grpc.CallOption) (*SupportContact, error)
+	// Delete a support contact.
+	DeleteSupportContact(ctx context.Context, in *DeleteSupportContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Fetch what an administrator creates the IAM role of an AWS integration
+	// with.
+	GetAWSIntegrationSetup(ctx context.Context, in *GetAWSIntegrationSetupRequest, opts ...grpc.CallOption) (*AWSIntegrationSetup, error)
 	// Connect an integration, which starts syncing the resources and accounts it
 	// can see. Users who aren't admins may create one with an install link.
 	CreateIntegration(ctx context.Context, in *CreateIntegrationRequest, opts ...grpc.CallOption) (*Integration, error)
@@ -409,17 +485,32 @@ type ObliqueClient interface {
 	// Disconnect an integration. The resources it discovered stop syncing.
 	DeleteIntegration(ctx context.Context, in *DeleteIntegrationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Create a single-use link that lets a user who isn't an admin connect one
-	// integration of the given kind. The link expires after 7 days.
+	// integration of the given kind. The link expires after 3 days.
 	CreateIntegrationInstallLink(ctx context.Context, in *CreateIntegrationInstallLinkRequest, opts ...grpc.CallOption) (*IntegrationInstallLink, error)
 	// Fetch an install link by name, to learn which kind of integration it
 	// connects.
 	GetIntegrationInstallLink(ctx context.Context, in *GetIntegrationInstallLinkRequest, opts ...grpc.CallOption) (*IntegrationInstallLink, error)
+	// List install links. Callers who aren't admins can only find the install
+	// link with a given value, to learn which kind of integration it connects.
+	ListIntegrationInstallLinks(ctx context.Context, in *ListIntegrationInstallLinksRequest, opts ...grpc.CallOption) (*ListIntegrationInstallLinksResponse, error)
 	// Fetch one run of an integration's sync.
 	GetIntegrationExecution(ctx context.Context, in *GetIntegrationExecutionRequest, opts ...grpc.CallOption) (*IntegrationExecution, error)
 	// List an integration's sync runs, most recent first, to see what it did and
 	// whether it succeeded.
 	ListIntegrationExecutions(ctx context.Context, in *ListIntegrationExecutionsRequest, opts ...grpc.CallOption) (*ListIntegrationExecutionsResponse, error)
 	GetIntegrationAccount(ctx context.Context, in *GetIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error)
+	// Record an account in a manual integration, along with the account's
+	// access to the app. Only manual integrations support this.
+	CreateIntegrationAccount(ctx context.Context, in *CreateIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error)
+	// Delete an account of a manual integration, along with the access the
+	// account holds. Only manual integrations support this.
+	DeleteIntegrationAccount(ctx context.Context, in *DeleteIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error)
+	// Record multiple accounts in a manual integration, along with each
+	// account's access to the app. Only manual integrations support this.
+	BatchCreateIntegrationAccounts(ctx context.Context, in *BatchCreateIntegrationAccountsRequest, opts ...grpc.CallOption) (*BatchCreateIntegrationAccountsResponse, error)
+	// Delete multiple accounts of a manual integration, along with the access
+	// the accounts hold. Only manual integrations support this.
+	BatchDeleteIntegrationAccounts(ctx context.Context, in *BatchDeleteIntegrationAccountsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// List the accounts an integration syncs, such as Okta users or GitHub
 	// members, and the directory user each is linked to.
 	ListIntegrationAccounts(ctx context.Context, in *ListIntegrationAccountsRequest, opts ...grpc.CallOption) (*ListIntegrationAccountsResponse, error)
@@ -428,6 +519,29 @@ type ObliqueClient interface {
 	// linked can be linked, and later syncs of the integration leave the link in
 	// place.
 	LinkIntegrationAccount(ctx context.Context, in *LinkIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error)
+	// Unlink an account from the directory user it's linked to. This action is
+	// remembered, and can only be changed by manually re-linking the account.
+	// Future syncs will not attempt to link automatically by email.
+	UnlinkIntegrationAccount(ctx context.Context, in *UnlinkIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error)
+	// Fetch how an integration that syncs users reports one directory user. A
+	// user who isn't an admin can only fetch one that names them.
+	GetIntegrationUser(ctx context.Context, in *GetIntegrationUserRequest, opts ...grpc.CallOption) (*IntegrationUser, error)
+	// List the directory users an integration that syncs users reports, with
+	// the ID and email addresses it knows each by. A user who isn't an admin
+	// must filter on themselves.
+	ListIntegrationUsers(ctx context.Context, in *ListIntegrationUsersRequest, opts ...grpc.CallOption) (*ListIntegrationUsersResponse, error)
+	// Unlink an integration's user from the directory user a sync matched them
+	// to, for one matched to the wrong person. The directory user loses the
+	// email addresses the integration reported for them that no other
+	// integration reports, the attributes the integration held against them,
+	// and the integration's accounts matched to them. The integration's next
+	// sync matches its user and accounts afresh.
+	UnlinkIntegrationUser(ctx context.Context, in *UnlinkIntegrationUserRequest, opts ...grpc.CallOption) (*IntegrationUser, error)
+	// Fetch a pending invite to the app an integration connects to.
+	GetIntegrationInvite(ctx context.Context, in *GetIntegrationInviteRequest, opts ...grpc.CallOption) (*IntegrationInvite, error)
+	// List the pending invites to the app an integration connects to, newest
+	// first.
+	ListIntegrationInvites(ctx context.Context, in *ListIntegrationInvitesRequest, opts ...grpc.CallOption) (*ListIntegrationInvitesResponse, error)
 	GetIntegrationRole(ctx context.Context, in *GetIntegrationRoleRequest, opts ...grpc.CallOption) (*IntegrationRole, error)
 	// List the roles an integration's resources can be granted with, such as a
 	// GitHub repository's "admin" role. These are the roles a request can ask
@@ -447,8 +561,23 @@ type ObliqueClient interface {
 	CreateIntegrationOwner(ctx context.Context, in *CreateIntegrationOwnerRequest, opts ...grpc.CallOption) (*IntegrationOwner, error)
 	// Remove an owner from an integration.
 	DeleteIntegrationOwner(ctx context.Context, in *DeleteIntegrationOwnerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Fetch a support contact of an integration by name.
+	GetIntegrationSupportContact(ctx context.Context, in *GetIntegrationSupportContactRequest, opts ...grpc.CallOption) (*IntegrationSupportContact, error)
+	// List the support contacts of an integration, where people are sent for
+	// help with it.
+	ListIntegrationSupportContacts(ctx context.Context, in *ListIntegrationSupportContactsRequest, opts ...grpc.CallOption) (*ListIntegrationSupportContactsResponse, error)
+	// Add a support contact to an integration.
+	CreateIntegrationSupportContact(ctx context.Context, in *CreateIntegrationSupportContactRequest, opts ...grpc.CallOption) (*IntegrationSupportContact, error)
+	// Remove a support contact from an integration.
+	DeleteIntegrationSupportContact(ctx context.Context, in *DeleteIntegrationSupportContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	GetOAuthApp(ctx context.Context, in *GetOAuthAppRequest, opts ...grpc.CallOption) (*OAuthApp, error)
 	ListOAuthApps(ctx context.Context, in *ListOAuthAppsRequest, opts ...grpc.CallOption) (*ListOAuthAppsResponse, error)
+	// Fetch how an AWS integration's role compares with Oblique's current
+	// CloudFormation template, and what updating the role's stack takes.
+	GetAWSRoleSetup(ctx context.Context, in *GetAWSRoleSetupRequest, opts ...grpc.CallOption) (*AWSRoleSetup, error)
+	// Fetch what deploying an AWS integration's role to the other accounts of
+	// its organization takes.
+	GetAWSOrganizationSetup(ctx context.Context, in *GetAWSOrganizationSetupRequest, opts ...grpc.CallOption) (*AWSOrganizationSetup, error)
 	GetSlackChannels(ctx context.Context, in *GetSlackChannelsRequest, opts ...grpc.CallOption) (*SlackChannels, error)
 	SendSlackTestNotification(ctx context.Context, in *SendSlackTestNotificationRequest, opts ...grpc.CallOption) (*SendSlackTestNotificationResponse, error)
 	// Exports a single entity and any related API objects required for it to be
@@ -466,22 +595,23 @@ type ObliqueClient interface {
 	// Update the display name or description of a group. The caller must be an
 	// admin or owner of the group.
 	UpdateGroup(ctx context.Context, in *UpdateGroupRequest, opts ...grpc.CallOption) (*Group, error)
-	// Delete a group, keeping it for a grace period so that it can be undeleted.
-	// The access its membership granted goes with it.
+	// Delete a group along with the access its membership granted. The group is
+	// soft deleted so that it can still be referred to in the audit log.
 	DeleteGroup(ctx context.Context, in *DeleteGroupRequest, opts ...grpc.CallOption) (*Group, error)
 	UndeleteGroup(ctx context.Context, in *UndeleteGroupRequest, opts ...grpc.CallOption) (*Group, error)
 	// Translate group names "groups/{id}" to a set of groups.
 	BatchGetGroups(ctx context.Context, in *BatchGetGroupsRequest, opts ...grpc.CallOption) (*BatchGetGroupsResponse, error)
-	// Work out who would be in a group, without creating or changing one. Use this to
-	// check a rule before saving it.
+	// Work out who would be in a group, without creating or changing one. Use
+	// this to check a rule before saving.
 	PreviewGroup(ctx context.Context, in *PreviewGroupRequest, opts ...grpc.CallOption) (*PreviewGroupResponse, error)
 	// Fetch one member of a group. Membership is computed from the group's rules.
 	GetGroupMember(ctx context.Context, in *GetGroupMemberRequest, opts ...grpc.CallOption) (*GroupMember, error)
-	// List or search for individual group members.
+	// List the members of a group.
 	ListGroupMembers(ctx context.Context, in *ListGroupMembersRequest, opts ...grpc.CallOption) (*ListGroupMembersResponse, error)
 	// Fetch one owner of a group.
 	GetGroupOwner(ctx context.Context, in *GetGroupOwnerRequest, opts ...grpc.CallOption) (*GroupOwner, error)
-	// Add an owner to a group. Owners manage the group and approve access to it.
+	// Add an owner to a group. Owners manage the group and approve its access
+	// requests.
 	CreateGroupOwner(ctx context.Context, in *CreateGroupOwnerRequest, opts ...grpc.CallOption) (*GroupOwner, error)
 	// Remove an owner from a group.
 	DeleteGroupOwner(ctx context.Context, in *DeleteGroupOwnerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -493,12 +623,13 @@ type ObliqueClient interface {
 	UpdateGroupOwner(ctx context.Context, in *UpdateGroupOwnerRequest, opts ...grpc.CallOption) (*GroupOwner, error)
 	// Fetch what the calling principal may do on a group.
 	GetGroupRoles(ctx context.Context, in *GetGroupRolesRequest, opts ...grpc.CallOption) (*GroupRoles, error)
-	// Fetch one effective owner of a group: a user who owns it outright, or
-	// through a team or group that owns it.
+	// Fetch one effective owner of a group: a user who owns the group outright,
+	// or through an owning team or group.
 	GetGroupEffectiveOwner(ctx context.Context, in *GetGroupEffectiveOwnerRequest, opts ...grpc.CallOption) (*GroupEffectiveOwner, error)
 	// List the flattened set of users who are direct or indirect owners of a
 	// group.
 	ListGroupEffectiveOwners(ctx context.Context, in *ListGroupEffectiveOwnersRequest, opts ...grpc.CallOption) (*ListGroupEffectiveOwnersResponse, error)
+	// Fetch an audit event by name.
 	GetAuditEvent(ctx context.Context, in *GetAuditEventRequest, opts ...grpc.CallOption) (*AuditEvent, error)
 	// List raw audit events for this server.
 	ListAuditEvents(ctx context.Context, in *ListAuditEventsRequest, opts ...grpc.CallOption) (*ListAuditEventsResponse, error)
@@ -524,10 +655,35 @@ type ObliqueClient interface {
 	// with its apps and accounts, but can no longer be edited.
 	DeleteAccessReview(ctx context.Context, in *DeleteAccessReviewRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Complete an access review, recording that its decisions are final. Every
-	// account under review must have a decision.
+	// app in scope must have at least one account, and every account a decision.
 	CompleteAccessReview(ctx context.Context, in *CompleteAccessReviewRequest, opts ...grpc.CallOption) (*AccessReview, error)
 	// Reopen a completed access review so its decisions can be changed again.
 	ReopenAccessReview(ctx context.Context, in *ReopenAccessReviewRequest, opts ...grpc.CallOption) (*AccessReview, error)
+	// Get a policy by name, including a deleted one. A policy names every
+	// resource it targets, including ones the caller can't otherwise see.
+	GetPolicy(ctx context.Context, in *GetPolicyRequest, opts ...grpc.CallOption) (*Policy, error)
+	// List policies, newest first. A policy names every resource it targets,
+	// including ones the caller can't otherwise see.
+	ListPolicies(ctx context.Context, in *ListPoliciesRequest, opts ...grpc.CallOption) (*ListPoliciesResponse, error)
+	// Check which auto-approval policies covering a resource the caller is
+	// eligible for, through a team or group they're a member of. A request for
+	// the caller's own access that meets one of them is approved without review.
+	CheckPolicyEligibility(ctx context.Context, in *CheckPolicyEligibilityRequest, opts ...grpc.CallOption) (*CheckPolicyEligibilityResponse, error)
+	// Create a policy.
+	CreatePolicy(ctx context.Context, in *CreatePolicyRequest, opts ...grpc.CallOption) (*Policy, error)
+	// Update a policy. A deleted policy can't be updated.
+	UpdatePolicy(ctx context.Context, in *UpdatePolicyRequest, opts ...grpc.CallOption) (*Policy, error)
+	// Delete a policy. The policy is soft-deleted: it stays readable, but no
+	// longer applies to requests.
+	DeletePolicy(ctx context.Context, in *DeletePolicyRequest, opts ...grpc.CallOption) (*Policy, error)
+	// Fetch an owner of a policy by name.
+	GetPolicyOwner(ctx context.Context, in *GetPolicyOwnerRequest, opts ...grpc.CallOption) (*PolicyOwner, error)
+	// List the users, teams, and groups that own a policy, newest first.
+	ListPolicyOwners(ctx context.Context, in *ListPolicyOwnersRequest, opts ...grpc.CallOption) (*ListPolicyOwnersResponse, error)
+	// Add an owner to a policy. A deleted policy can't gain owners.
+	CreatePolicyOwner(ctx context.Context, in *CreatePolicyOwnerRequest, opts ...grpc.CallOption) (*PolicyOwner, error)
+	// Remove an owner from a policy. A deleted policy's owners can't be removed.
+	DeletePolicyOwner(ctx context.Context, in *DeletePolicyOwnerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// Fetch an access review app by name.
 	GetAccessReviewApp(ctx context.Context, in *GetAccessReviewAppRequest, opts ...grpc.CallOption) (*AccessReviewApp, error)
 	// List the apps in an access review's scope.
@@ -614,8 +770,9 @@ type ObliqueClient interface {
 	// List the service accounts in this organization, one per API key.
 	ListServiceAccounts(ctx context.Context, in *ListServiceAccountsRequest, opts ...grpc.CallOption) (*ListServiceAccountsResponse, error)
 	CreateServiceAccount(ctx context.Context, in *CreateServiceAccountRequest, opts ...grpc.CallOption) (*ServiceAccount, error)
-	// Delete a service account, which stops its API key working. Deleting it keeps
-	// the record for a grace period so that it can be undeleted.
+	// Delete a service account, which stops its API key working. The service
+	// account is soft deleted so that it can still be referred to in the audit
+	// log.
 	DeleteServiceAccount(ctx context.Context, in *DeleteServiceAccountRequest, opts ...grpc.CallOption) (*ServiceAccount, error)
 	UndeleteServiceAccount(ctx context.Context, in *UndeleteServiceAccountRequest, opts ...grpc.CallOption) (*ServiceAccount, error)
 	// Fetch a single MCP session by name.
@@ -638,7 +795,11 @@ type ObliqueClient interface {
 	// - Create new teams.
 	//
 	// A new request starts in the OPEN state. Applicable reviewers can approve
-	// the request afterwards with ApproveRequest.
+	// the request afterwards with ApproveRequest. A requester who is an admin or
+	// owner approves the request on creation and unsets apply_behavior, so they
+	// apply it with ApplyRequest unless an auto-approval policy applies it. When
+	// a second-party approval policy covers the request, apply_behavior is kept,
+	// and the second party's approval applies it if it's automatic.
 	CreateRequest(ctx context.Context, in *CreateRequestRequest, opts ...grpc.CallOption) (*Request, error)
 	// Update a change request: approve it, deny it, or change what it asks for.
 	UpdateRequest(ctx context.Context, in *UpdateRequestRequest, opts ...grpc.CallOption) (*Request, error)
@@ -670,13 +831,20 @@ type ObliqueClient interface {
 	CloseRequest(ctx context.Context, in *CloseRequestRequest, opts ...grpc.CallOption) (*CloseRequestResponse, error)
 	// Applies a request that isn't set to auto-apply. The requester or an admin
 	// or owner can apply an approved request. When no approval on record is still
-	// held by an admin or owner, an admin or owner applying it also approves it.
+	// held by an admin or owner, an admin or owner applying it also approves the
+	// request.
 	ApplyRequest(ctx context.Context, in *ApplyRequestRequest, opts ...grpc.CallOption) (*Request, error)
 	GetRequestRoles(ctx context.Context, in *GetRequestRolesRequest, opts ...grpc.CallOption) (*RequestRoles, error)
+	// Fetch one event in a request's history.
 	GetRequestEvent(ctx context.Context, in *GetRequestEventRequest, opts ...grpc.CallOption) (*RequestEvent, error)
 	// List the history of a particular request, including who created and
 	// approved it and when.
 	ListRequestEvents(ctx context.Context, in *ListRequestEventsRequest, opts ...grpc.CallOption) (*ListRequestEventsResponse, error)
+	// Get one evaluation of a policy against a request.
+	GetRequestPolicyEvaluation(ctx context.Context, in *GetRequestPolicyEvaluationRequest, opts ...grpc.CallOption) (*RequestPolicyEvaluation, error)
+	// List the evaluations of policies against a request, oldest first. They
+	// show which policy, if any, approved the request.
+	ListRequestPolicyEvaluations(ctx context.Context, in *ListRequestPolicyEvaluationsRequest, opts ...grpc.CallOption) (*ListRequestPolicyEvaluationsResponse, error)
 	GetRecommendation(ctx context.Context, in *GetRecommendationRequest, opts ...grpc.CallOption) (*Recommendation, error)
 	// Translate a set of recommendation names ("recommendations/{id}") to
 	// recommendation objects.
@@ -692,9 +860,25 @@ type ObliqueClient interface {
 	BatchGetRecommendationGroups(ctx context.Context, in *BatchGetRecommendationGroupsRequest, opts ...grpc.CallOption) (*BatchGetRecommendationGroupsResponse, error)
 	// List the groups of related recommendations produced by Oblique.
 	ListRecommendationGroups(ctx context.Context, in *ListRecommendationGroupsRequest, opts ...grpc.CallOption) (*ListRecommendationGroupsResponse, error)
+	// Get a task. Admins can see every task, and an integration's owners can see
+	// the tasks in their integration.
+	GetTask(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*Task, error)
+	// Translate a set of task names ("tasks/{id}") to task objects.
+	BatchGetTasks(ctx context.Context, in *BatchGetTasksRequest, opts ...grpc.CallOption) (*BatchGetTasksResponse, error)
+	// List the tasks the caller can see.
+	ListTasks(ctx context.Context, in *ListTasksRequest, opts ...grpc.CallOption) (*ListTasksResponse, error)
+	// Cancel open tasks, recording that their changes won't be made. Admins and
+	// the owners of a task's integration can cancel it.
+	CancelTasks(ctx context.Context, in *CancelTasksRequest, opts ...grpc.CallOption) (*CancelTasksResponse, error)
 	GetConfig(ctx context.Context, in *GetConfigRequest, opts ...grpc.CallOption) (*Config, error)
+	// Fetch which integrations supply users' managers, titles, and pictures.
 	GetCoreAttributeConfig(ctx context.Context, in *GetCoreAttributeConfigRequest, opts ...grpc.CallOption) (*CoreAttributeConfig, error)
+	// Update which integrations supply users' managers, titles, and pictures.
 	UpdateCoreAttributeConfig(ctx context.Context, in *UpdateCoreAttributeConfigRequest, opts ...grpc.CallOption) (*CoreAttributeConfig, error)
+	// Fetch the profile of the organization the caller is signed in to.
+	GetOrganization(ctx context.Context, in *GetOrganizationRequest, opts ...grpc.CallOption) (*Organization, error)
+	// Update the profile of the organization the caller is signed in to.
+	UpdateOrganization(ctx context.Context, in *UpdateOrganizationRequest, opts ...grpc.CallOption) (*Organization, error)
 	GetFeature(ctx context.Context, in *GetFeatureRequest, opts ...grpc.CallOption) (*Feature, error)
 	ListFeatures(ctx context.Context, in *ListFeaturesRequest, opts ...grpc.CallOption) (*ListFeaturesResponse, error)
 	GetFeatureOverride(ctx context.Context, in *GetFeatureOverrideRequest, opts ...grpc.CallOption) (*FeatureOverride, error)
@@ -707,7 +891,10 @@ type ObliqueClient interface {
 	// previously uploaded access screenshot and extract a table of users and
 	// their access. The screenshot is queued for reading. This returns a
 	// long-running operation immediately; poll the Operations service until it is
-	// done to retrieve the ExtractUserPermissionsResponse.
+	// done to retrieve the ExtractUserPermissionsResponse. The users read are also
+	// added as accounts to every access review the screenshot was uploaded to; if
+	// one of those reviews is completed, the screenshot records the read as
+	// failed instead.
 	ExtractUserPermissions(ctx context.Context, in *ExtractUserPermissionsRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error)
 }
 
@@ -989,6 +1176,16 @@ func (c *obliqueClient) UndeleteUser(ctx context.Context, in *UndeleteUserReques
 	return out, nil
 }
 
+func (c *obliqueClient) MergeUser(ctx context.Context, in *MergeUserRequest, opts ...grpc.CallOption) (*User, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(User)
+	err := c.cc.Invoke(ctx, Oblique_MergeUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) BatchGetUsers(ctx context.Context, in *BatchGetUsersRequest, opts ...grpc.CallOption) (*BatchGetUsersResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(BatchGetUsersResponse)
@@ -1259,26 +1456,6 @@ func (c *obliqueClient) ListResourceEffectiveOwners(ctx context.Context, in *Lis
 	return out, nil
 }
 
-func (c *obliqueClient) GetResourceAttribute(ctx context.Context, in *GetResourceAttributeRequest, opts ...grpc.CallOption) (*ResourceAttribute, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ResourceAttribute)
-	err := c.cc.Invoke(ctx, Oblique_GetResourceAttribute_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *obliqueClient) ListResourceAttributes(ctx context.Context, in *ListResourceAttributesRequest, opts ...grpc.CallOption) (*ListResourceAttributesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListResourceAttributesResponse)
-	err := c.cc.Invoke(ctx, Oblique_ListResourceAttributes_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *obliqueClient) GetEntitlement(ctx context.Context, in *GetEntitlementRequest, opts ...grpc.CallOption) (*Entitlement, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Entitlement)
@@ -1399,6 +1576,126 @@ func (c *obliqueClient) ListIntegrationMetadata(ctx context.Context, in *ListInt
 	return out, nil
 }
 
+func (c *obliqueClient) GetAppMetadata(ctx context.Context, in *GetAppMetadataRequest, opts ...grpc.CallOption) (*AppMetadata, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppMetadata)
+	err := c.cc.Invoke(ctx, Oblique_GetAppMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListAppMetadata(ctx context.Context, in *ListAppMetadataRequest, opts ...grpc.CallOption) (*ListAppMetadataResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAppMetadataResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListAppMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetVirtualApp(ctx context.Context, in *GetVirtualAppRequest, opts ...grpc.CallOption) (*VirtualApp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualApp)
+	err := c.cc.Invoke(ctx, Oblique_GetVirtualApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListVirtualApps(ctx context.Context, in *ListVirtualAppsRequest, opts ...grpc.CallOption) (*ListVirtualAppsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListVirtualAppsResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListVirtualApps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CreateVirtualApp(ctx context.Context, in *CreateVirtualAppRequest, opts ...grpc.CallOption) (*VirtualApp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualApp)
+	err := c.cc.Invoke(ctx, Oblique_CreateVirtualApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) UpdateVirtualApp(ctx context.Context, in *UpdateVirtualAppRequest, opts ...grpc.CallOption) (*VirtualApp, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VirtualApp)
+	err := c.cc.Invoke(ctx, Oblique_UpdateVirtualApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) DeleteVirtualApp(ctx context.Context, in *DeleteVirtualAppRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, Oblique_DeleteVirtualApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetSupportContact(ctx context.Context, in *GetSupportContactRequest, opts ...grpc.CallOption) (*SupportContact, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupportContact)
+	err := c.cc.Invoke(ctx, Oblique_GetSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListSupportContacts(ctx context.Context, in *ListSupportContactsRequest, opts ...grpc.CallOption) (*ListSupportContactsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSupportContactsResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListSupportContacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CreateSupportContact(ctx context.Context, in *CreateSupportContactRequest, opts ...grpc.CallOption) (*SupportContact, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SupportContact)
+	err := c.cc.Invoke(ctx, Oblique_CreateSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) DeleteSupportContact(ctx context.Context, in *DeleteSupportContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, Oblique_DeleteSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetAWSIntegrationSetup(ctx context.Context, in *GetAWSIntegrationSetupRequest, opts ...grpc.CallOption) (*AWSIntegrationSetup, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AWSIntegrationSetup)
+	err := c.cc.Invoke(ctx, Oblique_GetAWSIntegrationSetup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) CreateIntegration(ctx context.Context, in *CreateIntegrationRequest, opts ...grpc.CallOption) (*Integration, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Integration)
@@ -1449,6 +1746,16 @@ func (c *obliqueClient) GetIntegrationInstallLink(ctx context.Context, in *GetIn
 	return out, nil
 }
 
+func (c *obliqueClient) ListIntegrationInstallLinks(ctx context.Context, in *ListIntegrationInstallLinksRequest, opts ...grpc.CallOption) (*ListIntegrationInstallLinksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListIntegrationInstallLinksResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListIntegrationInstallLinks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) GetIntegrationExecution(ctx context.Context, in *GetIntegrationExecutionRequest, opts ...grpc.CallOption) (*IntegrationExecution, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IntegrationExecution)
@@ -1479,6 +1786,46 @@ func (c *obliqueClient) GetIntegrationAccount(ctx context.Context, in *GetIntegr
 	return out, nil
 }
 
+func (c *obliqueClient) CreateIntegrationAccount(ctx context.Context, in *CreateIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationAccount)
+	err := c.cc.Invoke(ctx, Oblique_CreateIntegrationAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) DeleteIntegrationAccount(ctx context.Context, in *DeleteIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationAccount)
+	err := c.cc.Invoke(ctx, Oblique_DeleteIntegrationAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) BatchCreateIntegrationAccounts(ctx context.Context, in *BatchCreateIntegrationAccountsRequest, opts ...grpc.CallOption) (*BatchCreateIntegrationAccountsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchCreateIntegrationAccountsResponse)
+	err := c.cc.Invoke(ctx, Oblique_BatchCreateIntegrationAccounts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) BatchDeleteIntegrationAccounts(ctx context.Context, in *BatchDeleteIntegrationAccountsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, Oblique_BatchDeleteIntegrationAccounts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) ListIntegrationAccounts(ctx context.Context, in *ListIntegrationAccountsRequest, opts ...grpc.CallOption) (*ListIntegrationAccountsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListIntegrationAccountsResponse)
@@ -1493,6 +1840,66 @@ func (c *obliqueClient) LinkIntegrationAccount(ctx context.Context, in *LinkInte
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IntegrationAccount)
 	err := c.cc.Invoke(ctx, Oblique_LinkIntegrationAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) UnlinkIntegrationAccount(ctx context.Context, in *UnlinkIntegrationAccountRequest, opts ...grpc.CallOption) (*IntegrationAccount, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationAccount)
+	err := c.cc.Invoke(ctx, Oblique_UnlinkIntegrationAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetIntegrationUser(ctx context.Context, in *GetIntegrationUserRequest, opts ...grpc.CallOption) (*IntegrationUser, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationUser)
+	err := c.cc.Invoke(ctx, Oblique_GetIntegrationUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListIntegrationUsers(ctx context.Context, in *ListIntegrationUsersRequest, opts ...grpc.CallOption) (*ListIntegrationUsersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListIntegrationUsersResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListIntegrationUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) UnlinkIntegrationUser(ctx context.Context, in *UnlinkIntegrationUserRequest, opts ...grpc.CallOption) (*IntegrationUser, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationUser)
+	err := c.cc.Invoke(ctx, Oblique_UnlinkIntegrationUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetIntegrationInvite(ctx context.Context, in *GetIntegrationInviteRequest, opts ...grpc.CallOption) (*IntegrationInvite, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationInvite)
+	err := c.cc.Invoke(ctx, Oblique_GetIntegrationInvite_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListIntegrationInvites(ctx context.Context, in *ListIntegrationInvitesRequest, opts ...grpc.CallOption) (*ListIntegrationInvitesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListIntegrationInvitesResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListIntegrationInvites_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1589,6 +1996,46 @@ func (c *obliqueClient) DeleteIntegrationOwner(ctx context.Context, in *DeleteIn
 	return out, nil
 }
 
+func (c *obliqueClient) GetIntegrationSupportContact(ctx context.Context, in *GetIntegrationSupportContactRequest, opts ...grpc.CallOption) (*IntegrationSupportContact, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationSupportContact)
+	err := c.cc.Invoke(ctx, Oblique_GetIntegrationSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListIntegrationSupportContacts(ctx context.Context, in *ListIntegrationSupportContactsRequest, opts ...grpc.CallOption) (*ListIntegrationSupportContactsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListIntegrationSupportContactsResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListIntegrationSupportContacts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CreateIntegrationSupportContact(ctx context.Context, in *CreateIntegrationSupportContactRequest, opts ...grpc.CallOption) (*IntegrationSupportContact, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IntegrationSupportContact)
+	err := c.cc.Invoke(ctx, Oblique_CreateIntegrationSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) DeleteIntegrationSupportContact(ctx context.Context, in *DeleteIntegrationSupportContactRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, Oblique_DeleteIntegrationSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) GetOAuthApp(ctx context.Context, in *GetOAuthAppRequest, opts ...grpc.CallOption) (*OAuthApp, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OAuthApp)
@@ -1603,6 +2050,26 @@ func (c *obliqueClient) ListOAuthApps(ctx context.Context, in *ListOAuthAppsRequ
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListOAuthAppsResponse)
 	err := c.cc.Invoke(ctx, Oblique_ListOAuthApps_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetAWSRoleSetup(ctx context.Context, in *GetAWSRoleSetupRequest, opts ...grpc.CallOption) (*AWSRoleSetup, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AWSRoleSetup)
+	err := c.cc.Invoke(ctx, Oblique_GetAWSRoleSetup_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetAWSOrganizationSetup(ctx context.Context, in *GetAWSOrganizationSetupRequest, opts ...grpc.CallOption) (*AWSOrganizationSetup, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AWSOrganizationSetup)
+	err := c.cc.Invoke(ctx, Oblique_GetAWSOrganizationSetup_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1963,6 +2430,106 @@ func (c *obliqueClient) ReopenAccessReview(ctx context.Context, in *ReopenAccess
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AccessReview)
 	err := c.cc.Invoke(ctx, Oblique_ReopenAccessReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetPolicy(ctx context.Context, in *GetPolicyRequest, opts ...grpc.CallOption) (*Policy, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Policy)
+	err := c.cc.Invoke(ctx, Oblique_GetPolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListPolicies(ctx context.Context, in *ListPoliciesRequest, opts ...grpc.CallOption) (*ListPoliciesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPoliciesResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListPolicies_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CheckPolicyEligibility(ctx context.Context, in *CheckPolicyEligibilityRequest, opts ...grpc.CallOption) (*CheckPolicyEligibilityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckPolicyEligibilityResponse)
+	err := c.cc.Invoke(ctx, Oblique_CheckPolicyEligibility_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CreatePolicy(ctx context.Context, in *CreatePolicyRequest, opts ...grpc.CallOption) (*Policy, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Policy)
+	err := c.cc.Invoke(ctx, Oblique_CreatePolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) UpdatePolicy(ctx context.Context, in *UpdatePolicyRequest, opts ...grpc.CallOption) (*Policy, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Policy)
+	err := c.cc.Invoke(ctx, Oblique_UpdatePolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) DeletePolicy(ctx context.Context, in *DeletePolicyRequest, opts ...grpc.CallOption) (*Policy, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Policy)
+	err := c.cc.Invoke(ctx, Oblique_DeletePolicy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetPolicyOwner(ctx context.Context, in *GetPolicyOwnerRequest, opts ...grpc.CallOption) (*PolicyOwner, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PolicyOwner)
+	err := c.cc.Invoke(ctx, Oblique_GetPolicyOwner_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListPolicyOwners(ctx context.Context, in *ListPolicyOwnersRequest, opts ...grpc.CallOption) (*ListPolicyOwnersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPolicyOwnersResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListPolicyOwners_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CreatePolicyOwner(ctx context.Context, in *CreatePolicyOwnerRequest, opts ...grpc.CallOption) (*PolicyOwner, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PolicyOwner)
+	err := c.cc.Invoke(ctx, Oblique_CreatePolicyOwner_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) DeletePolicyOwner(ctx context.Context, in *DeletePolicyOwnerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, Oblique_DeletePolicyOwner_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2559,6 +3126,26 @@ func (c *obliqueClient) ListRequestEvents(ctx context.Context, in *ListRequestEv
 	return out, nil
 }
 
+func (c *obliqueClient) GetRequestPolicyEvaluation(ctx context.Context, in *GetRequestPolicyEvaluationRequest, opts ...grpc.CallOption) (*RequestPolicyEvaluation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RequestPolicyEvaluation)
+	err := c.cc.Invoke(ctx, Oblique_GetRequestPolicyEvaluation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListRequestPolicyEvaluations(ctx context.Context, in *ListRequestPolicyEvaluationsRequest, opts ...grpc.CallOption) (*ListRequestPolicyEvaluationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRequestPolicyEvaluationsResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListRequestPolicyEvaluations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) GetRecommendation(ctx context.Context, in *GetRecommendationRequest, opts ...grpc.CallOption) (*Recommendation, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Recommendation)
@@ -2629,6 +3216,46 @@ func (c *obliqueClient) ListRecommendationGroups(ctx context.Context, in *ListRe
 	return out, nil
 }
 
+func (c *obliqueClient) GetTask(ctx context.Context, in *GetTaskRequest, opts ...grpc.CallOption) (*Task, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Task)
+	err := c.cc.Invoke(ctx, Oblique_GetTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) BatchGetTasks(ctx context.Context, in *BatchGetTasksRequest, opts ...grpc.CallOption) (*BatchGetTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchGetTasksResponse)
+	err := c.cc.Invoke(ctx, Oblique_BatchGetTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) ListTasks(ctx context.Context, in *ListTasksRequest, opts ...grpc.CallOption) (*ListTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTasksResponse)
+	err := c.cc.Invoke(ctx, Oblique_ListTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) CancelTasks(ctx context.Context, in *CancelTasksRequest, opts ...grpc.CallOption) (*CancelTasksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelTasksResponse)
+	err := c.cc.Invoke(ctx, Oblique_CancelTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *obliqueClient) GetConfig(ctx context.Context, in *GetConfigRequest, opts ...grpc.CallOption) (*Config, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Config)
@@ -2653,6 +3280,26 @@ func (c *obliqueClient) UpdateCoreAttributeConfig(ctx context.Context, in *Updat
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CoreAttributeConfig)
 	err := c.cc.Invoke(ctx, Oblique_UpdateCoreAttributeConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) GetOrganization(ctx context.Context, in *GetOrganizationRequest, opts ...grpc.CallOption) (*Organization, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Organization)
+	err := c.cc.Invoke(ctx, Oblique_GetOrganization_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *obliqueClient) UpdateOrganization(ctx context.Context, in *UpdateOrganizationRequest, opts ...grpc.CallOption) (*Organization, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Organization)
+	err := c.cc.Invoke(ctx, Oblique_UpdateOrganization_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -2752,11 +3399,6 @@ func (c *obliqueClient) ExtractUserPermissions(ctx context.Context, in *ExtractU
 // ObliqueServer is the server API for Oblique service.
 // All implementations must embed UnimplementedObliqueServer
 // for forward compatibility.
-//
-// (-- api-linter: core::0121::resource-must-support-list=disabled
-//
-//	aip.dev/not-precedent: IntegrationInstallLink has no List, since a link's
-//	name is the secret that grants it. --)
 type ObliqueServer interface {
 	// Fetch a team by name.
 	GetTeam(context.Context, *GetTeamRequest) (*Team, error)
@@ -2772,8 +3414,8 @@ type ObliqueServer interface {
 	CreateTeam(context.Context, *CreateTeamRequest) (*Team, error)
 	// Update metadata about a team such as a team's description.
 	UpdateTeam(context.Context, *UpdateTeamRequest) (*Team, error)
-	// Delete a team, keeping it for a grace period so that it can be undeleted.
-	// Its members and owners go with it.
+	// Delete a team along with its members and owners. The team is soft deleted
+	// so that it can still be referred to in the audit log.
 	DeleteTeam(context.Context, *DeleteTeamRequest) (*Team, error)
 	UndeleteTeam(context.Context, *UndeleteTeamRequest) (*Team, error)
 	// Fetch what the calling principal may do on a team.
@@ -2784,11 +3426,12 @@ type ObliqueServer interface {
 	ListTeamMembers(context.Context, *ListTeamMembersRequest) (*ListTeamMembersResponse, error)
 	// Add a user to a team, which grants them everything the team has access to.
 	CreateTeamMember(context.Context, *CreateTeamMemberRequest) (*TeamMember, error)
-	// Remove a user from a team, revoking the access the team gave them.
+	// Remove a user from a team, revoking the access the team gave the user.
 	DeleteTeamMember(context.Context, *DeleteTeamMemberRequest) (*emptypb.Empty, error)
 	// Fetch one owner of a team.
 	GetTeamOwner(context.Context, *GetTeamOwnerRequest) (*TeamOwner, error)
-	// Add an owner to a team. Owners manage the team and approve access to it.
+	// Add an owner to a team. Owners manage the team and approve its access
+	// requests.
 	CreateTeamOwner(context.Context, *CreateTeamOwnerRequest) (*TeamOwner, error)
 	// Remove an owner from a team.
 	DeleteTeamOwner(context.Context, *DeleteTeamOwnerRequest) (*emptypb.Empty, error)
@@ -2800,8 +3443,8 @@ type ObliqueServer interface {
 	ListTeamOwners(context.Context, *ListTeamOwnersRequest) (*ListTeamOwnersResponse, error)
 	// Update a team ownership, such as when it expires.
 	UpdateTeamOwner(context.Context, *UpdateTeamOwnerRequest) (*TeamOwner, error)
-	// Fetch one effective owner of a team: a user who owns it outright, or
-	// through a team or group that owns it.
+	// Fetch one effective owner of a team: a user who owns the team outright, or
+	// through an owning team or group.
 	GetTeamEffectiveOwner(context.Context, *GetTeamEffectiveOwnerRequest) (*TeamEffectiveOwner, error)
 	// List the flattened set of users who are direct or indirect owners of a
 	// team.
@@ -2822,10 +3465,21 @@ type ObliqueServer interface {
 	CreateUser(context.Context, *CreateUserRequest) (*User, error)
 	// Update a user. Fields an integration owns are overwritten on its next sync.
 	UpdateUser(context.Context, *UpdateUserRequest) (*User, error)
-	// Delete a user, keeping them for a grace period so that they can be undeleted.
-	// Their access goes with them.
+	// Delete a user along with their access. The user is soft deleted so that
+	// they can still be referred to in the audit log.
 	DeleteUser(context.Context, *DeleteUserRequest) (*User, error)
 	UndeleteUser(context.Context, *UndeleteUserRequest) (*User, error)
+	// Merge one user into another. This is intended for cases where different
+	// syncers have accidentally created the same user twice.
+	//
+	// Merging attempts to reconcile everything about the two users. Their emails,
+	// accounts, attributes, group membership, and access. The other user is
+	// soft-deleted.
+	//
+	// This API will reject merging users with different users in the same IDP or
+	// HRIS. For example, a "janedoe@example.com" and a
+	// "janedoe-admin@example.com" in the same Google Workspace.
+	MergeUser(context.Context, *MergeUserRequest) (*User, error)
 	// Translate a set of names "users/{id}" to user objects.
 	BatchGetUsers(context.Context, *BatchGetUsersRequest) (*BatchGetUsersResponse, error)
 	// Impersonate a user in a development environment for debugging. This is
@@ -2866,8 +3520,9 @@ type ObliqueServer interface {
 	CreateResource(context.Context, *CreateResourceRequest) (*Resource, error)
 	// Update a resource, such as its description or how it syncs.
 	UpdateResource(context.Context, *UpdateResourceRequest) (*Resource, error)
-	// Delete a resource, keeping it for a grace period so that it can be undeleted.
-	// The entitlements granting access to it go with it.
+	// Delete a resource along with the entitlements granting access to it. The
+	// resource is soft deleted so that it can still be referred to in the audit
+	// log.
 	DeleteResource(context.Context, *DeleteResourceRequest) (*Resource, error)
 	UndeleteResource(context.Context, *UndeleteResourceRequest) (*Resource, error)
 	// Fetch one owner of a resource by name.
@@ -2883,17 +3538,12 @@ type ObliqueServer interface {
 	UpdateResourceOwner(context.Context, *UpdateResourceOwnerRequest) (*ResourceOwner, error)
 	// Remove an owner from a resource.
 	DeleteResourceOwner(context.Context, *DeleteResourceOwnerRequest) (*emptypb.Empty, error)
-	// Fetch one effective owner of a resource: a user who owns it outright, or
-	// through a team or group that owns it.
+	// Fetch one effective owner of a resource: a user who owns the resource
+	// outright, or through an owning team or group.
 	GetResourceEffectiveOwner(context.Context, *GetResourceEffectiveOwnerRequest) (*ResourceEffectiveOwner, error)
 	// List the flattened set of users who are direct or indirect owners of a
 	// resource.
 	ListResourceEffectiveOwners(context.Context, *ListResourceEffectiveOwnersRequest) (*ListResourceEffectiveOwnersResponse, error)
-	// Fetch one attribute of a resource by name.
-	GetResourceAttribute(context.Context, *GetResourceAttributeRequest) (*ResourceAttribute, error)
-	// List attributes for a given resource. Attributes are sourced from external
-	// systems such as Okta.
-	ListResourceAttributes(context.Context, *ListResourceAttributesRequest) (*ListResourceAttributesResponse, error)
 	// Fetch an entitlement by name.
 	GetEntitlement(context.Context, *GetEntitlementRequest) (*Entitlement, error)
 	// List or search for the underlying set of access that a user, group, or team
@@ -2911,11 +3561,12 @@ type ObliqueServer interface {
 	DeleteEntitlement(context.Context, *DeleteEntitlementRequest) (*emptypb.Empty, error)
 	// Translate entitlement names "entitlements/{id}" to a set of entitlements.
 	BatchGetEntitlements(context.Context, *BatchGetEntitlementsRequest) (*BatchGetEntitlementsResponse, error)
+	// Grant multiple subjects access to resources.
 	BatchCreateEntitlements(context.Context, *BatchCreateEntitlementsRequest) (*BatchCreateEntitlementsResponse, error)
 	// Fetch an integration by name.
 	GetIntegration(context.Context, *GetIntegrationRequest) (*Integration, error)
 	// Translate a set of integration names "integrations/{id}" to integrations,
-	// including soft-deleted ones.
+	// including soft-deleted integrations.
 	BatchGetIntegrations(context.Context, *BatchGetIntegrationsRequest) (*BatchGetIntegrationsResponse, error)
 	// List the integrations connected to this organization.
 	ListIntegrations(context.Context, *ListIntegrationsRequest) (*ListIntegrationsResponse, error)
@@ -2923,6 +3574,32 @@ type ObliqueServer interface {
 	GetIntegrationMetadata(context.Context, *GetIntegrationMetadataRequest) (*IntegrationMetadata, error)
 	// List the kinds of integrations Oblique offers.
 	ListIntegrationMetadata(context.Context, *ListIntegrationMetadataRequest) (*ListIntegrationMetadataResponse, error)
+	// Get an app in Oblique's app catalog.
+	GetAppMetadata(context.Context, *GetAppMetadataRequest) (*AppMetadata, error)
+	// List the apps in Oblique's app catalog.
+	ListAppMetadata(context.Context, *ListAppMetadataRequest) (*ListAppMetadataResponse, error)
+	// Fetch a virtual app by name.
+	GetVirtualApp(context.Context, *GetVirtualAppRequest) (*VirtualApp, error)
+	// List the virtual apps of this organization.
+	ListVirtualApps(context.Context, *ListVirtualAppsRequest) (*ListVirtualAppsResponse, error)
+	// Create a virtual app.
+	CreateVirtualApp(context.Context, *CreateVirtualAppRequest) (*VirtualApp, error)
+	// Update a virtual app.
+	UpdateVirtualApp(context.Context, *UpdateVirtualAppRequest) (*VirtualApp, error)
+	// Delete a virtual app. The resources of its roles are unaffected.
+	DeleteVirtualApp(context.Context, *DeleteVirtualAppRequest) (*emptypb.Empty, error)
+	// Fetch a support contact by name.
+	GetSupportContact(context.Context, *GetSupportContactRequest) (*SupportContact, error)
+	// List the support contacts of this organization, where people are sent
+	// for help when an integration has no support contacts of its own.
+	ListSupportContacts(context.Context, *ListSupportContactsRequest) (*ListSupportContactsResponse, error)
+	// Create a support contact.
+	CreateSupportContact(context.Context, *CreateSupportContactRequest) (*SupportContact, error)
+	// Delete a support contact.
+	DeleteSupportContact(context.Context, *DeleteSupportContactRequest) (*emptypb.Empty, error)
+	// Fetch what an administrator creates the IAM role of an AWS integration
+	// with.
+	GetAWSIntegrationSetup(context.Context, *GetAWSIntegrationSetupRequest) (*AWSIntegrationSetup, error)
 	// Connect an integration, which starts syncing the resources and accounts it
 	// can see. Users who aren't admins may create one with an install link.
 	CreateIntegration(context.Context, *CreateIntegrationRequest) (*Integration, error)
@@ -2932,17 +3609,32 @@ type ObliqueServer interface {
 	// Disconnect an integration. The resources it discovered stop syncing.
 	DeleteIntegration(context.Context, *DeleteIntegrationRequest) (*emptypb.Empty, error)
 	// Create a single-use link that lets a user who isn't an admin connect one
-	// integration of the given kind. The link expires after 7 days.
+	// integration of the given kind. The link expires after 3 days.
 	CreateIntegrationInstallLink(context.Context, *CreateIntegrationInstallLinkRequest) (*IntegrationInstallLink, error)
 	// Fetch an install link by name, to learn which kind of integration it
 	// connects.
 	GetIntegrationInstallLink(context.Context, *GetIntegrationInstallLinkRequest) (*IntegrationInstallLink, error)
+	// List install links. Callers who aren't admins can only find the install
+	// link with a given value, to learn which kind of integration it connects.
+	ListIntegrationInstallLinks(context.Context, *ListIntegrationInstallLinksRequest) (*ListIntegrationInstallLinksResponse, error)
 	// Fetch one run of an integration's sync.
 	GetIntegrationExecution(context.Context, *GetIntegrationExecutionRequest) (*IntegrationExecution, error)
 	// List an integration's sync runs, most recent first, to see what it did and
 	// whether it succeeded.
 	ListIntegrationExecutions(context.Context, *ListIntegrationExecutionsRequest) (*ListIntegrationExecutionsResponse, error)
 	GetIntegrationAccount(context.Context, *GetIntegrationAccountRequest) (*IntegrationAccount, error)
+	// Record an account in a manual integration, along with the account's
+	// access to the app. Only manual integrations support this.
+	CreateIntegrationAccount(context.Context, *CreateIntegrationAccountRequest) (*IntegrationAccount, error)
+	// Delete an account of a manual integration, along with the access the
+	// account holds. Only manual integrations support this.
+	DeleteIntegrationAccount(context.Context, *DeleteIntegrationAccountRequest) (*IntegrationAccount, error)
+	// Record multiple accounts in a manual integration, along with each
+	// account's access to the app. Only manual integrations support this.
+	BatchCreateIntegrationAccounts(context.Context, *BatchCreateIntegrationAccountsRequest) (*BatchCreateIntegrationAccountsResponse, error)
+	// Delete multiple accounts of a manual integration, along with the access
+	// the accounts hold. Only manual integrations support this.
+	BatchDeleteIntegrationAccounts(context.Context, *BatchDeleteIntegrationAccountsRequest) (*emptypb.Empty, error)
 	// List the accounts an integration syncs, such as Okta users or GitHub
 	// members, and the directory user each is linked to.
 	ListIntegrationAccounts(context.Context, *ListIntegrationAccountsRequest) (*ListIntegrationAccountsResponse, error)
@@ -2951,6 +3643,29 @@ type ObliqueServer interface {
 	// linked can be linked, and later syncs of the integration leave the link in
 	// place.
 	LinkIntegrationAccount(context.Context, *LinkIntegrationAccountRequest) (*IntegrationAccount, error)
+	// Unlink an account from the directory user it's linked to. This action is
+	// remembered, and can only be changed by manually re-linking the account.
+	// Future syncs will not attempt to link automatically by email.
+	UnlinkIntegrationAccount(context.Context, *UnlinkIntegrationAccountRequest) (*IntegrationAccount, error)
+	// Fetch how an integration that syncs users reports one directory user. A
+	// user who isn't an admin can only fetch one that names them.
+	GetIntegrationUser(context.Context, *GetIntegrationUserRequest) (*IntegrationUser, error)
+	// List the directory users an integration that syncs users reports, with
+	// the ID and email addresses it knows each by. A user who isn't an admin
+	// must filter on themselves.
+	ListIntegrationUsers(context.Context, *ListIntegrationUsersRequest) (*ListIntegrationUsersResponse, error)
+	// Unlink an integration's user from the directory user a sync matched them
+	// to, for one matched to the wrong person. The directory user loses the
+	// email addresses the integration reported for them that no other
+	// integration reports, the attributes the integration held against them,
+	// and the integration's accounts matched to them. The integration's next
+	// sync matches its user and accounts afresh.
+	UnlinkIntegrationUser(context.Context, *UnlinkIntegrationUserRequest) (*IntegrationUser, error)
+	// Fetch a pending invite to the app an integration connects to.
+	GetIntegrationInvite(context.Context, *GetIntegrationInviteRequest) (*IntegrationInvite, error)
+	// List the pending invites to the app an integration connects to, newest
+	// first.
+	ListIntegrationInvites(context.Context, *ListIntegrationInvitesRequest) (*ListIntegrationInvitesResponse, error)
 	GetIntegrationRole(context.Context, *GetIntegrationRoleRequest) (*IntegrationRole, error)
 	// List the roles an integration's resources can be granted with, such as a
 	// GitHub repository's "admin" role. These are the roles a request can ask
@@ -2970,8 +3685,23 @@ type ObliqueServer interface {
 	CreateIntegrationOwner(context.Context, *CreateIntegrationOwnerRequest) (*IntegrationOwner, error)
 	// Remove an owner from an integration.
 	DeleteIntegrationOwner(context.Context, *DeleteIntegrationOwnerRequest) (*emptypb.Empty, error)
+	// Fetch a support contact of an integration by name.
+	GetIntegrationSupportContact(context.Context, *GetIntegrationSupportContactRequest) (*IntegrationSupportContact, error)
+	// List the support contacts of an integration, where people are sent for
+	// help with it.
+	ListIntegrationSupportContacts(context.Context, *ListIntegrationSupportContactsRequest) (*ListIntegrationSupportContactsResponse, error)
+	// Add a support contact to an integration.
+	CreateIntegrationSupportContact(context.Context, *CreateIntegrationSupportContactRequest) (*IntegrationSupportContact, error)
+	// Remove a support contact from an integration.
+	DeleteIntegrationSupportContact(context.Context, *DeleteIntegrationSupportContactRequest) (*emptypb.Empty, error)
 	GetOAuthApp(context.Context, *GetOAuthAppRequest) (*OAuthApp, error)
 	ListOAuthApps(context.Context, *ListOAuthAppsRequest) (*ListOAuthAppsResponse, error)
+	// Fetch how an AWS integration's role compares with Oblique's current
+	// CloudFormation template, and what updating the role's stack takes.
+	GetAWSRoleSetup(context.Context, *GetAWSRoleSetupRequest) (*AWSRoleSetup, error)
+	// Fetch what deploying an AWS integration's role to the other accounts of
+	// its organization takes.
+	GetAWSOrganizationSetup(context.Context, *GetAWSOrganizationSetupRequest) (*AWSOrganizationSetup, error)
 	GetSlackChannels(context.Context, *GetSlackChannelsRequest) (*SlackChannels, error)
 	SendSlackTestNotification(context.Context, *SendSlackTestNotificationRequest) (*SendSlackTestNotificationResponse, error)
 	// Exports a single entity and any related API objects required for it to be
@@ -2989,22 +3719,23 @@ type ObliqueServer interface {
 	// Update the display name or description of a group. The caller must be an
 	// admin or owner of the group.
 	UpdateGroup(context.Context, *UpdateGroupRequest) (*Group, error)
-	// Delete a group, keeping it for a grace period so that it can be undeleted.
-	// The access its membership granted goes with it.
+	// Delete a group along with the access its membership granted. The group is
+	// soft deleted so that it can still be referred to in the audit log.
 	DeleteGroup(context.Context, *DeleteGroupRequest) (*Group, error)
 	UndeleteGroup(context.Context, *UndeleteGroupRequest) (*Group, error)
 	// Translate group names "groups/{id}" to a set of groups.
 	BatchGetGroups(context.Context, *BatchGetGroupsRequest) (*BatchGetGroupsResponse, error)
-	// Work out who would be in a group, without creating or changing one. Use this to
-	// check a rule before saving it.
+	// Work out who would be in a group, without creating or changing one. Use
+	// this to check a rule before saving.
 	PreviewGroup(context.Context, *PreviewGroupRequest) (*PreviewGroupResponse, error)
 	// Fetch one member of a group. Membership is computed from the group's rules.
 	GetGroupMember(context.Context, *GetGroupMemberRequest) (*GroupMember, error)
-	// List or search for individual group members.
+	// List the members of a group.
 	ListGroupMembers(context.Context, *ListGroupMembersRequest) (*ListGroupMembersResponse, error)
 	// Fetch one owner of a group.
 	GetGroupOwner(context.Context, *GetGroupOwnerRequest) (*GroupOwner, error)
-	// Add an owner to a group. Owners manage the group and approve access to it.
+	// Add an owner to a group. Owners manage the group and approve its access
+	// requests.
 	CreateGroupOwner(context.Context, *CreateGroupOwnerRequest) (*GroupOwner, error)
 	// Remove an owner from a group.
 	DeleteGroupOwner(context.Context, *DeleteGroupOwnerRequest) (*emptypb.Empty, error)
@@ -3016,12 +3747,13 @@ type ObliqueServer interface {
 	UpdateGroupOwner(context.Context, *UpdateGroupOwnerRequest) (*GroupOwner, error)
 	// Fetch what the calling principal may do on a group.
 	GetGroupRoles(context.Context, *GetGroupRolesRequest) (*GroupRoles, error)
-	// Fetch one effective owner of a group: a user who owns it outright, or
-	// through a team or group that owns it.
+	// Fetch one effective owner of a group: a user who owns the group outright,
+	// or through an owning team or group.
 	GetGroupEffectiveOwner(context.Context, *GetGroupEffectiveOwnerRequest) (*GroupEffectiveOwner, error)
 	// List the flattened set of users who are direct or indirect owners of a
 	// group.
 	ListGroupEffectiveOwners(context.Context, *ListGroupEffectiveOwnersRequest) (*ListGroupEffectiveOwnersResponse, error)
+	// Fetch an audit event by name.
 	GetAuditEvent(context.Context, *GetAuditEventRequest) (*AuditEvent, error)
 	// List raw audit events for this server.
 	ListAuditEvents(context.Context, *ListAuditEventsRequest) (*ListAuditEventsResponse, error)
@@ -3047,10 +3779,35 @@ type ObliqueServer interface {
 	// with its apps and accounts, but can no longer be edited.
 	DeleteAccessReview(context.Context, *DeleteAccessReviewRequest) (*emptypb.Empty, error)
 	// Complete an access review, recording that its decisions are final. Every
-	// account under review must have a decision.
+	// app in scope must have at least one account, and every account a decision.
 	CompleteAccessReview(context.Context, *CompleteAccessReviewRequest) (*AccessReview, error)
 	// Reopen a completed access review so its decisions can be changed again.
 	ReopenAccessReview(context.Context, *ReopenAccessReviewRequest) (*AccessReview, error)
+	// Get a policy by name, including a deleted one. A policy names every
+	// resource it targets, including ones the caller can't otherwise see.
+	GetPolicy(context.Context, *GetPolicyRequest) (*Policy, error)
+	// List policies, newest first. A policy names every resource it targets,
+	// including ones the caller can't otherwise see.
+	ListPolicies(context.Context, *ListPoliciesRequest) (*ListPoliciesResponse, error)
+	// Check which auto-approval policies covering a resource the caller is
+	// eligible for, through a team or group they're a member of. A request for
+	// the caller's own access that meets one of them is approved without review.
+	CheckPolicyEligibility(context.Context, *CheckPolicyEligibilityRequest) (*CheckPolicyEligibilityResponse, error)
+	// Create a policy.
+	CreatePolicy(context.Context, *CreatePolicyRequest) (*Policy, error)
+	// Update a policy. A deleted policy can't be updated.
+	UpdatePolicy(context.Context, *UpdatePolicyRequest) (*Policy, error)
+	// Delete a policy. The policy is soft-deleted: it stays readable, but no
+	// longer applies to requests.
+	DeletePolicy(context.Context, *DeletePolicyRequest) (*Policy, error)
+	// Fetch an owner of a policy by name.
+	GetPolicyOwner(context.Context, *GetPolicyOwnerRequest) (*PolicyOwner, error)
+	// List the users, teams, and groups that own a policy, newest first.
+	ListPolicyOwners(context.Context, *ListPolicyOwnersRequest) (*ListPolicyOwnersResponse, error)
+	// Add an owner to a policy. A deleted policy can't gain owners.
+	CreatePolicyOwner(context.Context, *CreatePolicyOwnerRequest) (*PolicyOwner, error)
+	// Remove an owner from a policy. A deleted policy's owners can't be removed.
+	DeletePolicyOwner(context.Context, *DeletePolicyOwnerRequest) (*emptypb.Empty, error)
 	// Fetch an access review app by name.
 	GetAccessReviewApp(context.Context, *GetAccessReviewAppRequest) (*AccessReviewApp, error)
 	// List the apps in an access review's scope.
@@ -3137,8 +3894,9 @@ type ObliqueServer interface {
 	// List the service accounts in this organization, one per API key.
 	ListServiceAccounts(context.Context, *ListServiceAccountsRequest) (*ListServiceAccountsResponse, error)
 	CreateServiceAccount(context.Context, *CreateServiceAccountRequest) (*ServiceAccount, error)
-	// Delete a service account, which stops its API key working. Deleting it keeps
-	// the record for a grace period so that it can be undeleted.
+	// Delete a service account, which stops its API key working. The service
+	// account is soft deleted so that it can still be referred to in the audit
+	// log.
 	DeleteServiceAccount(context.Context, *DeleteServiceAccountRequest) (*ServiceAccount, error)
 	UndeleteServiceAccount(context.Context, *UndeleteServiceAccountRequest) (*ServiceAccount, error)
 	// Fetch a single MCP session by name.
@@ -3161,7 +3919,11 @@ type ObliqueServer interface {
 	// - Create new teams.
 	//
 	// A new request starts in the OPEN state. Applicable reviewers can approve
-	// the request afterwards with ApproveRequest.
+	// the request afterwards with ApproveRequest. A requester who is an admin or
+	// owner approves the request on creation and unsets apply_behavior, so they
+	// apply it with ApplyRequest unless an auto-approval policy applies it. When
+	// a second-party approval policy covers the request, apply_behavior is kept,
+	// and the second party's approval applies it if it's automatic.
 	CreateRequest(context.Context, *CreateRequestRequest) (*Request, error)
 	// Update a change request: approve it, deny it, or change what it asks for.
 	UpdateRequest(context.Context, *UpdateRequestRequest) (*Request, error)
@@ -3193,13 +3955,20 @@ type ObliqueServer interface {
 	CloseRequest(context.Context, *CloseRequestRequest) (*CloseRequestResponse, error)
 	// Applies a request that isn't set to auto-apply. The requester or an admin
 	// or owner can apply an approved request. When no approval on record is still
-	// held by an admin or owner, an admin or owner applying it also approves it.
+	// held by an admin or owner, an admin or owner applying it also approves the
+	// request.
 	ApplyRequest(context.Context, *ApplyRequestRequest) (*Request, error)
 	GetRequestRoles(context.Context, *GetRequestRolesRequest) (*RequestRoles, error)
+	// Fetch one event in a request's history.
 	GetRequestEvent(context.Context, *GetRequestEventRequest) (*RequestEvent, error)
 	// List the history of a particular request, including who created and
 	// approved it and when.
 	ListRequestEvents(context.Context, *ListRequestEventsRequest) (*ListRequestEventsResponse, error)
+	// Get one evaluation of a policy against a request.
+	GetRequestPolicyEvaluation(context.Context, *GetRequestPolicyEvaluationRequest) (*RequestPolicyEvaluation, error)
+	// List the evaluations of policies against a request, oldest first. They
+	// show which policy, if any, approved the request.
+	ListRequestPolicyEvaluations(context.Context, *ListRequestPolicyEvaluationsRequest) (*ListRequestPolicyEvaluationsResponse, error)
 	GetRecommendation(context.Context, *GetRecommendationRequest) (*Recommendation, error)
 	// Translate a set of recommendation names ("recommendations/{id}") to
 	// recommendation objects.
@@ -3215,9 +3984,25 @@ type ObliqueServer interface {
 	BatchGetRecommendationGroups(context.Context, *BatchGetRecommendationGroupsRequest) (*BatchGetRecommendationGroupsResponse, error)
 	// List the groups of related recommendations produced by Oblique.
 	ListRecommendationGroups(context.Context, *ListRecommendationGroupsRequest) (*ListRecommendationGroupsResponse, error)
+	// Get a task. Admins can see every task, and an integration's owners can see
+	// the tasks in their integration.
+	GetTask(context.Context, *GetTaskRequest) (*Task, error)
+	// Translate a set of task names ("tasks/{id}") to task objects.
+	BatchGetTasks(context.Context, *BatchGetTasksRequest) (*BatchGetTasksResponse, error)
+	// List the tasks the caller can see.
+	ListTasks(context.Context, *ListTasksRequest) (*ListTasksResponse, error)
+	// Cancel open tasks, recording that their changes won't be made. Admins and
+	// the owners of a task's integration can cancel it.
+	CancelTasks(context.Context, *CancelTasksRequest) (*CancelTasksResponse, error)
 	GetConfig(context.Context, *GetConfigRequest) (*Config, error)
+	// Fetch which integrations supply users' managers, titles, and pictures.
 	GetCoreAttributeConfig(context.Context, *GetCoreAttributeConfigRequest) (*CoreAttributeConfig, error)
+	// Update which integrations supply users' managers, titles, and pictures.
 	UpdateCoreAttributeConfig(context.Context, *UpdateCoreAttributeConfigRequest) (*CoreAttributeConfig, error)
+	// Fetch the profile of the organization the caller is signed in to.
+	GetOrganization(context.Context, *GetOrganizationRequest) (*Organization, error)
+	// Update the profile of the organization the caller is signed in to.
+	UpdateOrganization(context.Context, *UpdateOrganizationRequest) (*Organization, error)
 	GetFeature(context.Context, *GetFeatureRequest) (*Feature, error)
 	ListFeatures(context.Context, *ListFeaturesRequest) (*ListFeaturesResponse, error)
 	GetFeatureOverride(context.Context, *GetFeatureOverrideRequest) (*FeatureOverride, error)
@@ -3230,7 +4015,10 @@ type ObliqueServer interface {
 	// previously uploaded access screenshot and extract a table of users and
 	// their access. The screenshot is queued for reading. This returns a
 	// long-running operation immediately; poll the Operations service until it is
-	// done to retrieve the ExtractUserPermissionsResponse.
+	// done to retrieve the ExtractUserPermissionsResponse. The users read are also
+	// added as accounts to every access review the screenshot was uploaded to; if
+	// one of those reviews is completed, the screenshot records the read as
+	// failed instead.
 	ExtractUserPermissions(context.Context, *ExtractUserPermissionsRequest) (*longrunningpb.Operation, error)
 	mustEmbedUnimplementedObliqueServer()
 }
@@ -3323,6 +4111,9 @@ func (UnimplementedObliqueServer) DeleteUser(context.Context, *DeleteUserRequest
 func (UnimplementedObliqueServer) UndeleteUser(context.Context, *UndeleteUserRequest) (*User, error) {
 	return nil, status.Error(codes.Unimplemented, "method UndeleteUser not implemented")
 }
+func (UnimplementedObliqueServer) MergeUser(context.Context, *MergeUserRequest) (*User, error) {
+	return nil, status.Error(codes.Unimplemented, "method MergeUser not implemented")
+}
 func (UnimplementedObliqueServer) BatchGetUsers(context.Context, *BatchGetUsersRequest) (*BatchGetUsersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetUsers not implemented")
 }
@@ -3404,12 +4195,6 @@ func (UnimplementedObliqueServer) GetResourceEffectiveOwner(context.Context, *Ge
 func (UnimplementedObliqueServer) ListResourceEffectiveOwners(context.Context, *ListResourceEffectiveOwnersRequest) (*ListResourceEffectiveOwnersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListResourceEffectiveOwners not implemented")
 }
-func (UnimplementedObliqueServer) GetResourceAttribute(context.Context, *GetResourceAttributeRequest) (*ResourceAttribute, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetResourceAttribute not implemented")
-}
-func (UnimplementedObliqueServer) ListResourceAttributes(context.Context, *ListResourceAttributesRequest) (*ListResourceAttributesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListResourceAttributes not implemented")
-}
 func (UnimplementedObliqueServer) GetEntitlement(context.Context, *GetEntitlementRequest) (*Entitlement, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEntitlement not implemented")
 }
@@ -3446,6 +4231,42 @@ func (UnimplementedObliqueServer) GetIntegrationMetadata(context.Context, *GetIn
 func (UnimplementedObliqueServer) ListIntegrationMetadata(context.Context, *ListIntegrationMetadataRequest) (*ListIntegrationMetadataResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListIntegrationMetadata not implemented")
 }
+func (UnimplementedObliqueServer) GetAppMetadata(context.Context, *GetAppMetadataRequest) (*AppMetadata, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAppMetadata not implemented")
+}
+func (UnimplementedObliqueServer) ListAppMetadata(context.Context, *ListAppMetadataRequest) (*ListAppMetadataResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAppMetadata not implemented")
+}
+func (UnimplementedObliqueServer) GetVirtualApp(context.Context, *GetVirtualAppRequest) (*VirtualApp, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetVirtualApp not implemented")
+}
+func (UnimplementedObliqueServer) ListVirtualApps(context.Context, *ListVirtualAppsRequest) (*ListVirtualAppsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListVirtualApps not implemented")
+}
+func (UnimplementedObliqueServer) CreateVirtualApp(context.Context, *CreateVirtualAppRequest) (*VirtualApp, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateVirtualApp not implemented")
+}
+func (UnimplementedObliqueServer) UpdateVirtualApp(context.Context, *UpdateVirtualAppRequest) (*VirtualApp, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateVirtualApp not implemented")
+}
+func (UnimplementedObliqueServer) DeleteVirtualApp(context.Context, *DeleteVirtualAppRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteVirtualApp not implemented")
+}
+func (UnimplementedObliqueServer) GetSupportContact(context.Context, *GetSupportContactRequest) (*SupportContact, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSupportContact not implemented")
+}
+func (UnimplementedObliqueServer) ListSupportContacts(context.Context, *ListSupportContactsRequest) (*ListSupportContactsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSupportContacts not implemented")
+}
+func (UnimplementedObliqueServer) CreateSupportContact(context.Context, *CreateSupportContactRequest) (*SupportContact, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateSupportContact not implemented")
+}
+func (UnimplementedObliqueServer) DeleteSupportContact(context.Context, *DeleteSupportContactRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteSupportContact not implemented")
+}
+func (UnimplementedObliqueServer) GetAWSIntegrationSetup(context.Context, *GetAWSIntegrationSetupRequest) (*AWSIntegrationSetup, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAWSIntegrationSetup not implemented")
+}
 func (UnimplementedObliqueServer) CreateIntegration(context.Context, *CreateIntegrationRequest) (*Integration, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateIntegration not implemented")
 }
@@ -3461,6 +4282,9 @@ func (UnimplementedObliqueServer) CreateIntegrationInstallLink(context.Context, 
 func (UnimplementedObliqueServer) GetIntegrationInstallLink(context.Context, *GetIntegrationInstallLinkRequest) (*IntegrationInstallLink, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIntegrationInstallLink not implemented")
 }
+func (UnimplementedObliqueServer) ListIntegrationInstallLinks(context.Context, *ListIntegrationInstallLinksRequest) (*ListIntegrationInstallLinksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListIntegrationInstallLinks not implemented")
+}
 func (UnimplementedObliqueServer) GetIntegrationExecution(context.Context, *GetIntegrationExecutionRequest) (*IntegrationExecution, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIntegrationExecution not implemented")
 }
@@ -3470,11 +4294,41 @@ func (UnimplementedObliqueServer) ListIntegrationExecutions(context.Context, *Li
 func (UnimplementedObliqueServer) GetIntegrationAccount(context.Context, *GetIntegrationAccountRequest) (*IntegrationAccount, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIntegrationAccount not implemented")
 }
+func (UnimplementedObliqueServer) CreateIntegrationAccount(context.Context, *CreateIntegrationAccountRequest) (*IntegrationAccount, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateIntegrationAccount not implemented")
+}
+func (UnimplementedObliqueServer) DeleteIntegrationAccount(context.Context, *DeleteIntegrationAccountRequest) (*IntegrationAccount, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteIntegrationAccount not implemented")
+}
+func (UnimplementedObliqueServer) BatchCreateIntegrationAccounts(context.Context, *BatchCreateIntegrationAccountsRequest) (*BatchCreateIntegrationAccountsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchCreateIntegrationAccounts not implemented")
+}
+func (UnimplementedObliqueServer) BatchDeleteIntegrationAccounts(context.Context, *BatchDeleteIntegrationAccountsRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchDeleteIntegrationAccounts not implemented")
+}
 func (UnimplementedObliqueServer) ListIntegrationAccounts(context.Context, *ListIntegrationAccountsRequest) (*ListIntegrationAccountsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListIntegrationAccounts not implemented")
 }
 func (UnimplementedObliqueServer) LinkIntegrationAccount(context.Context, *LinkIntegrationAccountRequest) (*IntegrationAccount, error) {
 	return nil, status.Error(codes.Unimplemented, "method LinkIntegrationAccount not implemented")
+}
+func (UnimplementedObliqueServer) UnlinkIntegrationAccount(context.Context, *UnlinkIntegrationAccountRequest) (*IntegrationAccount, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnlinkIntegrationAccount not implemented")
+}
+func (UnimplementedObliqueServer) GetIntegrationUser(context.Context, *GetIntegrationUserRequest) (*IntegrationUser, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetIntegrationUser not implemented")
+}
+func (UnimplementedObliqueServer) ListIntegrationUsers(context.Context, *ListIntegrationUsersRequest) (*ListIntegrationUsersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListIntegrationUsers not implemented")
+}
+func (UnimplementedObliqueServer) UnlinkIntegrationUser(context.Context, *UnlinkIntegrationUserRequest) (*IntegrationUser, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnlinkIntegrationUser not implemented")
+}
+func (UnimplementedObliqueServer) GetIntegrationInvite(context.Context, *GetIntegrationInviteRequest) (*IntegrationInvite, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetIntegrationInvite not implemented")
+}
+func (UnimplementedObliqueServer) ListIntegrationInvites(context.Context, *ListIntegrationInvitesRequest) (*ListIntegrationInvitesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListIntegrationInvites not implemented")
 }
 func (UnimplementedObliqueServer) GetIntegrationRole(context.Context, *GetIntegrationRoleRequest) (*IntegrationRole, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIntegrationRole not implemented")
@@ -3503,11 +4357,29 @@ func (UnimplementedObliqueServer) CreateIntegrationOwner(context.Context, *Creat
 func (UnimplementedObliqueServer) DeleteIntegrationOwner(context.Context, *DeleteIntegrationOwnerRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteIntegrationOwner not implemented")
 }
+func (UnimplementedObliqueServer) GetIntegrationSupportContact(context.Context, *GetIntegrationSupportContactRequest) (*IntegrationSupportContact, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetIntegrationSupportContact not implemented")
+}
+func (UnimplementedObliqueServer) ListIntegrationSupportContacts(context.Context, *ListIntegrationSupportContactsRequest) (*ListIntegrationSupportContactsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListIntegrationSupportContacts not implemented")
+}
+func (UnimplementedObliqueServer) CreateIntegrationSupportContact(context.Context, *CreateIntegrationSupportContactRequest) (*IntegrationSupportContact, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateIntegrationSupportContact not implemented")
+}
+func (UnimplementedObliqueServer) DeleteIntegrationSupportContact(context.Context, *DeleteIntegrationSupportContactRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteIntegrationSupportContact not implemented")
+}
 func (UnimplementedObliqueServer) GetOAuthApp(context.Context, *GetOAuthAppRequest) (*OAuthApp, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetOAuthApp not implemented")
 }
 func (UnimplementedObliqueServer) ListOAuthApps(context.Context, *ListOAuthAppsRequest) (*ListOAuthAppsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOAuthApps not implemented")
+}
+func (UnimplementedObliqueServer) GetAWSRoleSetup(context.Context, *GetAWSRoleSetupRequest) (*AWSRoleSetup, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAWSRoleSetup not implemented")
+}
+func (UnimplementedObliqueServer) GetAWSOrganizationSetup(context.Context, *GetAWSOrganizationSetupRequest) (*AWSOrganizationSetup, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAWSOrganizationSetup not implemented")
 }
 func (UnimplementedObliqueServer) GetSlackChannels(context.Context, *GetSlackChannelsRequest) (*SlackChannels, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSlackChannels not implemented")
@@ -3616,6 +4488,36 @@ func (UnimplementedObliqueServer) CompleteAccessReview(context.Context, *Complet
 }
 func (UnimplementedObliqueServer) ReopenAccessReview(context.Context, *ReopenAccessReviewRequest) (*AccessReview, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReopenAccessReview not implemented")
+}
+func (UnimplementedObliqueServer) GetPolicy(context.Context, *GetPolicyRequest) (*Policy, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPolicy not implemented")
+}
+func (UnimplementedObliqueServer) ListPolicies(context.Context, *ListPoliciesRequest) (*ListPoliciesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPolicies not implemented")
+}
+func (UnimplementedObliqueServer) CheckPolicyEligibility(context.Context, *CheckPolicyEligibilityRequest) (*CheckPolicyEligibilityResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckPolicyEligibility not implemented")
+}
+func (UnimplementedObliqueServer) CreatePolicy(context.Context, *CreatePolicyRequest) (*Policy, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreatePolicy not implemented")
+}
+func (UnimplementedObliqueServer) UpdatePolicy(context.Context, *UpdatePolicyRequest) (*Policy, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdatePolicy not implemented")
+}
+func (UnimplementedObliqueServer) DeletePolicy(context.Context, *DeletePolicyRequest) (*Policy, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeletePolicy not implemented")
+}
+func (UnimplementedObliqueServer) GetPolicyOwner(context.Context, *GetPolicyOwnerRequest) (*PolicyOwner, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPolicyOwner not implemented")
+}
+func (UnimplementedObliqueServer) ListPolicyOwners(context.Context, *ListPolicyOwnersRequest) (*ListPolicyOwnersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPolicyOwners not implemented")
+}
+func (UnimplementedObliqueServer) CreatePolicyOwner(context.Context, *CreatePolicyOwnerRequest) (*PolicyOwner, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreatePolicyOwner not implemented")
+}
+func (UnimplementedObliqueServer) DeletePolicyOwner(context.Context, *DeletePolicyOwnerRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeletePolicyOwner not implemented")
 }
 func (UnimplementedObliqueServer) GetAccessReviewApp(context.Context, *GetAccessReviewAppRequest) (*AccessReviewApp, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAccessReviewApp not implemented")
@@ -3794,6 +4696,12 @@ func (UnimplementedObliqueServer) GetRequestEvent(context.Context, *GetRequestEv
 func (UnimplementedObliqueServer) ListRequestEvents(context.Context, *ListRequestEventsRequest) (*ListRequestEventsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRequestEvents not implemented")
 }
+func (UnimplementedObliqueServer) GetRequestPolicyEvaluation(context.Context, *GetRequestPolicyEvaluationRequest) (*RequestPolicyEvaluation, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRequestPolicyEvaluation not implemented")
+}
+func (UnimplementedObliqueServer) ListRequestPolicyEvaluations(context.Context, *ListRequestPolicyEvaluationsRequest) (*ListRequestPolicyEvaluationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRequestPolicyEvaluations not implemented")
+}
 func (UnimplementedObliqueServer) GetRecommendation(context.Context, *GetRecommendationRequest) (*Recommendation, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRecommendation not implemented")
 }
@@ -3815,6 +4723,18 @@ func (UnimplementedObliqueServer) BatchGetRecommendationGroups(context.Context, 
 func (UnimplementedObliqueServer) ListRecommendationGroups(context.Context, *ListRecommendationGroupsRequest) (*ListRecommendationGroupsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRecommendationGroups not implemented")
 }
+func (UnimplementedObliqueServer) GetTask(context.Context, *GetTaskRequest) (*Task, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTask not implemented")
+}
+func (UnimplementedObliqueServer) BatchGetTasks(context.Context, *BatchGetTasksRequest) (*BatchGetTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetTasks not implemented")
+}
+func (UnimplementedObliqueServer) ListTasks(context.Context, *ListTasksRequest) (*ListTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTasks not implemented")
+}
+func (UnimplementedObliqueServer) CancelTasks(context.Context, *CancelTasksRequest) (*CancelTasksResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelTasks not implemented")
+}
 func (UnimplementedObliqueServer) GetConfig(context.Context, *GetConfigRequest) (*Config, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetConfig not implemented")
 }
@@ -3823,6 +4743,12 @@ func (UnimplementedObliqueServer) GetCoreAttributeConfig(context.Context, *GetCo
 }
 func (UnimplementedObliqueServer) UpdateCoreAttributeConfig(context.Context, *UpdateCoreAttributeConfigRequest) (*CoreAttributeConfig, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateCoreAttributeConfig not implemented")
+}
+func (UnimplementedObliqueServer) GetOrganization(context.Context, *GetOrganizationRequest) (*Organization, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetOrganization not implemented")
+}
+func (UnimplementedObliqueServer) UpdateOrganization(context.Context, *UpdateOrganizationRequest) (*Organization, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateOrganization not implemented")
 }
 func (UnimplementedObliqueServer) GetFeature(context.Context, *GetFeatureRequest) (*Feature, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetFeature not implemented")
@@ -4358,6 +5284,24 @@ func _Oblique_UndeleteUser_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_MergeUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MergeUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).MergeUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_MergeUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).MergeUser(ctx, req.(*MergeUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_BatchGetUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(BatchGetUsersRequest)
 	if err := dec(in); err != nil {
@@ -4844,42 +5788,6 @@ func _Oblique_ListResourceEffectiveOwners_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Oblique_GetResourceAttribute_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetResourceAttributeRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ObliqueServer).GetResourceAttribute(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Oblique_GetResourceAttribute_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ObliqueServer).GetResourceAttribute(ctx, req.(*GetResourceAttributeRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Oblique_ListResourceAttributes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListResourceAttributesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(ObliqueServer).ListResourceAttributes(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Oblique_ListResourceAttributes_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ObliqueServer).ListResourceAttributes(ctx, req.(*ListResourceAttributesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _Oblique_GetEntitlement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetEntitlementRequest)
 	if err := dec(in); err != nil {
@@ -5096,6 +6004,222 @@ func _Oblique_ListIntegrationMetadata_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_GetAppMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAppMetadataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetAppMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetAppMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetAppMetadata(ctx, req.(*GetAppMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListAppMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAppMetadataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListAppMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListAppMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListAppMetadata(ctx, req.(*ListAppMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetVirtualApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetVirtualAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetVirtualApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetVirtualApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetVirtualApp(ctx, req.(*GetVirtualAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListVirtualApps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListVirtualAppsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListVirtualApps(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListVirtualApps_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListVirtualApps(ctx, req.(*ListVirtualAppsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CreateVirtualApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateVirtualAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CreateVirtualApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CreateVirtualApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CreateVirtualApp(ctx, req.(*CreateVirtualAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_UpdateVirtualApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateVirtualAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).UpdateVirtualApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_UpdateVirtualApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).UpdateVirtualApp(ctx, req.(*UpdateVirtualAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_DeleteVirtualApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteVirtualAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).DeleteVirtualApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_DeleteVirtualApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).DeleteVirtualApp(ctx, req.(*DeleteVirtualAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetSupportContact(ctx, req.(*GetSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListSupportContacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSupportContactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListSupportContacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListSupportContacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListSupportContacts(ctx, req.(*ListSupportContactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CreateSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CreateSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CreateSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CreateSupportContact(ctx, req.(*CreateSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_DeleteSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).DeleteSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_DeleteSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).DeleteSupportContact(ctx, req.(*DeleteSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetAWSIntegrationSetup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAWSIntegrationSetupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetAWSIntegrationSetup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetAWSIntegrationSetup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetAWSIntegrationSetup(ctx, req.(*GetAWSIntegrationSetupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_CreateIntegration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateIntegrationRequest)
 	if err := dec(in); err != nil {
@@ -5186,6 +6310,24 @@ func _Oblique_GetIntegrationInstallLink_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_ListIntegrationInstallLinks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListIntegrationInstallLinksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListIntegrationInstallLinks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListIntegrationInstallLinks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListIntegrationInstallLinks(ctx, req.(*ListIntegrationInstallLinksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_GetIntegrationExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetIntegrationExecutionRequest)
 	if err := dec(in); err != nil {
@@ -5240,6 +6382,78 @@ func _Oblique_GetIntegrationAccount_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_CreateIntegrationAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateIntegrationAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CreateIntegrationAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CreateIntegrationAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CreateIntegrationAccount(ctx, req.(*CreateIntegrationAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_DeleteIntegrationAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteIntegrationAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).DeleteIntegrationAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_DeleteIntegrationAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).DeleteIntegrationAccount(ctx, req.(*DeleteIntegrationAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_BatchCreateIntegrationAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchCreateIntegrationAccountsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).BatchCreateIntegrationAccounts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_BatchCreateIntegrationAccounts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).BatchCreateIntegrationAccounts(ctx, req.(*BatchCreateIntegrationAccountsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_BatchDeleteIntegrationAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchDeleteIntegrationAccountsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).BatchDeleteIntegrationAccounts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_BatchDeleteIntegrationAccounts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).BatchDeleteIntegrationAccounts(ctx, req.(*BatchDeleteIntegrationAccountsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_ListIntegrationAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListIntegrationAccountsRequest)
 	if err := dec(in); err != nil {
@@ -5272,6 +6486,114 @@ func _Oblique_LinkIntegrationAccount_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ObliqueServer).LinkIntegrationAccount(ctx, req.(*LinkIntegrationAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_UnlinkIntegrationAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnlinkIntegrationAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).UnlinkIntegrationAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_UnlinkIntegrationAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).UnlinkIntegrationAccount(ctx, req.(*UnlinkIntegrationAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetIntegrationUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetIntegrationUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetIntegrationUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetIntegrationUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetIntegrationUser(ctx, req.(*GetIntegrationUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListIntegrationUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListIntegrationUsersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListIntegrationUsers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListIntegrationUsers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListIntegrationUsers(ctx, req.(*ListIntegrationUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_UnlinkIntegrationUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnlinkIntegrationUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).UnlinkIntegrationUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_UnlinkIntegrationUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).UnlinkIntegrationUser(ctx, req.(*UnlinkIntegrationUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetIntegrationInvite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetIntegrationInviteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetIntegrationInvite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetIntegrationInvite_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetIntegrationInvite(ctx, req.(*GetIntegrationInviteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListIntegrationInvites_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListIntegrationInvitesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListIntegrationInvites(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListIntegrationInvites_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListIntegrationInvites(ctx, req.(*ListIntegrationInvitesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -5438,6 +6760,78 @@ func _Oblique_DeleteIntegrationOwner_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_GetIntegrationSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetIntegrationSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetIntegrationSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetIntegrationSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetIntegrationSupportContact(ctx, req.(*GetIntegrationSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListIntegrationSupportContacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListIntegrationSupportContactsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListIntegrationSupportContacts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListIntegrationSupportContacts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListIntegrationSupportContacts(ctx, req.(*ListIntegrationSupportContactsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CreateIntegrationSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateIntegrationSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CreateIntegrationSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CreateIntegrationSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CreateIntegrationSupportContact(ctx, req.(*CreateIntegrationSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_DeleteIntegrationSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteIntegrationSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).DeleteIntegrationSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_DeleteIntegrationSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).DeleteIntegrationSupportContact(ctx, req.(*DeleteIntegrationSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_GetOAuthApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetOAuthAppRequest)
 	if err := dec(in); err != nil {
@@ -5470,6 +6864,42 @@ func _Oblique_ListOAuthApps_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ObliqueServer).ListOAuthApps(ctx, req.(*ListOAuthAppsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetAWSRoleSetup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAWSRoleSetupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetAWSRoleSetup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetAWSRoleSetup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetAWSRoleSetup(ctx, req.(*GetAWSRoleSetupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetAWSOrganizationSetup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAWSOrganizationSetupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetAWSOrganizationSetup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetAWSOrganizationSetup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetAWSOrganizationSetup(ctx, req.(*GetAWSOrganizationSetupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -6118,6 +7548,186 @@ func _Oblique_ReopenAccessReview_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ObliqueServer).ReopenAccessReview(ctx, req.(*ReopenAccessReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetPolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetPolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetPolicy(ctx, req.(*GetPolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListPolicies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPoliciesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListPolicies(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListPolicies_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListPolicies(ctx, req.(*ListPoliciesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CheckPolicyEligibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckPolicyEligibilityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CheckPolicyEligibility(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CheckPolicyEligibility_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CheckPolicyEligibility(ctx, req.(*CheckPolicyEligibilityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CreatePolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreatePolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CreatePolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CreatePolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CreatePolicy(ctx, req.(*CreatePolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_UpdatePolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdatePolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).UpdatePolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_UpdatePolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).UpdatePolicy(ctx, req.(*UpdatePolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_DeletePolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeletePolicyRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).DeletePolicy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_DeletePolicy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).DeletePolicy(ctx, req.(*DeletePolicyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetPolicyOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPolicyOwnerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetPolicyOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetPolicyOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetPolicyOwner(ctx, req.(*GetPolicyOwnerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListPolicyOwners_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPolicyOwnersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListPolicyOwners(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListPolicyOwners_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListPolicyOwners(ctx, req.(*ListPolicyOwnersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CreatePolicyOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreatePolicyOwnerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CreatePolicyOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CreatePolicyOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CreatePolicyOwner(ctx, req.(*CreatePolicyOwnerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_DeletePolicyOwner_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeletePolicyOwnerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).DeletePolicyOwner(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_DeletePolicyOwner_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).DeletePolicyOwner(ctx, req.(*DeletePolicyOwnerRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -7184,6 +8794,42 @@ func _Oblique_ListRequestEvents_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_GetRequestPolicyEvaluation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRequestPolicyEvaluationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetRequestPolicyEvaluation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetRequestPolicyEvaluation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetRequestPolicyEvaluation(ctx, req.(*GetRequestPolicyEvaluationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListRequestPolicyEvaluations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRequestPolicyEvaluationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListRequestPolicyEvaluations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListRequestPolicyEvaluations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListRequestPolicyEvaluations(ctx, req.(*ListRequestPolicyEvaluationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_GetRecommendation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetRecommendationRequest)
 	if err := dec(in); err != nil {
@@ -7310,6 +8956,78 @@ func _Oblique_ListRecommendationGroups_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Oblique_GetTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetTask(ctx, req.(*GetTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_BatchGetTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchGetTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).BatchGetTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_BatchGetTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).BatchGetTasks(ctx, req.(*BatchGetTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_ListTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).ListTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_ListTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).ListTasks(ctx, req.(*ListTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_CancelTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelTasksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).CancelTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_CancelTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).CancelTasks(ctx, req.(*CancelTasksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Oblique_GetConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetConfigRequest)
 	if err := dec(in); err != nil {
@@ -7360,6 +9078,42 @@ func _Oblique_UpdateCoreAttributeConfig_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ObliqueServer).UpdateCoreAttributeConfig(ctx, req.(*UpdateCoreAttributeConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_GetOrganization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetOrganizationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).GetOrganization(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_GetOrganization_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).GetOrganization(ctx, req.(*GetOrganizationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Oblique_UpdateOrganization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateOrganizationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ObliqueServer).UpdateOrganization(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Oblique_UpdateOrganization_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ObliqueServer).UpdateOrganization(ctx, req.(*UpdateOrganizationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -7642,6 +9396,10 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_UndeleteUser_Handler,
 		},
 		{
+			MethodName: "MergeUser",
+			Handler:    _Oblique_MergeUser_Handler,
+		},
+		{
 			MethodName: "BatchGetUsers",
 			Handler:    _Oblique_BatchGetUsers_Handler,
 		},
@@ -7750,14 +9508,6 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_ListResourceEffectiveOwners_Handler,
 		},
 		{
-			MethodName: "GetResourceAttribute",
-			Handler:    _Oblique_GetResourceAttribute_Handler,
-		},
-		{
-			MethodName: "ListResourceAttributes",
-			Handler:    _Oblique_ListResourceAttributes_Handler,
-		},
-		{
 			MethodName: "GetEntitlement",
 			Handler:    _Oblique_GetEntitlement_Handler,
 		},
@@ -7806,6 +9556,54 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_ListIntegrationMetadata_Handler,
 		},
 		{
+			MethodName: "GetAppMetadata",
+			Handler:    _Oblique_GetAppMetadata_Handler,
+		},
+		{
+			MethodName: "ListAppMetadata",
+			Handler:    _Oblique_ListAppMetadata_Handler,
+		},
+		{
+			MethodName: "GetVirtualApp",
+			Handler:    _Oblique_GetVirtualApp_Handler,
+		},
+		{
+			MethodName: "ListVirtualApps",
+			Handler:    _Oblique_ListVirtualApps_Handler,
+		},
+		{
+			MethodName: "CreateVirtualApp",
+			Handler:    _Oblique_CreateVirtualApp_Handler,
+		},
+		{
+			MethodName: "UpdateVirtualApp",
+			Handler:    _Oblique_UpdateVirtualApp_Handler,
+		},
+		{
+			MethodName: "DeleteVirtualApp",
+			Handler:    _Oblique_DeleteVirtualApp_Handler,
+		},
+		{
+			MethodName: "GetSupportContact",
+			Handler:    _Oblique_GetSupportContact_Handler,
+		},
+		{
+			MethodName: "ListSupportContacts",
+			Handler:    _Oblique_ListSupportContacts_Handler,
+		},
+		{
+			MethodName: "CreateSupportContact",
+			Handler:    _Oblique_CreateSupportContact_Handler,
+		},
+		{
+			MethodName: "DeleteSupportContact",
+			Handler:    _Oblique_DeleteSupportContact_Handler,
+		},
+		{
+			MethodName: "GetAWSIntegrationSetup",
+			Handler:    _Oblique_GetAWSIntegrationSetup_Handler,
+		},
+		{
 			MethodName: "CreateIntegration",
 			Handler:    _Oblique_CreateIntegration_Handler,
 		},
@@ -7826,6 +9624,10 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_GetIntegrationInstallLink_Handler,
 		},
 		{
+			MethodName: "ListIntegrationInstallLinks",
+			Handler:    _Oblique_ListIntegrationInstallLinks_Handler,
+		},
+		{
 			MethodName: "GetIntegrationExecution",
 			Handler:    _Oblique_GetIntegrationExecution_Handler,
 		},
@@ -7838,12 +9640,52 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_GetIntegrationAccount_Handler,
 		},
 		{
+			MethodName: "CreateIntegrationAccount",
+			Handler:    _Oblique_CreateIntegrationAccount_Handler,
+		},
+		{
+			MethodName: "DeleteIntegrationAccount",
+			Handler:    _Oblique_DeleteIntegrationAccount_Handler,
+		},
+		{
+			MethodName: "BatchCreateIntegrationAccounts",
+			Handler:    _Oblique_BatchCreateIntegrationAccounts_Handler,
+		},
+		{
+			MethodName: "BatchDeleteIntegrationAccounts",
+			Handler:    _Oblique_BatchDeleteIntegrationAccounts_Handler,
+		},
+		{
 			MethodName: "ListIntegrationAccounts",
 			Handler:    _Oblique_ListIntegrationAccounts_Handler,
 		},
 		{
 			MethodName: "LinkIntegrationAccount",
 			Handler:    _Oblique_LinkIntegrationAccount_Handler,
+		},
+		{
+			MethodName: "UnlinkIntegrationAccount",
+			Handler:    _Oblique_UnlinkIntegrationAccount_Handler,
+		},
+		{
+			MethodName: "GetIntegrationUser",
+			Handler:    _Oblique_GetIntegrationUser_Handler,
+		},
+		{
+			MethodName: "ListIntegrationUsers",
+			Handler:    _Oblique_ListIntegrationUsers_Handler,
+		},
+		{
+			MethodName: "UnlinkIntegrationUser",
+			Handler:    _Oblique_UnlinkIntegrationUser_Handler,
+		},
+		{
+			MethodName: "GetIntegrationInvite",
+			Handler:    _Oblique_GetIntegrationInvite_Handler,
+		},
+		{
+			MethodName: "ListIntegrationInvites",
+			Handler:    _Oblique_ListIntegrationInvites_Handler,
 		},
 		{
 			MethodName: "GetIntegrationRole",
@@ -7882,12 +9724,36 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_DeleteIntegrationOwner_Handler,
 		},
 		{
+			MethodName: "GetIntegrationSupportContact",
+			Handler:    _Oblique_GetIntegrationSupportContact_Handler,
+		},
+		{
+			MethodName: "ListIntegrationSupportContacts",
+			Handler:    _Oblique_ListIntegrationSupportContacts_Handler,
+		},
+		{
+			MethodName: "CreateIntegrationSupportContact",
+			Handler:    _Oblique_CreateIntegrationSupportContact_Handler,
+		},
+		{
+			MethodName: "DeleteIntegrationSupportContact",
+			Handler:    _Oblique_DeleteIntegrationSupportContact_Handler,
+		},
+		{
 			MethodName: "GetOAuthApp",
 			Handler:    _Oblique_GetOAuthApp_Handler,
 		},
 		{
 			MethodName: "ListOAuthApps",
 			Handler:    _Oblique_ListOAuthApps_Handler,
+		},
+		{
+			MethodName: "GetAWSRoleSetup",
+			Handler:    _Oblique_GetAWSRoleSetup_Handler,
+		},
+		{
+			MethodName: "GetAWSOrganizationSetup",
+			Handler:    _Oblique_GetAWSOrganizationSetup_Handler,
 		},
 		{
 			MethodName: "GetSlackChannels",
@@ -8032,6 +9898,46 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReopenAccessReview",
 			Handler:    _Oblique_ReopenAccessReview_Handler,
+		},
+		{
+			MethodName: "GetPolicy",
+			Handler:    _Oblique_GetPolicy_Handler,
+		},
+		{
+			MethodName: "ListPolicies",
+			Handler:    _Oblique_ListPolicies_Handler,
+		},
+		{
+			MethodName: "CheckPolicyEligibility",
+			Handler:    _Oblique_CheckPolicyEligibility_Handler,
+		},
+		{
+			MethodName: "CreatePolicy",
+			Handler:    _Oblique_CreatePolicy_Handler,
+		},
+		{
+			MethodName: "UpdatePolicy",
+			Handler:    _Oblique_UpdatePolicy_Handler,
+		},
+		{
+			MethodName: "DeletePolicy",
+			Handler:    _Oblique_DeletePolicy_Handler,
+		},
+		{
+			MethodName: "GetPolicyOwner",
+			Handler:    _Oblique_GetPolicyOwner_Handler,
+		},
+		{
+			MethodName: "ListPolicyOwners",
+			Handler:    _Oblique_ListPolicyOwners_Handler,
+		},
+		{
+			MethodName: "CreatePolicyOwner",
+			Handler:    _Oblique_CreatePolicyOwner_Handler,
+		},
+		{
+			MethodName: "DeletePolicyOwner",
+			Handler:    _Oblique_DeletePolicyOwner_Handler,
 		},
 		{
 			MethodName: "GetAccessReviewApp",
@@ -8270,6 +10176,14 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_ListRequestEvents_Handler,
 		},
 		{
+			MethodName: "GetRequestPolicyEvaluation",
+			Handler:    _Oblique_GetRequestPolicyEvaluation_Handler,
+		},
+		{
+			MethodName: "ListRequestPolicyEvaluations",
+			Handler:    _Oblique_ListRequestPolicyEvaluations_Handler,
+		},
+		{
 			MethodName: "GetRecommendation",
 			Handler:    _Oblique_GetRecommendation_Handler,
 		},
@@ -8298,6 +10212,22 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Oblique_ListRecommendationGroups_Handler,
 		},
 		{
+			MethodName: "GetTask",
+			Handler:    _Oblique_GetTask_Handler,
+		},
+		{
+			MethodName: "BatchGetTasks",
+			Handler:    _Oblique_BatchGetTasks_Handler,
+		},
+		{
+			MethodName: "ListTasks",
+			Handler:    _Oblique_ListTasks_Handler,
+		},
+		{
+			MethodName: "CancelTasks",
+			Handler:    _Oblique_CancelTasks_Handler,
+		},
+		{
 			MethodName: "GetConfig",
 			Handler:    _Oblique_GetConfig_Handler,
 		},
@@ -8308,6 +10238,14 @@ var Oblique_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateCoreAttributeConfig",
 			Handler:    _Oblique_UpdateCoreAttributeConfig_Handler,
+		},
+		{
+			MethodName: "GetOrganization",
+			Handler:    _Oblique_GetOrganization_Handler,
+		},
+		{
+			MethodName: "UpdateOrganization",
+			Handler:    _Oblique_UpdateOrganization_Handler,
 		},
 		{
 			MethodName: "GetFeature",

@@ -27,7 +27,7 @@ builds:
       - arm
       - arm64
     ignore:
-      # darwin/386 is not a supported target for Go 1.20 and later, so exclude it.
+      # Exclude darwin/386, which Go 1.20 and later don't support.
       - goos: darwin
         goarch: "386"
 

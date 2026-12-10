@@ -23,8 +23,9 @@ const (
 )
 
 // LinearRateLimit is how the fake refuses the requests made beyond the
-// allowance, the way Linear refuses them: a 400 whose errors report the limit,
-// alongside the headers Linear reports the allowance in on every response.
+// allowance, the way Linear refuses such requests: a 400 whose errors report
+// the limit, alongside the headers Linear reports the allowance in on every
+// response.
 //
 // https://linear.app/developers/rate-limiting#api-request-limits
 type LinearRateLimit struct {
@@ -743,8 +744,8 @@ type LinearUser_builder struct {
 	// workspace.
 	DisplayName *string
 	Email       *string
-	// Whether the member can still reach the workspace. Linear keeps a suspended
-	// member's account rather than removing it.
+	// Whether the member can still reach the workspace. Linear keeps rather than
+	// removes a suspended member's account.
 	Active *bool
 	// Whether the member is an application rather than a person, which is how
 	// Linear holds a connected OAuth app or agent.

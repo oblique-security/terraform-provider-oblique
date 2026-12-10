@@ -28,6 +28,7 @@ const (
 type Team struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Uri         *string                `protobuf:"bytes,12,opt,name=uri"`
 	xxx_hidden_DisplayName *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
 	xxx_hidden_Description *string                `protobuf:"bytes,10,opt,name=description"`
 	xxx_hidden_Management  *Management            `protobuf:"bytes,11,opt,name=management"`
@@ -70,6 +71,16 @@ func (x *Team) GetName() string {
 	if x != nil {
 		if x.xxx_hidden_Name != nil {
 			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Team) GetUri() string {
+	if x != nil {
+		if x.xxx_hidden_Uri != nil {
+			return *x.xxx_hidden_Uri
 		}
 		return ""
 	}
@@ -133,17 +144,22 @@ func (x *Team) GetMemberCount() int32 {
 
 func (x *Team) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
+}
+
+func (x *Team) SetUri(v string) {
+	x.xxx_hidden_Uri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 9)
 }
 
 func (x *Team) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 9)
 }
 
 func (x *Team) SetDescription(v string) {
 	x.xxx_hidden_Description = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 9)
 }
 
 func (x *Team) SetManagement(v *Management) {
@@ -164,7 +180,7 @@ func (x *Team) SetDeleteTime(v *timestamppb.Timestamp) {
 
 func (x *Team) SetMemberCount(v int32) {
 	x.xxx_hidden_MemberCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 9)
 }
 
 func (x *Team) HasName() bool {
@@ -174,18 +190,25 @@ func (x *Team) HasName() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
-func (x *Team) HasDisplayName() bool {
+func (x *Team) HasUri() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
-func (x *Team) HasDescription() bool {
+func (x *Team) HasDisplayName() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Team) HasDescription() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
 func (x *Team) HasManagement() bool {
@@ -220,7 +243,7 @@ func (x *Team) HasMemberCount() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
 }
 
 func (x *Team) ClearName() {
@@ -228,13 +251,18 @@ func (x *Team) ClearName() {
 	x.xxx_hidden_Name = nil
 }
 
-func (x *Team) ClearDisplayName() {
+func (x *Team) ClearUri() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Uri = nil
+}
+
+func (x *Team) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
 	x.xxx_hidden_DisplayName = nil
 }
 
 func (x *Team) ClearDescription() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_Description = nil
 }
 
@@ -255,7 +283,7 @@ func (x *Team) ClearDeleteTime() {
 }
 
 func (x *Team) ClearMemberCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
 	x.xxx_hidden_MemberCount = 0
 }
 
@@ -264,6 +292,9 @@ type Team_builder struct {
 
 	// Name of the team of the format "teams/{team}".
 	Name *string
+	// Link to the team's page in the Oblique app, for example
+	// "https://us.oblique.security/teams/abc".
+	Uri *string
 	// Displayed name of the team.
 	DisplayName *string
 	// Longer description.
@@ -275,7 +306,9 @@ type Team_builder struct {
 	// Create and update timestamps.
 	CreateTime *timestamppb.Timestamp
 	UpdateTime *timestamppb.Timestamp
-	// Teams can only be soft-deleted to preserve logs and history.
+	// Teams can only be soft-deleted to preserve logs and history. If this field
+	// is present, the team has been deleted and won't be returned in lists, but
+	// can still be fetched by name.
 	DeleteTime *timestamppb.Timestamp
 	// The number of members in the team.
 	MemberCount *int32
@@ -286,15 +319,19 @@ func (b0 Team_builder) Build() *Team {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
 		x.xxx_hidden_Name = b.Name
 	}
+	if b.Uri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 9)
+		x.xxx_hidden_Uri = b.Uri
+	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 9)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	if b.Description != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 9)
 		x.xxx_hidden_Description = b.Description
 	}
 	x.xxx_hidden_Management = b.Management
@@ -302,7 +339,7 @@ func (b0 Team_builder) Build() *Team {
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_DeleteTime = b.DeleteTime
 	if b.MemberCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 9)
 		x.xxx_hidden_MemberCount = *b.MemberCount
 	}
 	return m0
@@ -507,7 +544,7 @@ type TeamMember_builder struct {
 	// How this membership is managed. Inherited from the parent team:
 	// memberships of Terraform-managed teams are themselves Terraform
 	// managed and can only be created, updated, or deleted through the
-	// Terraform provider; manage the parent team to change this. Omitted
+	// Terraform provider; manage the parent team to change this field. Omitted
 	// from responses when the parent team is manually managed (the
 	// default).
 	Management *Management
@@ -718,7 +755,7 @@ type TeamOwner_builder struct {
 	// How this ownership is managed. Inherited from the parent team:
 	// owners of Terraform-managed teams are themselves Terraform managed
 	// and can only be created, updated, or deleted through the Terraform
-	// provider; manage the parent team to change this. Omitted from
+	// provider; manage the parent team to change this field. Omitted from
 	// responses when the parent team is manually managed (the default).
 	Management *Management
 	// The name of the owner. This can be a user, team, or group.
@@ -2186,7 +2223,7 @@ type ListTeamMembersRequest_builder struct {
 	// Filter that can be used to search for memberships by values other than
 	// the team. This currently only supports searching by the member.
 	//
-	// filter=member="users/{user}" or filter=member="users/me"
+	// member="users/{user}" or member="users/me"
 	Filter *string
 	// If true, include memberships that reference deleted users or teams in the
 	// response.
@@ -3616,9 +3653,10 @@ var File_oblique_security_v1_teams_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_teams_proto_rawDesc = "" +
 	"\n" +
-	"\x1foblique/security/v1/teams.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$oblique/security/v1/management.proto\"\xf1\x03\n" +
+	"\x1foblique/security/v1/teams.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$oblique/security/v1/management.proto\"\xf8\x03\n" +
 	"\x04Team\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x15\n" +
+	"\x03uri\x18\f \x01(\tB\x03\xe0A\x03R\x03uri\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x02R\vdisplayName\x12%\n" +
 	"\vdescription\x18\n" +
 	" \x01(\tB\x03\xe0A\x01R\vdescription\x12D\n" +
@@ -3632,8 +3670,8 @@ const file_oblique_security_v1_teams_proto_rawDesc = "" +
 	"\vdelete_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"deleteTime\x12&\n" +
 	"\fmember_count\x18\x06 \x01(\x05B\x03\xe0A\x03R\vmemberCount:+\xeaA(\n" +
-	"\x18oblique.security.v1/Team\x12\fteams/{team}J\x04\b\x05\x10\x06J\x04\b\t\x10\n" +
-	"R\x14resource_description\"\xc7\x03\n" +
+	"\x18oblique.security.v1/Team\x12\fteams/{team}J\x04\b\x05\x10\x06J\x04\b\a\x10\bJ\x04\b\t\x10\n" +
+	"\"\xb8\x03\n" +
 	"\n" +
 	"TeamMember\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12D\n" +
@@ -3648,7 +3686,7 @@ const file_oblique_security_v1_teams_proto_rawDesc = "" +
 	"\x18oblique.security.v1/UserR\x06member\x12=\n" +
 	"\arequest\x18\a \x01(\tB#\xe0A\x03\xfaA\x1d\n" +
 	"\x1boblique.security.v1/RequestR\arequest:B\xeaA?\n" +
-	"\x1eoblique.security.v1/TeamMember\x12\x1dteams/{team}/members/{member}J\x04\b\x03\x10\x04J\x04\b\x06\x10\aR\rjustification\"\xd3\x02\n" +
+	"\x1eoblique.security.v1/TeamMember\x12\x1dteams/{team}/members/{member}J\x04\b\x03\x10\x04J\x04\b\x06\x10\a\"\xd3\x02\n" +
 	"\tTeamOwner\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +

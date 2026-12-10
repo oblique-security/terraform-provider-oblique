@@ -178,6 +178,8 @@ type Config struct {
 	xxx_hidden_Region                  Config_Region          `protobuf:"varint,7,opt,name=region,enum=oblique.security.v1.Config_Region"`
 	xxx_hidden_Authentication          *Config_Authentication `protobuf:"bytes,8,opt,name=authentication"`
 	xxx_hidden_FakeIntegrationsEnabled bool                   `protobuf:"varint,9,opt,name=fake_integrations_enabled,json=fakeIntegrationsEnabled"`
+	xxx_hidden_TenantId                *string                `protobuf:"bytes,10,opt,name=tenant_id,json=tenantId"`
+	xxx_hidden_TenantDisplayName       *string                `protobuf:"bytes,11,opt,name=tenant_display_name,json=tenantDisplayName"`
 	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
 	XXX_presence                       [1]uint32
 	unknownFields                      protoimpl.UnknownFields
@@ -256,24 +258,44 @@ func (x *Config) GetFakeIntegrationsEnabled() bool {
 	return false
 }
 
+func (x *Config) GetTenantId() string {
+	if x != nil {
+		if x.xxx_hidden_TenantId != nil {
+			return *x.xxx_hidden_TenantId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Config) GetTenantDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_TenantDisplayName != nil {
+			return *x.xxx_hidden_TenantDisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *Config) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *Config) SetImpersonationEnabled(v bool) {
 	x.xxx_hidden_ImpersonationEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
 }
 
 func (x *Config) SetBugReportingConfigured(v bool) {
 	x.xxx_hidden_BugReportingConfigured = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
 }
 
 func (x *Config) SetRegion(v Config_Region) {
 	x.xxx_hidden_Region = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *Config) SetAuthentication(v *Config_Authentication) {
@@ -282,7 +304,17 @@ func (x *Config) SetAuthentication(v *Config_Authentication) {
 
 func (x *Config) SetFakeIntegrationsEnabled(v bool) {
 	x.xxx_hidden_FakeIntegrationsEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 8)
+}
+
+func (x *Config) SetTenantId(v string) {
+	x.xxx_hidden_TenantId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+}
+
+func (x *Config) SetTenantDisplayName(v string) {
+	x.xxx_hidden_TenantDisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 8)
 }
 
 func (x *Config) HasName() bool {
@@ -327,6 +359,20 @@ func (x *Config) HasFakeIntegrationsEnabled() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
+func (x *Config) HasTenantId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *Config) HasTenantDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
 func (x *Config) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -356,6 +402,16 @@ func (x *Config) ClearFakeIntegrationsEnabled() {
 	x.xxx_hidden_FakeIntegrationsEnabled = false
 }
 
+func (x *Config) ClearTenantId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_TenantId = nil
+}
+
+func (x *Config) ClearTenantDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_TenantDisplayName = nil
+}
+
 type Config_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -366,7 +422,7 @@ type Config_builder struct {
 	ImpersonationEnabled *bool
 	// Indicates if the bug reporting for this server has been enabled or not. If
 	// false or empty, the bug reporting form require an administrator to enable
-	// it.
+	// bug reporting.
 	BugReportingConfigured *bool
 	Region                 *Config_Region
 	// How users sign in to this tenant.
@@ -375,6 +431,10 @@ type Config_builder struct {
 	// in-memory fakes rather than the real providers. This is only ever set on a
 	// development instance.
 	FakeIntegrationsEnabled *bool
+	// The ID of the tenant the user is signed in to.
+	TenantId *string
+	// The display name of the tenant the user is signed in to.
+	TenantDisplayName *string
 }
 
 func (b0 Config_builder) Build() *Config {
@@ -382,25 +442,33 @@ func (b0 Config_builder) Build() *Config {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.ImpersonationEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
 		x.xxx_hidden_ImpersonationEnabled = *b.ImpersonationEnabled
 	}
 	if b.BugReportingConfigured != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
 		x.xxx_hidden_BugReportingConfigured = *b.BugReportingConfigured
 	}
 	if b.Region != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_Region = *b.Region
 	}
 	x.xxx_hidden_Authentication = b.Authentication
 	if b.FakeIntegrationsEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 8)
 		x.xxx_hidden_FakeIntegrationsEnabled = *b.FakeIntegrationsEnabled
+	}
+	if b.TenantId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
+		x.xxx_hidden_TenantId = b.TenantId
+	}
+	if b.TenantDisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 8)
+		x.xxx_hidden_TenantDisplayName = b.TenantDisplayName
 	}
 	return m0
 }
@@ -587,8 +655,8 @@ type CoreAttributeConfig_builder struct {
 	// automatically set to the first integration that's added, and can later be
 	// updated.
 	TitleIntegration *string
-	// The integration used to determine users' profile photos in Oblique. This
-	// will be automatically set to the first integration that reports photos,
+	// The integration used to determine users' profile pictures in Oblique. This
+	// will be automatically set to the first integration that reports pictures,
 	// and can later be updated.
 	PictureIntegration *string
 }
@@ -617,6 +685,120 @@ func (b0 CoreAttributeConfig_builder) Build() *CoreAttributeConfig {
 	return m0
 }
 
+// Organization is the profile of the tenant the user is signed in to.
+type Organization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_DisplayName *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Organization) Reset() {
+	*x = Organization{}
+	mi := &file_oblique_security_v1_config_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Organization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Organization) ProtoMessage() {}
+
+func (x *Organization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_config_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Organization) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Organization) GetDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayName != nil {
+			return *x.xxx_hidden_DisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Organization) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Organization) SetDisplayName(v string) {
+	x.xxx_hidden_DisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Organization) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Organization) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Organization) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *Organization) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_DisplayName = nil
+}
+
+type Organization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Always "organization".
+	Name *string
+	// The name of the organization, shown to its users. At most 100 characters.
+	DisplayName *string
+}
+
+func (b0 Organization_builder) Build() *Organization {
+	m0 := &Organization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.DisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_DisplayName = b.DisplayName
+	}
+	return m0
+}
+
 // Feature represents a feature flag that is available for the system.
 type Feature struct {
 	state                         protoimpl.MessageState `protogen:"opaque.v1"`
@@ -634,7 +816,7 @@ type Feature struct {
 
 func (x *Feature) Reset() {
 	*x = Feature{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -646,7 +828,7 @@ func (x *Feature) String() string {
 func (*Feature) ProtoMessage() {}
 
 func (x *Feature) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -874,7 +1056,7 @@ type FeatureOverride struct {
 
 func (x *FeatureOverride) Reset() {
 	*x = FeatureOverride{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[3]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -886,7 +1068,7 @@ func (x *FeatureOverride) String() string {
 func (*FeatureOverride) ProtoMessage() {}
 
 func (x *FeatureOverride) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[3]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1033,7 +1215,7 @@ type GetConfigRequest struct {
 
 func (x *GetConfigRequest) Reset() {
 	*x = GetConfigRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[4]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1045,7 +1227,7 @@ func (x *GetConfigRequest) String() string {
 func (*GetConfigRequest) ProtoMessage() {}
 
 func (x *GetConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[4]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1113,7 +1295,7 @@ type GetCoreAttributeConfigRequest struct {
 
 func (x *GetCoreAttributeConfigRequest) Reset() {
 	*x = GetCoreAttributeConfigRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[5]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1125,7 +1307,7 @@ func (x *GetCoreAttributeConfigRequest) String() string {
 func (*GetCoreAttributeConfigRequest) ProtoMessage() {}
 
 func (x *GetCoreAttributeConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[5]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1192,7 +1374,7 @@ type UpdateCoreAttributeConfigRequest struct {
 
 func (x *UpdateCoreAttributeConfigRequest) Reset() {
 	*x = UpdateCoreAttributeConfigRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[6]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1204,7 +1386,7 @@ func (x *UpdateCoreAttributeConfigRequest) String() string {
 func (*UpdateCoreAttributeConfigRequest) ProtoMessage() {}
 
 func (x *UpdateCoreAttributeConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[6]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1288,7 +1470,7 @@ type GetFeatureRequest struct {
 
 func (x *GetFeatureRequest) Reset() {
 	*x = GetFeatureRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[7]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1300,7 +1482,7 @@ func (x *GetFeatureRequest) String() string {
 func (*GetFeatureRequest) ProtoMessage() {}
 
 func (x *GetFeatureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[7]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1368,7 +1550,7 @@ type ListFeaturesRequest struct {
 
 func (x *ListFeaturesRequest) Reset() {
 	*x = ListFeaturesRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[8]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1380,7 +1562,7 @@ func (x *ListFeaturesRequest) String() string {
 func (*ListFeaturesRequest) ProtoMessage() {}
 
 func (x *ListFeaturesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[8]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1478,7 +1660,7 @@ type ListFeaturesResponse struct {
 
 func (x *ListFeaturesResponse) Reset() {
 	*x = ListFeaturesResponse{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[9]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1490,7 +1672,7 @@ func (x *ListFeaturesResponse) String() string {
 func (*ListFeaturesResponse) ProtoMessage() {}
 
 func (x *ListFeaturesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[9]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1572,7 +1754,7 @@ type GetFeatureOverrideRequest struct {
 
 func (x *GetFeatureOverrideRequest) Reset() {
 	*x = GetFeatureOverrideRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[10]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1584,7 +1766,7 @@ func (x *GetFeatureOverrideRequest) String() string {
 func (*GetFeatureOverrideRequest) ProtoMessage() {}
 
 func (x *GetFeatureOverrideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[10]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1650,7 +1832,7 @@ type UpdateFeatureOverrideRequest struct {
 
 func (x *UpdateFeatureOverrideRequest) Reset() {
 	*x = UpdateFeatureOverrideRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[11]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1662,7 +1844,7 @@ func (x *UpdateFeatureOverrideRequest) String() string {
 func (*UpdateFeatureOverrideRequest) ProtoMessage() {}
 
 func (x *UpdateFeatureOverrideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[11]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1746,7 +1928,7 @@ type ListFeatureOverridesRequest struct {
 
 func (x *ListFeatureOverridesRequest) Reset() {
 	*x = ListFeatureOverridesRequest{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[12]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1758,7 +1940,7 @@ func (x *ListFeatureOverridesRequest) String() string {
 func (*ListFeatureOverridesRequest) ProtoMessage() {}
 
 func (x *ListFeatureOverridesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[12]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1889,7 +2071,7 @@ type ListFeatureOverridesResponse struct {
 
 func (x *ListFeatureOverridesResponse) Reset() {
 	*x = ListFeatureOverridesResponse{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[13]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1901,7 +2083,7 @@ func (x *ListFeatureOverridesResponse) String() string {
 func (*ListFeatureOverridesResponse) ProtoMessage() {}
 
 func (x *ListFeatureOverridesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[13]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1972,8 +2154,184 @@ func (b0 ListFeatureOverridesResponse_builder) Build() *ListFeatureOverridesResp
 	return m0
 }
 
+type GetOrganizationRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetOrganizationRequest) Reset() {
+	*x = GetOrganizationRequest{}
+	mi := &file_oblique_security_v1_config_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetOrganizationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetOrganizationRequest) ProtoMessage() {}
+
+func (x *GetOrganizationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_config_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetOrganizationRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetOrganizationRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetOrganizationRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetOrganizationRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetOrganizationRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the organization, a singleton.
+	// Format: "organization".
+	Name *string
+}
+
+func (b0 GetOrganizationRequest_builder) Build() *GetOrganizationRequest {
+	m0 := &GetOrganizationRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+type UpdateOrganizationRequest struct {
+	state                   protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Organization *Organization          `protobuf:"bytes,1,opt,name=organization"`
+	xxx_hidden_UpdateMask   *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *UpdateOrganizationRequest) Reset() {
+	*x = UpdateOrganizationRequest{}
+	mi := &file_oblique_security_v1_config_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateOrganizationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateOrganizationRequest) ProtoMessage() {}
+
+func (x *UpdateOrganizationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_config_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UpdateOrganizationRequest) GetOrganization() *Organization {
+	if x != nil {
+		return x.xxx_hidden_Organization
+	}
+	return nil
+}
+
+func (x *UpdateOrganizationRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.xxx_hidden_UpdateMask
+	}
+	return nil
+}
+
+func (x *UpdateOrganizationRequest) SetOrganization(v *Organization) {
+	x.xxx_hidden_Organization = v
+}
+
+func (x *UpdateOrganizationRequest) SetUpdateMask(v *fieldmaskpb.FieldMask) {
+	x.xxx_hidden_UpdateMask = v
+}
+
+func (x *UpdateOrganizationRequest) HasOrganization() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Organization != nil
+}
+
+func (x *UpdateOrganizationRequest) HasUpdateMask() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_UpdateMask != nil
+}
+
+func (x *UpdateOrganizationRequest) ClearOrganization() {
+	x.xxx_hidden_Organization = nil
+}
+
+func (x *UpdateOrganizationRequest) ClearUpdateMask() {
+	x.xxx_hidden_UpdateMask = nil
+}
+
+type UpdateOrganizationRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The organization to be updated.
+	Organization *Organization
+	// The list of fields to update.
+	UpdateMask *fieldmaskpb.FieldMask
+}
+
+func (b0 UpdateOrganizationRequest_builder) Build() *UpdateOrganizationRequest {
+	m0 := &UpdateOrganizationRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Organization = b.Organization
+	x.xxx_hidden_UpdateMask = b.UpdateMask
+	return m0
+}
+
 // Authentication describes how users sign in to this tenant. This
-// configuration is managed by Oblique. Contact support to change it.
+// configuration is managed by Oblique. Contact support to change how users
+// sign in.
 //
 // All fields are visible to every authenticated user of the tenant, not
 // just admins.
@@ -1991,7 +2349,7 @@ type Config_Authentication struct {
 
 func (x *Config_Authentication) Reset() {
 	*x = Config_Authentication{}
-	mi := &file_oblique_security_v1_config_proto_msgTypes[14]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2003,7 +2361,7 @@ func (x *Config_Authentication) String() string {
 func (*Config_Authentication) ProtoMessage() {}
 
 func (x *Config_Authentication) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_config_proto_msgTypes[14]
+	mi := &file_oblique_security_v1_config_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2126,14 +2484,17 @@ var File_oblique_security_v1_config_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_config_proto_rawDesc = "" +
 	"\n" +
-	" oblique/security/v1/config.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xad\x06\n" +
+	" oblique/security/v1/config.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x84\a\n" +
 	"\x06Config\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x123\n" +
 	"\x15impersonation_enabled\x18\x04 \x01(\bR\x14impersonationEnabled\x128\n" +
 	"\x18bug_reporting_configured\x18\x06 \x01(\bR\x16bugReportingConfigured\x12?\n" +
 	"\x06region\x18\a \x01(\x0e2\".oblique.security.v1.Config.RegionB\x03\xe0A\x03R\x06region\x12W\n" +
 	"\x0eauthentication\x18\b \x01(\v2*.oblique.security.v1.Config.AuthenticationB\x03\xe0A\x03R\x0eauthentication\x12?\n" +
-	"\x19fake_integrations_enabled\x18\t \x01(\bB\x03\xe0A\x03R\x17fakeIntegrationsEnabled\x1a\xb8\x02\n" +
+	"\x19fake_integrations_enabled\x18\t \x01(\bB\x03\xe0A\x03R\x17fakeIntegrationsEnabled\x12 \n" +
+	"\ttenant_id\x18\n" +
+	" \x01(\tB\x03\xe0A\x03R\btenantId\x123\n" +
+	"\x13tenant_display_name\x18\v \x01(\tB\x03\xe0A\x03R\x11tenantDisplayName\x1a\xb8\x02\n" +
 	"\x0eAuthentication\x12N\n" +
 	"\x06method\x18\x01 \x01(\x0e21.oblique.security.v1.Config.Authentication.MethodB\x03\xe0A\x03R\x06method\x12+\n" +
 	"\x0foidc_issuer_uri\x18\x02 \x01(\tB\x03\xe0A\x03R\roidcIssuerUri\x127\n" +
@@ -2161,7 +2522,11 @@ const file_oblique_security_v1_config_proto_rawDesc = "" +
 	"\x1foblique.security.v1/IntegrationR\x10titleIntegration\x12X\n" +
 	"\x13picture_integration\x18\x05 \x01(\tB'\xe0A\x01\xfaA!\n" +
 	"\x1foblique.security.v1/IntegrationR\x12pictureIntegration:l\xeaAi\n" +
-	"'oblique.security.v1/CoreAttributeConfig\x12\x13coreattributeconfig*\x14coreattributeconfigs2\x13coreattributeconfig\"\xad\x02\n" +
+	"'oblique.security.v1/CoreAttributeConfig\x12\x13coreattributeconfig*\x14coreattributeconfigs2\x13coreattributeconfig\"\xa1\x01\n" +
+	"\fOrganization\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x02R\vdisplayName:P\xeaAM\n" +
+	" oblique.security.v1/Organization\x12\forganization*\rorganizations2\forganization\"\xad\x02\n" +
 	"\aFeature\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12%\n" +
@@ -2216,52 +2581,64 @@ const file_oblique_security_v1_config_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\"\x99\x01\n" +
 	"\x1cListFeatureOverridesResponse\x12Q\n" +
 	"\x11feature_overrides\x18\x01 \x03(\v2$.oblique.security.v1.FeatureOverrideR\x10featureOverrides\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenB\xd0\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"V\n" +
+	"\x16GetOrganizationRequest\x12<\n" +
+	"\x04name\x18\x01 \x01(\tB(\xe0A\x02\xfaA\"\n" +
+	" oblique.security.v1/OrganizationR\x04name\"\xa9\x01\n" +
+	"\x19UpdateOrganizationRequest\x12J\n" +
+	"\forganization\x18\x01 \x01(\v2!.oblique.security.v1.OrganizationB\x03\xe0A\x02R\forganization\x12@\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x03\xe0A\x01R\n" +
+	"updateMaskB\xd0\x01\n" +
 	"\x17com.oblique.security.v1B\vConfigProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
 var file_oblique_security_v1_config_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_oblique_security_v1_config_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_oblique_security_v1_config_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_oblique_security_v1_config_proto_goTypes = []any{
 	(Config_Region)(0),                       // 0: oblique.security.v1.Config.Region
 	(Config_Authentication_Method)(0),        // 1: oblique.security.v1.Config.Authentication.Method
 	(FeatureOverride_Value)(0),               // 2: oblique.security.v1.FeatureOverride.Value
 	(*Config)(nil),                           // 3: oblique.security.v1.Config
 	(*CoreAttributeConfig)(nil),              // 4: oblique.security.v1.CoreAttributeConfig
-	(*Feature)(nil),                          // 5: oblique.security.v1.Feature
-	(*FeatureOverride)(nil),                  // 6: oblique.security.v1.FeatureOverride
-	(*GetConfigRequest)(nil),                 // 7: oblique.security.v1.GetConfigRequest
-	(*GetCoreAttributeConfigRequest)(nil),    // 8: oblique.security.v1.GetCoreAttributeConfigRequest
-	(*UpdateCoreAttributeConfigRequest)(nil), // 9: oblique.security.v1.UpdateCoreAttributeConfigRequest
-	(*GetFeatureRequest)(nil),                // 10: oblique.security.v1.GetFeatureRequest
-	(*ListFeaturesRequest)(nil),              // 11: oblique.security.v1.ListFeaturesRequest
-	(*ListFeaturesResponse)(nil),             // 12: oblique.security.v1.ListFeaturesResponse
-	(*GetFeatureOverrideRequest)(nil),        // 13: oblique.security.v1.GetFeatureOverrideRequest
-	(*UpdateFeatureOverrideRequest)(nil),     // 14: oblique.security.v1.UpdateFeatureOverrideRequest
-	(*ListFeatureOverridesRequest)(nil),      // 15: oblique.security.v1.ListFeatureOverridesRequest
-	(*ListFeatureOverridesResponse)(nil),     // 16: oblique.security.v1.ListFeatureOverridesResponse
-	(*Config_Authentication)(nil),            // 17: oblique.security.v1.Config.Authentication
-	(*timestamppb.Timestamp)(nil),            // 18: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),            // 19: google.protobuf.FieldMask
+	(*Organization)(nil),                     // 5: oblique.security.v1.Organization
+	(*Feature)(nil),                          // 6: oblique.security.v1.Feature
+	(*FeatureOverride)(nil),                  // 7: oblique.security.v1.FeatureOverride
+	(*GetConfigRequest)(nil),                 // 8: oblique.security.v1.GetConfigRequest
+	(*GetCoreAttributeConfigRequest)(nil),    // 9: oblique.security.v1.GetCoreAttributeConfigRequest
+	(*UpdateCoreAttributeConfigRequest)(nil), // 10: oblique.security.v1.UpdateCoreAttributeConfigRequest
+	(*GetFeatureRequest)(nil),                // 11: oblique.security.v1.GetFeatureRequest
+	(*ListFeaturesRequest)(nil),              // 12: oblique.security.v1.ListFeaturesRequest
+	(*ListFeaturesResponse)(nil),             // 13: oblique.security.v1.ListFeaturesResponse
+	(*GetFeatureOverrideRequest)(nil),        // 14: oblique.security.v1.GetFeatureOverrideRequest
+	(*UpdateFeatureOverrideRequest)(nil),     // 15: oblique.security.v1.UpdateFeatureOverrideRequest
+	(*ListFeatureOverridesRequest)(nil),      // 16: oblique.security.v1.ListFeatureOverridesRequest
+	(*ListFeatureOverridesResponse)(nil),     // 17: oblique.security.v1.ListFeatureOverridesResponse
+	(*GetOrganizationRequest)(nil),           // 18: oblique.security.v1.GetOrganizationRequest
+	(*UpdateOrganizationRequest)(nil),        // 19: oblique.security.v1.UpdateOrganizationRequest
+	(*Config_Authentication)(nil),            // 20: oblique.security.v1.Config.Authentication
+	(*timestamppb.Timestamp)(nil),            // 21: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),            // 22: google.protobuf.FieldMask
 }
 var file_oblique_security_v1_config_proto_depIdxs = []int32{
 	0,  // 0: oblique.security.v1.Config.region:type_name -> oblique.security.v1.Config.Region
-	17, // 1: oblique.security.v1.Config.authentication:type_name -> oblique.security.v1.Config.Authentication
-	18, // 2: oblique.security.v1.CoreAttributeConfig.update_time:type_name -> google.protobuf.Timestamp
-	18, // 3: oblique.security.v1.FeatureOverride.create_time:type_name -> google.protobuf.Timestamp
-	18, // 4: oblique.security.v1.FeatureOverride.update_time:type_name -> google.protobuf.Timestamp
+	20, // 1: oblique.security.v1.Config.authentication:type_name -> oblique.security.v1.Config.Authentication
+	21, // 2: oblique.security.v1.CoreAttributeConfig.update_time:type_name -> google.protobuf.Timestamp
+	21, // 3: oblique.security.v1.FeatureOverride.create_time:type_name -> google.protobuf.Timestamp
+	21, // 4: oblique.security.v1.FeatureOverride.update_time:type_name -> google.protobuf.Timestamp
 	2,  // 5: oblique.security.v1.FeatureOverride.value:type_name -> oblique.security.v1.FeatureOverride.Value
 	4,  // 6: oblique.security.v1.UpdateCoreAttributeConfigRequest.core_attribute_config:type_name -> oblique.security.v1.CoreAttributeConfig
-	19, // 7: oblique.security.v1.UpdateCoreAttributeConfigRequest.update_mask:type_name -> google.protobuf.FieldMask
-	5,  // 8: oblique.security.v1.ListFeaturesResponse.features:type_name -> oblique.security.v1.Feature
-	6,  // 9: oblique.security.v1.UpdateFeatureOverrideRequest.feature_override:type_name -> oblique.security.v1.FeatureOverride
-	19, // 10: oblique.security.v1.UpdateFeatureOverrideRequest.update_mask:type_name -> google.protobuf.FieldMask
-	6,  // 11: oblique.security.v1.ListFeatureOverridesResponse.feature_overrides:type_name -> oblique.security.v1.FeatureOverride
-	1,  // 12: oblique.security.v1.Config.Authentication.method:type_name -> oblique.security.v1.Config.Authentication.Method
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	22, // 7: oblique.security.v1.UpdateCoreAttributeConfigRequest.update_mask:type_name -> google.protobuf.FieldMask
+	6,  // 8: oblique.security.v1.ListFeaturesResponse.features:type_name -> oblique.security.v1.Feature
+	7,  // 9: oblique.security.v1.UpdateFeatureOverrideRequest.feature_override:type_name -> oblique.security.v1.FeatureOverride
+	22, // 10: oblique.security.v1.UpdateFeatureOverrideRequest.update_mask:type_name -> google.protobuf.FieldMask
+	7,  // 11: oblique.security.v1.ListFeatureOverridesResponse.feature_overrides:type_name -> oblique.security.v1.FeatureOverride
+	5,  // 12: oblique.security.v1.UpdateOrganizationRequest.organization:type_name -> oblique.security.v1.Organization
+	22, // 13: oblique.security.v1.UpdateOrganizationRequest.update_mask:type_name -> google.protobuf.FieldMask
+	1,  // 14: oblique.security.v1.Config.Authentication.method:type_name -> oblique.security.v1.Config.Authentication.Method
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_config_proto_init() }
@@ -2275,7 +2652,7 @@ func file_oblique_security_v1_config_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_config_proto_rawDesc), len(file_oblique_security_v1_config_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   15,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -31,7 +31,7 @@ const (
 // - PAUSED -> PUSH
 //
 // To reset the resource to a fresh state, delete the resource and have the
-// integration re-create it.
+// integration re-create the resource.
 type Resource_SyncMode int32
 
 const (
@@ -84,67 +84,6 @@ func (x Resource_SyncMode) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-type Resource_State int32
-
-const (
-	Resource_STATE_UNSPECIFIED Resource_State = 0
-	// The system has detected a change that needs to be synced to the remote
-	// system. For example if a user's access expires, or a user is added to the
-	// resource.
-	Resource_SYNCING Resource_State = 1
-	// The system is up-to-date from Oblique's end.
-	Resource_ACTIVE Resource_State = 2
-	// The resource was deleted in the remote system or deleted here.
-	Resource_SUSPENDED Resource_State = 3
-	// The resource is being created in the remote system.
-	Resource_CREATING Resource_State = 4
-	// The system is recalculating the set of users who have access to this
-	// resource.
-	Resource_RECALCULATING Resource_State = 5
-)
-
-// Enum value maps for Resource_State.
-var (
-	Resource_State_name = map[int32]string{
-		0: "STATE_UNSPECIFIED",
-		1: "SYNCING",
-		2: "ACTIVE",
-		3: "SUSPENDED",
-		4: "CREATING",
-		5: "RECALCULATING",
-	}
-	Resource_State_value = map[string]int32{
-		"STATE_UNSPECIFIED": 0,
-		"SYNCING":           1,
-		"ACTIVE":            2,
-		"SUSPENDED":         3,
-		"CREATING":          4,
-		"RECALCULATING":     5,
-	}
-)
-
-func (x Resource_State) Enum() *Resource_State {
-	p := new(Resource_State)
-	*p = x
-	return p
-}
-
-func (x Resource_State) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (Resource_State) Descriptor() protoreflect.EnumDescriptor {
-	return file_oblique_security_v1_resources_proto_enumTypes[1].Descriptor()
-}
-
-func (Resource_State) Type() protoreflect.EnumType {
-	return &file_oblique_security_v1_resources_proto_enumTypes[1]
-}
-
-func (x Resource_State) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
 // Various kinds of groups that can be created in Okta.
 //
 // https://developer.okta.com/docs/api/openapi/okta-management/management/tag/Group/#tag/Group/operation/addGroup!c=200&path=type&t=response
@@ -184,11 +123,11 @@ func (x Resource_OktaGroup_Type) String() string {
 }
 
 func (Resource_OktaGroup_Type) Descriptor() protoreflect.EnumDescriptor {
-	return file_oblique_security_v1_resources_proto_enumTypes[2].Descriptor()
+	return file_oblique_security_v1_resources_proto_enumTypes[1].Descriptor()
 }
 
 func (Resource_OktaGroup_Type) Type() protoreflect.EnumType {
-	return &file_oblique_security_v1_resources_proto_enumTypes[2]
+	return &file_oblique_security_v1_resources_proto_enumTypes[1]
 }
 
 func (x Resource_OktaGroup_Type) Number() protoreflect.EnumNumber {
@@ -204,7 +143,7 @@ const (
 	Resource_GitHubRepository_VISIBILITY_UNSPECIFIED Resource_GitHubRepository_Visibility = 0
 	// Visible to anyone.
 	Resource_GitHubRepository_PUBLIC Resource_GitHubRepository_Visibility = 1
-	// Visible to the accounts and teams granted it.
+	// Visible to the accounts and teams granted access.
 	Resource_GitHubRepository_PRIVATE Resource_GitHubRepository_Visibility = 2
 	// Visible to every member of the enterprise the organization belongs to.
 	Resource_GitHubRepository_INTERNAL Resource_GitHubRepository_Visibility = 3
@@ -237,14 +176,75 @@ func (x Resource_GitHubRepository_Visibility) String() string {
 }
 
 func (Resource_GitHubRepository_Visibility) Descriptor() protoreflect.EnumDescriptor {
-	return file_oblique_security_v1_resources_proto_enumTypes[3].Descriptor()
+	return file_oblique_security_v1_resources_proto_enumTypes[2].Descriptor()
 }
 
 func (Resource_GitHubRepository_Visibility) Type() protoreflect.EnumType {
-	return &file_oblique_security_v1_resources_proto_enumTypes[3]
+	return &file_oblique_security_v1_resources_proto_enumTypes[2]
 }
 
 func (x Resource_GitHubRepository_Visibility) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type ResourceStatus_State int32
+
+const (
+	ResourceStatus_STATE_UNSPECIFIED ResourceStatus_State = 0
+	// The system has detected a change that needs to be synced to the remote
+	// system. For example if a user's access expires, or a user is added to the
+	// resource.
+	ResourceStatus_SYNCING ResourceStatus_State = 1
+	// The system is up-to-date from Oblique's end.
+	ResourceStatus_ACTIVE ResourceStatus_State = 2
+	// The resource was deleted in the remote system or deleted here.
+	ResourceStatus_SUSPENDED ResourceStatus_State = 3
+	// The resource is being created in the remote system.
+	ResourceStatus_CREATING ResourceStatus_State = 4
+	// The system is recalculating the set of users who have access to this
+	// resource.
+	ResourceStatus_RECALCULATING ResourceStatus_State = 5
+)
+
+// Enum value maps for ResourceStatus_State.
+var (
+	ResourceStatus_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "SYNCING",
+		2: "ACTIVE",
+		3: "SUSPENDED",
+		4: "CREATING",
+		5: "RECALCULATING",
+	}
+	ResourceStatus_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"SYNCING":           1,
+		"ACTIVE":            2,
+		"SUSPENDED":         3,
+		"CREATING":          4,
+		"RECALCULATING":     5,
+	}
+)
+
+func (x ResourceStatus_State) Enum() *ResourceStatus_State {
+	p := new(ResourceStatus_State)
+	*p = x
+	return p
+}
+
+func (x ResourceStatus_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ResourceStatus_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_resources_proto_enumTypes[3].Descriptor()
+}
+
+func (ResourceStatus_State) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_resources_proto_enumTypes[3]
+}
+
+func (x ResourceStatus_State) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
@@ -252,9 +252,11 @@ func (x Resource_GitHubRepository_Visibility) Number() protoreflect.EnumNumber {
 type Resource struct {
 	state                       protoimpl.MessageState  `protogen:"opaque.v1"`
 	xxx_hidden_Name             *string                 `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Uri              *string                 `protobuf:"bytes,57,opt,name=uri"`
 	xxx_hidden_DisplayName      *string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
 	xxx_hidden_Description      *string                 `protobuf:"bytes,3,opt,name=description"`
 	xxx_hidden_Integration      *string                 `protobuf:"bytes,20,opt,name=integration"`
+	xxx_hidden_DisplayParent    *string                 `protobuf:"bytes,58,opt,name=display_parent,json=displayParent"`
 	xxx_hidden_ResourceId       *string                 `protobuf:"bytes,25,opt,name=resource_id,json=resourceId"`
 	xxx_hidden_Kind             *string                 `protobuf:"bytes,32,opt,name=kind"`
 	xxx_hidden_ResourceUri      *string                 `protobuf:"bytes,39,opt,name=resource_uri,json=resourceUri"`
@@ -269,8 +271,7 @@ type Resource struct {
 	xxx_hidden_Visibility       *Visibility             `protobuf:"bytes,34,opt,name=visibility"`
 	xxx_hidden_MemberRules      *[]*Resource_MemberRule `protobuf:"bytes,53,rep,name=member_rules,json=memberRules"`
 	xxx_hidden_Metadata         isResource_Metadata     `protobuf_oneof:"metadata"`
-	xxx_hidden_SyncTime         *timestamppb.Timestamp  `protobuf:"bytes,7,opt,name=sync_time,json=syncTime"`
-	xxx_hidden_State            Resource_State          `protobuf:"varint,18,opt,name=state,enum=oblique.security.v1.Resource_State"`
+	xxx_hidden_Status           *ResourceStatus         `protobuf:"bytes,56,opt,name=status"`
 	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
 	XXX_presence                [1]uint32
 	unknownFields               protoimpl.UnknownFields
@@ -312,6 +313,16 @@ func (x *Resource) GetName() string {
 	return ""
 }
 
+func (x *Resource) GetUri() string {
+	if x != nil {
+		if x.xxx_hidden_Uri != nil {
+			return *x.xxx_hidden_Uri
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *Resource) GetDisplayName() string {
 	if x != nil {
 		if x.xxx_hidden_DisplayName != nil {
@@ -336,6 +347,16 @@ func (x *Resource) GetIntegration() string {
 	if x != nil {
 		if x.xxx_hidden_Integration != nil {
 			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource) GetDisplayParent() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayParent != nil {
+			return *x.xxx_hidden_DisplayParent
 		}
 		return ""
 	}
@@ -409,7 +430,7 @@ func (x *Resource) GetUserCount() int32 {
 
 func (x *Resource) GetSyncMode() Resource_SyncMode {
 	if x != nil {
-		if protoimpl.X.Present(&(x.XXX_presence[0]), 12) {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 14) {
 			return x.xxx_hidden_SyncMode
 		}
 	}
@@ -590,6 +611,15 @@ func (x *Resource) GetTailscaleTailnet() *Resource_TailscaleTailnet {
 	return nil
 }
 
+func (x *Resource) GetGongCompany() *Resource_GongCompany {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_GongCompany_); ok {
+			return x.GongCompany
+		}
+	}
+	return nil
+}
+
 func (x *Resource) GetGongWorkspace() *Resource_GongWorkspace {
 	if x != nil {
 		if x, ok := x.xxx_hidden_Metadata.(*resource_GongWorkspace_); ok {
@@ -689,55 +719,317 @@ func (x *Resource) GetGoogleStripeOrganization() *Resource_GoogleStripeOrganizat
 	return nil
 }
 
-func (x *Resource) GetSyncTime() *timestamppb.Timestamp {
+func (x *Resource) GetOktaOrganization() *Resource_OktaOrganization {
 	if x != nil {
-		return x.xxx_hidden_SyncTime
+		if x, ok := x.xxx_hidden_Metadata.(*resource_OktaOrganization_); ok {
+			return x.OktaOrganization
+		}
 	}
 	return nil
 }
 
-func (x *Resource) GetState() Resource_State {
+func (x *Resource) GetAttioWorkspace() *Resource_AttioWorkspace {
 	if x != nil {
-		if protoimpl.X.Present(&(x.XXX_presence[0]), 19) {
-			return x.xxx_hidden_State
+		if x, ok := x.xxx_hidden_Metadata.(*resource_AttioWorkspace_); ok {
+			return x.AttioWorkspace
 		}
 	}
-	return Resource_STATE_UNSPECIFIED
+	return nil
+}
+
+func (x *Resource) GetAttioList() *Resource_AttioList {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_AttioList_); ok {
+			return x.AttioList
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetAttioTeam() *Resource_AttioTeam {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_AttioTeam_); ok {
+			return x.AttioTeam
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetSupabaseOrganization() *Resource_SupabaseOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_SupabaseOrganization_); ok {
+			return x.SupabaseOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetSupabaseProject() *Resource_SupabaseProject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_SupabaseProject_); ok {
+			return x.SupabaseProject
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetApolloWorkspace() *Resource_ApolloWorkspace {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_ApolloWorkspace_); ok {
+			return x.ApolloWorkspace
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetOpenaiOrganization() *Resource_OpenAIOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_OpenaiOrganization); ok {
+			return x.OpenaiOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetOpenaiProject() *Resource_OpenAIProject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_OpenaiProject); ok {
+			return x.OpenaiProject
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetOpenaiGroup() *Resource_OpenAIGroup {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_OpenaiGroup); ok {
+			return x.OpenaiGroup
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetClickhouseOrganization() *Resource_ClickHouseOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_ClickhouseOrganization); ok {
+			return x.ClickhouseOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetAwsAccount() *Resource_AWSAccount {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_AwsAccount); ok {
+			return x.AwsAccount
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetHubspotAccount() *Resource_HubSpotAccount {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_HubspotAccount); ok {
+			return x.HubspotAccount
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetHubspotTeam() *Resource_HubSpotTeam {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_HubspotTeam); ok {
+			return x.HubspotTeam
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetAwsIdentityCenterGroup() *Resource_AWSIdentityCenterGroup {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_AwsIdentityCenterGroup); ok {
+			return x.AwsIdentityCenterGroup
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetCalendlyOrganization() *Resource_CalendlyOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_CalendlyOrganization_); ok {
+			return x.CalendlyOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetVercelTeam() *Resource_VercelTeam {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_VercelTeam_); ok {
+			return x.VercelTeam
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetVercelProject() *Resource_VercelProject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_VercelProject_); ok {
+			return x.VercelProject
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetManual() *Resource_Manual {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_Manual_); ok {
+			return x.Manual
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetSentryOrganization() *Resource_SentryOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_SentryOrganization_); ok {
+			return x.SentryOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetSentryTeam() *Resource_SentryTeam {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_SentryTeam_); ok {
+			return x.SentryTeam
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetAwsOrganization() *Resource_AWSOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_AwsOrganization); ok {
+			return x.AwsOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetBuildkiteTeam() *Resource_BuildkiteTeam {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_BuildkiteTeam_); ok {
+			return x.BuildkiteTeam
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetBuildkiteOrganization() *Resource_BuildkiteOrganization {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_BuildkiteOrganization_); ok {
+			return x.BuildkiteOrganization
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetHexGroup() *Resource_HexGroup {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_HexGroup_); ok {
+			return x.HexGroup
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetHexWorkspace() *Resource_HexWorkspace {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_HexWorkspace_); ok {
+			return x.HexWorkspace
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetGoogleWorkspace() *Resource_GoogleWorkspace {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_GoogleWorkspace_); ok {
+			return x.GoogleWorkspace
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetFivetranAccount() *Resource_FivetranAccount {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_FivetranAccount_); ok {
+			return x.FivetranAccount
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetFivetranConnection() *Resource_FivetranConnection {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metadata.(*resource_FivetranConnection_); ok {
+			return x.FivetranConnection
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetStatus() *ResourceStatus {
+	if x != nil {
+		return x.xxx_hidden_Status
+	}
+	return nil
 }
 
 func (x *Resource) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 21)
+}
+
+func (x *Resource) SetUri(v string) {
+	x.xxx_hidden_Uri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 21)
 }
 
 func (x *Resource) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 21)
 }
 
 func (x *Resource) SetDescription(v string) {
 	x.xxx_hidden_Description = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 21)
 }
 
 func (x *Resource) SetIntegration(v string) {
 	x.xxx_hidden_Integration = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 21)
+}
+
+func (x *Resource) SetDisplayParent(v string) {
+	x.xxx_hidden_DisplayParent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 21)
 }
 
 func (x *Resource) SetResourceId(v string) {
 	x.xxx_hidden_ResourceId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 21)
 }
 
 func (x *Resource) SetKind(v string) {
 	x.xxx_hidden_Kind = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 21)
 }
 
 func (x *Resource) SetResourceUri(v string) {
 	x.xxx_hidden_ResourceUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 21)
 }
 
 func (x *Resource) SetCreateTime(v *timestamppb.Timestamp) {
@@ -758,17 +1050,17 @@ func (x *Resource) SetManagedStartTime(v *timestamppb.Timestamp) {
 
 func (x *Resource) SetUserCount(v int32) {
 	x.xxx_hidden_UserCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 21)
 }
 
 func (x *Resource) SetSyncMode(v Resource_SyncMode) {
 	x.xxx_hidden_SyncMode = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 12, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 21)
 }
 
 func (x *Resource) SetSupportsPush(v bool) {
 	x.xxx_hidden_SupportsPush = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 20)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 21)
 }
 
 func (x *Resource) SetCapabilities(v *Resource_Capabilities) {
@@ -911,6 +1203,14 @@ func (x *Resource) SetTailscaleTailnet(v *Resource_TailscaleTailnet) {
 	x.xxx_hidden_Metadata = &resource_TailscaleTailnet_{v}
 }
 
+func (x *Resource) SetGongCompany(v *Resource_GongCompany) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_GongCompany_{v}
+}
+
 func (x *Resource) SetGongWorkspace(v *Resource_GongWorkspace) {
 	if v == nil {
 		x.xxx_hidden_Metadata = nil
@@ -999,13 +1299,240 @@ func (x *Resource) SetGoogleStripeOrganization(v *Resource_GoogleStripeOrganizat
 	x.xxx_hidden_Metadata = &resource_GoogleStripeOrganization_{v}
 }
 
-func (x *Resource) SetSyncTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_SyncTime = v
+func (x *Resource) SetOktaOrganization(v *Resource_OktaOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_OktaOrganization_{v}
 }
 
-func (x *Resource) SetState(v Resource_State) {
-	x.xxx_hidden_State = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 19, 20)
+func (x *Resource) SetAttioWorkspace(v *Resource_AttioWorkspace) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_AttioWorkspace_{v}
+}
+
+func (x *Resource) SetAttioList(v *Resource_AttioList) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_AttioList_{v}
+}
+
+func (x *Resource) SetAttioTeam(v *Resource_AttioTeam) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_AttioTeam_{v}
+}
+
+func (x *Resource) SetSupabaseOrganization(v *Resource_SupabaseOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_SupabaseOrganization_{v}
+}
+
+func (x *Resource) SetSupabaseProject(v *Resource_SupabaseProject) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_SupabaseProject_{v}
+}
+
+func (x *Resource) SetApolloWorkspace(v *Resource_ApolloWorkspace) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_ApolloWorkspace_{v}
+}
+
+func (x *Resource) SetOpenaiOrganization(v *Resource_OpenAIOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_OpenaiOrganization{v}
+}
+
+func (x *Resource) SetOpenaiProject(v *Resource_OpenAIProject) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_OpenaiProject{v}
+}
+
+func (x *Resource) SetOpenaiGroup(v *Resource_OpenAIGroup) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_OpenaiGroup{v}
+}
+
+func (x *Resource) SetClickhouseOrganization(v *Resource_ClickHouseOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_ClickhouseOrganization{v}
+}
+
+func (x *Resource) SetAwsAccount(v *Resource_AWSAccount) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_AwsAccount{v}
+}
+
+func (x *Resource) SetHubspotAccount(v *Resource_HubSpotAccount) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_HubspotAccount{v}
+}
+
+func (x *Resource) SetHubspotTeam(v *Resource_HubSpotTeam) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_HubspotTeam{v}
+}
+
+func (x *Resource) SetAwsIdentityCenterGroup(v *Resource_AWSIdentityCenterGroup) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_AwsIdentityCenterGroup{v}
+}
+
+func (x *Resource) SetCalendlyOrganization(v *Resource_CalendlyOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_CalendlyOrganization_{v}
+}
+
+func (x *Resource) SetVercelTeam(v *Resource_VercelTeam) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_VercelTeam_{v}
+}
+
+func (x *Resource) SetVercelProject(v *Resource_VercelProject) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_VercelProject_{v}
+}
+
+func (x *Resource) SetManual(v *Resource_Manual) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_Manual_{v}
+}
+
+func (x *Resource) SetSentryOrganization(v *Resource_SentryOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_SentryOrganization_{v}
+}
+
+func (x *Resource) SetSentryTeam(v *Resource_SentryTeam) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_SentryTeam_{v}
+}
+
+func (x *Resource) SetAwsOrganization(v *Resource_AWSOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_AwsOrganization{v}
+}
+
+func (x *Resource) SetBuildkiteTeam(v *Resource_BuildkiteTeam) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_BuildkiteTeam_{v}
+}
+
+func (x *Resource) SetBuildkiteOrganization(v *Resource_BuildkiteOrganization) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_BuildkiteOrganization_{v}
+}
+
+func (x *Resource) SetHexGroup(v *Resource_HexGroup) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_HexGroup_{v}
+}
+
+func (x *Resource) SetHexWorkspace(v *Resource_HexWorkspace) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_HexWorkspace_{v}
+}
+
+func (x *Resource) SetGoogleWorkspace(v *Resource_GoogleWorkspace) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_GoogleWorkspace_{v}
+}
+
+func (x *Resource) SetFivetranAccount(v *Resource_FivetranAccount) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_FivetranAccount_{v}
+}
+
+func (x *Resource) SetFivetranConnection(v *Resource_FivetranConnection) {
+	if v == nil {
+		x.xxx_hidden_Metadata = nil
+		return
+	}
+	x.xxx_hidden_Metadata = &resource_FivetranConnection_{v}
+}
+
+func (x *Resource) SetStatus(v *ResourceStatus) {
+	x.xxx_hidden_Status = v
 }
 
 func (x *Resource) HasName() bool {
@@ -1015,46 +1542,60 @@ func (x *Resource) HasName() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
-func (x *Resource) HasDisplayName() bool {
+func (x *Resource) HasUri() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
-func (x *Resource) HasDescription() bool {
+func (x *Resource) HasDisplayName() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
 }
 
-func (x *Resource) HasIntegration() bool {
+func (x *Resource) HasDescription() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
-func (x *Resource) HasResourceId() bool {
+func (x *Resource) HasIntegration() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
 }
 
-func (x *Resource) HasKind() bool {
+func (x *Resource) HasDisplayParent() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
-func (x *Resource) HasResourceUri() bool {
+func (x *Resource) HasResourceId() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *Resource) HasKind() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
+func (x *Resource) HasResourceUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
 }
 
 func (x *Resource) HasCreateTime() bool {
@@ -1089,21 +1630,21 @@ func (x *Resource) HasUserCount() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 11)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 13)
 }
 
 func (x *Resource) HasSyncMode() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 12)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 14)
 }
 
 func (x *Resource) HasSupportsPush() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 13)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 15)
 }
 
 func (x *Resource) HasCapabilities() bool {
@@ -1255,6 +1796,14 @@ func (x *Resource) HasTailscaleTailnet() bool {
 	return ok
 }
 
+func (x *Resource) HasGongCompany() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_GongCompany_)
+	return ok
+}
+
 func (x *Resource) HasGongWorkspace() bool {
 	if x == nil {
 		return false
@@ -1343,18 +1892,243 @@ func (x *Resource) HasGoogleStripeOrganization() bool {
 	return ok
 }
 
-func (x *Resource) HasSyncTime() bool {
+func (x *Resource) HasOktaOrganization() bool {
 	if x == nil {
 		return false
 	}
-	return x.xxx_hidden_SyncTime != nil
+	_, ok := x.xxx_hidden_Metadata.(*resource_OktaOrganization_)
+	return ok
 }
 
-func (x *Resource) HasState() bool {
+func (x *Resource) HasAttioWorkspace() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 19)
+	_, ok := x.xxx_hidden_Metadata.(*resource_AttioWorkspace_)
+	return ok
+}
+
+func (x *Resource) HasAttioList() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_AttioList_)
+	return ok
+}
+
+func (x *Resource) HasAttioTeam() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_AttioTeam_)
+	return ok
+}
+
+func (x *Resource) HasSupabaseOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_SupabaseOrganization_)
+	return ok
+}
+
+func (x *Resource) HasSupabaseProject() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_SupabaseProject_)
+	return ok
+}
+
+func (x *Resource) HasApolloWorkspace() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_ApolloWorkspace_)
+	return ok
+}
+
+func (x *Resource) HasOpenaiOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_OpenaiOrganization)
+	return ok
+}
+
+func (x *Resource) HasOpenaiProject() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_OpenaiProject)
+	return ok
+}
+
+func (x *Resource) HasOpenaiGroup() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_OpenaiGroup)
+	return ok
+}
+
+func (x *Resource) HasClickhouseOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_ClickhouseOrganization)
+	return ok
+}
+
+func (x *Resource) HasAwsAccount() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_AwsAccount)
+	return ok
+}
+
+func (x *Resource) HasHubspotAccount() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_HubspotAccount)
+	return ok
+}
+
+func (x *Resource) HasHubspotTeam() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_HubspotTeam)
+	return ok
+}
+
+func (x *Resource) HasAwsIdentityCenterGroup() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_AwsIdentityCenterGroup)
+	return ok
+}
+
+func (x *Resource) HasCalendlyOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_CalendlyOrganization_)
+	return ok
+}
+
+func (x *Resource) HasVercelTeam() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_VercelTeam_)
+	return ok
+}
+
+func (x *Resource) HasVercelProject() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_VercelProject_)
+	return ok
+}
+
+func (x *Resource) HasManual() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_Manual_)
+	return ok
+}
+
+func (x *Resource) HasSentryOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_SentryOrganization_)
+	return ok
+}
+
+func (x *Resource) HasSentryTeam() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_SentryTeam_)
+	return ok
+}
+
+func (x *Resource) HasAwsOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_AwsOrganization)
+	return ok
+}
+
+func (x *Resource) HasBuildkiteTeam() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_BuildkiteTeam_)
+	return ok
+}
+
+func (x *Resource) HasBuildkiteOrganization() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_BuildkiteOrganization_)
+	return ok
+}
+
+func (x *Resource) HasHexGroup() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_HexGroup_)
+	return ok
+}
+
+func (x *Resource) HasHexWorkspace() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_HexWorkspace_)
+	return ok
+}
+
+func (x *Resource) HasGoogleWorkspace() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_GoogleWorkspace_)
+	return ok
+}
+
+func (x *Resource) HasFivetranAccount() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_FivetranAccount_)
+	return ok
+}
+
+func (x *Resource) HasFivetranConnection() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metadata.(*resource_FivetranConnection_)
+	return ok
+}
+
+func (x *Resource) HasStatus() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Status != nil
 }
 
 func (x *Resource) ClearName() {
@@ -1362,33 +2136,43 @@ func (x *Resource) ClearName() {
 	x.xxx_hidden_Name = nil
 }
 
-func (x *Resource) ClearDisplayName() {
+func (x *Resource) ClearUri() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Uri = nil
+}
+
+func (x *Resource) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
 	x.xxx_hidden_DisplayName = nil
 }
 
 func (x *Resource) ClearDescription() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_Description = nil
 }
 
 func (x *Resource) ClearIntegration() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
 	x.xxx_hidden_Integration = nil
 }
 
+func (x *Resource) ClearDisplayParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_DisplayParent = nil
+}
+
 func (x *Resource) ClearResourceId() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
 	x.xxx_hidden_ResourceId = nil
 }
 
 func (x *Resource) ClearKind() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
 	x.xxx_hidden_Kind = nil
 }
 
 func (x *Resource) ClearResourceUri() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
 	x.xxx_hidden_ResourceUri = nil
 }
 
@@ -1409,17 +2193,17 @@ func (x *Resource) ClearManagedStartTime() {
 }
 
 func (x *Resource) ClearUserCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 11)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 13)
 	x.xxx_hidden_UserCount = 0
 }
 
 func (x *Resource) ClearSyncMode() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 12)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 14)
 	x.xxx_hidden_SyncMode = Resource_SYNC_MODE_UNSPECIFIED
 }
 
 func (x *Resource) ClearSupportsPush() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 13)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 15)
 	x.xxx_hidden_SupportsPush = false
 }
 
@@ -1531,6 +2315,12 @@ func (x *Resource) ClearTailscaleTailnet() {
 	}
 }
 
+func (x *Resource) ClearGongCompany() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_GongCompany_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
 func (x *Resource) ClearGongWorkspace() {
 	if _, ok := x.xxx_hidden_Metadata.(*resource_GongWorkspace_); ok {
 		x.xxx_hidden_Metadata = nil
@@ -1597,13 +2387,182 @@ func (x *Resource) ClearGoogleStripeOrganization() {
 	}
 }
 
-func (x *Resource) ClearSyncTime() {
-	x.xxx_hidden_SyncTime = nil
+func (x *Resource) ClearOktaOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_OktaOrganization_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
 }
 
-func (x *Resource) ClearState() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 19)
-	x.xxx_hidden_State = Resource_STATE_UNSPECIFIED
+func (x *Resource) ClearAttioWorkspace() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_AttioWorkspace_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearAttioList() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_AttioList_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearAttioTeam() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_AttioTeam_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearSupabaseOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_SupabaseOrganization_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearSupabaseProject() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_SupabaseProject_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearApolloWorkspace() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_ApolloWorkspace_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearOpenaiOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_OpenaiOrganization); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearOpenaiProject() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_OpenaiProject); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearOpenaiGroup() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_OpenaiGroup); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearClickhouseOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_ClickhouseOrganization); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearAwsAccount() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_AwsAccount); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearHubspotAccount() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_HubspotAccount); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearHubspotTeam() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_HubspotTeam); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearAwsIdentityCenterGroup() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_AwsIdentityCenterGroup); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearCalendlyOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_CalendlyOrganization_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearVercelTeam() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_VercelTeam_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearVercelProject() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_VercelProject_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearManual() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_Manual_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearSentryOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_SentryOrganization_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearSentryTeam() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_SentryTeam_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearAwsOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_AwsOrganization); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearBuildkiteTeam() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_BuildkiteTeam_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearBuildkiteOrganization() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_BuildkiteOrganization_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearHexGroup() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_HexGroup_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearHexWorkspace() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_HexWorkspace_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearGoogleWorkspace() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_GoogleWorkspace_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearFivetranAccount() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_FivetranAccount_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearFivetranConnection() {
+	if _, ok := x.xxx_hidden_Metadata.(*resource_FivetranConnection_); ok {
+		x.xxx_hidden_Metadata = nil
+	}
+}
+
+func (x *Resource) ClearStatus() {
+	x.xxx_hidden_Status = nil
 }
 
 const Resource_Metadata_not_set_case case_Resource_Metadata = 0
@@ -1623,6 +2582,7 @@ const Resource_BamboohrCompany_case case_Resource_Metadata = 37
 const Resource_NotionWorkspace_case case_Resource_Metadata = 38
 const Resource_RampBusiness_case case_Resource_Metadata = 41
 const Resource_TailscaleTailnet_case case_Resource_Metadata = 45
+const Resource_GongCompany_case case_Resource_Metadata = 70
 const Resource_GongWorkspace_case case_Resource_Metadata = 49
 const Resource_GithubOrganization_case case_Resource_Metadata = 42
 const Resource_GithubRepository_case case_Resource_Metadata = 43
@@ -1634,6 +2594,35 @@ const Resource_SlackChannel_case case_Resource_Metadata = 51
 const Resource_SlackUserGroup_case case_Resource_Metadata = 52
 const Resource_GoogleStripeAccount_case case_Resource_Metadata = 54
 const Resource_GoogleStripeOrganization_case case_Resource_Metadata = 55
+const Resource_OktaOrganization_case case_Resource_Metadata = 59
+const Resource_AttioWorkspace_case case_Resource_Metadata = 60
+const Resource_AttioList_case case_Resource_Metadata = 61
+const Resource_AttioTeam_case case_Resource_Metadata = 62
+const Resource_SupabaseOrganization_case case_Resource_Metadata = 63
+const Resource_SupabaseProject_case case_Resource_Metadata = 64
+const Resource_ApolloWorkspace_case case_Resource_Metadata = 65
+const Resource_OpenaiOrganization_case case_Resource_Metadata = 66
+const Resource_OpenaiProject_case case_Resource_Metadata = 67
+const Resource_OpenaiGroup_case case_Resource_Metadata = 68
+const Resource_ClickhouseOrganization_case case_Resource_Metadata = 69
+const Resource_AwsAccount_case case_Resource_Metadata = 73
+const Resource_HubspotAccount_case case_Resource_Metadata = 71
+const Resource_HubspotTeam_case case_Resource_Metadata = 72
+const Resource_AwsIdentityCenterGroup_case case_Resource_Metadata = 74
+const Resource_CalendlyOrganization_case case_Resource_Metadata = 78
+const Resource_VercelTeam_case case_Resource_Metadata = 75
+const Resource_VercelProject_case case_Resource_Metadata = 76
+const Resource_Manual_case case_Resource_Metadata = 77
+const Resource_SentryOrganization_case case_Resource_Metadata = 80
+const Resource_SentryTeam_case case_Resource_Metadata = 79
+const Resource_AwsOrganization_case case_Resource_Metadata = 81
+const Resource_BuildkiteTeam_case case_Resource_Metadata = 82
+const Resource_BuildkiteOrganization_case case_Resource_Metadata = 83
+const Resource_HexGroup_case case_Resource_Metadata = 84
+const Resource_HexWorkspace_case case_Resource_Metadata = 85
+const Resource_GoogleWorkspace_case case_Resource_Metadata = 86
+const Resource_FivetranAccount_case case_Resource_Metadata = 87
+const Resource_FivetranConnection_case case_Resource_Metadata = 88
 
 func (x *Resource) WhichMetadata() case_Resource_Metadata {
 	if x == nil {
@@ -1672,6 +2661,8 @@ func (x *Resource) WhichMetadata() case_Resource_Metadata {
 		return Resource_RampBusiness_case
 	case *resource_TailscaleTailnet_:
 		return Resource_TailscaleTailnet_case
+	case *resource_GongCompany_:
+		return Resource_GongCompany_case
 	case *resource_GongWorkspace_:
 		return Resource_GongWorkspace_case
 	case *resource_GithubOrganization:
@@ -1694,6 +2685,64 @@ func (x *Resource) WhichMetadata() case_Resource_Metadata {
 		return Resource_GoogleStripeAccount_case
 	case *resource_GoogleStripeOrganization_:
 		return Resource_GoogleStripeOrganization_case
+	case *resource_OktaOrganization_:
+		return Resource_OktaOrganization_case
+	case *resource_AttioWorkspace_:
+		return Resource_AttioWorkspace_case
+	case *resource_AttioList_:
+		return Resource_AttioList_case
+	case *resource_AttioTeam_:
+		return Resource_AttioTeam_case
+	case *resource_SupabaseOrganization_:
+		return Resource_SupabaseOrganization_case
+	case *resource_SupabaseProject_:
+		return Resource_SupabaseProject_case
+	case *resource_ApolloWorkspace_:
+		return Resource_ApolloWorkspace_case
+	case *resource_OpenaiOrganization:
+		return Resource_OpenaiOrganization_case
+	case *resource_OpenaiProject:
+		return Resource_OpenaiProject_case
+	case *resource_OpenaiGroup:
+		return Resource_OpenaiGroup_case
+	case *resource_ClickhouseOrganization:
+		return Resource_ClickhouseOrganization_case
+	case *resource_AwsAccount:
+		return Resource_AwsAccount_case
+	case *resource_HubspotAccount:
+		return Resource_HubspotAccount_case
+	case *resource_HubspotTeam:
+		return Resource_HubspotTeam_case
+	case *resource_AwsIdentityCenterGroup:
+		return Resource_AwsIdentityCenterGroup_case
+	case *resource_CalendlyOrganization_:
+		return Resource_CalendlyOrganization_case
+	case *resource_VercelTeam_:
+		return Resource_VercelTeam_case
+	case *resource_VercelProject_:
+		return Resource_VercelProject_case
+	case *resource_Manual_:
+		return Resource_Manual_case
+	case *resource_SentryOrganization_:
+		return Resource_SentryOrganization_case
+	case *resource_SentryTeam_:
+		return Resource_SentryTeam_case
+	case *resource_AwsOrganization:
+		return Resource_AwsOrganization_case
+	case *resource_BuildkiteTeam_:
+		return Resource_BuildkiteTeam_case
+	case *resource_BuildkiteOrganization_:
+		return Resource_BuildkiteOrganization_case
+	case *resource_HexGroup_:
+		return Resource_HexGroup_case
+	case *resource_HexWorkspace_:
+		return Resource_HexWorkspace_case
+	case *resource_GoogleWorkspace_:
+		return Resource_GoogleWorkspace_case
+	case *resource_FivetranAccount_:
+		return Resource_FivetranAccount_case
+	case *resource_FivetranConnection_:
+		return Resource_FivetranConnection_case
 	default:
 		return Resource_Metadata_not_set_case
 	}
@@ -1704,12 +2753,23 @@ type Resource_builder struct {
 
 	// Name of the resource of the format "resources/{id}".
 	Name *string
+	// Link to the resource's page in the Oblique app, for example
+	// "https://us.oblique.security/resources/abc".
+	Uri *string
 	// Display name of the resource.
 	DisplayName *string
 	// Description of the resource.
 	Description *string
 	// The integration that this resource is associated with.
 	Integration *string
+	// The resource this resource is shown under, such as the GitHub organization
+	// that holds a repository or the Slack workspace that holds a channel. The
+	// display parent only organizes how resources are presented. Access to the
+	// display parent says nothing about access to this resource, and the caller
+	// may not be able to view it.
+	//
+	// Unset for a resource that sits at the top level.
+	DisplayParent *string
 	// The identifier the integration uses for this resource.
 	//
 	// IDs are optional and opaque to clients. They are guarenteed to be unique
@@ -1721,14 +2781,14 @@ type Resource_builder struct {
 	Kind *string
 	// A link to the resource in the system that reported it, for example the
 	// member list of a Cloudflare user group. Empty for a resource whose
-	// integration reports no link for it.
+	// integration reports no link for that resource.
 	ResourceUri *string
 	// Create and update timestamps.
 	CreateTime *timestamppb.Timestamp
 	UpdateTime *timestamppb.Timestamp
 	// Resources can only be soft-deleted to preserve logs and history. If this
 	// field is present, the resource has been deleted and won't be returned in
-	// lists.
+	// lists, but can still be fetched by name.
 	DeleteTime *timestamppb.Timestamp
 	// The time when the resource was first switched to `PUSH` mode indicating when
 	// Oblique started managing the resource as the source of truth. Empty
@@ -1736,13 +2796,11 @@ type Resource_builder struct {
 	ManagedStartTime *timestamppb.Timestamp
 	// The number of users that have either direct or indirect access to this
 	// resource.
-	//
-	// Note that this will move to `status.user_count` in the future.
 	UserCount *int32
 	SyncMode  *Resource_SyncMode
 	// Whether the integration that reported this resource can push to the object
-	// backing it. Determined by the access the integration was granted, and
-	// re-evaluated on every sync.
+	// backing the resource. Determined by the access the integration was granted,
+	// and re-evaluated on every sync.
 	SupportsPush *bool
 	// The changes Oblique can push to this resource, determined by the
 	// integration that reported it and re-evaluated on every sync alongside
@@ -1752,12 +2810,14 @@ type Resource_builder struct {
 	Capabilities *Resource_Capabilities
 	// Who can view this resource. An unset visibility is equivalent to PUBLIC.
 	Visibility *Visibility
-	// The rules for each kind of member the resource can hold, as reported by the
-	// integration that owns it. A resource with rules only holds members of the
-	// kinds they name, each at the roles its rule allows.
+	// The rules for each kind of member the resource can hold, as stated by the
+	// integration that owns it. A resource holds only the kinds of member its
+	// rules name, each at the roles its rule allows.
 	//
-	// A resource holds another resource only through a rule for that resource's
-	// kind. A resource without rules holds accounts alone, at any roles.
+	// Each rule applies to a single entitlement. A user can hold access to the
+	// same resource through multiple entitlements with different roles, so they
+	// can hold more roles than a rule allows. How those roles combine depends on
+	// the integration.
 	MemberRules []*Resource_MemberRule
 	// Fields of oneof xxx_hidden_Metadata:
 	// For groups/teams that are sourced from an integration, this
@@ -1778,6 +2838,7 @@ type Resource_builder struct {
 	NotionWorkspace           *Resource_NotionWorkspace
 	RampBusiness              *Resource_RampBusiness
 	TailscaleTailnet          *Resource_TailscaleTailnet
+	GongCompany               *Resource_GongCompany
 	GongWorkspace             *Resource_GongWorkspace
 	GithubOrganization        *Resource_GitHubOrganization
 	GithubRepository          *Resource_GitHubRepository
@@ -1789,11 +2850,38 @@ type Resource_builder struct {
 	SlackUserGroup            *Resource_SlackUserGroup
 	GoogleStripeAccount       *Resource_GoogleStripeAccount
 	GoogleStripeOrganization  *Resource_GoogleStripeOrganization
+	OktaOrganization          *Resource_OktaOrganization
+	AttioWorkspace            *Resource_AttioWorkspace
+	AttioList                 *Resource_AttioList
+	AttioTeam                 *Resource_AttioTeam
+	SupabaseOrganization      *Resource_SupabaseOrganization
+	SupabaseProject           *Resource_SupabaseProject
+	ApolloWorkspace           *Resource_ApolloWorkspace
+	OpenaiOrganization        *Resource_OpenAIOrganization
+	OpenaiProject             *Resource_OpenAIProject
+	OpenaiGroup               *Resource_OpenAIGroup
+	ClickhouseOrganization    *Resource_ClickHouseOrganization
+	AwsAccount                *Resource_AWSAccount
+	HubspotAccount            *Resource_HubSpotAccount
+	HubspotTeam               *Resource_HubSpotTeam
+	AwsIdentityCenterGroup    *Resource_AWSIdentityCenterGroup
+	CalendlyOrganization      *Resource_CalendlyOrganization
+	VercelTeam                *Resource_VercelTeam
+	VercelProject             *Resource_VercelProject
+	Manual                    *Resource_Manual
+	SentryOrganization        *Resource_SentryOrganization
+	SentryTeam                *Resource_SentryTeam
+	AwsOrganization           *Resource_AWSOrganization
+	BuildkiteTeam             *Resource_BuildkiteTeam
+	BuildkiteOrganization     *Resource_BuildkiteOrganization
+	HexGroup                  *Resource_HexGroup
+	HexWorkspace              *Resource_HexWorkspace
+	GoogleWorkspace           *Resource_GoogleWorkspace
+	FivetranAccount           *Resource_FivetranAccount
+	FivetranConnection        *Resource_FivetranConnection
 	// -- end of xxx_hidden_Metadata
-	// The last time this resource was synchronized successfully with its
-	// downstream.
-	SyncTime *timestamppb.Timestamp
-	State    *Resource_State
+	// The progress of background work on this resource.
+	Status *ResourceStatus
 }
 
 func (b0 Resource_builder) Build() *Resource {
@@ -1801,31 +2889,39 @@ func (b0 Resource_builder) Build() *Resource {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 21)
 		x.xxx_hidden_Name = b.Name
 	}
+	if b.Uri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 21)
+		x.xxx_hidden_Uri = b.Uri
+	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 21)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	if b.Description != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 21)
 		x.xxx_hidden_Description = b.Description
 	}
 	if b.Integration != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 21)
 		x.xxx_hidden_Integration = b.Integration
 	}
+	if b.DisplayParent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 21)
+		x.xxx_hidden_DisplayParent = b.DisplayParent
+	}
 	if b.ResourceId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 21)
 		x.xxx_hidden_ResourceId = b.ResourceId
 	}
 	if b.Kind != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 21)
 		x.xxx_hidden_Kind = b.Kind
 	}
 	if b.ResourceUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 21)
 		x.xxx_hidden_ResourceUri = b.ResourceUri
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
@@ -1833,15 +2929,15 @@ func (b0 Resource_builder) Build() *Resource {
 	x.xxx_hidden_DeleteTime = b.DeleteTime
 	x.xxx_hidden_ManagedStartTime = b.ManagedStartTime
 	if b.UserCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 21)
 		x.xxx_hidden_UserCount = *b.UserCount
 	}
 	if b.SyncMode != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 12, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 21)
 		x.xxx_hidden_SyncMode = *b.SyncMode
 	}
 	if b.SupportsPush != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 20)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 21)
 		x.xxx_hidden_SupportsPush = *b.SupportsPush
 	}
 	x.xxx_hidden_Capabilities = b.Capabilities
@@ -1895,6 +2991,9 @@ func (b0 Resource_builder) Build() *Resource {
 	if b.TailscaleTailnet != nil {
 		x.xxx_hidden_Metadata = &resource_TailscaleTailnet_{b.TailscaleTailnet}
 	}
+	if b.GongCompany != nil {
+		x.xxx_hidden_Metadata = &resource_GongCompany_{b.GongCompany}
+	}
 	if b.GongWorkspace != nil {
 		x.xxx_hidden_Metadata = &resource_GongWorkspace_{b.GongWorkspace}
 	}
@@ -1928,11 +3027,94 @@ func (b0 Resource_builder) Build() *Resource {
 	if b.GoogleStripeOrganization != nil {
 		x.xxx_hidden_Metadata = &resource_GoogleStripeOrganization_{b.GoogleStripeOrganization}
 	}
-	x.xxx_hidden_SyncTime = b.SyncTime
-	if b.State != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 19, 20)
-		x.xxx_hidden_State = *b.State
+	if b.OktaOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_OktaOrganization_{b.OktaOrganization}
 	}
+	if b.AttioWorkspace != nil {
+		x.xxx_hidden_Metadata = &resource_AttioWorkspace_{b.AttioWorkspace}
+	}
+	if b.AttioList != nil {
+		x.xxx_hidden_Metadata = &resource_AttioList_{b.AttioList}
+	}
+	if b.AttioTeam != nil {
+		x.xxx_hidden_Metadata = &resource_AttioTeam_{b.AttioTeam}
+	}
+	if b.SupabaseOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_SupabaseOrganization_{b.SupabaseOrganization}
+	}
+	if b.SupabaseProject != nil {
+		x.xxx_hidden_Metadata = &resource_SupabaseProject_{b.SupabaseProject}
+	}
+	if b.ApolloWorkspace != nil {
+		x.xxx_hidden_Metadata = &resource_ApolloWorkspace_{b.ApolloWorkspace}
+	}
+	if b.OpenaiOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_OpenaiOrganization{b.OpenaiOrganization}
+	}
+	if b.OpenaiProject != nil {
+		x.xxx_hidden_Metadata = &resource_OpenaiProject{b.OpenaiProject}
+	}
+	if b.OpenaiGroup != nil {
+		x.xxx_hidden_Metadata = &resource_OpenaiGroup{b.OpenaiGroup}
+	}
+	if b.ClickhouseOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_ClickhouseOrganization{b.ClickhouseOrganization}
+	}
+	if b.AwsAccount != nil {
+		x.xxx_hidden_Metadata = &resource_AwsAccount{b.AwsAccount}
+	}
+	if b.HubspotAccount != nil {
+		x.xxx_hidden_Metadata = &resource_HubspotAccount{b.HubspotAccount}
+	}
+	if b.HubspotTeam != nil {
+		x.xxx_hidden_Metadata = &resource_HubspotTeam{b.HubspotTeam}
+	}
+	if b.AwsIdentityCenterGroup != nil {
+		x.xxx_hidden_Metadata = &resource_AwsIdentityCenterGroup{b.AwsIdentityCenterGroup}
+	}
+	if b.CalendlyOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_CalendlyOrganization_{b.CalendlyOrganization}
+	}
+	if b.VercelTeam != nil {
+		x.xxx_hidden_Metadata = &resource_VercelTeam_{b.VercelTeam}
+	}
+	if b.VercelProject != nil {
+		x.xxx_hidden_Metadata = &resource_VercelProject_{b.VercelProject}
+	}
+	if b.Manual != nil {
+		x.xxx_hidden_Metadata = &resource_Manual_{b.Manual}
+	}
+	if b.SentryOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_SentryOrganization_{b.SentryOrganization}
+	}
+	if b.SentryTeam != nil {
+		x.xxx_hidden_Metadata = &resource_SentryTeam_{b.SentryTeam}
+	}
+	if b.AwsOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_AwsOrganization{b.AwsOrganization}
+	}
+	if b.BuildkiteTeam != nil {
+		x.xxx_hidden_Metadata = &resource_BuildkiteTeam_{b.BuildkiteTeam}
+	}
+	if b.BuildkiteOrganization != nil {
+		x.xxx_hidden_Metadata = &resource_BuildkiteOrganization_{b.BuildkiteOrganization}
+	}
+	if b.HexGroup != nil {
+		x.xxx_hidden_Metadata = &resource_HexGroup_{b.HexGroup}
+	}
+	if b.HexWorkspace != nil {
+		x.xxx_hidden_Metadata = &resource_HexWorkspace_{b.HexWorkspace}
+	}
+	if b.GoogleWorkspace != nil {
+		x.xxx_hidden_Metadata = &resource_GoogleWorkspace_{b.GoogleWorkspace}
+	}
+	if b.FivetranAccount != nil {
+		x.xxx_hidden_Metadata = &resource_FivetranAccount_{b.FivetranAccount}
+	}
+	if b.FivetranConnection != nil {
+		x.xxx_hidden_Metadata = &resource_FivetranConnection_{b.FivetranConnection}
+	}
+	x.xxx_hidden_Status = b.Status
 	return m0
 }
 
@@ -2016,6 +3198,10 @@ type resource_TailscaleTailnet_ struct {
 	TailscaleTailnet *Resource_TailscaleTailnet `protobuf:"bytes,45,opt,name=tailscale_tailnet,json=tailscaleTailnet,oneof"`
 }
 
+type resource_GongCompany_ struct {
+	GongCompany *Resource_GongCompany `protobuf:"bytes,70,opt,name=gong_company,json=gongCompany,oneof"`
+}
+
 type resource_GongWorkspace_ struct {
 	GongWorkspace *Resource_GongWorkspace `protobuf:"bytes,49,opt,name=gong_workspace,json=gongWorkspace,oneof"`
 }
@@ -2060,6 +3246,122 @@ type resource_GoogleStripeOrganization_ struct {
 	GoogleStripeOrganization *Resource_GoogleStripeOrganization `protobuf:"bytes,55,opt,name=google_stripe_organization,json=googleStripeOrganization,oneof"`
 }
 
+type resource_OktaOrganization_ struct {
+	OktaOrganization *Resource_OktaOrganization `protobuf:"bytes,59,opt,name=okta_organization,json=oktaOrganization,oneof"`
+}
+
+type resource_AttioWorkspace_ struct {
+	AttioWorkspace *Resource_AttioWorkspace `protobuf:"bytes,60,opt,name=attio_workspace,json=attioWorkspace,oneof"`
+}
+
+type resource_AttioList_ struct {
+	AttioList *Resource_AttioList `protobuf:"bytes,61,opt,name=attio_list,json=attioList,oneof"`
+}
+
+type resource_AttioTeam_ struct {
+	AttioTeam *Resource_AttioTeam `protobuf:"bytes,62,opt,name=attio_team,json=attioTeam,oneof"`
+}
+
+type resource_SupabaseOrganization_ struct {
+	SupabaseOrganization *Resource_SupabaseOrganization `protobuf:"bytes,63,opt,name=supabase_organization,json=supabaseOrganization,oneof"`
+}
+
+type resource_SupabaseProject_ struct {
+	SupabaseProject *Resource_SupabaseProject `protobuf:"bytes,64,opt,name=supabase_project,json=supabaseProject,oneof"`
+}
+
+type resource_ApolloWorkspace_ struct {
+	ApolloWorkspace *Resource_ApolloWorkspace `protobuf:"bytes,65,opt,name=apollo_workspace,json=apolloWorkspace,oneof"`
+}
+
+type resource_OpenaiOrganization struct {
+	OpenaiOrganization *Resource_OpenAIOrganization `protobuf:"bytes,66,opt,name=openai_organization,json=openaiOrganization,oneof"`
+}
+
+type resource_OpenaiProject struct {
+	OpenaiProject *Resource_OpenAIProject `protobuf:"bytes,67,opt,name=openai_project,json=openaiProject,oneof"`
+}
+
+type resource_OpenaiGroup struct {
+	OpenaiGroup *Resource_OpenAIGroup `protobuf:"bytes,68,opt,name=openai_group,json=openaiGroup,oneof"`
+}
+
+type resource_ClickhouseOrganization struct {
+	ClickhouseOrganization *Resource_ClickHouseOrganization `protobuf:"bytes,69,opt,name=clickhouse_organization,json=clickhouseOrganization,oneof"`
+}
+
+type resource_AwsAccount struct {
+	AwsAccount *Resource_AWSAccount `protobuf:"bytes,73,opt,name=aws_account,json=awsAccount,oneof"`
+}
+
+type resource_HubspotAccount struct {
+	HubspotAccount *Resource_HubSpotAccount `protobuf:"bytes,71,opt,name=hubspot_account,json=hubspotAccount,oneof"`
+}
+
+type resource_HubspotTeam struct {
+	HubspotTeam *Resource_HubSpotTeam `protobuf:"bytes,72,opt,name=hubspot_team,json=hubspotTeam,oneof"`
+}
+
+type resource_AwsIdentityCenterGroup struct {
+	AwsIdentityCenterGroup *Resource_AWSIdentityCenterGroup `protobuf:"bytes,74,opt,name=aws_identity_center_group,json=awsIdentityCenterGroup,oneof"`
+}
+
+type resource_CalendlyOrganization_ struct {
+	CalendlyOrganization *Resource_CalendlyOrganization `protobuf:"bytes,78,opt,name=calendly_organization,json=calendlyOrganization,oneof"`
+}
+
+type resource_VercelTeam_ struct {
+	VercelTeam *Resource_VercelTeam `protobuf:"bytes,75,opt,name=vercel_team,json=vercelTeam,oneof"`
+}
+
+type resource_VercelProject_ struct {
+	VercelProject *Resource_VercelProject `protobuf:"bytes,76,opt,name=vercel_project,json=vercelProject,oneof"`
+}
+
+type resource_Manual_ struct {
+	Manual *Resource_Manual `protobuf:"bytes,77,opt,name=manual,oneof"`
+}
+
+type resource_SentryOrganization_ struct {
+	SentryOrganization *Resource_SentryOrganization `protobuf:"bytes,80,opt,name=sentry_organization,json=sentryOrganization,oneof"`
+}
+
+type resource_SentryTeam_ struct {
+	SentryTeam *Resource_SentryTeam `protobuf:"bytes,79,opt,name=sentry_team,json=sentryTeam,oneof"`
+}
+
+type resource_AwsOrganization struct {
+	AwsOrganization *Resource_AWSOrganization `protobuf:"bytes,81,opt,name=aws_organization,json=awsOrganization,oneof"`
+}
+
+type resource_BuildkiteTeam_ struct {
+	BuildkiteTeam *Resource_BuildkiteTeam `protobuf:"bytes,82,opt,name=buildkite_team,json=buildkiteTeam,oneof"`
+}
+
+type resource_BuildkiteOrganization_ struct {
+	BuildkiteOrganization *Resource_BuildkiteOrganization `protobuf:"bytes,83,opt,name=buildkite_organization,json=buildkiteOrganization,oneof"`
+}
+
+type resource_HexGroup_ struct {
+	HexGroup *Resource_HexGroup `protobuf:"bytes,84,opt,name=hex_group,json=hexGroup,oneof"`
+}
+
+type resource_HexWorkspace_ struct {
+	HexWorkspace *Resource_HexWorkspace `protobuf:"bytes,85,opt,name=hex_workspace,json=hexWorkspace,oneof"`
+}
+
+type resource_GoogleWorkspace_ struct {
+	GoogleWorkspace *Resource_GoogleWorkspace `protobuf:"bytes,86,opt,name=google_workspace,json=googleWorkspace,oneof"`
+}
+
+type resource_FivetranAccount_ struct {
+	FivetranAccount *Resource_FivetranAccount `protobuf:"bytes,87,opt,name=fivetran_account,json=fivetranAccount,oneof"`
+}
+
+type resource_FivetranConnection_ struct {
+	FivetranConnection *Resource_FivetranConnection `protobuf:"bytes,88,opt,name=fivetran_connection,json=fivetranConnection,oneof"`
+}
+
 func (*resource_OktaGroup_) isResource_Metadata() {}
 
 func (*resource_OktaApp_) isResource_Metadata() {}
@@ -2092,6 +3394,8 @@ func (*resource_RampBusiness_) isResource_Metadata() {}
 
 func (*resource_TailscaleTailnet_) isResource_Metadata() {}
 
+func (*resource_GongCompany_) isResource_Metadata() {}
+
 func (*resource_GongWorkspace_) isResource_Metadata() {}
 
 func (*resource_GithubOrganization) isResource_Metadata() {}
@@ -2114,6 +3418,169 @@ func (*resource_GoogleStripeAccount_) isResource_Metadata() {}
 
 func (*resource_GoogleStripeOrganization_) isResource_Metadata() {}
 
+func (*resource_OktaOrganization_) isResource_Metadata() {}
+
+func (*resource_AttioWorkspace_) isResource_Metadata() {}
+
+func (*resource_AttioList_) isResource_Metadata() {}
+
+func (*resource_AttioTeam_) isResource_Metadata() {}
+
+func (*resource_SupabaseOrganization_) isResource_Metadata() {}
+
+func (*resource_SupabaseProject_) isResource_Metadata() {}
+
+func (*resource_ApolloWorkspace_) isResource_Metadata() {}
+
+func (*resource_OpenaiOrganization) isResource_Metadata() {}
+
+func (*resource_OpenaiProject) isResource_Metadata() {}
+
+func (*resource_OpenaiGroup) isResource_Metadata() {}
+
+func (*resource_ClickhouseOrganization) isResource_Metadata() {}
+
+func (*resource_AwsAccount) isResource_Metadata() {}
+
+func (*resource_HubspotAccount) isResource_Metadata() {}
+
+func (*resource_HubspotTeam) isResource_Metadata() {}
+
+func (*resource_AwsIdentityCenterGroup) isResource_Metadata() {}
+
+func (*resource_CalendlyOrganization_) isResource_Metadata() {}
+
+func (*resource_VercelTeam_) isResource_Metadata() {}
+
+func (*resource_VercelProject_) isResource_Metadata() {}
+
+func (*resource_Manual_) isResource_Metadata() {}
+
+func (*resource_SentryOrganization_) isResource_Metadata() {}
+
+func (*resource_SentryTeam_) isResource_Metadata() {}
+
+func (*resource_AwsOrganization) isResource_Metadata() {}
+
+func (*resource_BuildkiteTeam_) isResource_Metadata() {}
+
+func (*resource_BuildkiteOrganization_) isResource_Metadata() {}
+
+func (*resource_HexGroup_) isResource_Metadata() {}
+
+func (*resource_HexWorkspace_) isResource_Metadata() {}
+
+func (*resource_GoogleWorkspace_) isResource_Metadata() {}
+
+func (*resource_FivetranAccount_) isResource_Metadata() {}
+
+func (*resource_FivetranConnection_) isResource_Metadata() {}
+
+// The progress of background work on a resource.
+type ResourceStatus struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_SyncTime    *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=sync_time,json=syncTime"`
+	xxx_hidden_State       ResourceStatus_State   `protobuf:"varint,2,opt,name=state,enum=oblique.security.v1.ResourceStatus_State"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ResourceStatus) Reset() {
+	*x = ResourceStatus{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourceStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceStatus) ProtoMessage() {}
+
+func (x *ResourceStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ResourceStatus) GetSyncTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_SyncTime
+	}
+	return nil
+}
+
+func (x *ResourceStatus) GetState() ResourceStatus_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 1) {
+			return x.xxx_hidden_State
+		}
+	}
+	return ResourceStatus_STATE_UNSPECIFIED
+}
+
+func (x *ResourceStatus) SetSyncTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_SyncTime = v
+}
+
+func (x *ResourceStatus) SetState(v ResourceStatus_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ResourceStatus) HasSyncTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_SyncTime != nil
+}
+
+func (x *ResourceStatus) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ResourceStatus) ClearSyncTime() {
+	x.xxx_hidden_SyncTime = nil
+}
+
+func (x *ResourceStatus) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_State = ResourceStatus_STATE_UNSPECIFIED
+}
+
+type ResourceStatus_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The last time this resource was synchronized successfully with its
+	// downstream.
+	SyncTime *timestamppb.Timestamp
+	State    *ResourceStatus_State
+}
+
+func (b0 ResourceStatus_builder) Build() *ResourceStatus {
+	m0 := &ResourceStatus{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_SyncTime = b.SyncTime
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_State = *b.State
+	}
+	return m0
+}
+
 // A ResourceOwner is a user, team, or group that owns a resource.
 type ResourceOwner struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
@@ -2129,7 +3596,7 @@ type ResourceOwner struct {
 
 func (x *ResourceOwner) Reset() {
 	*x = ResourceOwner{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[1]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2141,7 +3608,7 @@ func (x *ResourceOwner) String() string {
 func (*ResourceOwner) ProtoMessage() {}
 
 func (x *ResourceOwner) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[1]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2282,7 +3749,7 @@ func (b0 ResourceOwner_builder) Build() *ResourceOwner {
 }
 
 // ResourceEffectiveOwner is an output only API object that represents a user
-// who owns a resource, directly or through a team or group that owns it.
+// who owns a resource, directly or through an owning team or group.
 type ResourceEffectiveOwner struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
@@ -2297,7 +3764,7 @@ type ResourceEffectiveOwner struct {
 
 func (x *ResourceEffectiveOwner) Reset() {
 	*x = ResourceEffectiveOwner{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2309,7 +3776,7 @@ func (x *ResourceEffectiveOwner) String() string {
 func (*ResourceEffectiveOwner) ProtoMessage() {}
 
 func (x *ResourceEffectiveOwner) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2444,246 +3911,6 @@ func (b0 ResourceEffectiveOwner_builder) Build() *ResourceEffectiveOwner {
 	}
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_CreateTime = b.CreateTime
-	return m0
-}
-
-// A ResourceAttribute is a key/value pair attached to a resource, sourced from
-// an external system such as Okta. Attributes are arbitrary metadata
-// set by operators.
-type ResourceAttribute struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_CreateTime  *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
-	xxx_hidden_UpdateTime  *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
-	xxx_hidden_Integration *string                `protobuf:"bytes,4,opt,name=integration"`
-	xxx_hidden_Key         *string                `protobuf:"bytes,5,opt,name=key"`
-	xxx_hidden_Value       *string                `protobuf:"bytes,6,opt,name=value"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *ResourceAttribute) Reset() {
-	*x = ResourceAttribute{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResourceAttribute) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResourceAttribute) ProtoMessage() {}
-
-func (x *ResourceAttribute) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *ResourceAttribute) GetName() string {
-	if x != nil {
-		if x.xxx_hidden_Name != nil {
-			return *x.xxx_hidden_Name
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ResourceAttribute) GetCreateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.xxx_hidden_CreateTime
-	}
-	return nil
-}
-
-func (x *ResourceAttribute) GetUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.xxx_hidden_UpdateTime
-	}
-	return nil
-}
-
-func (x *ResourceAttribute) GetIntegration() string {
-	if x != nil {
-		if x.xxx_hidden_Integration != nil {
-			return *x.xxx_hidden_Integration
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ResourceAttribute) GetKey() string {
-	if x != nil {
-		if x.xxx_hidden_Key != nil {
-			return *x.xxx_hidden_Key
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ResourceAttribute) GetValue() string {
-	if x != nil {
-		if x.xxx_hidden_Value != nil {
-			return *x.xxx_hidden_Value
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ResourceAttribute) SetName(v string) {
-	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
-}
-
-func (x *ResourceAttribute) SetCreateTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_CreateTime = v
-}
-
-func (x *ResourceAttribute) SetUpdateTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_UpdateTime = v
-}
-
-func (x *ResourceAttribute) SetIntegration(v string) {
-	x.xxx_hidden_Integration = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
-}
-
-func (x *ResourceAttribute) SetKey(v string) {
-	x.xxx_hidden_Key = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
-}
-
-func (x *ResourceAttribute) SetValue(v string) {
-	x.xxx_hidden_Value = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
-}
-
-func (x *ResourceAttribute) HasName() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
-}
-
-func (x *ResourceAttribute) HasCreateTime() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_CreateTime != nil
-}
-
-func (x *ResourceAttribute) HasUpdateTime() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_UpdateTime != nil
-}
-
-func (x *ResourceAttribute) HasIntegration() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
-}
-
-func (x *ResourceAttribute) HasKey() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
-}
-
-func (x *ResourceAttribute) HasValue() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
-}
-
-func (x *ResourceAttribute) ClearName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
-	x.xxx_hidden_Name = nil
-}
-
-func (x *ResourceAttribute) ClearCreateTime() {
-	x.xxx_hidden_CreateTime = nil
-}
-
-func (x *ResourceAttribute) ClearUpdateTime() {
-	x.xxx_hidden_UpdateTime = nil
-}
-
-func (x *ResourceAttribute) ClearIntegration() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
-	x.xxx_hidden_Integration = nil
-}
-
-func (x *ResourceAttribute) ClearKey() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
-	x.xxx_hidden_Key = nil
-}
-
-func (x *ResourceAttribute) ClearValue() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
-	x.xxx_hidden_Value = nil
-}
-
-type ResourceAttribute_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	// Name of the attribute of the format
-	// "resources/{resource}/resourceattributes/{resource_attribute}".
-	Name *string
-	// Create timestamp of the attribute. This is the time of the first sync that
-	// detected the attribute.
-	CreateTime *timestamppb.Timestamp
-	// The last time that the attribute was modified.
-	UpdateTime *timestamppb.Timestamp
-	// The integration that manages the attribute.
-	//
-	// Format: `integrations/{integration}`
-	Integration *string
-	// The key of the attribute.
-	Key *string
-	// The value of the attribute.
-	Value *string
-}
-
-func (b0 ResourceAttribute_builder) Build() *ResourceAttribute {
-	m0 := &ResourceAttribute{}
-	b, x := &b0, m0
-	_, _ = b, x
-	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
-		x.xxx_hidden_Name = b.Name
-	}
-	x.xxx_hidden_CreateTime = b.CreateTime
-	x.xxx_hidden_UpdateTime = b.UpdateTime
-	if b.Integration != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
-		x.xxx_hidden_Integration = b.Integration
-	}
-	if b.Key != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
-		x.xxx_hidden_Key = b.Key
-	}
-	if b.Value != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
-		x.xxx_hidden_Value = b.Value
-	}
 	return m0
 }
 
@@ -3036,8 +4263,8 @@ type ListResourcesRequest_builder struct {
 	ShowDeleted *bool
 	// Filter that can be used to search for resources. Supported filters are:
 	//
-	// - integration - Search by the integration that the resource is associated
-	//   with.
+	// - integration="integrations/{id}" - Search by the integration that the
+	//   resource is associated with.
 	// - owner="users/{id}", owner="users/me", owner="teams/{id}",
 	//   owner="groups/{id}" - Search by the owner of the resource. For users
 	//   this includes transitive ownerships via a team or group.
@@ -4542,363 +5769,6 @@ func (b0 ListResourceEffectiveOwnersResponse_builder) Build() *ListResourceEffec
 	return m0
 }
 
-type GetResourceAttributeRequest struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *GetResourceAttributeRequest) Reset() {
-	*x = GetResourceAttributeRequest{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetResourceAttributeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetResourceAttributeRequest) ProtoMessage() {}
-
-func (x *GetResourceAttributeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *GetResourceAttributeRequest) GetName() string {
-	if x != nil {
-		if x.xxx_hidden_Name != nil {
-			return *x.xxx_hidden_Name
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *GetResourceAttributeRequest) SetName(v string) {
-	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
-}
-
-func (x *GetResourceAttributeRequest) HasName() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
-}
-
-func (x *GetResourceAttributeRequest) ClearName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
-	x.xxx_hidden_Name = nil
-}
-
-type GetResourceAttributeRequest_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	// Format: resources/{resource}/resourceattributes/{resource_attribute}
-	Name *string
-}
-
-func (b0 GetResourceAttributeRequest_builder) Build() *GetResourceAttributeRequest {
-	m0 := &GetResourceAttributeRequest{}
-	b, x := &b0, m0
-	_, _ = b, x
-	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
-		x.xxx_hidden_Name = b.Name
-	}
-	return m0
-}
-
-type ListResourceAttributesRequest struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Parent      *string                `protobuf:"bytes,1,opt,name=parent"`
-	xxx_hidden_PageSize    int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize"`
-	xxx_hidden_PageToken   *string                `protobuf:"bytes,3,opt,name=page_token,json=pageToken"`
-	xxx_hidden_Filter      *string                `protobuf:"bytes,4,opt,name=filter"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *ListResourceAttributesRequest) Reset() {
-	*x = ListResourceAttributesRequest{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListResourceAttributesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListResourceAttributesRequest) ProtoMessage() {}
-
-func (x *ListResourceAttributesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *ListResourceAttributesRequest) GetParent() string {
-	if x != nil {
-		if x.xxx_hidden_Parent != nil {
-			return *x.xxx_hidden_Parent
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ListResourceAttributesRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.xxx_hidden_PageSize
-	}
-	return 0
-}
-
-func (x *ListResourceAttributesRequest) GetPageToken() string {
-	if x != nil {
-		if x.xxx_hidden_PageToken != nil {
-			return *x.xxx_hidden_PageToken
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ListResourceAttributesRequest) GetFilter() string {
-	if x != nil {
-		if x.xxx_hidden_Filter != nil {
-			return *x.xxx_hidden_Filter
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ListResourceAttributesRequest) SetParent(v string) {
-	x.xxx_hidden_Parent = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
-}
-
-func (x *ListResourceAttributesRequest) SetPageSize(v int32) {
-	x.xxx_hidden_PageSize = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
-}
-
-func (x *ListResourceAttributesRequest) SetPageToken(v string) {
-	x.xxx_hidden_PageToken = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
-}
-
-func (x *ListResourceAttributesRequest) SetFilter(v string) {
-	x.xxx_hidden_Filter = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
-}
-
-func (x *ListResourceAttributesRequest) HasParent() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
-}
-
-func (x *ListResourceAttributesRequest) HasPageSize() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
-}
-
-func (x *ListResourceAttributesRequest) HasPageToken() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
-}
-
-func (x *ListResourceAttributesRequest) HasFilter() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
-}
-
-func (x *ListResourceAttributesRequest) ClearParent() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
-	x.xxx_hidden_Parent = nil
-}
-
-func (x *ListResourceAttributesRequest) ClearPageSize() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_PageSize = 0
-}
-
-func (x *ListResourceAttributesRequest) ClearPageToken() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
-	x.xxx_hidden_PageToken = nil
-}
-
-func (x *ListResourceAttributesRequest) ClearFilter() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
-	x.xxx_hidden_Filter = nil
-}
-
-type ListResourceAttributesRequest_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	// Format: "resources/{resource}", or "resources/-" to list across all
-	// resources.
-	Parent *string
-	// The maximum number of resource attributes to return. This service may
-	// return fewer than this value.
-	PageSize *int32
-	// A page token, received from a previous `ListResourceAttributes` call.
-	PageToken *string
-	// Optional filter to be used. This currently only supports filtering by
-	// integration name:
-	//
-	// filter=integration="integrations/okta"
-	Filter *string
-}
-
-func (b0 ListResourceAttributesRequest_builder) Build() *ListResourceAttributesRequest {
-	m0 := &ListResourceAttributesRequest{}
-	b, x := &b0, m0
-	_, _ = b, x
-	if b.Parent != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
-		x.xxx_hidden_Parent = b.Parent
-	}
-	if b.PageSize != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
-		x.xxx_hidden_PageSize = *b.PageSize
-	}
-	if b.PageToken != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
-		x.xxx_hidden_PageToken = b.PageToken
-	}
-	if b.Filter != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
-		x.xxx_hidden_Filter = b.Filter
-	}
-	return m0
-}
-
-type ListResourceAttributesResponse struct {
-	state                         protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_ResourceAttributes *[]*ResourceAttribute  `protobuf:"bytes,1,rep,name=resource_attributes,json=resourceAttributes"`
-	xxx_hidden_NextPageToken      *string                `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken"`
-	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
-	XXX_presence                  [1]uint32
-	unknownFields                 protoimpl.UnknownFields
-	sizeCache                     protoimpl.SizeCache
-}
-
-func (x *ListResourceAttributesResponse) Reset() {
-	*x = ListResourceAttributesResponse{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListResourceAttributesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListResourceAttributesResponse) ProtoMessage() {}
-
-func (x *ListResourceAttributesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *ListResourceAttributesResponse) GetResourceAttributes() []*ResourceAttribute {
-	if x != nil {
-		if x.xxx_hidden_ResourceAttributes != nil {
-			return *x.xxx_hidden_ResourceAttributes
-		}
-	}
-	return nil
-}
-
-func (x *ListResourceAttributesResponse) GetNextPageToken() string {
-	if x != nil {
-		if x.xxx_hidden_NextPageToken != nil {
-			return *x.xxx_hidden_NextPageToken
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *ListResourceAttributesResponse) SetResourceAttributes(v []*ResourceAttribute) {
-	x.xxx_hidden_ResourceAttributes = &v
-}
-
-func (x *ListResourceAttributesResponse) SetNextPageToken(v string) {
-	x.xxx_hidden_NextPageToken = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
-}
-
-func (x *ListResourceAttributesResponse) HasNextPageToken() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
-}
-
-func (x *ListResourceAttributesResponse) ClearNextPageToken() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_NextPageToken = nil
-}
-
-type ListResourceAttributesResponse_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	ResourceAttributes []*ResourceAttribute
-	// A token, which can be sent as `page_token` to retrieve the next page.
-	NextPageToken *string
-}
-
-func (b0 ListResourceAttributesResponse_builder) Build() *ListResourceAttributesResponse {
-	m0 := &ListResourceAttributesResponse{}
-	b, x := &b0, m0
-	_, _ = b, x
-	x.xxx_hidden_ResourceAttributes = &b.ResourceAttributes
-	if b.NextPageToken != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_NextPageToken = b.NextPageToken
-	}
-	return m0
-}
-
 // The changes Oblique can push to the membership of a resource. Many systems
 // let an integration change the role a member holds without letting it add
 // or remove the member.
@@ -4915,7 +5785,7 @@ type Resource_Capabilities struct {
 
 func (x *Resource_Capabilities) Reset() {
 	*x = Resource_Capabilities{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[25]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4927,7 +5797,7 @@ func (x *Resource_Capabilities) String() string {
 func (*Resource_Capabilities) ProtoMessage() {}
 
 func (x *Resource_Capabilities) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[25]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5041,10 +5911,10 @@ func (b0 Resource_Capabilities_builder) Build() *Resource_Capabilities {
 	return m0
 }
 
-// A rule for one kind of member of a resource, as the integration that owns
-// the resource reports it. It says which roles that kind of member can be
-// granted, and how many resources of the same kind as this one it can hold at
-// once.
+// A rule for one kind of member of a resource, stated by the integration that
+// owns the resource. A rule says which roles that kind of member can be
+// granted, how many of those roles at once, and how many resources of this
+// kind such a member can hold at once.
 //
 // For example, a GitHub team can be nested under another team. It holds its
 // parent without a role, and can only have one parent.
@@ -5054,6 +5924,7 @@ type Resource_MemberRule struct {
 	xxx_hidden_RoleGroups  *[]*Resource_MemberRule_RoleGroup `protobuf:"bytes,2,rep,name=role_groups,json=roleGroups"`
 	xxx_hidden_MinRoles    int32                             `protobuf:"varint,4,opt,name=min_roles,json=minRoles"`
 	xxx_hidden_MaxHeld     int32                             `protobuf:"varint,3,opt,name=max_held,json=maxHeld"`
+	xxx_hidden_Description *string                           `protobuf:"bytes,5,opt,name=description"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -5062,7 +5933,7 @@ type Resource_MemberRule struct {
 
 func (x *Resource_MemberRule) Reset() {
 	*x = Resource_MemberRule{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[26]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5074,7 +5945,7 @@ func (x *Resource_MemberRule) String() string {
 func (*Resource_MemberRule) ProtoMessage() {}
 
 func (x *Resource_MemberRule) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[26]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5118,9 +5989,19 @@ func (x *Resource_MemberRule) GetMaxHeld() int32 {
 	return 0
 }
 
+func (x *Resource_MemberRule) GetDescription() string {
+	if x != nil {
+		if x.xxx_hidden_Description != nil {
+			return *x.xxx_hidden_Description
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *Resource_MemberRule) SetMemberKind(v string) {
 	x.xxx_hidden_MemberKind = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
 }
 
 func (x *Resource_MemberRule) SetRoleGroups(v []*Resource_MemberRule_RoleGroup) {
@@ -5129,12 +6010,17 @@ func (x *Resource_MemberRule) SetRoleGroups(v []*Resource_MemberRule_RoleGroup) 
 
 func (x *Resource_MemberRule) SetMinRoles(v int32) {
 	x.xxx_hidden_MinRoles = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
 }
 
 func (x *Resource_MemberRule) SetMaxHeld(v int32) {
 	x.xxx_hidden_MaxHeld = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *Resource_MemberRule) SetDescription(v string) {
+	x.xxx_hidden_Description = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
 }
 
 func (x *Resource_MemberRule) HasMemberKind() bool {
@@ -5158,6 +6044,13 @@ func (x *Resource_MemberRule) HasMaxHeld() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
+func (x *Resource_MemberRule) HasDescription() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
 func (x *Resource_MemberRule) ClearMemberKind() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_MemberKind = nil
@@ -5173,6 +6066,11 @@ func (x *Resource_MemberRule) ClearMaxHeld() {
 	x.xxx_hidden_MaxHeld = 0
 }
 
+func (x *Resource_MemberRule) ClearDescription() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_Description = nil
+}
+
 type Resource_MemberRule_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -5181,28 +6079,22 @@ type Resource_MemberRule_builder struct {
 	// "account" covers the accounts the integration reports, which users,
 	// teams and groups hold the resource through. Any other value is a kind of
 	// resource from the same integration, named as that resource's `kind`
-	// names it: the name of the field in Resource that holds it, such as
+	// names the kind: the name of the field in Resource that holds it, such as
 	// "github_team".
 	MemberKind *string
-	// The roles such a member can hold, in groups that each say how many of
-	// their roles an entitlement names. An entitlement can only name roles in
-	// one of the groups, and its count in each group must fall between the
-	// group's min and max. A rule without groups places no constraint on roles.
-	//
-	// For example, a team holds a GitHub repository at exactly one permission,
-	// but never triage plus: a group of triage plus with a max of zero, and a
-	// group covering every other permission with a min and max of one.
+	// The roles such a member can be granted on the resource, in groups. Each
+	// role is in one group. When the groups name no roles, such a member holds
+	// the resource without one.
 	RoleGroups []*Resource_MemberRule_RoleGroup
-	// The fewest roles such an entitlement names across all the groups. Zero
-	// places no minimum.
-	//
-	// For example, a person in a GitHub organization is an owner or a member at
-	// most, and holds any of the organization's own roles besides, but always
-	// holds at least one role.
+	// The fewest roles an entitlement for such a member names, across all the
+	// groups. Zero places no minimum.
 	MinRoles *int32
 	// The most resources of this resource's kind such a member can hold at
 	// once. Zero places no limit.
 	MaxHeld *int32
+	// The rule in plain words, such as "GitHub teams can only have one role."
+	// Empty when the rule places no limit beyond needing a role.
+	Description *string
 }
 
 func (b0 Resource_MemberRule_builder) Build() *Resource_MemberRule {
@@ -5210,17 +6102,138 @@ func (b0 Resource_MemberRule_builder) Build() *Resource_MemberRule {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.MemberKind != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
 		x.xxx_hidden_MemberKind = b.MemberKind
 	}
 	x.xxx_hidden_RoleGroups = &b.RoleGroups
 	if b.MinRoles != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
 		x.xxx_hidden_MinRoles = *b.MinRoles
 	}
 	if b.MaxHeld != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
 		x.xxx_hidden_MaxHeld = *b.MaxHeld
+	}
+	if b.Description != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_Description = b.Description
+	}
+	return m0
+}
+
+// An Okta organization, the org an integration is connected to. Its members
+// are the accounts of every user in the org.
+type Resource_OktaOrganization struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id            *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_DomainBaseUri *string                `protobuf:"bytes,2,opt,name=domain_base_uri,json=domainBaseUri"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *Resource_OktaOrganization) Reset() {
+	*x = Resource_OktaOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_OktaOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_OktaOrganization) ProtoMessage() {}
+
+func (x *Resource_OktaOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_OktaOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_OktaOrganization) GetDomainBaseUri() string {
+	if x != nil {
+		if x.xxx_hidden_DomainBaseUri != nil {
+			return *x.xxx_hidden_DomainBaseUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_OktaOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_OktaOrganization) SetDomainBaseUri(v string) {
+	x.xxx_hidden_DomainBaseUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_OktaOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_OktaOrganization) HasDomainBaseUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_OktaOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_OktaOrganization) ClearDomainBaseUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_DomainBaseUri = nil
+}
+
+type Resource_OktaOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Okta assigns the organization.
+	Id *string
+	// Full base URL of the Okta domain, including the schema. Used to generate
+	// a URL to the organization. For example:
+	// `https://dev-45752433-admin.okta.com`
+	DomainBaseUri *string
+}
+
+func (b0 Resource_OktaOrganization_builder) Build() *Resource_OktaOrganization {
+	m0 := &Resource_OktaOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.DomainBaseUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_DomainBaseUri = b.DomainBaseUri
 	}
 	return m0
 }
@@ -5237,7 +6250,7 @@ type Resource_OktaGroupRule struct {
 
 func (x *Resource_OktaGroupRule) Reset() {
 	*x = Resource_OktaGroupRule{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[27]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5249,7 +6262,7 @@ func (x *Resource_OktaGroupRule) String() string {
 func (*Resource_OktaGroupRule) ProtoMessage() {}
 
 func (x *Resource_OktaGroupRule) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[27]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5339,23 +6352,21 @@ func (b0 Resource_OktaGroupRule_builder) Build() *Resource_OktaGroupRule {
 }
 
 type Resource_OktaGroup struct {
-	state                             protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Id                     *string                    `protobuf:"bytes,1,opt,name=id"`
-	xxx_hidden_DomainBaseUri          *string                    `protobuf:"bytes,2,opt,name=domain_base_uri,json=domainBaseUri"`
-	xxx_hidden_GroupCreateName        *string                    `protobuf:"bytes,5,opt,name=group_create_name,json=groupCreateName"`
-	xxx_hidden_GroupCreateDescription *string                    `protobuf:"bytes,6,opt,name=group_create_description,json=groupCreateDescription"`
-	xxx_hidden_GroupRules             *[]*Resource_OktaGroupRule `protobuf:"bytes,7,rep,name=group_rules,json=groupRules"`
-	xxx_hidden_AppId                  *string                    `protobuf:"bytes,9,opt,name=app_id,json=appId"`
-	xxx_hidden_Type                   Resource_OktaGroup_Type    `protobuf:"varint,8,opt,name=type,enum=oblique.security.v1.Resource_OktaGroup_Type"`
-	XXX_raceDetectHookData            protoimpl.RaceDetectHookData
-	XXX_presence                      [1]uint32
-	unknownFields                     protoimpl.UnknownFields
-	sizeCache                         protoimpl.SizeCache
+	state                    protoimpl.MessageState     `protogen:"opaque.v1"`
+	xxx_hidden_Id            *string                    `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_DomainBaseUri *string                    `protobuf:"bytes,2,opt,name=domain_base_uri,json=domainBaseUri"`
+	xxx_hidden_GroupRules    *[]*Resource_OktaGroupRule `protobuf:"bytes,7,rep,name=group_rules,json=groupRules"`
+	xxx_hidden_AppId         *string                    `protobuf:"bytes,9,opt,name=app_id,json=appId"`
+	xxx_hidden_Type          Resource_OktaGroup_Type    `protobuf:"varint,8,opt,name=type,enum=oblique.security.v1.Resource_OktaGroup_Type"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *Resource_OktaGroup) Reset() {
 	*x = Resource_OktaGroup{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[28]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5367,7 +6378,7 @@ func (x *Resource_OktaGroup) String() string {
 func (*Resource_OktaGroup) ProtoMessage() {}
 
 func (x *Resource_OktaGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[28]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5398,26 +6409,6 @@ func (x *Resource_OktaGroup) GetDomainBaseUri() string {
 	return ""
 }
 
-func (x *Resource_OktaGroup) GetGroupCreateName() string {
-	if x != nil {
-		if x.xxx_hidden_GroupCreateName != nil {
-			return *x.xxx_hidden_GroupCreateName
-		}
-		return ""
-	}
-	return ""
-}
-
-func (x *Resource_OktaGroup) GetGroupCreateDescription() string {
-	if x != nil {
-		if x.xxx_hidden_GroupCreateDescription != nil {
-			return *x.xxx_hidden_GroupCreateDescription
-		}
-		return ""
-	}
-	return ""
-}
-
 func (x *Resource_OktaGroup) GetGroupRules() []*Resource_OktaGroupRule {
 	if x != nil {
 		if x.xxx_hidden_GroupRules != nil {
@@ -5439,7 +6430,7 @@ func (x *Resource_OktaGroup) GetAppId() string {
 
 func (x *Resource_OktaGroup) GetType() Resource_OktaGroup_Type {
 	if x != nil {
-		if protoimpl.X.Present(&(x.XXX_presence[0]), 6) {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 4) {
 			return x.xxx_hidden_Type
 		}
 	}
@@ -5448,22 +6439,12 @@ func (x *Resource_OktaGroup) GetType() Resource_OktaGroup_Type {
 
 func (x *Resource_OktaGroup) SetId(v string) {
 	x.xxx_hidden_Id = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
 }
 
 func (x *Resource_OktaGroup) SetDomainBaseUri(v string) {
 	x.xxx_hidden_DomainBaseUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
-}
-
-func (x *Resource_OktaGroup) SetGroupCreateName(v string) {
-	x.xxx_hidden_GroupCreateName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
-}
-
-func (x *Resource_OktaGroup) SetGroupCreateDescription(v string) {
-	x.xxx_hidden_GroupCreateDescription = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
 }
 
 func (x *Resource_OktaGroup) SetGroupRules(v []*Resource_OktaGroupRule) {
@@ -5472,12 +6453,12 @@ func (x *Resource_OktaGroup) SetGroupRules(v []*Resource_OktaGroupRule) {
 
 func (x *Resource_OktaGroup) SetAppId(v string) {
 	x.xxx_hidden_AppId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
 }
 
 func (x *Resource_OktaGroup) SetType(v Resource_OktaGroup_Type) {
 	x.xxx_hidden_Type = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
 }
 
 func (x *Resource_OktaGroup) HasId() bool {
@@ -5494,32 +6475,18 @@ func (x *Resource_OktaGroup) HasDomainBaseUri() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
-func (x *Resource_OktaGroup) HasGroupCreateName() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
-}
-
-func (x *Resource_OktaGroup) HasGroupCreateDescription() bool {
+func (x *Resource_OktaGroup) HasAppId() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
-func (x *Resource_OktaGroup) HasAppId() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
-}
-
 func (x *Resource_OktaGroup) HasType() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
 }
 
 func (x *Resource_OktaGroup) ClearId() {
@@ -5532,23 +6499,13 @@ func (x *Resource_OktaGroup) ClearDomainBaseUri() {
 	x.xxx_hidden_DomainBaseUri = nil
 }
 
-func (x *Resource_OktaGroup) ClearGroupCreateName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
-	x.xxx_hidden_GroupCreateName = nil
-}
-
-func (x *Resource_OktaGroup) ClearGroupCreateDescription() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
-	x.xxx_hidden_GroupCreateDescription = nil
-}
-
 func (x *Resource_OktaGroup) ClearAppId() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_AppId = nil
 }
 
 func (x *Resource_OktaGroup) ClearType() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
 	x.xxx_hidden_Type = Resource_OktaGroup_TYPE_UNSPECIFIED
 }
 
@@ -5561,16 +6518,6 @@ type Resource_OktaGroup_builder struct {
 	// Full base URL of the Okta domain, including the schema. For example:
 	// `https://dev-45752433-admin.okta.com`
 	DomainBaseUri *string
-	// If provided, the name of a group to be created in Okta. Rejected by
-	// CreateResource and UpdateResource.
-	//
-	// (-- api-linter: core::0122::name-suffix=disabled
-	//     aip.dev/not-precedent: "_name" references the display name not a
-	//     resource name --)
-	GroupCreateName *string
-	// If provided, the description of the group to be created in Okta.
-	// Rejected by CreateResource and UpdateResource.
-	GroupCreateDescription *string
 	// The set of rules that are applied to the group.
 	GroupRules []*Resource_OktaGroupRule
 	// When the group is an `APP_GROUP`, this field will be set to the ID of the
@@ -5584,28 +6531,20 @@ func (b0 Resource_OktaGroup_builder) Build() *Resource_OktaGroup {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Id != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
 		x.xxx_hidden_Id = b.Id
 	}
 	if b.DomainBaseUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
 		x.xxx_hidden_DomainBaseUri = b.DomainBaseUri
-	}
-	if b.GroupCreateName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
-		x.xxx_hidden_GroupCreateName = b.GroupCreateName
-	}
-	if b.GroupCreateDescription != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
-		x.xxx_hidden_GroupCreateDescription = b.GroupCreateDescription
 	}
 	x.xxx_hidden_GroupRules = &b.GroupRules
 	if b.AppId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
 		x.xxx_hidden_AppId = b.AppId
 	}
 	if b.Type != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
 		x.xxx_hidden_Type = *b.Type
 	}
 	return m0
@@ -5623,7 +6562,7 @@ type Resource_OktaGroupPush struct {
 
 func (x *Resource_OktaGroupPush) Reset() {
 	*x = Resource_OktaGroupPush{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[29]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5635,7 +6574,7 @@ func (x *Resource_OktaGroupPush) String() string {
 func (*Resource_OktaGroupPush) ProtoMessage() {}
 
 func (x *Resource_OktaGroupPush) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[29]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5729,7 +6668,6 @@ type Resource_OktaApp struct {
 	xxx_hidden_Id               *string                      `protobuf:"bytes,1,opt,name=id"`
 	xxx_hidden_Oin              *string                      `protobuf:"bytes,3,opt,name=oin"`
 	xxx_hidden_DomainBaseUri    *string                      `protobuf:"bytes,2,opt,name=domain_base_uri,json=domainBaseUri"`
-	xxx_hidden_GroupAssignments []string                     `protobuf:"bytes,4,rep,name=group_assignments,json=groupAssignments"`
 	xxx_hidden_Pushes           *[]*Resource_OktaGroupPush   `protobuf:"bytes,5,rep,name=pushes"`
 	xxx_hidden_AppLinks         *[]*Resource_OktaApp_AppLink `protobuf:"bytes,6,rep,name=app_links,json=appLinks"`
 	xxx_hidden_Status           *string                      `protobuf:"bytes,7,opt,name=status"`
@@ -5742,7 +6680,7 @@ type Resource_OktaApp struct {
 
 func (x *Resource_OktaApp) Reset() {
 	*x = Resource_OktaApp{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[30]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5754,7 +6692,7 @@ func (x *Resource_OktaApp) String() string {
 func (*Resource_OktaApp) ProtoMessage() {}
 
 func (x *Resource_OktaApp) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[30]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5795,13 +6733,6 @@ func (x *Resource_OktaApp) GetDomainBaseUri() string {
 	return ""
 }
 
-func (x *Resource_OktaApp) GetGroupAssignments() []string {
-	if x != nil {
-		return x.xxx_hidden_GroupAssignments
-	}
-	return nil
-}
-
 func (x *Resource_OktaApp) GetPushes() []*Resource_OktaGroupPush {
 	if x != nil {
 		if x.xxx_hidden_Pushes != nil {
@@ -5839,21 +6770,17 @@ func (x *Resource_OktaApp) GetGroupPushEnabled() bool {
 
 func (x *Resource_OktaApp) SetId(v string) {
 	x.xxx_hidden_Id = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
 }
 
 func (x *Resource_OktaApp) SetOin(v string) {
 	x.xxx_hidden_Oin = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
 }
 
 func (x *Resource_OktaApp) SetDomainBaseUri(v string) {
 	x.xxx_hidden_DomainBaseUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
-}
-
-func (x *Resource_OktaApp) SetGroupAssignments(v []string) {
-	x.xxx_hidden_GroupAssignments = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
 }
 
 func (x *Resource_OktaApp) SetPushes(v []*Resource_OktaGroupPush) {
@@ -5866,12 +6793,12 @@ func (x *Resource_OktaApp) SetAppLinks(v []*Resource_OktaApp_AppLink) {
 
 func (x *Resource_OktaApp) SetStatus(v string) {
 	x.xxx_hidden_Status = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
 }
 
 func (x *Resource_OktaApp) SetGroupPushEnabled(v bool) {
 	x.xxx_hidden_GroupPushEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 8)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
 }
 
 func (x *Resource_OktaApp) HasId() bool {
@@ -5899,14 +6826,14 @@ func (x *Resource_OktaApp) HasStatus() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
 func (x *Resource_OktaApp) HasGroupPushEnabled() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
 }
 
 func (x *Resource_OktaApp) ClearId() {
@@ -5925,12 +6852,12 @@ func (x *Resource_OktaApp) ClearDomainBaseUri() {
 }
 
 func (x *Resource_OktaApp) ClearStatus() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
 	x.xxx_hidden_Status = nil
 }
 
 func (x *Resource_OktaApp) ClearGroupPushEnabled() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
 	x.xxx_hidden_GroupPushEnabled = false
 }
 
@@ -5945,8 +6872,6 @@ type Resource_OktaApp_builder struct {
 	// a URL to the app. For example:
 	// `https://dev-45752433-admin.okta.com`
 	DomainBaseUri *string
-	// The IDs of the Okta groups that are assigned to the app.
-	GroupAssignments []string
 	// The set of pushes that are applied to the app.
 	Pushes []*Resource_OktaGroupPush
 	// The set of app links for launching the app. Most apps have a single
@@ -5964,26 +6889,25 @@ func (b0 Resource_OktaApp_builder) Build() *Resource_OktaApp {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Id != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
 		x.xxx_hidden_Id = b.Id
 	}
 	if b.Oin != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
 		x.xxx_hidden_Oin = b.Oin
 	}
 	if b.DomainBaseUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
 		x.xxx_hidden_DomainBaseUri = b.DomainBaseUri
 	}
-	x.xxx_hidden_GroupAssignments = b.GroupAssignments
 	x.xxx_hidden_Pushes = &b.Pushes
 	x.xxx_hidden_AppLinks = &b.AppLinks
 	if b.Status != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
 		x.xxx_hidden_Status = b.Status
 	}
 	if b.GroupPushEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 8)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
 		x.xxx_hidden_GroupPushEnabled = *b.GroupPushEnabled
 	}
 	return m0
@@ -6001,7 +6925,7 @@ type Resource_GoogleGroup struct {
 
 func (x *Resource_GoogleGroup) Reset() {
 	*x = Resource_GoogleGroup{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[31]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6013,7 +6937,7 @@ func (x *Resource_GoogleGroup) String() string {
 func (*Resource_GoogleGroup) ProtoMessage() {}
 
 func (x *Resource_GoogleGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[31]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6117,7 +7041,7 @@ type Resource_GitHubTeam struct {
 
 func (x *Resource_GitHubTeam) Reset() {
 	*x = Resource_GitHubTeam{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[32]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6129,7 +7053,7 @@ func (x *Resource_GitHubTeam) String() string {
 func (*Resource_GitHubTeam) ProtoMessage() {}
 
 func (x *Resource_GitHubTeam) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[32]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6266,7 +7190,7 @@ type Resource_GitHubOrganization struct {
 
 func (x *Resource_GitHubOrganization) Reset() {
 	*x = Resource_GitHubOrganization{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[33]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6278,7 +7202,7 @@ func (x *Resource_GitHubOrganization) String() string {
 func (*Resource_GitHubOrganization) ProtoMessage() {}
 
 func (x *Resource_GitHubOrganization) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[33]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6386,7 +7310,7 @@ type Resource_GitHubRepository struct {
 
 func (x *Resource_GitHubRepository) Reset() {
 	*x = Resource_GitHubRepository{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[34]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6398,7 +7322,7 @@ func (x *Resource_GitHubRepository) String() string {
 func (*Resource_GitHubRepository) ProtoMessage() {}
 
 func (x *Resource_GitHubRepository) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[34]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6554,7 +7478,7 @@ type Resource_GitHubRepository_builder struct {
 	NodeId *string
 	// The login of the organization that owns the repository, as it appears in
 	// URLs. Oblique connects only to organizations, so every repository has
-	// one.
+	// an organization login.
 	OrganizationLogin *string
 	Visibility        *Resource_GitHubRepository_Visibility
 	// Whether the repository is archived, which makes it read-only.
@@ -6601,7 +7525,7 @@ type Resource_CloudflareUserGroup struct {
 
 func (x *Resource_CloudflareUserGroup) Reset() {
 	*x = Resource_CloudflareUserGroup{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[35]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6613,7 +7537,7 @@ func (x *Resource_CloudflareUserGroup) String() string {
 func (*Resource_CloudflareUserGroup) ProtoMessage() {}
 
 func (x *Resource_CloudflareUserGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[35]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6684,7 +7608,7 @@ type Resource_CloudflareResourceGroup struct {
 
 func (x *Resource_CloudflareResourceGroup) Reset() {
 	*x = Resource_CloudflareResourceGroup{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[36]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6696,7 +7620,7 @@ func (x *Resource_CloudflareResourceGroup) String() string {
 func (*Resource_CloudflareResourceGroup) ProtoMessage() {}
 
 func (x *Resource_CloudflareResourceGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[36]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6816,7 +7740,7 @@ type Resource_LinearWorkspace struct {
 
 func (x *Resource_LinearWorkspace) Reset() {
 	*x = Resource_LinearWorkspace{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[37]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6828,7 +7752,7 @@ func (x *Resource_LinearWorkspace) String() string {
 func (*Resource_LinearWorkspace) ProtoMessage() {}
 
 func (x *Resource_LinearWorkspace) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[37]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6935,7 +7859,7 @@ type Resource_LinearTeam struct {
 
 func (x *Resource_LinearTeam) Reset() {
 	*x = Resource_LinearTeam{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[38]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6947,7 +7871,7 @@ func (x *Resource_LinearTeam) String() string {
 func (*Resource_LinearTeam) ProtoMessage() {}
 
 func (x *Resource_LinearTeam) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[38]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7070,7 +7994,7 @@ func (b0 Resource_LinearTeam_builder) Build() *Resource_LinearTeam {
 	return m0
 }
 
-// An Anthropic organization. Its members are every account in the
+// A Claude Console organization. Its members are every account in the
 // organization, whether or not they belong to a workspace.
 type Resource_ClaudeConsoleOrganization struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
@@ -7083,7 +8007,7 @@ type Resource_ClaudeConsoleOrganization struct {
 
 func (x *Resource_ClaudeConsoleOrganization) Reset() {
 	*x = Resource_ClaudeConsoleOrganization{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[39]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7095,7 +8019,7 @@ func (x *Resource_ClaudeConsoleOrganization) String() string {
 func (*Resource_ClaudeConsoleOrganization) ProtoMessage() {}
 
 func (x *Resource_ClaudeConsoleOrganization) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[39]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7136,7 +8060,7 @@ func (x *Resource_ClaudeConsoleOrganization) ClearId() {
 type Resource_ClaudeConsoleOrganization_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The ID Anthropic assigns the organization.
+	// The ID Claude Console assigns the organization.
 	Id *string
 }
 
@@ -7151,7 +8075,7 @@ func (b0 Resource_ClaudeConsoleOrganization_builder) Build() *Resource_ClaudeCon
 	return m0
 }
 
-// A workspace within an Anthropic organization. Its members can use the
+// A workspace within a Claude Console organization. Its members can use the
 // workspace's API keys and see its usage.
 //
 // Archived workspaces are omitted.
@@ -7166,7 +8090,7 @@ type Resource_ClaudeConsoleWorkspace struct {
 
 func (x *Resource_ClaudeConsoleWorkspace) Reset() {
 	*x = Resource_ClaudeConsoleWorkspace{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[40]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7178,7 +8102,7 @@ func (x *Resource_ClaudeConsoleWorkspace) String() string {
 func (*Resource_ClaudeConsoleWorkspace) ProtoMessage() {}
 
 func (x *Resource_ClaudeConsoleWorkspace) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[40]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7219,7 +8143,7 @@ func (x *Resource_ClaudeConsoleWorkspace) ClearId() {
 type Resource_ClaudeConsoleWorkspace_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The ID Anthropic assigns the workspace.
+	// The ID Claude Console assigns the workspace.
 	Id *string
 }
 
@@ -7247,7 +8171,7 @@ type Resource_PostHogOrganization struct {
 
 func (x *Resource_PostHogOrganization) Reset() {
 	*x = Resource_PostHogOrganization{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[41]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7259,7 +8183,7 @@ func (x *Resource_PostHogOrganization) String() string {
 func (*Resource_PostHogOrganization) ProtoMessage() {}
 
 func (x *Resource_PostHogOrganization) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[41]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7332,7 +8256,7 @@ type Resource_PostHogProject struct {
 
 func (x *Resource_PostHogProject) Reset() {
 	*x = Resource_PostHogProject{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[42]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7344,7 +8268,7 @@ func (x *Resource_PostHogProject) String() string {
 func (*Resource_PostHogProject) ProtoMessage() {}
 
 func (x *Resource_PostHogProject) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[42]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7433,7 +8357,7 @@ func (b0 Resource_PostHogProject_builder) Build() *Resource_PostHogProject {
 
 // A BambooHR account, the company an admin connected. Its members are the
 // login accounts the company holds, whether or not they reach any employee
-// record in it.
+// record in the company.
 type Resource_BambooHRCompany struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Subdomain   *string                `protobuf:"bytes,1,opt,name=subdomain"`
@@ -7445,7 +8369,7 @@ type Resource_BambooHRCompany struct {
 
 func (x *Resource_BambooHRCompany) Reset() {
 	*x = Resource_BambooHRCompany{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[43]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7457,7 +8381,7 @@ func (x *Resource_BambooHRCompany) String() string {
 func (*Resource_BambooHRCompany) ProtoMessage() {}
 
 func (x *Resource_BambooHRCompany) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[43]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7528,7 +8452,7 @@ type Resource_SlackWorkspace struct {
 
 func (x *Resource_SlackWorkspace) Reset() {
 	*x = Resource_SlackWorkspace{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[44]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7540,7 +8464,7 @@ func (x *Resource_SlackWorkspace) String() string {
 func (*Resource_SlackWorkspace) ProtoMessage() {}
 
 func (x *Resource_SlackWorkspace) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[44]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7634,7 +8558,7 @@ func (b0 Resource_SlackWorkspace_builder) Build() *Resource_SlackWorkspace {
 // channel.
 //
 // Archived channels are omitted, and a private channel is reported only when
-// the Oblique app has been added to it.
+// the Oblique app has been added to the channel.
 type Resource_SlackChannel struct {
 	state                     protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id             *string                `protobuf:"bytes,1,opt,name=id"`
@@ -7649,7 +8573,7 @@ type Resource_SlackChannel struct {
 
 func (x *Resource_SlackChannel) Reset() {
 	*x = Resource_SlackChannel{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[45]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7661,7 +8585,7 @@ func (x *Resource_SlackChannel) String() string {
 func (*Resource_SlackChannel) ProtoMessage() {}
 
 func (x *Resource_SlackChannel) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[45]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7781,7 +8705,8 @@ type Resource_SlackChannel_builder struct {
 	Id *string
 	// The ID of the workspace the channel belongs to.
 	TeamId *string
-	// Whether the channel is private, meaning only its members can see it.
+	// Whether the channel is private, meaning it is visible only to its
+	// members.
 	PrivateChannel *bool
 	// Whether the channel is the workspace's default channel, which every
 	// member other than a guest belongs to and can't leave.
@@ -7812,7 +8737,7 @@ func (b0 Resource_SlackChannel_builder) Build() *Resource_SlackChannel {
 }
 
 // A user group within a Slack workspace, which members mention by its
-// handle to notify everyone in it. Its members are the accounts in the
+// handle to notify all its members. Its members are the accounts in the
 // group.
 //
 // Disabled groups are omitted. User groups need a paid Slack plan, so a
@@ -7830,7 +8755,7 @@ type Resource_SlackUserGroup struct {
 
 func (x *Resource_SlackUserGroup) Reset() {
 	*x = Resource_SlackUserGroup{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[46]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7842,7 +8767,7 @@ func (x *Resource_SlackUserGroup) String() string {
 func (*Resource_SlackUserGroup) ProtoMessage() {}
 
 func (x *Resource_SlackUserGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[46]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7965,7 +8890,7 @@ func (b0 Resource_SlackUserGroup_builder) Build() *Resource_SlackUserGroup {
 }
 
 // A Notion workspace. Its members are every person holding a seat in the
-// workspace, whether or not they reach any page in it.
+// workspace, whether or not they reach any page in the workspace.
 type Resource_NotionWorkspace struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
@@ -7977,7 +8902,7 @@ type Resource_NotionWorkspace struct {
 
 func (x *Resource_NotionWorkspace) Reset() {
 	*x = Resource_NotionWorkspace{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[47]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7989,7 +8914,7 @@ func (x *Resource_NotionWorkspace) String() string {
 func (*Resource_NotionWorkspace) ProtoMessage() {}
 
 func (x *Resource_NotionWorkspace) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[47]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8058,7 +8983,7 @@ type Resource_TailscaleTailnet struct {
 
 func (x *Resource_TailscaleTailnet) Reset() {
 	*x = Resource_TailscaleTailnet{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[48]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8070,7 +8995,7 @@ func (x *Resource_TailscaleTailnet) String() string {
 func (*Resource_TailscaleTailnet) ProtoMessage() {}
 
 func (x *Resource_TailscaleTailnet) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[48]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8127,7 +9052,7 @@ func (b0 Resource_TailscaleTailnet_builder) Build() *Resource_TailscaleTailnet {
 }
 
 // A 1Password account, the account an admin connected. Its members are every
-// user of the account who can sign in to it.
+// user of the account who can sign in.
 type Resource_OnePasswordAccount struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
@@ -8139,7 +9064,7 @@ type Resource_OnePasswordAccount struct {
 
 func (x *Resource_OnePasswordAccount) Reset() {
 	*x = Resource_OnePasswordAccount{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[49]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8151,7 +9076,7 @@ func (x *Resource_OnePasswordAccount) String() string {
 func (*Resource_OnePasswordAccount) ProtoMessage() {}
 
 func (x *Resource_OnePasswordAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[49]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8207,6 +9132,89 @@ func (b0 Resource_OnePasswordAccount_builder) Build() *Resource_OnePasswordAccou
 	return m0
 }
 
+// A Gong company, the whole of the Gong instance an integration is
+// connected to, which its workspaces are shown under. Its members are the
+// accounts of every user in the company.
+type Resource_GongCompany struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_BaseUri     *string                `protobuf:"bytes,1,opt,name=base_uri,json=baseUri"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_GongCompany) Reset() {
+	*x = Resource_GongCompany{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_GongCompany) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_GongCompany) ProtoMessage() {}
+
+func (x *Resource_GongCompany) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_GongCompany) GetBaseUri() string {
+	if x != nil {
+		if x.xxx_hidden_BaseUri != nil {
+			return *x.xxx_hidden_BaseUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_GongCompany) SetBaseUri(v string) {
+	x.xxx_hidden_BaseUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_GongCompany) HasBaseUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_GongCompany) ClearBaseUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_BaseUri = nil
+}
+
+type Resource_GongCompany_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The base URL of the company's Gong API, which identifies the company.
+	// For example: `https://company-17.api.gong.io`
+	BaseUri *string
+}
+
+func (b0 Resource_GongCompany_builder) Build() *Resource_GongCompany {
+	m0 := &Resource_GongCompany{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.BaseUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_BaseUri = b.BaseUri
+	}
+	return m0
+}
+
 // A Gong workspace. Its members are the users a permission profile of the
 // workspace controls, each holding that profile as their role.
 type Resource_GongWorkspace struct {
@@ -8220,7 +9228,7 @@ type Resource_GongWorkspace struct {
 
 func (x *Resource_GongWorkspace) Reset() {
 	*x = Resource_GongWorkspace{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[50]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8232,7 +9240,7 @@ func (x *Resource_GongWorkspace) String() string {
 func (*Resource_GongWorkspace) ProtoMessage() {}
 
 func (x *Resource_GongWorkspace) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[50]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8288,6 +9296,1357 @@ func (b0 Resource_GongWorkspace_builder) Build() *Resource_GongWorkspace {
 	return m0
 }
 
+// An Attio workspace. Its members are every account in the workspace,
+// each holding one workspace role.
+type Resource_AttioWorkspace struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Slug        *string                `protobuf:"bytes,2,opt,name=slug"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_AttioWorkspace) Reset() {
+	*x = Resource_AttioWorkspace{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_AttioWorkspace) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_AttioWorkspace) ProtoMessage() {}
+
+func (x *Resource_AttioWorkspace) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_AttioWorkspace) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AttioWorkspace) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AttioWorkspace) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_AttioWorkspace) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_AttioWorkspace) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_AttioWorkspace) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_AttioWorkspace) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_AttioWorkspace) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Slug = nil
+}
+
+type Resource_AttioWorkspace_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Attio assigns the workspace.
+	Id *string
+	// The slug of the workspace, used to build links into Attio. For example
+	// `oblique` for `https://app.attio.com/oblique`.
+	Slug *string
+}
+
+func (b0 Resource_AttioWorkspace_builder) Build() *Resource_AttioWorkspace {
+	m0 := &Resource_AttioWorkspace{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	return m0
+}
+
+// A list within an Attio workspace. Its members are the accounts granted
+// access to the list, and the workspace when the list grants access to
+// everyone in it.
+type Resource_AttioList struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_ApiSlug     *string                `protobuf:"bytes,2,opt,name=api_slug,json=apiSlug"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_AttioList) Reset() {
+	*x = Resource_AttioList{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_AttioList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_AttioList) ProtoMessage() {}
+
+func (x *Resource_AttioList) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_AttioList) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AttioList) GetApiSlug() string {
+	if x != nil {
+		if x.xxx_hidden_ApiSlug != nil {
+			return *x.xxx_hidden_ApiSlug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AttioList) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_AttioList) SetApiSlug(v string) {
+	x.xxx_hidden_ApiSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_AttioList) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_AttioList) HasApiSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_AttioList) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_AttioList) ClearApiSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_ApiSlug = nil
+}
+
+type Resource_AttioList_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Attio assigns the list.
+	Id *string
+	// The slug Attio uses for the list in URLs and API responses. For example
+	// `sales_pipeline`.
+	ApiSlug *string
+}
+
+func (b0 Resource_AttioList_builder) Build() *Resource_AttioList {
+	m0 := &Resource_AttioList{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.ApiSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_ApiSlug = b.ApiSlug
+	}
+	return m0
+}
+
+// A team within an Attio workspace.
+type Resource_AttioTeam struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_AttioTeam) Reset() {
+	*x = Resource_AttioTeam{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_AttioTeam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_AttioTeam) ProtoMessage() {}
+
+func (x *Resource_AttioTeam) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_AttioTeam) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AttioTeam) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_AttioTeam) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_AttioTeam) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_AttioTeam_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Attio assigns the team.
+	Id *string
+}
+
+func (b0 Resource_AttioTeam_builder) Build() *Resource_AttioTeam {
+	m0 := &Resource_AttioTeam{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// An OpenAI API Platform organization. Its members are the accounts holding
+// a role in the organization directly, and the groups holding one.
+type Resource_OpenAIOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_OpenAIOrganization) Reset() {
+	*x = Resource_OpenAIOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_OpenAIOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_OpenAIOrganization) ProtoMessage() {}
+
+func (x *Resource_OpenAIOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_OpenAIOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_OpenAIOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_OpenAIOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_OpenAIOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_OpenAIOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID OpenAI assigns the organization, such as `org-…`.
+	Id *string
+}
+
+func (b0 Resource_OpenAIOrganization_builder) Build() *Resource_OpenAIOrganization {
+	m0 := &Resource_OpenAIOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A project within an OpenAI organization. Its members can use the project's
+// API keys and models, as their project roles allow.
+//
+// Entitlements only represent direct access to a project, held by an account
+// or a group. An organization owner may have implicit access to every
+// project. Archived projects are omitted.
+type Resource_OpenAIProject struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_OpenAIProject) Reset() {
+	*x = Resource_OpenAIProject{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_OpenAIProject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_OpenAIProject) ProtoMessage() {}
+
+func (x *Resource_OpenAIProject) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_OpenAIProject) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_OpenAIProject) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_OpenAIProject) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_OpenAIProject) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_OpenAIProject_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID OpenAI assigns the project, such as `proj_…`.
+	Id *string
+}
+
+func (b0 Resource_OpenAIProject_builder) Build() *Resource_OpenAIProject {
+	m0 := &Resource_OpenAIProject{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A group within an OpenAI organization, which can hold roles in the
+// organization and its projects on behalf of its members.
+type Resource_OpenAIGroup struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_OpenAIGroup) Reset() {
+	*x = Resource_OpenAIGroup{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_OpenAIGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_OpenAIGroup) ProtoMessage() {}
+
+func (x *Resource_OpenAIGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_OpenAIGroup) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_OpenAIGroup) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_OpenAIGroup) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_OpenAIGroup) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_OpenAIGroup_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID OpenAI assigns the group.
+	Id *string
+}
+
+func (b0 Resource_OpenAIGroup_builder) Build() *Resource_OpenAIGroup {
+	m0 := &Resource_OpenAIGroup{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A ClickHouse Cloud organization. Its members are the accounts of the
+// organization, each holding the roles assigned to them, which may be none.
+//
+// Entitlements only represent the roles held in the organization. A role
+// can also grant access to some or all of the organization's services,
+// which aren't represented.
+type Resource_ClickHouseOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_ClickHouseOrganization) Reset() {
+	*x = Resource_ClickHouseOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_ClickHouseOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_ClickHouseOrganization) ProtoMessage() {}
+
+func (x *Resource_ClickHouseOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_ClickHouseOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_ClickHouseOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_ClickHouseOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_ClickHouseOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_ClickHouseOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID ClickHouse assigns the organization, a UUID.
+	Id *string
+}
+
+func (b0 Resource_ClickHouseOrganization_builder) Build() *Resource_ClickHouseOrganization {
+	m0 := &Resource_ClickHouseOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// An Apollo workspace, the workspace of the user who connected the
+// integration, which Apollo's API calls a team. Its members are every user
+// of the workspace who has joined it, each holding one permission profile.
+type Resource_ApolloWorkspace struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_ApolloWorkspace) Reset() {
+	*x = Resource_ApolloWorkspace{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_ApolloWorkspace) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_ApolloWorkspace) ProtoMessage() {}
+
+func (x *Resource_ApolloWorkspace) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_ApolloWorkspace) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_ApolloWorkspace) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_ApolloWorkspace) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_ApolloWorkspace) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_ApolloWorkspace_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Apollo assigns the workspace.
+	Id *string
+}
+
+func (b0 Resource_ApolloWorkspace_builder) Build() *Resource_ApolloWorkspace {
+	m0 := &Resource_ApolloWorkspace{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A Supabase organization. Its members are every account in the
+// organization, each holding the organization-wide role Supabase assigns
+// them, if any.
+type Resource_SupabaseOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Slug        *string                `protobuf:"bytes,1,opt,name=slug"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_SupabaseOrganization) Reset() {
+	*x = Resource_SupabaseOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_SupabaseOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_SupabaseOrganization) ProtoMessage() {}
+
+func (x *Resource_SupabaseOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_SupabaseOrganization) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_SupabaseOrganization) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_SupabaseOrganization) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_SupabaseOrganization) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Slug = nil
+}
+
+type Resource_SupabaseOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The slug Supabase assigns the organization, which is also its ID. For
+	// example `abcdefghijklmnopqrst`.
+	Slug *string
+}
+
+func (b0 Resource_SupabaseOrganization_builder) Build() *Resource_SupabaseOrganization {
+	m0 := &Resource_SupabaseOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	return m0
+}
+
+// A project within a Supabase organization. Its members are the accounts
+// granted a role on the project alone. Accounts holding an
+// organization-wide role can also reach the project, but aren't listed as
+// its members.
+type Resource_SupabaseProject struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Ref         *string                `protobuf:"bytes,1,opt,name=ref"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_SupabaseProject) Reset() {
+	*x = Resource_SupabaseProject{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_SupabaseProject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_SupabaseProject) ProtoMessage() {}
+
+func (x *Resource_SupabaseProject) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_SupabaseProject) GetRef() string {
+	if x != nil {
+		if x.xxx_hidden_Ref != nil {
+			return *x.xxx_hidden_Ref
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_SupabaseProject) SetRef(v string) {
+	x.xxx_hidden_Ref = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_SupabaseProject) HasRef() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_SupabaseProject) ClearRef() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Ref = nil
+}
+
+type Resource_SupabaseProject_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The reference ID Supabase assigns the project. For example
+	// `abcdefghijklmnopqrst`.
+	Ref *string
+}
+
+func (b0 Resource_SupabaseProject_builder) Build() *Resource_SupabaseProject {
+	m0 := &Resource_SupabaseProject{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Ref != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Ref = b.Ref
+	}
+	return m0
+}
+
+// A HubSpot account, also called a hub or portal. Its members are every
+// user who has accepted their invite, each holding Super Admin, or the
+// permission sets assigned to them, which may be none.
+//
+// Paid seats aren't represented.
+type Resource_HubSpotAccount struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_HubSpotAccount) Reset() {
+	*x = Resource_HubSpotAccount{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_HubSpotAccount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_HubSpotAccount) ProtoMessage() {}
+
+func (x *Resource_HubSpotAccount) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_HubSpotAccount) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_HubSpotAccount) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_HubSpotAccount) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_HubSpotAccount) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_HubSpotAccount_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID HubSpot assigns the account, also called the hub ID or portal
+	// ID. For example `12345678`.
+	Id *string
+}
+
+func (b0 Resource_HubSpotAccount_builder) Build() *Resource_HubSpotAccount {
+	m0 := &Resource_HubSpotAccount{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A team within a HubSpot account. Its members are the users who hold it as
+// their default team or as an additional team.
+//
+// Entitlements only represent direct membership. HubSpot doesn't report
+// which team a team is nested under, so the access a parent team's members
+// have to its child teams isn't represented.
+type Resource_HubSpotTeam struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_HubSpotTeam) Reset() {
+	*x = Resource_HubSpotTeam{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_HubSpotTeam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_HubSpotTeam) ProtoMessage() {}
+
+func (x *Resource_HubSpotTeam) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_HubSpotTeam) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_HubSpotTeam) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_HubSpotTeam) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_HubSpotTeam) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_HubSpotTeam_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID HubSpot assigns the team.
+	Id *string
+}
+
+func (b0 Resource_HubSpotTeam_builder) Build() *Resource_HubSpotTeam {
+	m0 := &Resource_HubSpotTeam{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A Calendly organization. Its members are every user with a membership in
+// the organization, each holding one role: Owner, Admin or User. People
+// invited who haven't accepted aren't members.
+//
+// Groups aren't represented.
+type Resource_CalendlyOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_CalendlyOrganization) Reset() {
+	*x = Resource_CalendlyOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_CalendlyOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_CalendlyOrganization) ProtoMessage() {}
+
+func (x *Resource_CalendlyOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_CalendlyOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_CalendlyOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_CalendlyOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_CalendlyOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_CalendlyOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The UUID Calendly assigns the organization.
+	Id *string
+}
+
+func (b0 Resource_CalendlyOrganization_builder) Build() *Resource_CalendlyOrganization {
+	m0 := &Resource_CalendlyOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A Vercel team. Its members are every account in the team, each holding
+// the team role Vercel assigns them.
+type Resource_VercelTeam struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_VercelTeam) Reset() {
+	*x = Resource_VercelTeam{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_VercelTeam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_VercelTeam) ProtoMessage() {}
+
+func (x *Resource_VercelTeam) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_VercelTeam) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_VercelTeam) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_VercelTeam) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_VercelTeam) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_VercelTeam_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Vercel assigns the team, such as `team_nllPyCtREAqxxdyFKbbMDlxd`.
+	Id *string
+}
+
+func (b0 Resource_VercelTeam_builder) Build() *Resource_VercelTeam {
+	m0 := &Resource_VercelTeam{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A project within a Vercel team. Its members are the team members holding
+// a role on the project itself.
+//
+// Entitlements only represent a project role assigned to a member directly.
+// Team owners, members, developers, billing members and viewers reach every
+// project through their team role, and a contributor may reach a project
+// through an access group; neither is reported as an entitlement.
+type Resource_VercelProject struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Framework   *string                `protobuf:"bytes,2,opt,name=framework"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_VercelProject) Reset() {
+	*x = Resource_VercelProject{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_VercelProject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_VercelProject) ProtoMessage() {}
+
+func (x *Resource_VercelProject) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_VercelProject) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_VercelProject) GetFramework() string {
+	if x != nil {
+		if x.xxx_hidden_Framework != nil {
+			return *x.xxx_hidden_Framework
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_VercelProject) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_VercelProject) SetFramework(v string) {
+	x.xxx_hidden_Framework = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_VercelProject) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_VercelProject) HasFramework() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_VercelProject) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_VercelProject) ClearFramework() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Framework = nil
+}
+
+type Resource_VercelProject_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Vercel assigns the project, such as
+	// `prj_pavWOn1iLObbXLRiwVvzmPrTWyTf`.
+	Id *string
+	// The framework preset the project builds with, such as `nextjs`, as
+	// Vercel names it. Empty for a project with no preset.
+	Framework *string
+}
+
+func (b0 Resource_VercelProject_builder) Build() *Resource_VercelProject {
+	m0 := &Resource_VercelProject{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Framework != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Framework = b.Framework
+	}
+	return m0
+}
+
 // A Ramp business, the company an admin connected. Its members are every
 // user in the business, whether or not they belong to one of its entities.
 type Resource_RampBusiness struct {
@@ -8301,7 +10660,7 @@ type Resource_RampBusiness struct {
 
 func (x *Resource_RampBusiness) Reset() {
 	*x = Resource_RampBusiness{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[51]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8313,7 +10672,7 @@ func (x *Resource_RampBusiness) String() string {
 func (*Resource_RampBusiness) ProtoMessage() {}
 
 func (x *Resource_RampBusiness) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[51]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8369,6 +10728,121 @@ func (b0 Resource_RampBusiness_builder) Build() *Resource_RampBusiness {
 	return m0
 }
 
+// A Google Workspace, which Google's API calls a customer. Its members are
+// the accounts of every user in the domain the integration is connected to.
+type Resource_GoogleWorkspace struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_CustomerId  *string                `protobuf:"bytes,1,opt,name=customer_id,json=customerId"`
+	xxx_hidden_Domain      *string                `protobuf:"bytes,2,opt,name=domain"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_GoogleWorkspace) Reset() {
+	*x = Resource_GoogleWorkspace{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_GoogleWorkspace) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_GoogleWorkspace) ProtoMessage() {}
+
+func (x *Resource_GoogleWorkspace) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_GoogleWorkspace) GetCustomerId() string {
+	if x != nil {
+		if x.xxx_hidden_CustomerId != nil {
+			return *x.xxx_hidden_CustomerId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_GoogleWorkspace) GetDomain() string {
+	if x != nil {
+		if x.xxx_hidden_Domain != nil {
+			return *x.xxx_hidden_Domain
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_GoogleWorkspace) SetCustomerId(v string) {
+	x.xxx_hidden_CustomerId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_GoogleWorkspace) SetDomain(v string) {
+	x.xxx_hidden_Domain = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_GoogleWorkspace) HasCustomerId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_GoogleWorkspace) HasDomain() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_GoogleWorkspace) ClearCustomerId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_CustomerId = nil
+}
+
+func (x *Resource_GoogleWorkspace) ClearDomain() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Domain = nil
+}
+
+type Resource_GoogleWorkspace_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The customer ID Google assigns the Workspace, such as "C03az79cb".
+	CustomerId *string
+	// The Workspace domain the integration is connected to.
+	Domain *string
+}
+
+func (b0 Resource_GoogleWorkspace_builder) Build() *Resource_GoogleWorkspace {
+	m0 := &Resource_GoogleWorkspace{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.CustomerId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_CustomerId = b.CustomerId
+	}
+	if b.Domain != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Domain = b.Domain
+	}
+	return m0
+}
+
 // A Google Workspace organizational unit. Membership follows the unit a
 // user's account is filed under rather than anything granted in Oblique, so
 // an organizational unit is imported and never pushed to.
@@ -8385,7 +10859,7 @@ type Resource_GoogleOrgUnit struct {
 
 func (x *Resource_GoogleOrgUnit) Reset() {
 	*x = Resource_GoogleOrgUnit{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[52]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8397,7 +10871,7 @@ func (x *Resource_GoogleOrgUnit) String() string {
 func (*Resource_GoogleOrgUnit) ProtoMessage() {}
 
 func (x *Resource_GoogleOrgUnit) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[52]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8537,7 +11011,7 @@ type Resource_GoogleSamlApp struct {
 
 func (x *Resource_GoogleSamlApp) Reset() {
 	*x = Resource_GoogleSamlApp{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[53]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8549,7 +11023,7 @@ func (x *Resource_GoogleSamlApp) String() string {
 func (*Resource_GoogleSamlApp) ProtoMessage() {}
 
 func (x *Resource_GoogleSamlApp) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[53]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8644,7 +11118,7 @@ type Resource_GoogleSamlApp_builder struct {
 	// The ID Google assigns the app, which addresses it in the Admin console.
 	// Empty for an app whose addition the audit log Oblique read doesn't
 	// record: Google keeps six months of log, so one added more than six
-	// months before Oblique first read it.
+	// months before Oblique first read the log.
 	Id *string
 	// The SAML entity ID the app was configured with, empty when Oblique hasn't
 	// seen it configured.
@@ -8652,7 +11126,7 @@ type Resource_GoogleSamlApp_builder struct {
 	// Whether the entitlements to the app cover everyone it is turned on for.
 	// False for an app whose addition the audit log Oblique read doesn't
 	// record, such as one added more than six months before Oblique first read
-	// it: its entitlements are only the organizational units and groups an
+	// the log: its entitlements are only the organizational units and groups an
 	// administrator has turned it on for since, and it may be on for others.
 	AccessComplete *bool
 }
@@ -8681,7 +11155,8 @@ func (b0 Resource_GoogleSamlApp_builder) Build() *Resource_GoogleSamlApp {
 // on their Google profile that the app passes on to Stripe: the ones the app
 // maps to the account's Stripe-Role-<ID> attribute, or one named by the
 // account's ID. It is imported and never pushed to, and holds an entitlement
-// to each Stripe SAML app.
+// to each Stripe SAML app whose attribute mapping names it, or to every
+// Stripe SAML app when none is known to.
 //
 // https://docs.stripe.com/get-started/account/sso/google-workspace
 type Resource_GoogleStripeAccount struct {
@@ -8695,7 +11170,7 @@ type Resource_GoogleStripeAccount struct {
 
 func (x *Resource_GoogleStripeAccount) Reset() {
 	*x = Resource_GoogleStripeAccount{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[54]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8707,7 +11182,7 @@ func (x *Resource_GoogleStripeAccount) String() string {
 func (*Resource_GoogleStripeAccount) ProtoMessage() {}
 
 func (x *Resource_GoogleStripeAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[54]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8771,7 +11246,8 @@ func (b0 Resource_GoogleStripeAccount_builder) Build() *Resource_GoogleStripeAcc
 // GoogleStripeAccount, from the attributes the app maps to the
 // organization's Stripe-Role-<ID> attribute or one named by its ID. It is
 // imported and never pushed to, and holds an entitlement to each Stripe SAML
-// app.
+// app whose attribute mapping names it, or to every Stripe SAML app when
+// none is known to.
 //
 // https://docs.stripe.com/get-started/account/orgs/sso#assign-account-level-and-organizationlevel-roles
 type Resource_GoogleStripeOrganization struct {
@@ -8785,7 +11261,7 @@ type Resource_GoogleStripeOrganization struct {
 
 func (x *Resource_GoogleStripeOrganization) Reset() {
 	*x = Resource_GoogleStripeOrganization{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[55]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8797,7 +11273,7 @@ func (x *Resource_GoogleStripeOrganization) String() string {
 func (*Resource_GoogleStripeOrganization) ProtoMessage() {}
 
 func (x *Resource_GoogleStripeOrganization) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[55]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8854,10 +11330,1209 @@ func (b0 Resource_GoogleStripeOrganization_builder) Build() *Resource_GoogleStri
 	return m0
 }
 
-// A set of roles, and how many of them an entitlement names.
+// An AWS account. Its members are the IAM users the account holds, and the
+// IAM Identity Center users and groups assigned permission sets in it, each
+// holding the permission sets assigned to them.
+type Resource_AWSAccount struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_AWSAccount) Reset() {
+	*x = Resource_AWSAccount{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_AWSAccount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_AWSAccount) ProtoMessage() {}
+
+func (x *Resource_AWSAccount) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_AWSAccount) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AWSAccount) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_AWSAccount) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_AWSAccount) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_AWSAccount_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The 12-digit ID of the AWS account.
+	Id *string
+}
+
+func (b0 Resource_AWSAccount_builder) Build() *Resource_AWSAccount {
+	m0 := &Resource_AWSAccount{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A Sentry organization. Its members are every account in the
+// organization, each holding the organization role Sentry assigns them.
+type Resource_SentryOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Slug        *string                `protobuf:"bytes,2,opt,name=slug"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_SentryOrganization) Reset() {
+	*x = Resource_SentryOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_SentryOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_SentryOrganization) ProtoMessage() {}
+
+func (x *Resource_SentryOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_SentryOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_SentryOrganization) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_SentryOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_SentryOrganization) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_SentryOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_SentryOrganization) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_SentryOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_SentryOrganization) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Slug = nil
+}
+
+type Resource_SentryOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Sentry assigns the organization, such as `4512523978997760`.
+	Id *string
+	// The organization's slug, such as `acme`.
+	Slug *string
+}
+
+func (b0 Resource_SentryOrganization_builder) Build() *Resource_SentryOrganization {
+	m0 := &Resource_SentryOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	return m0
+}
+
+// A team within a Sentry organization. Its members are the accounts that
+// joined the team, each holding the team role that applies to them there.
+//
+// Entitlements only represent direct membership. Owners and managers have
+// Team Admin on every team without joining it, which isn't represented.
+type Resource_SentryTeam struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Slug        *string                `protobuf:"bytes,2,opt,name=slug"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_SentryTeam) Reset() {
+	*x = Resource_SentryTeam{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_SentryTeam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_SentryTeam) ProtoMessage() {}
+
+func (x *Resource_SentryTeam) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_SentryTeam) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_SentryTeam) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_SentryTeam) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_SentryTeam) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_SentryTeam) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_SentryTeam) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_SentryTeam) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_SentryTeam) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Slug = nil
+}
+
+type Resource_SentryTeam_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Sentry assigns the team, such as `4512527299444736`.
+	Id *string
+	// The team's slug, such as `backend`.
+	Slug *string
+}
+
+func (b0 Resource_SentryTeam_builder) Build() *Resource_SentryTeam {
+	m0 := &Resource_SentryTeam{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	return m0
+}
+
+// A Hex workspace. Its members are every user in the workspace, each
+// holding one workspace role: Admin, Manager, Editor, Explorer, Viewer or
+// Guest. People invited who haven't accepted aren't members.
+type Resource_HexWorkspace struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_HexWorkspace) Reset() {
+	*x = Resource_HexWorkspace{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_HexWorkspace) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_HexWorkspace) ProtoMessage() {}
+
+func (x *Resource_HexWorkspace) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_HexWorkspace) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_HexWorkspace) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_HexWorkspace) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_HexWorkspace) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_HexWorkspace_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Hex assigns the workspace, such as
+	// `01a239c9-8d58-71b2-a09f-3a7ba331708e`.
+	Id *string
+}
+
+func (b0 Resource_HexWorkspace_builder) Build() *Resource_HexWorkspace {
+	m0 := &Resource_HexWorkspace{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A group within a Hex workspace. Its members are the users in the group,
+// who hold it with the role Member.
+//
+// Entitlements only represent membership of the group. The access a group
+// gives to projects isn't represented.
+type Resource_HexGroup struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_HexGroup) Reset() {
+	*x = Resource_HexGroup{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_HexGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_HexGroup) ProtoMessage() {}
+
+func (x *Resource_HexGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_HexGroup) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_HexGroup) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_HexGroup) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_HexGroup) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_HexGroup_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Hex assigns the group, such as
+	// `01a23c90-5f2e-7a41-9b6d-0e8c4f2a1b37`.
+	Id *string
+}
+
+func (b0 Resource_HexGroup_builder) Build() *Resource_HexGroup {
+	m0 := &Resource_HexGroup{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A Fivetran account. Its members are every user in the account, each
+// holding the account role Fivetran assigns them, or none. People invited
+// who haven't accepted, and service users, aren't members.
+type Resource_FivetranAccount struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_FivetranAccount) Reset() {
+	*x = Resource_FivetranAccount{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_FivetranAccount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_FivetranAccount) ProtoMessage() {}
+
+func (x *Resource_FivetranAccount) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_FivetranAccount) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_FivetranAccount) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_FivetranAccount) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_FivetranAccount) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_FivetranAccount_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Fivetran assigns the account, such as `befallen_structural`.
+	Id *string
+}
+
+func (b0 Resource_FivetranAccount_builder) Build() *Resource_FivetranAccount {
+	m0 := &Resource_FivetranAccount{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A connection in a Fivetran account, which syncs one source into a
+// destination. Its members are the users given a role on the connection,
+// each holding one connection role, such as Manage Connection.
+//
+// Entitlements only represent roles given on the connection itself. The
+// access an account role, a destination role or a team gives to the
+// connection isn't represented.
+type Resource_FivetranConnection struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Service     *string                `protobuf:"bytes,2,opt,name=service"`
+	xxx_hidden_GroupId     *string                `protobuf:"bytes,3,opt,name=group_id,json=groupId"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_FivetranConnection) Reset() {
+	*x = Resource_FivetranConnection{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_FivetranConnection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_FivetranConnection) ProtoMessage() {}
+
+func (x *Resource_FivetranConnection) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_FivetranConnection) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_FivetranConnection) GetService() string {
+	if x != nil {
+		if x.xxx_hidden_Service != nil {
+			return *x.xxx_hidden_Service
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_FivetranConnection) GetGroupId() string {
+	if x != nil {
+		if x.xxx_hidden_GroupId != nil {
+			return *x.xxx_hidden_GroupId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_FivetranConnection) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Resource_FivetranConnection) SetService(v string) {
+	x.xxx_hidden_Service = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Resource_FivetranConnection) SetGroupId(v string) {
+	x.xxx_hidden_GroupId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *Resource_FivetranConnection) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_FivetranConnection) HasService() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_FivetranConnection) HasGroupId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Resource_FivetranConnection) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_FivetranConnection) ClearService() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Service = nil
+}
+
+func (x *Resource_FivetranConnection) ClearGroupId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_GroupId = nil
+}
+
+type Resource_FivetranConnection_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Fivetran assigns the connection, such as `brazen_purplish`.
+	Id *string
+	// The connector the connection syncs from, such as `google_sheets`.
+	Service *string
+	// The ID of the destination the connection syncs into, which Fivetran's
+	// API calls a group, such as `chocolate_meme`.
+	GroupId *string
+}
+
+func (b0 Resource_FivetranConnection_builder) Build() *Resource_FivetranConnection {
+	m0 := &Resource_FivetranConnection{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Service != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Service = b.Service
+	}
+	if b.GroupId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_GroupId = b.GroupId
+	}
+	return m0
+}
+
+// A Buildkite organization. Its members are every user in the
+// organization, each holding one role: Administrator or Member. People
+// invited who haven't accepted aren't members.
+type Resource_BuildkiteOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Slug        *string                `protobuf:"bytes,2,opt,name=slug"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_BuildkiteOrganization) Reset() {
+	*x = Resource_BuildkiteOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_BuildkiteOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_BuildkiteOrganization) ProtoMessage() {}
+
+func (x *Resource_BuildkiteOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_BuildkiteOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_BuildkiteOrganization) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_BuildkiteOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Resource_BuildkiteOrganization) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Resource_BuildkiteOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_BuildkiteOrganization) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_BuildkiteOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_BuildkiteOrganization) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Slug = nil
+}
+
+type Resource_BuildkiteOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The UUID Buildkite assigns the organization, such as
+	// `0198f1c2-6b4f-4a3e-9d21-5c7e8a9b0c1d`.
+	Id *string
+	// The organization's slug, such as `acme-inc`.
+	Slug *string
+}
+
+func (b0 Resource_BuildkiteOrganization_builder) Build() *Resource_BuildkiteOrganization {
+	m0 := &Resource_BuildkiteOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	return m0
+}
+
+// A team within a Buildkite organization. Its members are the users who
+// joined the team, each holding one team role: Maintainer or Member.
+//
+// Entitlements only represent membership of the team. The access a team
+// gives to pipelines, test suites and package registries isn't represented.
+type Resource_BuildkiteTeam struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Slug        *string                `protobuf:"bytes,2,opt,name=slug"`
+	xxx_hidden_Secret      bool                   `protobuf:"varint,3,opt,name=secret"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_BuildkiteTeam) Reset() {
+	*x = Resource_BuildkiteTeam{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_BuildkiteTeam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_BuildkiteTeam) ProtoMessage() {}
+
+func (x *Resource_BuildkiteTeam) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_BuildkiteTeam) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_BuildkiteTeam) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_BuildkiteTeam) GetSecret() bool {
+	if x != nil {
+		return x.xxx_hidden_Secret
+	}
+	return false
+}
+
+func (x *Resource_BuildkiteTeam) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Resource_BuildkiteTeam) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Resource_BuildkiteTeam) SetSecret(v bool) {
+	x.xxx_hidden_Secret = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *Resource_BuildkiteTeam) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_BuildkiteTeam) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Resource_BuildkiteTeam) HasSecret() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Resource_BuildkiteTeam) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *Resource_BuildkiteTeam) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Slug = nil
+}
+
+func (x *Resource_BuildkiteTeam) ClearSecret() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Secret = false
+}
+
+type Resource_BuildkiteTeam_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The UUID Buildkite assigns the team, such as
+	// `c5e09619-8648-4896-a936-9d0b8b7b3fe9`.
+	Id *string
+	// The team's slug, such as `frontend`.
+	Slug *string
+	// Whether the team is secret, visible only to its members and the
+	// organization's administrators.
+	Secret *bool
+}
+
+func (b0 Resource_BuildkiteTeam_builder) Build() *Resource_BuildkiteTeam {
+	m0 := &Resource_BuildkiteTeam{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Id = b.Id
+	}
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	if b.Secret != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Secret = *b.Secret
+	}
+	return m0
+}
+
+// An account in an app Oblique isn't connected to. Created with the app's
+// manual integration, which holds no other resource.
+type Resource_Manual struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Resource_Manual) Reset() {
+	*x = Resource_Manual{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_Manual) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_Manual) ProtoMessage() {}
+
+func (x *Resource_Manual) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type Resource_Manual_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 Resource_Manual_builder) Build() *Resource_Manual {
+	m0 := &Resource_Manual{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
+// An AWS organization that signs its people in through IAM Identity
+// Center. Its members are the organization's Identity Center users, each
+// holding it without a role, and its accounts and Identity Center groups are
+// shown under it.
+type Resource_AWSOrganization struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_AWSOrganization) Reset() {
+	*x = Resource_AWSOrganization{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_AWSOrganization) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_AWSOrganization) ProtoMessage() {}
+
+func (x *Resource_AWSOrganization) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_AWSOrganization) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AWSOrganization) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_AWSOrganization) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_AWSOrganization) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_AWSOrganization_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the organization, such as "o-a1b2c3d4e5".
+	Id *string
+}
+
+func (b0 Resource_AWSOrganization_builder) Build() *Resource_AWSOrganization {
+	m0 := &Resource_AWSOrganization{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A group in an AWS organization's IAM Identity Center. Its members are the
+// Identity Center users in it.
+type Resource_AWSIdentityCenterGroup struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Resource_AWSIdentityCenterGroup) Reset() {
+	*x = Resource_AWSIdentityCenterGroup{}
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_AWSIdentityCenterGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_AWSIdentityCenterGroup) ProtoMessage() {}
+
+func (x *Resource_AWSIdentityCenterGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Resource_AWSIdentityCenterGroup) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Resource_AWSIdentityCenterGroup) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Resource_AWSIdentityCenterGroup) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Resource_AWSIdentityCenterGroup) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Id = nil
+}
+
+type Resource_AWSIdentityCenterGroup_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Identity Center assigns the group, unique within its identity
+	// store.
+	Id *string
+}
+
+func (b0 Resource_AWSIdentityCenterGroup_builder) Build() *Resource_AWSIdentityCenterGroup {
+	m0 := &Resource_AWSIdentityCenterGroup{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Id = b.Id
+	}
+	return m0
+}
+
+// A group of the roles such a member can be granted, and how many of them
+// an entitlement names.
 type Resource_MemberRule_RoleGroup struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_RoleIds     []string               `protobuf:"bytes,1,rep,name=role_ids,json=roleIds"`
+	xxx_hidden_Roles       []string               `protobuf:"bytes,1,rep,name=roles"`
 	xxx_hidden_Min         int32                  `protobuf:"varint,2,opt,name=min"`
 	xxx_hidden_Max         int32                  `protobuf:"varint,3,opt,name=max"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
@@ -8868,7 +12543,7 @@ type Resource_MemberRule_RoleGroup struct {
 
 func (x *Resource_MemberRule_RoleGroup) Reset() {
 	*x = Resource_MemberRule_RoleGroup{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[56]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8880,7 +12555,7 @@ func (x *Resource_MemberRule_RoleGroup) String() string {
 func (*Resource_MemberRule_RoleGroup) ProtoMessage() {}
 
 func (x *Resource_MemberRule_RoleGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[56]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8891,9 +12566,9 @@ func (x *Resource_MemberRule_RoleGroup) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-func (x *Resource_MemberRule_RoleGroup) GetRoleIds() []string {
+func (x *Resource_MemberRule_RoleGroup) GetRoles() []string {
 	if x != nil {
-		return x.xxx_hidden_RoleIds
+		return x.xxx_hidden_Roles
 	}
 	return nil
 }
@@ -8912,8 +12587,8 @@ func (x *Resource_MemberRule_RoleGroup) GetMax() int32 {
 	return 0
 }
 
-func (x *Resource_MemberRule_RoleGroup) SetRoleIds(v []string) {
-	x.xxx_hidden_RoleIds = v
+func (x *Resource_MemberRule_RoleGroup) SetRoles(v []string) {
+	x.xxx_hidden_Roles = v
 }
 
 func (x *Resource_MemberRule_RoleGroup) SetMin(v int32) {
@@ -8953,13 +12628,13 @@ func (x *Resource_MemberRule_RoleGroup) ClearMax() {
 type Resource_MemberRule_RoleGroup_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The roles in the group. Empty covers every role the integration reports
-	// for the resource's kind that no other group in the rule names.
-	RoleIds []string
-	// The fewest roles of the group an entitlement names.
+	// The roles in the group.
+	Roles []string
+	// The fewest of the group's roles an entitlement names. Zero places no
+	// minimum.
 	Min *int32
-	// The most roles of the group an entitlement names. Unset places no
-	// limit, and zero forbids the group's roles.
+	// The most of the group's roles an entitlement names. Unset places no
+	// limit.
 	Max *int32
 }
 
@@ -8967,7 +12642,7 @@ func (b0 Resource_MemberRule_RoleGroup_builder) Build() *Resource_MemberRule_Rol
 	m0 := &Resource_MemberRule_RoleGroup{}
 	b, x := &b0, m0
 	_, _ = b, x
-	x.xxx_hidden_RoleIds = b.RoleIds
+	x.xxx_hidden_Roles = b.Roles
 	if b.Min != nil {
 		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
 		x.xxx_hidden_Min = *b.Min
@@ -8992,7 +12667,7 @@ type Resource_OktaApp_AppLink struct {
 
 func (x *Resource_OktaApp_AppLink) Reset() {
 	*x = Resource_OktaApp_AppLink{}
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[57]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9004,7 +12679,7 @@ func (x *Resource_OktaApp_AppLink) String() string {
 func (*Resource_OktaApp_AppLink) ProtoMessage() {}
 
 func (x *Resource_OktaApp_AppLink) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_resources_proto_msgTypes[57]
+	mi := &file_oblique_security_v1_resources_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9098,13 +12773,16 @@ var File_oblique_security_v1_resources_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\n" +
-	"#oblique/security/v1/resources.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$oblique/security/v1/visibility.proto\"\x93<\n" +
+	"#oblique/security/v1/resources.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$oblique/security/v1/visibility.proto\"\x8d]\n" +
 	"\bResource\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x15\n" +
+	"\x03uri\x189 \x01(\tB\x03\xe0A\x03R\x03uri\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x02R\vdisplayName\x12%\n" +
 	"\vdescription\x18\x03 \x01(\tB\x03\xe0A\x01R\vdescription\x12I\n" +
 	"\vintegration\x18\x14 \x01(\tB'\xe0A\x02\xfaA!\n" +
-	"\x1foblique.security.v1/IntegrationR\vintegration\x12$\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12K\n" +
+	"\x0edisplay_parent\x18: \x01(\tB$\xe0A\x03\xfaA\x1e\n" +
+	"\x1coblique.security.v1/ResourceR\rdisplayParent\x12$\n" +
 	"\vresource_id\x18\x19 \x01(\tB\x03\xe0A\x03R\n" +
 	"resourceId\x12\x17\n" +
 	"\x04kind\x18  \x01(\tB\x03\xe0A\x03R\x04kind\x12&\n" +
@@ -9143,7 +12821,8 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\x10bamboohr_company\x18% \x01(\v2-.oblique.security.v1.Resource.BambooHRCompanyB\x03\xe0A\x01H\x00R\x0fbamboohrCompany\x12_\n" +
 	"\x10notion_workspace\x18& \x01(\v2-.oblique.security.v1.Resource.NotionWorkspaceB\x03\xe0A\x01H\x00R\x0fnotionWorkspace\x12V\n" +
 	"\rramp_business\x18) \x01(\v2*.oblique.security.v1.Resource.RampBusinessB\x03\xe0A\x01H\x00R\frampBusiness\x12b\n" +
-	"\x11tailscale_tailnet\x18- \x01(\v2..oblique.security.v1.Resource.TailscaleTailnetB\x03\xe0A\x01H\x00R\x10tailscaleTailnet\x12Y\n" +
+	"\x11tailscale_tailnet\x18- \x01(\v2..oblique.security.v1.Resource.TailscaleTailnetB\x03\xe0A\x01H\x00R\x10tailscaleTailnet\x12S\n" +
+	"\fgong_company\x18F \x01(\v2).oblique.security.v1.Resource.GongCompanyB\x03\xe0A\x01H\x00R\vgongCompany\x12Y\n" +
 	"\x0egong_workspace\x181 \x01(\v2+.oblique.security.v1.Resource.GongWorkspaceB\x03\xe0A\x01H\x00R\rgongWorkspace\x12h\n" +
 	"\x13github_organization\x18* \x01(\v20.oblique.security.v1.Resource.GitHubOrganizationB\x03\xe0A\x01H\x00R\x12githubOrganization\x12b\n" +
 	"\x11github_repository\x18+ \x01(\v2..oblique.security.v1.Resource.GitHubRepositoryB\x03\xe0A\x01H\x00R\x10githubRepository\x12Z\n" +
@@ -9154,13 +12833,46 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\rslack_channel\x183 \x01(\v2*.oblique.security.v1.Resource.SlackChannelB\x03\xe0A\x01H\x00R\fslackChannel\x12]\n" +
 	"\x10slack_user_group\x184 \x01(\v2,.oblique.security.v1.Resource.SlackUserGroupB\x03\xe0A\x01H\x00R\x0eslackUserGroup\x12l\n" +
 	"\x15google_stripe_account\x186 \x01(\v21.oblique.security.v1.Resource.GoogleStripeAccountB\x03\xe0A\x01H\x00R\x13googleStripeAccount\x12{\n" +
-	"\x1agoogle_stripe_organization\x187 \x01(\v26.oblique.security.v1.Resource.GoogleStripeOrganizationB\x03\xe0A\x01H\x00R\x18googleStripeOrganization\x12<\n" +
-	"\tsync_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\bsyncTime\x12>\n" +
-	"\x05state\x18\x12 \x01(\x0e2#.oblique.security.v1.Resource.StateB\x03\xe0A\x03R\x05state\x1a\xa4\x01\n" +
+	"\x1agoogle_stripe_organization\x187 \x01(\v26.oblique.security.v1.Resource.GoogleStripeOrganizationB\x03\xe0A\x01H\x00R\x18googleStripeOrganization\x12b\n" +
+	"\x11okta_organization\x18; \x01(\v2..oblique.security.v1.Resource.OktaOrganizationB\x03\xe0A\x01H\x00R\x10oktaOrganization\x12\\\n" +
+	"\x0fattio_workspace\x18< \x01(\v2,.oblique.security.v1.Resource.AttioWorkspaceB\x03\xe0A\x01H\x00R\x0eattioWorkspace\x12M\n" +
+	"\n" +
+	"attio_list\x18= \x01(\v2'.oblique.security.v1.Resource.AttioListB\x03\xe0A\x01H\x00R\tattioList\x12M\n" +
+	"\n" +
+	"attio_team\x18> \x01(\v2'.oblique.security.v1.Resource.AttioTeamB\x03\xe0A\x01H\x00R\tattioTeam\x12n\n" +
+	"\x15supabase_organization\x18? \x01(\v22.oblique.security.v1.Resource.SupabaseOrganizationB\x03\xe0A\x01H\x00R\x14supabaseOrganization\x12_\n" +
+	"\x10supabase_project\x18@ \x01(\v2-.oblique.security.v1.Resource.SupabaseProjectB\x03\xe0A\x01H\x00R\x0fsupabaseProject\x12_\n" +
+	"\x10apollo_workspace\x18A \x01(\v2-.oblique.security.v1.Resource.ApolloWorkspaceB\x03\xe0A\x01H\x00R\x0fapolloWorkspace\x12h\n" +
+	"\x13openai_organization\x18B \x01(\v20.oblique.security.v1.Resource.OpenAIOrganizationB\x03\xe0A\x01H\x00R\x12openaiOrganization\x12Y\n" +
+	"\x0eopenai_project\x18C \x01(\v2+.oblique.security.v1.Resource.OpenAIProjectB\x03\xe0A\x01H\x00R\ropenaiProject\x12S\n" +
+	"\fopenai_group\x18D \x01(\v2).oblique.security.v1.Resource.OpenAIGroupB\x03\xe0A\x01H\x00R\vopenaiGroup\x12t\n" +
+	"\x17clickhouse_organization\x18E \x01(\v24.oblique.security.v1.Resource.ClickHouseOrganizationB\x03\xe0A\x01H\x00R\x16clickhouseOrganization\x12P\n" +
+	"\vaws_account\x18I \x01(\v2(.oblique.security.v1.Resource.AWSAccountB\x03\xe0A\x01H\x00R\n" +
+	"awsAccount\x12\\\n" +
+	"\x0fhubspot_account\x18G \x01(\v2,.oblique.security.v1.Resource.HubSpotAccountB\x03\xe0A\x01H\x00R\x0ehubspotAccount\x12S\n" +
+	"\fhubspot_team\x18H \x01(\v2).oblique.security.v1.Resource.HubSpotTeamB\x03\xe0A\x01H\x00R\vhubspotTeam\x12v\n" +
+	"\x19aws_identity_center_group\x18J \x01(\v24.oblique.security.v1.Resource.AWSIdentityCenterGroupB\x03\xe0A\x01H\x00R\x16awsIdentityCenterGroup\x12n\n" +
+	"\x15calendly_organization\x18N \x01(\v22.oblique.security.v1.Resource.CalendlyOrganizationB\x03\xe0A\x01H\x00R\x14calendlyOrganization\x12P\n" +
+	"\vvercel_team\x18K \x01(\v2(.oblique.security.v1.Resource.VercelTeamB\x03\xe0A\x01H\x00R\n" +
+	"vercelTeam\x12Y\n" +
+	"\x0evercel_project\x18L \x01(\v2+.oblique.security.v1.Resource.VercelProjectB\x03\xe0A\x01H\x00R\rvercelProject\x12C\n" +
+	"\x06manual\x18M \x01(\v2$.oblique.security.v1.Resource.ManualB\x03\xe0A\x01H\x00R\x06manual\x12h\n" +
+	"\x13sentry_organization\x18P \x01(\v20.oblique.security.v1.Resource.SentryOrganizationB\x03\xe0A\x01H\x00R\x12sentryOrganization\x12P\n" +
+	"\vsentry_team\x18O \x01(\v2(.oblique.security.v1.Resource.SentryTeamB\x03\xe0A\x01H\x00R\n" +
+	"sentryTeam\x12_\n" +
+	"\x10aws_organization\x18Q \x01(\v2-.oblique.security.v1.Resource.AWSOrganizationB\x03\xe0A\x01H\x00R\x0fawsOrganization\x12Y\n" +
+	"\x0ebuildkite_team\x18R \x01(\v2+.oblique.security.v1.Resource.BuildkiteTeamB\x03\xe0A\x01H\x00R\rbuildkiteTeam\x12q\n" +
+	"\x16buildkite_organization\x18S \x01(\v23.oblique.security.v1.Resource.BuildkiteOrganizationB\x03\xe0A\x01H\x00R\x15buildkiteOrganization\x12J\n" +
+	"\thex_group\x18T \x01(\v2&.oblique.security.v1.Resource.HexGroupB\x03\xe0A\x01H\x00R\bhexGroup\x12V\n" +
+	"\rhex_workspace\x18U \x01(\v2*.oblique.security.v1.Resource.HexWorkspaceB\x03\xe0A\x01H\x00R\fhexWorkspace\x12_\n" +
+	"\x10google_workspace\x18V \x01(\v2-.oblique.security.v1.Resource.GoogleWorkspaceB\x03\xe0A\x01H\x00R\x0fgoogleWorkspace\x12_\n" +
+	"\x10fivetran_account\x18W \x01(\v2-.oblique.security.v1.Resource.FivetranAccountB\x03\xe0A\x01H\x00R\x0ffivetranAccount\x12h\n" +
+	"\x13fivetran_connection\x18X \x01(\v20.oblique.security.v1.Resource.FivetranConnectionB\x03\xe0A\x01H\x00R\x12fivetranConnection\x12@\n" +
+	"\x06status\x188 \x01(\v2#.oblique.security.v1.ResourceStatusB\x03\xe0A\x03R\x06status\x1a\xa4\x01\n" +
 	"\fCapabilities\x122\n" +
 	"\x12entitlement_update\x18\x01 \x01(\bB\x03\xe0A\x03R\x11entitlementUpdate\x12,\n" +
 	"\x0fentitlement_add\x18\x02 \x01(\bB\x03\xe0A\x03R\x0eentitlementAdd\x122\n" +
-	"\x12entitlement_remove\x18\x03 \x01(\bB\x03\xe0A\x03R\x11entitlementRemove\x1a\xa9\x02\n" +
+	"\x12entitlement_remove\x18\x03 \x01(\bB\x03\xe0A\x03R\x11entitlementRemove\x1a\xf3\x02\n" +
 	"\n" +
 	"MemberRule\x12$\n" +
 	"\vmember_kind\x18\x01 \x01(\tB\x03\xe0A\x03R\n" +
@@ -9168,19 +12880,22 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\vrole_groups\x18\x02 \x03(\v22.oblique.security.v1.Resource.MemberRule.RoleGroupB\x03\xe0A\x03R\n" +
 	"roleGroups\x12 \n" +
 	"\tmin_roles\x18\x04 \x01(\x05B\x03\xe0A\x03R\bminRoles\x12\x1e\n" +
-	"\bmax_held\x18\x03 \x01(\x05B\x03\xe0A\x03R\amaxHeld\x1aY\n" +
-	"\tRoleGroup\x12\x1e\n" +
-	"\brole_ids\x18\x01 \x03(\tB\x03\xe0A\x03R\aroleIds\x12\x15\n" +
+	"\bmax_held\x18\x03 \x01(\x05B\x03\xe0A\x03R\amaxHeld\x12%\n" +
+	"\vdescription\x18\x05 \x01(\tB\x03\xe0A\x03R\vdescription\x1a|\n" +
+	"\tRoleGroup\x12A\n" +
+	"\x05roles\x18\x01 \x03(\tB+\xe0A\x03\xfaA%\n" +
+	"#oblique.security.v1/IntegrationRoleR\x05roles\x12\x15\n" +
 	"\x03min\x18\x02 \x01(\x05B\x03\xe0A\x03R\x03min\x12\x15\n" +
-	"\x03max\x18\x03 \x01(\x05B\x03\xe0A\x03R\x03max\x1a=\n" +
+	"\x03max\x18\x03 \x01(\x05B\x03\xe0A\x03R\x03max\x1aT\n" +
+	"\x10OktaOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12+\n" +
+	"\x0fdomain_base_uri\x18\x02 \x01(\tB\x03\xe0A\x01R\rdomainBaseUri\x1a=\n" +
 	"\rOktaGroupRule\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
-	"\x04name\x18\x02 \x01(\tB\x03\xe0A\x01R\x04name\x1a\xca\x03\n" +
+	"\x04name\x18\x02 \x01(\tB\x03\xe0A\x01R\x04name\x1a\xe6\x02\n" +
 	"\tOktaGroup\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12+\n" +
-	"\x0fdomain_base_uri\x18\x02 \x01(\tB\x03\xe0A\x01R\rdomainBaseUri\x12/\n" +
-	"\x11group_create_name\x18\x05 \x01(\tB\x03\xe0A\x01R\x0fgroupCreateName\x12=\n" +
-	"\x18group_create_description\x18\x06 \x01(\tB\x03\xe0A\x01R\x16groupCreateDescription\x12Q\n" +
+	"\x0fdomain_base_uri\x18\x02 \x01(\tB\x03\xe0A\x01R\rdomainBaseUri\x12Q\n" +
 	"\vgroup_rules\x18\a \x03(\v2+.oblique.security.v1.Resource.OktaGroupRuleB\x03\xe0A\x01R\n" +
 	"groupRules\x12\x1a\n" +
 	"\x06app_id\x18\t \x01(\tB\x03\xe0A\x01R\x05appId\x12E\n" +
@@ -9190,25 +12905,24 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\tAPP_GROUP\x10\x01\x12\f\n" +
 	"\bBUILT_IN\x10\x02\x12\x0e\n" +
 	"\n" +
-	"OKTA_GROUP\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05\x1aS\n" +
+	"OKTA_GROUP\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\a\x1aS\n" +
 	"\rOktaGroupPush\x12 \n" +
 	"\tsource_id\x18\x01 \x01(\tB\x03\xe0A\x01R\bsourceId\x12 \n" +
-	"\ttarget_id\x18\x02 \x01(\tB\x03\xe0A\x01R\btargetId\x1a\xbc\x03\n" +
+	"\ttarget_id\x18\x02 \x01(\tB\x03\xe0A\x01R\btargetId\x1a\x90\x03\n" +
 	"\aOktaApp\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x15\n" +
 	"\x03oin\x18\x03 \x01(\tB\x03\xe0A\x01R\x03oin\x12+\n" +
-	"\x0fdomain_base_uri\x18\x02 \x01(\tB\x03\xe0A\x01R\rdomainBaseUri\x120\n" +
-	"\x11group_assignments\x18\x04 \x03(\tB\x03\xe0A\x01R\x10groupAssignments\x12H\n" +
+	"\x0fdomain_base_uri\x18\x02 \x01(\tB\x03\xe0A\x01R\rdomainBaseUri\x12H\n" +
 	"\x06pushes\x18\x05 \x03(\v2+.oblique.security.v1.Resource.OktaGroupPushB\x03\xe0A\x01R\x06pushes\x12O\n" +
 	"\tapp_links\x18\x06 \x03(\v2-.oblique.security.v1.Resource.OktaApp.AppLinkB\x03\xe0A\x01R\bappLinks\x12\x1b\n" +
 	"\x06status\x18\a \x01(\tB\x03\xe0A\x01R\x06status\x121\n" +
 	"\x12group_push_enabled\x18\b \x01(\bB\x03\xe0A\x01R\x10groupPushEnabled\x1a;\n" +
 	"\aAppLink\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\x01R\x04name\x12\x17\n" +
-	"\x04href\x18\x02 \x01(\tB\x03\xe0A\x01R\x04href\x1ah\n" +
+	"\x04href\x18\x02 \x01(\tB\x03\xe0A\x01R\x04hrefJ\x04\b\x04\x10\x05\x1aI\n" +
 	"\vGoogleGroup\x12\x13\n" +
 	"\x02id\x18\x04 \x01(\tB\x03\xe0A\x01R\x02id\x12\x19\n" +
-	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x01R\x05emailJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04R\rnested_groupsR\x0eneeds_creation\x1aw\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x01R\x05emailJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04\x1aw\n" +
 	"\n" +
 	"GitHubTeam\x12\x17\n" +
 	"\x04slug\x18\x01 \x01(\tB\x03\xe0A\x01R\x04slug\x12\x1c\n" +
@@ -9274,11 +12988,51 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\x10TailscaleTailnet\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a)\n" +
 	"\x12OnePasswordAccount\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a$\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a-\n" +
+	"\vGongCompany\x12\x1e\n" +
+	"\bbase_uri\x18\x01 \x01(\tB\x03\xe0A\x03R\abaseUri\x1a$\n" +
 	"\rGongWorkspace\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a#\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a>\n" +
+	"\x0eAttioWorkspace\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
+	"\x04slug\x18\x02 \x01(\tB\x03\xe0A\x01R\x04slug\x1a@\n" +
+	"\tAttioList\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x1e\n" +
+	"\bapi_slug\x18\x02 \x01(\tB\x03\xe0A\x01R\aapiSlug\x1a \n" +
+	"\tAttioTeam\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a)\n" +
+	"\x12OpenAIOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a$\n" +
+	"\rOpenAIProject\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a\"\n" +
+	"\vOpenAIGroup\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a-\n" +
+	"\x16ClickHouseOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a&\n" +
+	"\x0fApolloWorkspace\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a/\n" +
+	"\x14SupabaseOrganization\x12\x17\n" +
+	"\x04slug\x18\x01 \x01(\tB\x03\xe0A\x01R\x04slug\x1a(\n" +
+	"\x0fSupabaseProject\x12\x15\n" +
+	"\x03ref\x18\x01 \x01(\tB\x03\xe0A\x01R\x03ref\x1a%\n" +
+	"\x0eHubSpotAccount\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a\"\n" +
+	"\vHubSpotTeam\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a+\n" +
+	"\x14CalendlyOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a!\n" +
+	"\n" +
+	"VercelTeam\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1aG\n" +
+	"\rVercelProject\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12!\n" +
+	"\tframework\x18\x02 \x01(\tB\x03\xe0A\x01R\tframework\x1a#\n" +
 	"\fRampBusiness\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1ac\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1aT\n" +
+	"\x0fGoogleWorkspace\x12$\n" +
+	"\vcustomer_id\x18\x01 \x01(\tB\x03\xe0A\x01R\n" +
+	"customerId\x12\x1b\n" +
+	"\x06domain\x18\x02 \x01(\tB\x03\xe0A\x01R\x06domain\x1ac\n" +
 	"\rGoogleOrgUnit\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
 	"\x04path\x18\x02 \x01(\tB\x03\xe0A\x01R\x04path\x12$\n" +
@@ -9291,13 +13045,52 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\x13GoogleStripeAccount\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a/\n" +
 	"\x18GoogleStripeOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a!\n" +
+	"\n" +
+	"AWSAccount\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1aB\n" +
+	"\x12SentryOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
+	"\x04slug\x18\x02 \x01(\tB\x03\xe0A\x01R\x04slug\x1a:\n" +
+	"\n" +
+	"SentryTeam\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
+	"\x04slug\x18\x02 \x01(\tB\x03\xe0A\x01R\x04slug\x1a#\n" +
+	"\fHexWorkspace\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a\x1f\n" +
+	"\bHexGroup\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a&\n" +
+	"\x0fFivetranAccount\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1ah\n" +
+	"\x12FivetranConnection\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x1d\n" +
+	"\aservice\x18\x02 \x01(\tB\x03\xe0A\x01R\aservice\x12\x1e\n" +
+	"\bgroup_id\x18\x03 \x01(\tB\x03\xe0A\x01R\agroupId\x1aE\n" +
+	"\x15BuildkiteOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
+	"\x04slug\x18\x02 \x01(\tB\x03\xe0A\x01R\x04slug\x1aZ\n" +
+	"\rBuildkiteTeam\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x12\x17\n" +
+	"\x04slug\x18\x02 \x01(\tB\x03\xe0A\x01R\x04slug\x12\x1b\n" +
+	"\x06secret\x18\x03 \x01(\bB\x03\xe0A\x01R\x06secret\x1a\b\n" +
+	"\x06Manual\x1a&\n" +
+	"\x0fAWSOrganization\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\x1a-\n" +
+	"\x16AWSIdentityCenterGroup\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tB\x03\xe0A\x01R\x02id\"W\n" +
 	"\bSyncMode\x12\x19\n" +
 	"\x15SYNC_MODE_UNSPECIFIED\x10\x00\x12\b\n" +
 	"\x04PULL\x10\x04\x12\b\n" +
 	"\x04PUSH\x10\x05\x12\n" +
 	"\n" +
-	"\x06PAUSED\x10\x06\"\x04\b\x01\x10\x01\"\x04\b\x02\x10\x02\"\x04\b\x03\x10\x03\"g\n" +
+	"\x06PAUSED\x10\x06\"\x04\b\x01\x10\x01\"\x04\b\x02\x10\x02\"\x04\b\x03\x10\x03:7\xeaA4\n" +
+	"\x1coblique.security.v1/Resource\x12\x14resources/{resource}B\n" +
+	"\n" +
+	"\bmetadataJ\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\n" +
+	"\x10\vJ\x04\b\v\x10\fJ\x04\b\r\x10\x0eJ\x04\b\x0f\x10\x10J\x04\b\x10\x10\x11J\x04\b\x11\x10\x12J\x04\b\x12\x10\x13J\x04\b\x16\x10\x17J\x04\b$\x10%\"\xfd\x01\n" +
+	"\x0eResourceStatus\x12<\n" +
+	"\tsync_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\bsyncTime\x12D\n" +
+	"\x05state\x18\x02 \x01(\x0e2).oblique.security.v1.ResourceStatus.StateB\x03\xe0A\x03R\x05state\"g\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aSYNCING\x10\x01\x12\n" +
@@ -9305,11 +13098,7 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"\x06ACTIVE\x10\x02\x12\r\n" +
 	"\tSUSPENDED\x10\x03\x12\f\n" +
 	"\bCREATING\x10\x04\x12\x11\n" +
-	"\rRECALCULATING\x10\x05:7\xeaA4\n" +
-	"\x1coblique.security.v1/Resource\x12\x14resources/{resource}B\n" +
-	"\n" +
-	"\bmetadataJ\x04\b\n" +
-	"\x10\vJ\x04\b\v\x10\fJ\x04\b\x0f\x10\x10J\x04\b\x10\x10\x11J\x04\b\x11\x10\x12J\x04\b\x16\x10\x17J\x04\b$\x10%R\x10role_requirement\"\x9d\x02\n" +
+	"\rRECALCULATING\x10\x05\"\x9d\x02\n" +
 	"\rResourceOwner\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\"\n" +
 	"\x05owner\x18\x02 \x01(\tB\f\xe0A\x02\xe0A\x05\xfaA\x03\n" +
@@ -9327,18 +13116,7 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"updateTime\x12@\n" +
 	"\vcreate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"createTime:g\xeaAd\n" +
-	"*oblique.security.v1/ResourceEffectiveOwner\x126resources/{resource}/effectiveowners/{effective_owner}\"\x97\x03\n" +
-	"\x11ResourceAttribute\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
-	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"createTime\x12@\n" +
-	"\vupdate_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"updateTime\x12I\n" +
-	"\vintegration\x18\x04 \x01(\tB'\xe0A\x02\xfaA!\n" +
-	"\x1foblique.security.v1/IntegrationR\vintegration\x12\x15\n" +
-	"\x03key\x18\x05 \x01(\tB\x03\xe0A\x02R\x03key\x12\x19\n" +
-	"\x05value\x18\x06 \x01(\tB\x03\xe0A\x02R\x05value:h\xeaAe\n" +
-	"%oblique.security.v1/ResourceAttribute\x12<resources/{resource}/resourceattributes/{resource_attribute}\"N\n" +
+	"*oblique.security.v1/ResourceEffectiveOwner\x126resources/{resource}/effectiveowners/{effective_owner}\"N\n" +
 	"\x12GetResourceRequest\x128\n" +
 	"\x04name\x18\x01 \x01(\tB$\xe0A\x02\xfaA\x1e\n" +
 	"\x1coblique.security.v1/ResourceR\x04name\"V\n" +
@@ -9405,33 +13183,20 @@ const file_oblique_security_v1_resources_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\"\xb6\x01\n" +
 	"#ListResourceEffectiveOwnersResponse\x12g\n" +
 	"\x19resource_effective_owners\x18\x01 \x03(\v2+.oblique.security.v1.ResourceEffectiveOwnerR\x17resourceEffectiveOwners\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"`\n" +
-	"\x1bGetResourceAttributeRequest\x12A\n" +
-	"\x04name\x18\x01 \x01(\tB-\xe0A\x02\xfaA'\n" +
-	"%oblique.security.v1/ResourceAttributeR\x04name\"\xc0\x01\n" +
-	"\x1dListResourceAttributesRequest\x12<\n" +
-	"\x06parent\x18\x01 \x01(\tB$\xe0A\x02\xfaA\x1e\n" +
-	"\x1coblique.security.v1/ResourceR\x06parent\x12 \n" +
-	"\tpage_size\x18\x02 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
-	"\n" +
-	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\x12\x1b\n" +
-	"\x06filter\x18\x04 \x01(\tB\x03\xe0A\x01R\x06filter\"\xa1\x01\n" +
-	"\x1eListResourceAttributesResponse\x12W\n" +
-	"\x13resource_attributes\x18\x01 \x03(\v2&.oblique.security.v1.ResourceAttributeR\x12resourceAttributes\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenB\xd3\x01\n" +
 	"\x17com.oblique.security.v1B\x0eResourcesProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
 var file_oblique_security_v1_resources_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_oblique_security_v1_resources_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
+var file_oblique_security_v1_resources_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
 var file_oblique_security_v1_resources_proto_goTypes = []any{
 	(Resource_SyncMode)(0),                      // 0: oblique.security.v1.Resource.SyncMode
-	(Resource_State)(0),                         // 1: oblique.security.v1.Resource.State
-	(Resource_OktaGroup_Type)(0),                // 2: oblique.security.v1.Resource.OktaGroup.Type
-	(Resource_GitHubRepository_Visibility)(0),   // 3: oblique.security.v1.Resource.GitHubRepository.Visibility
+	(Resource_OktaGroup_Type)(0),                // 1: oblique.security.v1.Resource.OktaGroup.Type
+	(Resource_GitHubRepository_Visibility)(0),   // 2: oblique.security.v1.Resource.GitHubRepository.Visibility
+	(ResourceStatus_State)(0),                   // 3: oblique.security.v1.ResourceStatus.State
 	(*Resource)(nil),                            // 4: oblique.security.v1.Resource
-	(*ResourceOwner)(nil),                       // 5: oblique.security.v1.ResourceOwner
-	(*ResourceEffectiveOwner)(nil),              // 6: oblique.security.v1.ResourceEffectiveOwner
-	(*ResourceAttribute)(nil),                   // 7: oblique.security.v1.ResourceAttribute
+	(*ResourceStatus)(nil),                      // 5: oblique.security.v1.ResourceStatus
+	(*ResourceOwner)(nil),                       // 6: oblique.security.v1.ResourceOwner
+	(*ResourceEffectiveOwner)(nil),              // 7: oblique.security.v1.ResourceEffectiveOwner
 	(*GetResourceRequest)(nil),                  // 8: oblique.security.v1.GetResourceRequest
 	(*BatchGetResourcesRequest)(nil),            // 9: oblique.security.v1.BatchGetResourcesRequest
 	(*BatchGetResourcesResponse)(nil),           // 10: oblique.security.v1.BatchGetResourcesResponse
@@ -9450,112 +13215,167 @@ var file_oblique_security_v1_resources_proto_goTypes = []any{
 	(*GetResourceEffectiveOwnerRequest)(nil),    // 23: oblique.security.v1.GetResourceEffectiveOwnerRequest
 	(*ListResourceEffectiveOwnersRequest)(nil),  // 24: oblique.security.v1.ListResourceEffectiveOwnersRequest
 	(*ListResourceEffectiveOwnersResponse)(nil), // 25: oblique.security.v1.ListResourceEffectiveOwnersResponse
-	(*GetResourceAttributeRequest)(nil),         // 26: oblique.security.v1.GetResourceAttributeRequest
-	(*ListResourceAttributesRequest)(nil),       // 27: oblique.security.v1.ListResourceAttributesRequest
-	(*ListResourceAttributesResponse)(nil),      // 28: oblique.security.v1.ListResourceAttributesResponse
-	(*Resource_Capabilities)(nil),               // 29: oblique.security.v1.Resource.Capabilities
-	(*Resource_MemberRule)(nil),                 // 30: oblique.security.v1.Resource.MemberRule
-	(*Resource_OktaGroupRule)(nil),              // 31: oblique.security.v1.Resource.OktaGroupRule
-	(*Resource_OktaGroup)(nil),                  // 32: oblique.security.v1.Resource.OktaGroup
-	(*Resource_OktaGroupPush)(nil),              // 33: oblique.security.v1.Resource.OktaGroupPush
-	(*Resource_OktaApp)(nil),                    // 34: oblique.security.v1.Resource.OktaApp
-	(*Resource_GoogleGroup)(nil),                // 35: oblique.security.v1.Resource.GoogleGroup
-	(*Resource_GitHubTeam)(nil),                 // 36: oblique.security.v1.Resource.GitHubTeam
-	(*Resource_GitHubOrganization)(nil),         // 37: oblique.security.v1.Resource.GitHubOrganization
-	(*Resource_GitHubRepository)(nil),           // 38: oblique.security.v1.Resource.GitHubRepository
-	(*Resource_CloudflareUserGroup)(nil),        // 39: oblique.security.v1.Resource.CloudflareUserGroup
-	(*Resource_CloudflareResourceGroup)(nil),    // 40: oblique.security.v1.Resource.CloudflareResourceGroup
-	(*Resource_LinearWorkspace)(nil),            // 41: oblique.security.v1.Resource.LinearWorkspace
-	(*Resource_LinearTeam)(nil),                 // 42: oblique.security.v1.Resource.LinearTeam
-	(*Resource_ClaudeConsoleOrganization)(nil),  // 43: oblique.security.v1.Resource.ClaudeConsoleOrganization
-	(*Resource_ClaudeConsoleWorkspace)(nil),     // 44: oblique.security.v1.Resource.ClaudeConsoleWorkspace
-	(*Resource_PostHogOrganization)(nil),        // 45: oblique.security.v1.Resource.PostHogOrganization
-	(*Resource_PostHogProject)(nil),             // 46: oblique.security.v1.Resource.PostHogProject
-	(*Resource_BambooHRCompany)(nil),            // 47: oblique.security.v1.Resource.BambooHRCompany
-	(*Resource_SlackWorkspace)(nil),             // 48: oblique.security.v1.Resource.SlackWorkspace
-	(*Resource_SlackChannel)(nil),               // 49: oblique.security.v1.Resource.SlackChannel
-	(*Resource_SlackUserGroup)(nil),             // 50: oblique.security.v1.Resource.SlackUserGroup
-	(*Resource_NotionWorkspace)(nil),            // 51: oblique.security.v1.Resource.NotionWorkspace
-	(*Resource_TailscaleTailnet)(nil),           // 52: oblique.security.v1.Resource.TailscaleTailnet
-	(*Resource_OnePasswordAccount)(nil),         // 53: oblique.security.v1.Resource.OnePasswordAccount
-	(*Resource_GongWorkspace)(nil),              // 54: oblique.security.v1.Resource.GongWorkspace
-	(*Resource_RampBusiness)(nil),               // 55: oblique.security.v1.Resource.RampBusiness
-	(*Resource_GoogleOrgUnit)(nil),              // 56: oblique.security.v1.Resource.GoogleOrgUnit
-	(*Resource_GoogleSamlApp)(nil),              // 57: oblique.security.v1.Resource.GoogleSamlApp
-	(*Resource_GoogleStripeAccount)(nil),        // 58: oblique.security.v1.Resource.GoogleStripeAccount
-	(*Resource_GoogleStripeOrganization)(nil),   // 59: oblique.security.v1.Resource.GoogleStripeOrganization
-	(*Resource_MemberRule_RoleGroup)(nil),       // 60: oblique.security.v1.Resource.MemberRule.RoleGroup
-	(*Resource_OktaApp_AppLink)(nil),            // 61: oblique.security.v1.Resource.OktaApp.AppLink
-	(*timestamppb.Timestamp)(nil),               // 62: google.protobuf.Timestamp
-	(*Visibility)(nil),                          // 63: oblique.security.v1.Visibility
-	(*fieldmaskpb.FieldMask)(nil),               // 64: google.protobuf.FieldMask
+	(*Resource_Capabilities)(nil),               // 26: oblique.security.v1.Resource.Capabilities
+	(*Resource_MemberRule)(nil),                 // 27: oblique.security.v1.Resource.MemberRule
+	(*Resource_OktaOrganization)(nil),           // 28: oblique.security.v1.Resource.OktaOrganization
+	(*Resource_OktaGroupRule)(nil),              // 29: oblique.security.v1.Resource.OktaGroupRule
+	(*Resource_OktaGroup)(nil),                  // 30: oblique.security.v1.Resource.OktaGroup
+	(*Resource_OktaGroupPush)(nil),              // 31: oblique.security.v1.Resource.OktaGroupPush
+	(*Resource_OktaApp)(nil),                    // 32: oblique.security.v1.Resource.OktaApp
+	(*Resource_GoogleGroup)(nil),                // 33: oblique.security.v1.Resource.GoogleGroup
+	(*Resource_GitHubTeam)(nil),                 // 34: oblique.security.v1.Resource.GitHubTeam
+	(*Resource_GitHubOrganization)(nil),         // 35: oblique.security.v1.Resource.GitHubOrganization
+	(*Resource_GitHubRepository)(nil),           // 36: oblique.security.v1.Resource.GitHubRepository
+	(*Resource_CloudflareUserGroup)(nil),        // 37: oblique.security.v1.Resource.CloudflareUserGroup
+	(*Resource_CloudflareResourceGroup)(nil),    // 38: oblique.security.v1.Resource.CloudflareResourceGroup
+	(*Resource_LinearWorkspace)(nil),            // 39: oblique.security.v1.Resource.LinearWorkspace
+	(*Resource_LinearTeam)(nil),                 // 40: oblique.security.v1.Resource.LinearTeam
+	(*Resource_ClaudeConsoleOrganization)(nil),  // 41: oblique.security.v1.Resource.ClaudeConsoleOrganization
+	(*Resource_ClaudeConsoleWorkspace)(nil),     // 42: oblique.security.v1.Resource.ClaudeConsoleWorkspace
+	(*Resource_PostHogOrganization)(nil),        // 43: oblique.security.v1.Resource.PostHogOrganization
+	(*Resource_PostHogProject)(nil),             // 44: oblique.security.v1.Resource.PostHogProject
+	(*Resource_BambooHRCompany)(nil),            // 45: oblique.security.v1.Resource.BambooHRCompany
+	(*Resource_SlackWorkspace)(nil),             // 46: oblique.security.v1.Resource.SlackWorkspace
+	(*Resource_SlackChannel)(nil),               // 47: oblique.security.v1.Resource.SlackChannel
+	(*Resource_SlackUserGroup)(nil),             // 48: oblique.security.v1.Resource.SlackUserGroup
+	(*Resource_NotionWorkspace)(nil),            // 49: oblique.security.v1.Resource.NotionWorkspace
+	(*Resource_TailscaleTailnet)(nil),           // 50: oblique.security.v1.Resource.TailscaleTailnet
+	(*Resource_OnePasswordAccount)(nil),         // 51: oblique.security.v1.Resource.OnePasswordAccount
+	(*Resource_GongCompany)(nil),                // 52: oblique.security.v1.Resource.GongCompany
+	(*Resource_GongWorkspace)(nil),              // 53: oblique.security.v1.Resource.GongWorkspace
+	(*Resource_AttioWorkspace)(nil),             // 54: oblique.security.v1.Resource.AttioWorkspace
+	(*Resource_AttioList)(nil),                  // 55: oblique.security.v1.Resource.AttioList
+	(*Resource_AttioTeam)(nil),                  // 56: oblique.security.v1.Resource.AttioTeam
+	(*Resource_OpenAIOrganization)(nil),         // 57: oblique.security.v1.Resource.OpenAIOrganization
+	(*Resource_OpenAIProject)(nil),              // 58: oblique.security.v1.Resource.OpenAIProject
+	(*Resource_OpenAIGroup)(nil),                // 59: oblique.security.v1.Resource.OpenAIGroup
+	(*Resource_ClickHouseOrganization)(nil),     // 60: oblique.security.v1.Resource.ClickHouseOrganization
+	(*Resource_ApolloWorkspace)(nil),            // 61: oblique.security.v1.Resource.ApolloWorkspace
+	(*Resource_SupabaseOrganization)(nil),       // 62: oblique.security.v1.Resource.SupabaseOrganization
+	(*Resource_SupabaseProject)(nil),            // 63: oblique.security.v1.Resource.SupabaseProject
+	(*Resource_HubSpotAccount)(nil),             // 64: oblique.security.v1.Resource.HubSpotAccount
+	(*Resource_HubSpotTeam)(nil),                // 65: oblique.security.v1.Resource.HubSpotTeam
+	(*Resource_CalendlyOrganization)(nil),       // 66: oblique.security.v1.Resource.CalendlyOrganization
+	(*Resource_VercelTeam)(nil),                 // 67: oblique.security.v1.Resource.VercelTeam
+	(*Resource_VercelProject)(nil),              // 68: oblique.security.v1.Resource.VercelProject
+	(*Resource_RampBusiness)(nil),               // 69: oblique.security.v1.Resource.RampBusiness
+	(*Resource_GoogleWorkspace)(nil),            // 70: oblique.security.v1.Resource.GoogleWorkspace
+	(*Resource_GoogleOrgUnit)(nil),              // 71: oblique.security.v1.Resource.GoogleOrgUnit
+	(*Resource_GoogleSamlApp)(nil),              // 72: oblique.security.v1.Resource.GoogleSamlApp
+	(*Resource_GoogleStripeAccount)(nil),        // 73: oblique.security.v1.Resource.GoogleStripeAccount
+	(*Resource_GoogleStripeOrganization)(nil),   // 74: oblique.security.v1.Resource.GoogleStripeOrganization
+	(*Resource_AWSAccount)(nil),                 // 75: oblique.security.v1.Resource.AWSAccount
+	(*Resource_SentryOrganization)(nil),         // 76: oblique.security.v1.Resource.SentryOrganization
+	(*Resource_SentryTeam)(nil),                 // 77: oblique.security.v1.Resource.SentryTeam
+	(*Resource_HexWorkspace)(nil),               // 78: oblique.security.v1.Resource.HexWorkspace
+	(*Resource_HexGroup)(nil),                   // 79: oblique.security.v1.Resource.HexGroup
+	(*Resource_FivetranAccount)(nil),            // 80: oblique.security.v1.Resource.FivetranAccount
+	(*Resource_FivetranConnection)(nil),         // 81: oblique.security.v1.Resource.FivetranConnection
+	(*Resource_BuildkiteOrganization)(nil),      // 82: oblique.security.v1.Resource.BuildkiteOrganization
+	(*Resource_BuildkiteTeam)(nil),              // 83: oblique.security.v1.Resource.BuildkiteTeam
+	(*Resource_Manual)(nil),                     // 84: oblique.security.v1.Resource.Manual
+	(*Resource_AWSOrganization)(nil),            // 85: oblique.security.v1.Resource.AWSOrganization
+	(*Resource_AWSIdentityCenterGroup)(nil),     // 86: oblique.security.v1.Resource.AWSIdentityCenterGroup
+	(*Resource_MemberRule_RoleGroup)(nil),       // 87: oblique.security.v1.Resource.MemberRule.RoleGroup
+	(*Resource_OktaApp_AppLink)(nil),            // 88: oblique.security.v1.Resource.OktaApp.AppLink
+	(*timestamppb.Timestamp)(nil),               // 89: google.protobuf.Timestamp
+	(*Visibility)(nil),                          // 90: oblique.security.v1.Visibility
+	(*fieldmaskpb.FieldMask)(nil),               // 91: google.protobuf.FieldMask
 }
 var file_oblique_security_v1_resources_proto_depIdxs = []int32{
-	62, // 0: oblique.security.v1.Resource.create_time:type_name -> google.protobuf.Timestamp
-	62, // 1: oblique.security.v1.Resource.update_time:type_name -> google.protobuf.Timestamp
-	62, // 2: oblique.security.v1.Resource.delete_time:type_name -> google.protobuf.Timestamp
-	62, // 3: oblique.security.v1.Resource.managed_start_time:type_name -> google.protobuf.Timestamp
+	89, // 0: oblique.security.v1.Resource.create_time:type_name -> google.protobuf.Timestamp
+	89, // 1: oblique.security.v1.Resource.update_time:type_name -> google.protobuf.Timestamp
+	89, // 2: oblique.security.v1.Resource.delete_time:type_name -> google.protobuf.Timestamp
+	89, // 3: oblique.security.v1.Resource.managed_start_time:type_name -> google.protobuf.Timestamp
 	0,  // 4: oblique.security.v1.Resource.sync_mode:type_name -> oblique.security.v1.Resource.SyncMode
-	29, // 5: oblique.security.v1.Resource.capabilities:type_name -> oblique.security.v1.Resource.Capabilities
-	63, // 6: oblique.security.v1.Resource.visibility:type_name -> oblique.security.v1.Visibility
-	30, // 7: oblique.security.v1.Resource.member_rules:type_name -> oblique.security.v1.Resource.MemberRule
-	32, // 8: oblique.security.v1.Resource.okta_group:type_name -> oblique.security.v1.Resource.OktaGroup
-	34, // 9: oblique.security.v1.Resource.okta_app:type_name -> oblique.security.v1.Resource.OktaApp
-	35, // 10: oblique.security.v1.Resource.google_group:type_name -> oblique.security.v1.Resource.GoogleGroup
-	36, // 11: oblique.security.v1.Resource.github_team:type_name -> oblique.security.v1.Resource.GitHubTeam
-	39, // 12: oblique.security.v1.Resource.cloudflare_user_group:type_name -> oblique.security.v1.Resource.CloudflareUserGroup
-	40, // 13: oblique.security.v1.Resource.cloudflare_resource_group:type_name -> oblique.security.v1.Resource.CloudflareResourceGroup
-	41, // 14: oblique.security.v1.Resource.linear_workspace:type_name -> oblique.security.v1.Resource.LinearWorkspace
-	42, // 15: oblique.security.v1.Resource.linear_team:type_name -> oblique.security.v1.Resource.LinearTeam
-	43, // 16: oblique.security.v1.Resource.claude_console_organization:type_name -> oblique.security.v1.Resource.ClaudeConsoleOrganization
-	44, // 17: oblique.security.v1.Resource.claude_console_workspace:type_name -> oblique.security.v1.Resource.ClaudeConsoleWorkspace
-	45, // 18: oblique.security.v1.Resource.posthog_organization:type_name -> oblique.security.v1.Resource.PostHogOrganization
-	46, // 19: oblique.security.v1.Resource.posthog_project:type_name -> oblique.security.v1.Resource.PostHogProject
-	47, // 20: oblique.security.v1.Resource.bamboohr_company:type_name -> oblique.security.v1.Resource.BambooHRCompany
-	51, // 21: oblique.security.v1.Resource.notion_workspace:type_name -> oblique.security.v1.Resource.NotionWorkspace
-	55, // 22: oblique.security.v1.Resource.ramp_business:type_name -> oblique.security.v1.Resource.RampBusiness
-	52, // 23: oblique.security.v1.Resource.tailscale_tailnet:type_name -> oblique.security.v1.Resource.TailscaleTailnet
-	54, // 24: oblique.security.v1.Resource.gong_workspace:type_name -> oblique.security.v1.Resource.GongWorkspace
-	37, // 25: oblique.security.v1.Resource.github_organization:type_name -> oblique.security.v1.Resource.GitHubOrganization
-	38, // 26: oblique.security.v1.Resource.github_repository:type_name -> oblique.security.v1.Resource.GitHubRepository
-	56, // 27: oblique.security.v1.Resource.google_org_unit:type_name -> oblique.security.v1.Resource.GoogleOrgUnit
-	53, // 28: oblique.security.v1.Resource.onepassword_account:type_name -> oblique.security.v1.Resource.OnePasswordAccount
-	57, // 29: oblique.security.v1.Resource.google_saml_app:type_name -> oblique.security.v1.Resource.GoogleSamlApp
-	48, // 30: oblique.security.v1.Resource.slack_workspace:type_name -> oblique.security.v1.Resource.SlackWorkspace
-	49, // 31: oblique.security.v1.Resource.slack_channel:type_name -> oblique.security.v1.Resource.SlackChannel
-	50, // 32: oblique.security.v1.Resource.slack_user_group:type_name -> oblique.security.v1.Resource.SlackUserGroup
-	58, // 33: oblique.security.v1.Resource.google_stripe_account:type_name -> oblique.security.v1.Resource.GoogleStripeAccount
-	59, // 34: oblique.security.v1.Resource.google_stripe_organization:type_name -> oblique.security.v1.Resource.GoogleStripeOrganization
-	62, // 35: oblique.security.v1.Resource.sync_time:type_name -> google.protobuf.Timestamp
-	1,  // 36: oblique.security.v1.Resource.state:type_name -> oblique.security.v1.Resource.State
-	62, // 37: oblique.security.v1.ResourceOwner.create_time:type_name -> google.protobuf.Timestamp
-	62, // 38: oblique.security.v1.ResourceOwner.update_time:type_name -> google.protobuf.Timestamp
-	62, // 39: oblique.security.v1.ResourceEffectiveOwner.update_time:type_name -> google.protobuf.Timestamp
-	62, // 40: oblique.security.v1.ResourceEffectiveOwner.create_time:type_name -> google.protobuf.Timestamp
-	62, // 41: oblique.security.v1.ResourceAttribute.create_time:type_name -> google.protobuf.Timestamp
-	62, // 42: oblique.security.v1.ResourceAttribute.update_time:type_name -> google.protobuf.Timestamp
-	4,  // 43: oblique.security.v1.BatchGetResourcesResponse.resources:type_name -> oblique.security.v1.Resource
-	4,  // 44: oblique.security.v1.ListResourcesResponse.resources:type_name -> oblique.security.v1.Resource
-	4,  // 45: oblique.security.v1.CreateResourceRequest.resource:type_name -> oblique.security.v1.Resource
-	4,  // 46: oblique.security.v1.UpdateResourceRequest.resource:type_name -> oblique.security.v1.Resource
-	64, // 47: oblique.security.v1.UpdateResourceRequest.update_mask:type_name -> google.protobuf.FieldMask
-	5,  // 48: oblique.security.v1.ListResourceOwnersResponse.resource_owners:type_name -> oblique.security.v1.ResourceOwner
-	5,  // 49: oblique.security.v1.CreateResourceOwnerRequest.resource_owner:type_name -> oblique.security.v1.ResourceOwner
-	5,  // 50: oblique.security.v1.UpdateResourceOwnerRequest.resource_owner:type_name -> oblique.security.v1.ResourceOwner
-	64, // 51: oblique.security.v1.UpdateResourceOwnerRequest.update_mask:type_name -> google.protobuf.FieldMask
-	6,  // 52: oblique.security.v1.ListResourceEffectiveOwnersResponse.resource_effective_owners:type_name -> oblique.security.v1.ResourceEffectiveOwner
-	7,  // 53: oblique.security.v1.ListResourceAttributesResponse.resource_attributes:type_name -> oblique.security.v1.ResourceAttribute
-	60, // 54: oblique.security.v1.Resource.MemberRule.role_groups:type_name -> oblique.security.v1.Resource.MemberRule.RoleGroup
-	31, // 55: oblique.security.v1.Resource.OktaGroup.group_rules:type_name -> oblique.security.v1.Resource.OktaGroupRule
-	2,  // 56: oblique.security.v1.Resource.OktaGroup.type:type_name -> oblique.security.v1.Resource.OktaGroup.Type
-	33, // 57: oblique.security.v1.Resource.OktaApp.pushes:type_name -> oblique.security.v1.Resource.OktaGroupPush
-	61, // 58: oblique.security.v1.Resource.OktaApp.app_links:type_name -> oblique.security.v1.Resource.OktaApp.AppLink
-	3,  // 59: oblique.security.v1.Resource.GitHubRepository.visibility:type_name -> oblique.security.v1.Resource.GitHubRepository.Visibility
-	60, // [60:60] is the sub-list for method output_type
-	60, // [60:60] is the sub-list for method input_type
-	60, // [60:60] is the sub-list for extension type_name
-	60, // [60:60] is the sub-list for extension extendee
-	0,  // [0:60] is the sub-list for field type_name
+	26, // 5: oblique.security.v1.Resource.capabilities:type_name -> oblique.security.v1.Resource.Capabilities
+	90, // 6: oblique.security.v1.Resource.visibility:type_name -> oblique.security.v1.Visibility
+	27, // 7: oblique.security.v1.Resource.member_rules:type_name -> oblique.security.v1.Resource.MemberRule
+	30, // 8: oblique.security.v1.Resource.okta_group:type_name -> oblique.security.v1.Resource.OktaGroup
+	32, // 9: oblique.security.v1.Resource.okta_app:type_name -> oblique.security.v1.Resource.OktaApp
+	33, // 10: oblique.security.v1.Resource.google_group:type_name -> oblique.security.v1.Resource.GoogleGroup
+	34, // 11: oblique.security.v1.Resource.github_team:type_name -> oblique.security.v1.Resource.GitHubTeam
+	37, // 12: oblique.security.v1.Resource.cloudflare_user_group:type_name -> oblique.security.v1.Resource.CloudflareUserGroup
+	38, // 13: oblique.security.v1.Resource.cloudflare_resource_group:type_name -> oblique.security.v1.Resource.CloudflareResourceGroup
+	39, // 14: oblique.security.v1.Resource.linear_workspace:type_name -> oblique.security.v1.Resource.LinearWorkspace
+	40, // 15: oblique.security.v1.Resource.linear_team:type_name -> oblique.security.v1.Resource.LinearTeam
+	41, // 16: oblique.security.v1.Resource.claude_console_organization:type_name -> oblique.security.v1.Resource.ClaudeConsoleOrganization
+	42, // 17: oblique.security.v1.Resource.claude_console_workspace:type_name -> oblique.security.v1.Resource.ClaudeConsoleWorkspace
+	43, // 18: oblique.security.v1.Resource.posthog_organization:type_name -> oblique.security.v1.Resource.PostHogOrganization
+	44, // 19: oblique.security.v1.Resource.posthog_project:type_name -> oblique.security.v1.Resource.PostHogProject
+	45, // 20: oblique.security.v1.Resource.bamboohr_company:type_name -> oblique.security.v1.Resource.BambooHRCompany
+	49, // 21: oblique.security.v1.Resource.notion_workspace:type_name -> oblique.security.v1.Resource.NotionWorkspace
+	69, // 22: oblique.security.v1.Resource.ramp_business:type_name -> oblique.security.v1.Resource.RampBusiness
+	50, // 23: oblique.security.v1.Resource.tailscale_tailnet:type_name -> oblique.security.v1.Resource.TailscaleTailnet
+	52, // 24: oblique.security.v1.Resource.gong_company:type_name -> oblique.security.v1.Resource.GongCompany
+	53, // 25: oblique.security.v1.Resource.gong_workspace:type_name -> oblique.security.v1.Resource.GongWorkspace
+	35, // 26: oblique.security.v1.Resource.github_organization:type_name -> oblique.security.v1.Resource.GitHubOrganization
+	36, // 27: oblique.security.v1.Resource.github_repository:type_name -> oblique.security.v1.Resource.GitHubRepository
+	71, // 28: oblique.security.v1.Resource.google_org_unit:type_name -> oblique.security.v1.Resource.GoogleOrgUnit
+	51, // 29: oblique.security.v1.Resource.onepassword_account:type_name -> oblique.security.v1.Resource.OnePasswordAccount
+	72, // 30: oblique.security.v1.Resource.google_saml_app:type_name -> oblique.security.v1.Resource.GoogleSamlApp
+	46, // 31: oblique.security.v1.Resource.slack_workspace:type_name -> oblique.security.v1.Resource.SlackWorkspace
+	47, // 32: oblique.security.v1.Resource.slack_channel:type_name -> oblique.security.v1.Resource.SlackChannel
+	48, // 33: oblique.security.v1.Resource.slack_user_group:type_name -> oblique.security.v1.Resource.SlackUserGroup
+	73, // 34: oblique.security.v1.Resource.google_stripe_account:type_name -> oblique.security.v1.Resource.GoogleStripeAccount
+	74, // 35: oblique.security.v1.Resource.google_stripe_organization:type_name -> oblique.security.v1.Resource.GoogleStripeOrganization
+	28, // 36: oblique.security.v1.Resource.okta_organization:type_name -> oblique.security.v1.Resource.OktaOrganization
+	54, // 37: oblique.security.v1.Resource.attio_workspace:type_name -> oblique.security.v1.Resource.AttioWorkspace
+	55, // 38: oblique.security.v1.Resource.attio_list:type_name -> oblique.security.v1.Resource.AttioList
+	56, // 39: oblique.security.v1.Resource.attio_team:type_name -> oblique.security.v1.Resource.AttioTeam
+	62, // 40: oblique.security.v1.Resource.supabase_organization:type_name -> oblique.security.v1.Resource.SupabaseOrganization
+	63, // 41: oblique.security.v1.Resource.supabase_project:type_name -> oblique.security.v1.Resource.SupabaseProject
+	61, // 42: oblique.security.v1.Resource.apollo_workspace:type_name -> oblique.security.v1.Resource.ApolloWorkspace
+	57, // 43: oblique.security.v1.Resource.openai_organization:type_name -> oblique.security.v1.Resource.OpenAIOrganization
+	58, // 44: oblique.security.v1.Resource.openai_project:type_name -> oblique.security.v1.Resource.OpenAIProject
+	59, // 45: oblique.security.v1.Resource.openai_group:type_name -> oblique.security.v1.Resource.OpenAIGroup
+	60, // 46: oblique.security.v1.Resource.clickhouse_organization:type_name -> oblique.security.v1.Resource.ClickHouseOrganization
+	75, // 47: oblique.security.v1.Resource.aws_account:type_name -> oblique.security.v1.Resource.AWSAccount
+	64, // 48: oblique.security.v1.Resource.hubspot_account:type_name -> oblique.security.v1.Resource.HubSpotAccount
+	65, // 49: oblique.security.v1.Resource.hubspot_team:type_name -> oblique.security.v1.Resource.HubSpotTeam
+	86, // 50: oblique.security.v1.Resource.aws_identity_center_group:type_name -> oblique.security.v1.Resource.AWSIdentityCenterGroup
+	66, // 51: oblique.security.v1.Resource.calendly_organization:type_name -> oblique.security.v1.Resource.CalendlyOrganization
+	67, // 52: oblique.security.v1.Resource.vercel_team:type_name -> oblique.security.v1.Resource.VercelTeam
+	68, // 53: oblique.security.v1.Resource.vercel_project:type_name -> oblique.security.v1.Resource.VercelProject
+	84, // 54: oblique.security.v1.Resource.manual:type_name -> oblique.security.v1.Resource.Manual
+	76, // 55: oblique.security.v1.Resource.sentry_organization:type_name -> oblique.security.v1.Resource.SentryOrganization
+	77, // 56: oblique.security.v1.Resource.sentry_team:type_name -> oblique.security.v1.Resource.SentryTeam
+	85, // 57: oblique.security.v1.Resource.aws_organization:type_name -> oblique.security.v1.Resource.AWSOrganization
+	83, // 58: oblique.security.v1.Resource.buildkite_team:type_name -> oblique.security.v1.Resource.BuildkiteTeam
+	82, // 59: oblique.security.v1.Resource.buildkite_organization:type_name -> oblique.security.v1.Resource.BuildkiteOrganization
+	79, // 60: oblique.security.v1.Resource.hex_group:type_name -> oblique.security.v1.Resource.HexGroup
+	78, // 61: oblique.security.v1.Resource.hex_workspace:type_name -> oblique.security.v1.Resource.HexWorkspace
+	70, // 62: oblique.security.v1.Resource.google_workspace:type_name -> oblique.security.v1.Resource.GoogleWorkspace
+	80, // 63: oblique.security.v1.Resource.fivetran_account:type_name -> oblique.security.v1.Resource.FivetranAccount
+	81, // 64: oblique.security.v1.Resource.fivetran_connection:type_name -> oblique.security.v1.Resource.FivetranConnection
+	5,  // 65: oblique.security.v1.Resource.status:type_name -> oblique.security.v1.ResourceStatus
+	89, // 66: oblique.security.v1.ResourceStatus.sync_time:type_name -> google.protobuf.Timestamp
+	3,  // 67: oblique.security.v1.ResourceStatus.state:type_name -> oblique.security.v1.ResourceStatus.State
+	89, // 68: oblique.security.v1.ResourceOwner.create_time:type_name -> google.protobuf.Timestamp
+	89, // 69: oblique.security.v1.ResourceOwner.update_time:type_name -> google.protobuf.Timestamp
+	89, // 70: oblique.security.v1.ResourceEffectiveOwner.update_time:type_name -> google.protobuf.Timestamp
+	89, // 71: oblique.security.v1.ResourceEffectiveOwner.create_time:type_name -> google.protobuf.Timestamp
+	4,  // 72: oblique.security.v1.BatchGetResourcesResponse.resources:type_name -> oblique.security.v1.Resource
+	4,  // 73: oblique.security.v1.ListResourcesResponse.resources:type_name -> oblique.security.v1.Resource
+	4,  // 74: oblique.security.v1.CreateResourceRequest.resource:type_name -> oblique.security.v1.Resource
+	4,  // 75: oblique.security.v1.UpdateResourceRequest.resource:type_name -> oblique.security.v1.Resource
+	91, // 76: oblique.security.v1.UpdateResourceRequest.update_mask:type_name -> google.protobuf.FieldMask
+	6,  // 77: oblique.security.v1.ListResourceOwnersResponse.resource_owners:type_name -> oblique.security.v1.ResourceOwner
+	6,  // 78: oblique.security.v1.CreateResourceOwnerRequest.resource_owner:type_name -> oblique.security.v1.ResourceOwner
+	6,  // 79: oblique.security.v1.UpdateResourceOwnerRequest.resource_owner:type_name -> oblique.security.v1.ResourceOwner
+	91, // 80: oblique.security.v1.UpdateResourceOwnerRequest.update_mask:type_name -> google.protobuf.FieldMask
+	7,  // 81: oblique.security.v1.ListResourceEffectiveOwnersResponse.resource_effective_owners:type_name -> oblique.security.v1.ResourceEffectiveOwner
+	87, // 82: oblique.security.v1.Resource.MemberRule.role_groups:type_name -> oblique.security.v1.Resource.MemberRule.RoleGroup
+	29, // 83: oblique.security.v1.Resource.OktaGroup.group_rules:type_name -> oblique.security.v1.Resource.OktaGroupRule
+	1,  // 84: oblique.security.v1.Resource.OktaGroup.type:type_name -> oblique.security.v1.Resource.OktaGroup.Type
+	31, // 85: oblique.security.v1.Resource.OktaApp.pushes:type_name -> oblique.security.v1.Resource.OktaGroupPush
+	88, // 86: oblique.security.v1.Resource.OktaApp.app_links:type_name -> oblique.security.v1.Resource.OktaApp.AppLink
+	2,  // 87: oblique.security.v1.Resource.GitHubRepository.visibility:type_name -> oblique.security.v1.Resource.GitHubRepository.Visibility
+	88, // [88:88] is the sub-list for method output_type
+	88, // [88:88] is the sub-list for method input_type
+	88, // [88:88] is the sub-list for extension type_name
+	88, // [88:88] is the sub-list for extension extendee
+	0,  // [0:88] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_resources_proto_init() }
@@ -9581,6 +13401,7 @@ func file_oblique_security_v1_resources_proto_init() {
 		(*resource_NotionWorkspace_)(nil),
 		(*resource_RampBusiness_)(nil),
 		(*resource_TailscaleTailnet_)(nil),
+		(*resource_GongCompany_)(nil),
 		(*resource_GongWorkspace_)(nil),
 		(*resource_GithubOrganization)(nil),
 		(*resource_GithubRepository)(nil),
@@ -9592,6 +13413,35 @@ func file_oblique_security_v1_resources_proto_init() {
 		(*resource_SlackUserGroup_)(nil),
 		(*resource_GoogleStripeAccount_)(nil),
 		(*resource_GoogleStripeOrganization_)(nil),
+		(*resource_OktaOrganization_)(nil),
+		(*resource_AttioWorkspace_)(nil),
+		(*resource_AttioList_)(nil),
+		(*resource_AttioTeam_)(nil),
+		(*resource_SupabaseOrganization_)(nil),
+		(*resource_SupabaseProject_)(nil),
+		(*resource_ApolloWorkspace_)(nil),
+		(*resource_OpenaiOrganization)(nil),
+		(*resource_OpenaiProject)(nil),
+		(*resource_OpenaiGroup)(nil),
+		(*resource_ClickhouseOrganization)(nil),
+		(*resource_AwsAccount)(nil),
+		(*resource_HubspotAccount)(nil),
+		(*resource_HubspotTeam)(nil),
+		(*resource_AwsIdentityCenterGroup)(nil),
+		(*resource_CalendlyOrganization_)(nil),
+		(*resource_VercelTeam_)(nil),
+		(*resource_VercelProject_)(nil),
+		(*resource_Manual_)(nil),
+		(*resource_SentryOrganization_)(nil),
+		(*resource_SentryTeam_)(nil),
+		(*resource_AwsOrganization)(nil),
+		(*resource_BuildkiteTeam_)(nil),
+		(*resource_BuildkiteOrganization_)(nil),
+		(*resource_HexGroup_)(nil),
+		(*resource_HexWorkspace_)(nil),
+		(*resource_GoogleWorkspace_)(nil),
+		(*resource_FivetranAccount_)(nil),
+		(*resource_FivetranConnection_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -9599,7 +13449,7 @@ func file_oblique_security_v1_resources_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_resources_proto_rawDesc), len(file_oblique_security_v1_resources_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   58,
+			NumMessages:   85,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

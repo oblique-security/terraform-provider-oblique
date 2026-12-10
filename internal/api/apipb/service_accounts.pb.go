@@ -79,6 +79,10 @@ const (
 	// Full read and write access to the API, excluding certain system sensitive
 	// actions such as creating other service accounts.
 	ServiceAccount_READ_WRITE ServiceAccount_Permissions = 2
+	// Read access and creating requests through the MCP server, without access
+	// to restricted resources or admin settings. The API key can't call the API
+	// directly.
+	ServiceAccount_ASSISTANT ServiceAccount_Permissions = 3
 )
 
 // Enum value maps for ServiceAccount_Permissions.
@@ -87,11 +91,13 @@ var (
 		0: "PERMISSIONS_UNSPECIFIED",
 		1: "READ",
 		2: "READ_WRITE",
+		3: "ASSISTANT",
 	}
 	ServiceAccount_Permissions_value = map[string]int32{
 		"PERMISSIONS_UNSPECIFIED": 0,
 		"READ":                    1,
 		"READ_WRITE":              2,
+		"ASSISTANT":               3,
 	}
 )
 
@@ -450,22 +456,22 @@ type ServiceAccount_builder struct {
 	// The display name of the service account.
 	DisplayName *string
 	// The API key of the service account. This is only returned once during the
-	// `CreateServiceAccount` call, and is not available after that. API keys use
-	// the format `obl-svc-[0-9a-fA-F_\-]+`.
+	// `CreateServiceAccount` call, and is not available after that call. API keys
+	// use the format `obl-svc-[0-9a-fA-F_\-]+`.
 	//
 	// To use a service account, provide it as a bearer token in the Authorization
 	// header: `Authorization: Bearer <api_key>`.
 	ApiKey *string
-	// A safe version of the API key that is always returned and can be displayed
-	// to users. This replaces a significant portion of the API key with
-	// asterisks, and can be used to identify the service account without using
-	// the key itself.
+	// A safe version of the API key that can be displayed to users. This
+	// replaces a significant portion of the API key with asterisks, and can be
+	// used to identify the service account without using the key itself. Only
+	// returned to admins.
 	ApiKeyOpaque *string
 	// The time the service account was created.
 	CreateTime *timestamppb.Timestamp
 	// The time the service account was last updated.
 	UpdateTime *timestamppb.Timestamp
-	// The time the service account was deleted, effectively revoking it.
+	// The time the service account was deleted and so effectively revoked.
 	DeleteTime *timestamppb.Timestamp
 	// The time the service account was successfully used. This does not include
 	// requests that are blocked by the service account's permissions.
@@ -1106,7 +1112,7 @@ var File_oblique_security_v1_service_accounts_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_service_accounts_proto_rawDesc = "" +
 	"\n" +
-	"*oblique/security/v1/service_accounts.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xef\x06\n" +
+	"*oblique/security/v1/service_accounts.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfe\x06\n" +
 	"\x0eServiceAccount\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12)\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x06\xe0A\x02\xe0A\x05R\vdisplayName\x12\x1c\n" +
@@ -1128,12 +1134,13 @@ const file_oblique_security_v1_service_accounts_proto_rawDesc = "" +
 	"\x18CREATOR_KIND_UNSPECIFIED\x10\x00\x12\b\n" +
 	"\x04USER\x10\x01\x12\n" +
 	"\n" +
-	"\x06SYSTEM\x10\x02\"D\n" +
+	"\x06SYSTEM\x10\x02\"S\n" +
 	"\vPermissions\x12\x1b\n" +
 	"\x17PERMISSIONS_UNSPECIFIED\x10\x00\x12\b\n" +
 	"\x04READ\x10\x01\x12\x0e\n" +
 	"\n" +
-	"READ_WRITE\x10\x02:J\xeaAG\n" +
+	"READ_WRITE\x10\x02\x12\r\n" +
+	"\tASSISTANT\x10\x03:J\xeaAG\n" +
 	"\"oblique.security.v1/ServiceAccount\x12!serviceaccounts/{service_account}\"\xa3\x01\n" +
 	"\x1bCreateServiceAccountRequest\x12Q\n" +
 	"\x0fservice_account\x18\x01 \x01(\v2#.oblique.security.v1.ServiceAccountB\x03\xe0A\x02R\x0eserviceAccount\x121\n" +

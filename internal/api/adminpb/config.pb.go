@@ -366,17 +366,19 @@ func (b0 LinearConfig_builder) Build() *LinearConfig {
 }
 
 type Feature struct {
-	state                         protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Name               *string                `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_DisplayName        *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
-	xxx_hidden_Description        *string                `protobuf:"bytes,3,opt,name=description"`
-	xxx_hidden_Hidden             bool                   `protobuf:"varint,4,opt,name=hidden"`
-	xxx_hidden_Enabled            bool                   `protobuf:"varint,5,opt,name=enabled"`
-	xxx_hidden_AllowUserOverrides bool                   `protobuf:"varint,6,opt,name=allow_user_overrides,json=allowUserOverrides"`
-	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
-	XXX_presence                  [1]uint32
-	unknownFields                 protoimpl.UnknownFields
-	sizeCache                     protoimpl.SizeCache
+	state                           protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name                 *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_DisplayName          *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
+	xxx_hidden_Description          *string                `protobuf:"bytes,3,opt,name=description"`
+	xxx_hidden_Hidden               bool                   `protobuf:"varint,4,opt,name=hidden"`
+	xxx_hidden_Enabled              bool                   `protobuf:"varint,5,opt,name=enabled"`
+	xxx_hidden_AllowUserOverrides   bool                   `protobuf:"varint,6,opt,name=allow_user_overrides,json=allowUserOverrides"`
+	xxx_hidden_AllowTenantOverrides bool                   `protobuf:"varint,7,opt,name=allow_tenant_overrides,json=allowTenantOverrides"`
+	xxx_hidden_TenantOverrides      *[]*TenantFeature      `protobuf:"bytes,8,rep,name=tenant_overrides,json=tenantOverrides"`
+	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
+	XXX_presence                    [1]uint32
+	unknownFields                   protoimpl.UnknownFields
+	sizeCache                       protoimpl.SizeCache
 }
 
 func (x *Feature) Reset() {
@@ -455,34 +457,59 @@ func (x *Feature) GetAllowUserOverrides() bool {
 	return false
 }
 
+func (x *Feature) GetAllowTenantOverrides() bool {
+	if x != nil {
+		return x.xxx_hidden_AllowTenantOverrides
+	}
+	return false
+}
+
+func (x *Feature) GetTenantOverrides() []*TenantFeature {
+	if x != nil {
+		if x.xxx_hidden_TenantOverrides != nil {
+			return *x.xxx_hidden_TenantOverrides
+		}
+	}
+	return nil
+}
+
 func (x *Feature) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *Feature) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
 }
 
 func (x *Feature) SetDescription(v string) {
 	x.xxx_hidden_Description = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
 }
 
 func (x *Feature) SetHidden(v bool) {
 	x.xxx_hidden_Hidden = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *Feature) SetEnabled(v bool) {
 	x.xxx_hidden_Enabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 8)
 }
 
 func (x *Feature) SetAllowUserOverrides(v bool) {
 	x.xxx_hidden_AllowUserOverrides = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 8)
+}
+
+func (x *Feature) SetAllowTenantOverrides(v bool) {
+	x.xxx_hidden_AllowTenantOverrides = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+}
+
+func (x *Feature) SetTenantOverrides(v []*TenantFeature) {
+	x.xxx_hidden_TenantOverrides = &v
 }
 
 func (x *Feature) HasName() bool {
@@ -527,6 +554,13 @@ func (x *Feature) HasAllowUserOverrides() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
+func (x *Feature) HasAllowTenantOverrides() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
 func (x *Feature) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -557,6 +591,11 @@ func (x *Feature) ClearAllowUserOverrides() {
 	x.xxx_hidden_AllowUserOverrides = false
 }
 
+func (x *Feature) ClearAllowTenantOverrides() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_AllowTenantOverrides = false
+}
+
 type Feature_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -573,6 +612,12 @@ type Feature_builder struct {
 	Enabled *bool
 	// If this feature allows users to override the default behavior.
 	AllowUserOverrides *bool
+	// If an Oblique operator can override this feature for a single tenant.
+	AllowTenantOverrides *bool
+	// The tenants that override this feature's default, ordered by name. Only
+	// the name, override and update time of each are set. Empty unless the
+	// feature allows tenant overrides.
+	TenantOverrides []*TenantFeature
 }
 
 func (b0 Feature_builder) Build() *Feature {
@@ -580,29 +625,34 @@ func (b0 Feature_builder) Build() *Feature {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	if b.Description != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
 		x.xxx_hidden_Description = b.Description
 	}
 	if b.Hidden != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_Hidden = *b.Hidden
 	}
 	if b.Enabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 8)
 		x.xxx_hidden_Enabled = *b.Enabled
 	}
 	if b.AllowUserOverrides != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 8)
 		x.xxx_hidden_AllowUserOverrides = *b.AllowUserOverrides
 	}
+	if b.AllowTenantOverrides != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
+		x.xxx_hidden_AllowTenantOverrides = *b.AllowTenantOverrides
+	}
+	x.xxx_hidden_TenantOverrides = &b.TenantOverrides
 	return m0
 }
 
@@ -1049,7 +1099,7 @@ var File_oblique_security_admin_v1_config_proto protoreflect.FileDescriptor
 
 const file_oblique_security_admin_v1_config_proto_rawDesc = "" +
 	"\n" +
-	"&oblique/security/admin/v1/config.proto\x12\x19oblique.security.admin.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xef\x01\n" +
+	"&oblique/security/admin/v1/config.proto\x12\x19oblique.security.admin.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a&oblique/security/admin/v1/tenant.proto\"\xef\x01\n" +
 	"\x06Config\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x1d\n" +
 	"\aservice\x18\x02 \x01(\tB\x03\xe0A\x03R\aservice\x12?\n" +
@@ -1064,14 +1114,16 @@ const file_oblique_security_admin_v1_config_proto_rawDesc = "" +
 	"createTime\x12@\n" +
 	"\vupdate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime:3\xeaA0\n" +
-	"&oblique.security.admin.v1/LinearConfig\x12\x06linear\"\xb3\x02\n" +
+	"&oblique.security.admin.v1/LinearConfig\x12\x06linear\"\xc8\x03\n" +
 	"\aFeature\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12%\n" +
 	"\vdescription\x18\x03 \x01(\tB\x03\xe0A\x03R\vdescription\x12\x1b\n" +
 	"\x06hidden\x18\x04 \x01(\bB\x03\xe0A\x03R\x06hidden\x12\x1d\n" +
 	"\aenabled\x18\x05 \x01(\bB\x03\xe0A\x03R\aenabled\x125\n" +
-	"\x14allow_user_overrides\x18\x06 \x01(\bB\x03\xe0A\x03R\x12allowUserOverrides:M\xeaAJ\n" +
+	"\x14allow_user_overrides\x18\x06 \x01(\bB\x03\xe0A\x03R\x12allowUserOverrides\x129\n" +
+	"\x16allow_tenant_overrides\x18\a \x01(\bB\x03\xe0A\x03R\x14allowTenantOverrides\x12X\n" +
+	"\x10tenant_overrides\x18\b \x03(\v2(.oblique.security.admin.v1.TenantFeatureB\x03\xe0A\x03R\x0ftenantOverrides:M\xeaAJ\n" +
 	"!oblique.security.admin.v1/Feature\x12\x12features/{feature}*\bfeatures2\afeature\"P\n" +
 	"\x10GetConfigRequest\x12<\n" +
 	"\x04name\x18\x01 \x01(\tB(\xe0A\x02\xfaA\"\n" +
@@ -1102,16 +1154,18 @@ var file_oblique_security_admin_v1_config_proto_goTypes = []any{
 	(*ListFeaturesRequest)(nil),    // 6: oblique.security.admin.v1.ListFeaturesRequest
 	(*ListFeaturesResponse)(nil),   // 7: oblique.security.admin.v1.ListFeaturesResponse
 	(*timestamppb.Timestamp)(nil),  // 8: google.protobuf.Timestamp
+	(*TenantFeature)(nil),          // 9: oblique.security.admin.v1.TenantFeature
 }
 var file_oblique_security_admin_v1_config_proto_depIdxs = []int32{
 	8, // 0: oblique.security.admin.v1.LinearConfig.create_time:type_name -> google.protobuf.Timestamp
 	8, // 1: oblique.security.admin.v1.LinearConfig.update_time:type_name -> google.protobuf.Timestamp
-	2, // 2: oblique.security.admin.v1.ListFeaturesResponse.features:type_name -> oblique.security.admin.v1.Feature
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	9, // 2: oblique.security.admin.v1.Feature.tenant_overrides:type_name -> oblique.security.admin.v1.TenantFeature
+	2, // 3: oblique.security.admin.v1.ListFeaturesResponse.features:type_name -> oblique.security.admin.v1.Feature
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_admin_v1_config_proto_init() }
@@ -1119,6 +1173,7 @@ func file_oblique_security_admin_v1_config_proto_init() {
 	if File_oblique_security_admin_v1_config_proto != nil {
 		return
 	}
+	file_oblique_security_admin_v1_tenant_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

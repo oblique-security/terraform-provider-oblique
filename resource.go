@@ -60,7 +60,7 @@ type protoResource struct {
 	// True when the proto type carries a top-level Management field. Used by
 	// the resource validator to emit a directing error if the user tries to
 	// set it from a resource block.
-	// TODO(johanbrandhorst): remove when all resources have management fields.
+	// TODO: remove when all resources have management fields.
 	hasManagement bool
 	// False when the API has no Update method for the resource, so it is
 	// created through its Create method and replaced on any change.
@@ -99,17 +99,23 @@ func isSingleton(m protoreflect.MessageDescriptor) (bool, error) {
 }
 
 // toSnakeCase converts a regular name "FooBar" to a Terraform name "foo_bar".
+// An acronym is one word, so "AWSIntegrationSetup" is "aws_integration_setup".
 func toSnakeCase(str string) string {
+	runes := []rune(str)
 	var result strings.Builder
-	for i, r := range str {
-		if unicode.IsUpper(r) {
-			if i > 0 {
-				result.WriteRune('_')
-			}
-			result.WriteRune(unicode.ToLower(r))
-		} else {
+	for i, r := range runes {
+		if !unicode.IsUpper(r) {
 			result.WriteRune(r)
+			continue
 		}
+		// A capital starts a word after a lowercase letter, or as the last
+		// letter of an acronym followed by a lowercase one.
+		startsWord := i > 0 && (!unicode.IsUpper(runes[i-1]) ||
+			(i+1 < len(runes) && unicode.IsLower(runes[i+1])))
+		if startsWord {
+			result.WriteRune('_')
+		}
+		result.WriteRune(unicode.ToLower(r))
 	}
 	return result.String()
 }
@@ -216,7 +222,9 @@ func (behaviors fieldBehavior) optional() bool {
 func (behaviors fieldBehavior) computed() bool {
 	return behaviors.has(annotations.FieldBehavior_OUTPUT_ONLY,
 		// Identifiers can both be computed and provided on input as an optional field.
-		annotations.FieldBehavior_IDENTIFIER)
+		annotations.FieldBehavior_IDENTIFIER,
+		// The server fills in a field left out of the configuration.
+		annotations.FieldBehavior_NON_EMPTY_DEFAULT)
 }
 
 func (behaviors fieldBehavior) sensitive() bool {
@@ -270,7 +278,7 @@ func newAttributes(m protoreflect.MessageDescriptor) (map[string]schema.Attribut
 //	}
 //
 // These are the only fields in our API that is both computed and can
-// optionally provided on input, so we need special handling for it.
+// optionally provided on input, so we need special handling for expire_time.
 //
 // https://google.aip.dev/214
 func isExpireTime(fd protoreflect.FieldDescriptor) bool {
@@ -326,7 +334,7 @@ func newAttribute(fd protoreflect.FieldDescriptor) (string, schema.Attribute, er
 	// the value isn't available client-side. Demote to Optional and let
 	// the server enforce when the value is actually needed (e.g. create
 	// rejects a missing `okta.client_secret` while adoption preserves the
-	// existing one).
+	// existing secret).
 	if fb.writeOnly() && required {
 		required = false
 		optional = true
@@ -413,6 +421,11 @@ func newAttribute(fd protoreflect.FieldDescriptor) (string, schema.Attribute, er
 			Optional:    optional,
 			Sensitive:   fb.sensitive(),
 			WriteOnly:   fb.writeOnly(),
+		}
+		if fb.has(annotations.FieldBehavior_NON_EMPTY_DEFAULT) {
+			// Hold the server's value stable in the plan rather than
+			// "(known after apply)" on every update.
+			sAttr.PlanModifiers = append(sAttr.PlanModifiers, stringplanmodifier.UseStateForUnknown())
 		}
 		if val, ok := parseResourceReference(fd); ok {
 			sAttr.Validators = append(sAttr.Validators, val)
@@ -1062,7 +1075,7 @@ func marshalState(ctx context.Context, m protoreflect.Message, state *tfsdk.Stat
 	var d diag.Diagnostics
 
 	// If a field is cleared, it's important that we set it to null, rather than
-	// ignoring it. For example, if we start with the user:
+	// ignoring the field. For example, if we start with the user:
 	//
 	// 	display_name = "John Doe"
 	// 	email = "john@example.com"
@@ -1108,7 +1121,7 @@ func marshalState(ctx context.Context, m protoreflect.Message, state *tfsdk.Stat
 				case protoreflect.MessageKind:
 					if !m.Has(fd) {
 						// Creating a null message type is actually quite
-						// difficult. For now, just ignore them.
+						// difficult. For now, just ignore unset message fields.
 						continue
 					}
 
@@ -1256,11 +1269,16 @@ func marshalState(ctx context.Context, m protoreflect.Message, state *tfsdk.Stat
 			}
 
 			val := m.Get(fd)
-			name := fd.Enum().Values().ByNumber(val.Enum()).Name()
+			ev := fd.Enum().Values().ByNumber(val.Enum())
+			if ev == nil {
+				d.AddAttributeError(p.AtName(fd.TextName()), "Unknown value",
+					fmt.Sprintf("The server returned value %d, which this version of the provider doesn't know. Upgrade the provider.", val.Enum()))
+				continue
+			}
 			d.Append(state.SetAttribute(
 				ctx,
 				p.AtName(fd.TextName()),
-				types.StringValue(string(name)),
+				types.StringValue(string(ev.Name())),
 			)...)
 		case protoreflect.Int64Kind:
 			if !m.Has(fd) {
@@ -1586,7 +1604,7 @@ func (r *protoResource) update(ctx context.Context, req protoreflect.Message, al
 	return r.send(ctx, "PATCH", u, req)
 }
 
-// send stamps the provider's management on req and sends it.
+// send sends req, stamped with the provider's management.
 func (r *protoResource) send(ctx context.Context, verb, u string, req protoreflect.Message) (protoreflect.Message, error) {
 	r.ensureManagement(req)
 

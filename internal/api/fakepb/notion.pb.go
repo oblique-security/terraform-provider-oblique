@@ -277,7 +277,7 @@ func (b0 NotionUpdateRateLimitRequest_builder) Build() *NotionUpdateRateLimitReq
 }
 
 // NotionWorkspace is the workspace the fake instance serves. Notion has no
-// endpoint of its own for it.
+// endpoint of its own for the workspace.
 type NotionWorkspace struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
@@ -501,7 +501,7 @@ func (b0 NotionUpdateWorkspaceRequest_builder) Build() *NotionUpdateWorkspaceReq
 }
 
 // NotionUser holds access to the workspace, as either a person or one of the
-// integrations connected to it.
+// integrations connected to the workspace.
 //
 // https://developers.notion.com/reference/user
 type NotionUser struct {

@@ -25,7 +25,7 @@ const (
 )
 
 // GoogleRateLimit is how the fake refuses the Admin SDK requests made beyond
-// the allowance, the way Google refuses them.
+// the allowance, the way Google refuses such requests.
 //
 // https://developers.google.com/workspace/admin/directory/v1/limits
 type GoogleRateLimit struct {
@@ -563,7 +563,7 @@ func (x *GoogleCreateDomainRequest) ClearDomain() {
 type GoogleCreateDomainRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The customer's first domain is its primary one.
+	// The customer's first domain is its primary domain.
 	Domain *GoogleDomain
 }
 
@@ -3662,7 +3662,7 @@ type GoogleOrgUnit_builder struct {
 	Name        *string
 	Description *string
 	// Where the unit sits, such as "/Engineering/Platform". The fake derives it
-	// from the parent and the name, so a write ignores it.
+	// from the parent and the name, so a write ignores the path.
 	OrgUnitPath *string
 	// The path of the unit it sits under, "/" at the top of the tree.
 	ParentOrgUnitPath *string

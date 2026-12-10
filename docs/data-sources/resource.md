@@ -30,58 +30,147 @@ data "oblique_resource" "github_users" {
 
 ### Read-Only
 
+- `apollo_workspace` (Attributes) (see [below for nested schema](#nestedatt--apollo_workspace))
+- `attio_list` (Attributes) (see [below for nested schema](#nestedatt--attio_list))
+- `attio_team` (Attributes) (see [below for nested schema](#nestedatt--attio_team))
+- `attio_workspace` (Attributes) (see [below for nested schema](#nestedatt--attio_workspace))
+- `aws_account` (Attributes) (see [below for nested schema](#nestedatt--aws_account))
+- `aws_identity_center_group` (Attributes) (see [below for nested schema](#nestedatt--aws_identity_center_group))
+- `aws_organization` (Attributes) (see [below for nested schema](#nestedatt--aws_organization))
 - `bamboohr_company` (Attributes) (see [below for nested schema](#nestedatt--bamboohr_company))
+- `buildkite_organization` (Attributes) (see [below for nested schema](#nestedatt--buildkite_organization))
+- `buildkite_team` (Attributes) (see [below for nested schema](#nestedatt--buildkite_team))
+- `calendly_organization` (Attributes) (see [below for nested schema](#nestedatt--calendly_organization))
 - `capabilities` (Attributes) The changes Oblique can push to this resource, determined by the integration that reported it and re-evaluated on every sync alongside `supports_push`. Requests for changes the resource doesn't support are rejected. Unset for a resource whose integration can't push to it, which places no constraint on requests. (see [below for nested schema](#nestedatt--capabilities))
 - `claude_console_organization` (Attributes) (see [below for nested schema](#nestedatt--claude_console_organization))
 - `claude_console_workspace` (Attributes) (see [below for nested schema](#nestedatt--claude_console_workspace))
+- `clickhouse_organization` (Attributes) (see [below for nested schema](#nestedatt--clickhouse_organization))
 - `cloudflare_resource_group` (Attributes) (see [below for nested schema](#nestedatt--cloudflare_resource_group))
 - `cloudflare_user_group` (Attributes) (see [below for nested schema](#nestedatt--cloudflare_user_group))
 - `create_time` (String) Create and update timestamps.
-- `delete_time` (String) Resources can only be soft-deleted to preserve logs and history. If this field is present, the resource has been deleted and won't be returned in lists.
+- `delete_time` (String) Resources can only be soft-deleted to preserve logs and history. If this field is present, the resource has been deleted and won't be returned in lists, but can still be fetched by name.
 - `description` (String) Description of the resource.
 - `display_name` (String) Display name of the resource.
+- `display_parent` (String) The resource this resource is shown under, such as the GitHub organization that holds a repository or the Slack workspace that holds a channel. The display parent only organizes how resources are presented. Access to the display parent says nothing about access to this resource, and the caller may not be able to view it.
+
+Unset for a resource that sits at the top level.
+- `fivetran_account` (Attributes) (see [below for nested schema](#nestedatt--fivetran_account))
+- `fivetran_connection` (Attributes) (see [below for nested schema](#nestedatt--fivetran_connection))
 - `github_organization` (Attributes) (see [below for nested schema](#nestedatt--github_organization))
 - `github_repository` (Attributes) (see [below for nested schema](#nestedatt--github_repository))
 - `github_team` (Attributes) (see [below for nested schema](#nestedatt--github_team))
+- `gong_company` (Attributes) (see [below for nested schema](#nestedatt--gong_company))
 - `gong_workspace` (Attributes) (see [below for nested schema](#nestedatt--gong_workspace))
 - `google_group` (Attributes) (see [below for nested schema](#nestedatt--google_group))
 - `google_org_unit` (Attributes) (see [below for nested schema](#nestedatt--google_org_unit))
 - `google_saml_app` (Attributes) (see [below for nested schema](#nestedatt--google_saml_app))
 - `google_stripe_account` (Attributes) (see [below for nested schema](#nestedatt--google_stripe_account))
 - `google_stripe_organization` (Attributes) (see [below for nested schema](#nestedatt--google_stripe_organization))
+- `google_workspace` (Attributes) (see [below for nested schema](#nestedatt--google_workspace))
+- `hex_group` (Attributes) (see [below for nested schema](#nestedatt--hex_group))
+- `hex_workspace` (Attributes) (see [below for nested schema](#nestedatt--hex_workspace))
+- `hubspot_account` (Attributes) (see [below for nested schema](#nestedatt--hubspot_account))
+- `hubspot_team` (Attributes) (see [below for nested schema](#nestedatt--hubspot_team))
 - `id` (String) The ID is a computed type that always matches 'name'.
 - `integration` (String) The integration that this resource is associated with.
 - `kind` (String) A string representing the value of the metadata oneof. For example, `cloudflare_user_group` or `cloudflare_resource_group`.
 - `linear_team` (Attributes) (see [below for nested schema](#nestedatt--linear_team))
 - `linear_workspace` (Attributes) (see [below for nested schema](#nestedatt--linear_workspace))
 - `managed_start_time` (String) The time when the resource was first switched to `PUSH` mode indicating when Oblique started managing the resource as the source of truth. Empty otherwise.
-- `member_rules` (Attributes List) The rules for each kind of member the resource can hold, as reported by the integration that owns it. A resource with rules only holds members of the kinds they name, each at the roles its rule allows.
+- `manual` (Attributes) (see [below for nested schema](#nestedatt--manual))
+- `member_rules` (Attributes List) The rules for each kind of member the resource can hold, as stated by the integration that owns it. A resource holds only the kinds of member its rules name, each at the roles its rule allows.
 
-A resource holds another resource only through a rule for that resource's kind. A resource without rules holds accounts alone, at any roles. (see [below for nested schema](#nestedatt--member_rules))
+Each rule applies to a single entitlement. A user can hold access to the same resource through multiple entitlements with different roles, so they can hold more roles than a rule allows. How those roles combine depends on the integration. (see [below for nested schema](#nestedatt--member_rules))
 - `notion_workspace` (Attributes) (see [below for nested schema](#nestedatt--notion_workspace))
 - `okta_app` (Attributes) (see [below for nested schema](#nestedatt--okta_app))
 - `okta_group` (Attributes) For groups/teams that are sourced from an integration, this field holds information about that object. (see [below for nested schema](#nestedatt--okta_group))
+- `okta_organization` (Attributes) (see [below for nested schema](#nestedatt--okta_organization))
 - `onepassword_account` (Attributes) (see [below for nested schema](#nestedatt--onepassword_account))
+- `openai_group` (Attributes) (see [below for nested schema](#nestedatt--openai_group))
+- `openai_organization` (Attributes) (see [below for nested schema](#nestedatt--openai_organization))
+- `openai_project` (Attributes) (see [below for nested schema](#nestedatt--openai_project))
 - `posthog_organization` (Attributes) (see [below for nested schema](#nestedatt--posthog_organization))
 - `posthog_project` (Attributes) (see [below for nested schema](#nestedatt--posthog_project))
 - `ramp_business` (Attributes) (see [below for nested schema](#nestedatt--ramp_business))
 - `resource_id` (String) The identifier the integration uses for this resource.
 
 IDs are optional and opaque to clients. They are guarenteed to be unique within the scope of a single integration, but may overlap between integrations.
-- `resource_uri` (String) A link to the resource in the system that reported it, for example the member list of a Cloudflare user group. Empty for a resource whose integration reports no link for it.
+- `resource_uri` (String) A link to the resource in the system that reported it, for example the member list of a Cloudflare user group. Empty for a resource whose integration reports no link for that resource.
+- `sentry_organization` (Attributes) (see [below for nested schema](#nestedatt--sentry_organization))
+- `sentry_team` (Attributes) (see [below for nested schema](#nestedatt--sentry_team))
 - `slack_channel` (Attributes) (see [below for nested schema](#nestedatt--slack_channel))
 - `slack_user_group` (Attributes) (see [below for nested schema](#nestedatt--slack_user_group))
 - `slack_workspace` (Attributes) (see [below for nested schema](#nestedatt--slack_workspace))
-- `state` (String)
-- `supports_push` (Boolean) Whether the integration that reported this resource can push to the object backing it. Determined by the access the integration was granted, and re-evaluated on every sync.
+- `status` (Attributes) The progress of background work on this resource. (see [below for nested schema](#nestedatt--status))
+- `supabase_organization` (Attributes) (see [below for nested schema](#nestedatt--supabase_organization))
+- `supabase_project` (Attributes) (see [below for nested schema](#nestedatt--supabase_project))
+- `supports_push` (Boolean) Whether the integration that reported this resource can push to the object backing the resource. Determined by the access the integration was granted, and re-evaluated on every sync.
 - `sync_mode` (String)
-- `sync_time` (String) The last time this resource was synchronized successfully with its downstream.
 - `tailscale_tailnet` (Attributes) (see [below for nested schema](#nestedatt--tailscale_tailnet))
 - `update_time` (String)
+- `uri` (String) Link to the resource's page in the Oblique app, for example "https://us.oblique.security/resources/abc".
 - `user_count` (Number) The number of users that have either direct or indirect access to this resource.
-
-Note that this will move to `status.user_count` in the future.
+- `vercel_project` (Attributes) (see [below for nested schema](#nestedatt--vercel_project))
+- `vercel_team` (Attributes) (see [below for nested schema](#nestedatt--vercel_team))
 - `visibility` (Attributes) Who can view this resource. An unset visibility is equivalent to PUBLIC. (see [below for nested schema](#nestedatt--visibility))
+
+<a id="nestedatt--apollo_workspace"></a>
+### Nested Schema for `apollo_workspace`
+
+Read-Only:
+
+- `id` (String) The ID Apollo assigns the workspace.
+
+
+<a id="nestedatt--attio_list"></a>
+### Nested Schema for `attio_list`
+
+Read-Only:
+
+- `api_slug` (String) The slug Attio uses for the list in URLs and API responses. For example `sales_pipeline`.
+- `id` (String) The ID Attio assigns the list.
+
+
+<a id="nestedatt--attio_team"></a>
+### Nested Schema for `attio_team`
+
+Read-Only:
+
+- `id` (String) The ID Attio assigns the team.
+
+
+<a id="nestedatt--attio_workspace"></a>
+### Nested Schema for `attio_workspace`
+
+Read-Only:
+
+- `id` (String) The ID Attio assigns the workspace.
+- `slug` (String) The slug of the workspace, used to build links into Attio. For example `oblique` for `https://app.attio.com/oblique`.
+
+
+<a id="nestedatt--aws_account"></a>
+### Nested Schema for `aws_account`
+
+Read-Only:
+
+- `id` (String) The 12-digit ID of the AWS account.
+
+
+<a id="nestedatt--aws_identity_center_group"></a>
+### Nested Schema for `aws_identity_center_group`
+
+Read-Only:
+
+- `id` (String) The ID Identity Center assigns the group, unique within its identity store.
+
+
+<a id="nestedatt--aws_organization"></a>
+### Nested Schema for `aws_organization`
+
+Read-Only:
+
+- `id` (String) The ID of the organization, such as "o-a1b2c3d4e5".
+
 
 <a id="nestedatt--bamboohr_company"></a>
 ### Nested Schema for `bamboohr_company`
@@ -89,6 +178,33 @@ Note that this will move to `status.user_count` in the future.
 Read-Only:
 
 - `subdomain` (String) The subdomain the company is reached at: "acme" for an account reached at https://acme.bamboohr.com.
+
+
+<a id="nestedatt--buildkite_organization"></a>
+### Nested Schema for `buildkite_organization`
+
+Read-Only:
+
+- `id` (String) The UUID Buildkite assigns the organization, such as `0198f1c2-6b4f-4a3e-9d21-5c7e8a9b0c1d`.
+- `slug` (String) The organization's slug, such as `acme-inc`.
+
+
+<a id="nestedatt--buildkite_team"></a>
+### Nested Schema for `buildkite_team`
+
+Read-Only:
+
+- `id` (String) The UUID Buildkite assigns the team, such as `c5e09619-8648-4896-a936-9d0b8b7b3fe9`.
+- `secret` (Boolean) Whether the team is secret, visible only to its members and the organization's administrators.
+- `slug` (String) The team's slug, such as `frontend`.
+
+
+<a id="nestedatt--calendly_organization"></a>
+### Nested Schema for `calendly_organization`
+
+Read-Only:
+
+- `id` (String) The UUID Calendly assigns the organization.
 
 
 <a id="nestedatt--capabilities"></a>
@@ -106,7 +222,7 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The ID Anthropic assigns the organization.
+- `id` (String) The ID Claude Console assigns the organization.
 
 
 <a id="nestedatt--claude_console_workspace"></a>
@@ -114,7 +230,15 @@ Read-Only:
 
 Read-Only:
 
-- `id` (String) The ID Anthropic assigns the workspace.
+- `id` (String) The ID Claude Console assigns the workspace.
+
+
+<a id="nestedatt--clickhouse_organization"></a>
+### Nested Schema for `clickhouse_organization`
+
+Read-Only:
+
+- `id` (String) The ID ClickHouse assigns the organization, a UUID.
 
 
 <a id="nestedatt--cloudflare_resource_group"></a>
@@ -135,6 +259,24 @@ Read-Only:
 - `id` (String) The ID Cloudflare assigns the user group.
 
 
+<a id="nestedatt--fivetran_account"></a>
+### Nested Schema for `fivetran_account`
+
+Read-Only:
+
+- `id` (String) The ID Fivetran assigns the account, such as `befallen_structural`.
+
+
+<a id="nestedatt--fivetran_connection"></a>
+### Nested Schema for `fivetran_connection`
+
+Read-Only:
+
+- `group_id` (String) The ID of the destination the connection syncs into, which Fivetran's API calls a group, such as `chocolate_meme`.
+- `id` (String) The ID Fivetran assigns the connection, such as `brazen_purplish`.
+- `service` (String) The connector the connection syncs from, such as `google_sheets`.
+
+
 <a id="nestedatt--github_organization"></a>
 ### Nested Schema for `github_organization`
 
@@ -151,7 +293,7 @@ Read-Only:
 
 - `archived` (Boolean) Whether the repository is archived, which makes it read-only.
 - `node_id` (String) The repository's node ID, which is stable across renames.
-- `organization_login` (String) The login of the organization that owns the repository, as it appears in URLs. Oblique connects only to organizations, so every repository has one.
+- `organization_login` (String) The login of the organization that owns the repository, as it appears in URLs. Oblique connects only to organizations, so every repository has an organization login.
 - `repository_name` (String) The repository's name within the organization, for example "web" for the repository "oblique-security/web".
 - `visibility` (String)
 
@@ -164,6 +306,14 @@ Read-Only:
 - `node_id` (String) The GitHub team node ID.
 - `organization_login` (String) The login of the organization the team belongs to, as it appears in URLs.
 - `slug` (String) The GitHub team slug within the organization.
+
+
+<a id="nestedatt--gong_company"></a>
+### Nested Schema for `gong_company`
+
+Read-Only:
+
+- `base_uri` (String) The base URL of the company's Gong API, which identifies the company. For example: `https://company-17.api.gong.io`
 
 
 <a id="nestedatt--gong_workspace"></a>
@@ -198,9 +348,9 @@ Read-Only:
 
 Read-Only:
 
-- `access_complete` (Boolean) Whether the entitlements to the app cover everyone it is turned on for. False for an app whose addition the audit log Oblique read doesn't record, such as one added more than six months before Oblique first read it: its entitlements are only the organizational units and groups an administrator has turned it on for since, and it may be on for others.
+- `access_complete` (Boolean) Whether the entitlements to the app cover everyone it is turned on for. False for an app whose addition the audit log Oblique read doesn't record, such as one added more than six months before Oblique first read the log: its entitlements are only the organizational units and groups an administrator has turned it on for since, and it may be on for others.
 - `entity_id` (String) The SAML entity ID the app was configured with, empty when Oblique hasn't seen it configured.
-- `id` (String) The ID Google assigns the app, which addresses it in the Admin console. Empty for an app whose addition the audit log Oblique read doesn't record: Google keeps six months of log, so one added more than six months before Oblique first read it.
+- `id` (String) The ID Google assigns the app, which addresses it in the Admin console. Empty for an app whose addition the audit log Oblique read doesn't record: Google keeps six months of log, so one added more than six months before Oblique first read the log.
 
 
 <a id="nestedatt--google_stripe_account"></a>
@@ -217,6 +367,47 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The ID Stripe assigns the organization, such as "org_6SD3oI0eSQemPzdmaGLJ5j6".
+
+
+<a id="nestedatt--google_workspace"></a>
+### Nested Schema for `google_workspace`
+
+Read-Only:
+
+- `customer_id` (String) The customer ID Google assigns the Workspace, such as "C03az79cb".
+- `domain` (String) The Workspace domain the integration is connected to.
+
+
+<a id="nestedatt--hex_group"></a>
+### Nested Schema for `hex_group`
+
+Read-Only:
+
+- `id` (String) The ID Hex assigns the group, such as `01a23c90-5f2e-7a41-9b6d-0e8c4f2a1b37`.
+
+
+<a id="nestedatt--hex_workspace"></a>
+### Nested Schema for `hex_workspace`
+
+Read-Only:
+
+- `id` (String) The ID Hex assigns the workspace, such as `01a239c9-8d58-71b2-a09f-3a7ba331708e`.
+
+
+<a id="nestedatt--hubspot_account"></a>
+### Nested Schema for `hubspot_account`
+
+Read-Only:
+
+- `id` (String) The ID HubSpot assigns the account, also called the hub ID or portal ID. For example `12345678`.
+
+
+<a id="nestedatt--hubspot_team"></a>
+### Nested Schema for `hubspot_team`
+
+Read-Only:
+
+- `id` (String) The ID HubSpot assigns the team.
 
 
 <a id="nestedatt--linear_team"></a>
@@ -238,30 +429,31 @@ Read-Only:
 - `uri_key` (String) The URL key of the workspace, used to build links into Linear. For example `oblique` for `https://linear.app/oblique`.
 
 
+<a id="nestedatt--manual"></a>
+### Nested Schema for `manual`
+
+
 <a id="nestedatt--member_rules"></a>
 ### Nested Schema for `member_rules`
 
 Read-Only:
 
+- `description` (String) The rule in plain words, such as "GitHub teams can only have one role." Empty when the rule places no limit beyond needing a role.
 - `max_held` (Number) The most resources of this resource's kind such a member can hold at once. Zero places no limit.
 - `member_kind` (String) The kind of member the rule covers.
 
-"account" covers the accounts the integration reports, which users, teams and groups hold the resource through. Any other value is a kind of resource from the same integration, named as that resource's `kind` names it: the name of the field in Resource that holds it, such as "github_team".
-- `min_roles` (Number) The fewest roles such an entitlement names across all the groups. Zero places no minimum.
-
-For example, a person in a GitHub organization is an owner or a member at most, and holds any of the organization's own roles besides, but always holds at least one role.
-- `role_groups` (Attributes List) The roles such a member can hold, in groups that each say how many of their roles an entitlement names. An entitlement can only name roles in one of the groups, and its count in each group must fall between the group's min and max. A rule without groups places no constraint on roles.
-
-For example, a team holds a GitHub repository at exactly one permission, but never triage plus: a group of triage plus with a max of zero, and a group covering every other permission with a min and max of one. (see [below for nested schema](#nestedatt--member_rules--role_groups))
+"account" covers the accounts the integration reports, which users, teams and groups hold the resource through. Any other value is a kind of resource from the same integration, named as that resource's `kind` names the kind: the name of the field in Resource that holds it, such as "github_team".
+- `min_roles` (Number) The fewest roles an entitlement for such a member names, across all the groups. Zero places no minimum.
+- `role_groups` (Attributes List) The roles such a member can be granted on the resource, in groups. Each role is in one group. When the groups name no roles, such a member holds the resource without one. (see [below for nested schema](#nestedatt--member_rules--role_groups))
 
 <a id="nestedatt--member_rules--role_groups"></a>
 ### Nested Schema for `member_rules.role_groups`
 
 Read-Only:
 
-- `max` (Number) The most roles of the group an entitlement names. Unset places no limit, and zero forbids the group's roles.
-- `min` (Number) The fewest roles of the group an entitlement names.
-- `role_ids` (List of String) The roles in the group. Empty covers every role the integration reports for the resource's kind that no other group in the rule names.
+- `max` (Number) The most of the group's roles an entitlement names. Unset places no limit.
+- `min` (Number) The fewest of the group's roles an entitlement names. Zero places no minimum.
+- `roles` (List of String) The roles in the group.
 
 
 
@@ -280,7 +472,6 @@ Read-Only:
 
 - `app_links` (Attributes List) The set of app links for launching the app. Most apps have a single entry. Some apps (e.g. Google Workspace) have multiple entries, one per sub-application (e.g. drive, gmail). (see [below for nested schema](#nestedatt--okta_app--app_links))
 - `domain_base_uri` (String) Full base URL of the Okta domain, including the schema. Used to generate a URL to the app. For example: `https://dev-45752433-admin.okta.com`
-- `group_assignments` (List of String) The IDs of the Okta groups that are assigned to the app.
 - `group_push_enabled` (Boolean) Whether group push is enabled for this app.
 - `id` (String) The ID of the Okta app.
 - `oin` (String) The Okta Integration Network (OIN) ID of the app.
@@ -316,8 +507,6 @@ Read-Only:
 
 - `app_id` (String) When the group is an `APP_GROUP`, this field will be set to the ID of the Okta app that the group is associated with.
 - `domain_base_uri` (String) Full base URL of the Okta domain, including the schema. For example: `https://dev-45752433-admin.okta.com`
-- `group_create_description` (String) If provided, the description of the group to be created in Okta. Rejected by CreateResource and UpdateResource.
-- `group_create_name` (String) If provided, the name of a group to be created in Okta. Rejected by CreateResource and UpdateResource.
 - `group_rules` (Attributes List) The set of rules that are applied to the group. (see [below for nested schema](#nestedatt--okta_group--group_rules))
 - `id` (String) The ID of the Okta group. Required when creating or updating a resource.
 - `type` (String)
@@ -335,12 +524,45 @@ Read-Only:
 
 
 
+<a id="nestedatt--okta_organization"></a>
+### Nested Schema for `okta_organization`
+
+Read-Only:
+
+- `domain_base_uri` (String) Full base URL of the Okta domain, including the schema. Used to generate a URL to the organization. For example: `https://dev-45752433-admin.okta.com`
+- `id` (String) The ID Okta assigns the organization.
+
+
 <a id="nestedatt--onepassword_account"></a>
 ### Nested Schema for `onepassword_account`
 
 Read-Only:
 
 - `id` (String) The account's ID, such as `ABYALEX3KZF3ZD4DJVBKARRNPY`.
+
+
+<a id="nestedatt--openai_group"></a>
+### Nested Schema for `openai_group`
+
+Read-Only:
+
+- `id` (String) The ID OpenAI assigns the group.
+
+
+<a id="nestedatt--openai_organization"></a>
+### Nested Schema for `openai_organization`
+
+Read-Only:
+
+- `id` (String) The ID OpenAI assigns the organization, such as `org-…`.
+
+
+<a id="nestedatt--openai_project"></a>
+### Nested Schema for `openai_project`
+
+Read-Only:
+
+- `id` (String) The ID OpenAI assigns the project, such as `proj_…`.
 
 
 <a id="nestedatt--posthog_organization"></a>
@@ -368,6 +590,24 @@ Read-Only:
 - `id` (String) The ID Ramp assigns the business.
 
 
+<a id="nestedatt--sentry_organization"></a>
+### Nested Schema for `sentry_organization`
+
+Read-Only:
+
+- `id` (String) The ID Sentry assigns the organization, such as `4512523978997760`.
+- `slug` (String) The organization's slug, such as `acme`.
+
+
+<a id="nestedatt--sentry_team"></a>
+### Nested Schema for `sentry_team`
+
+Read-Only:
+
+- `id` (String) The ID Sentry assigns the team, such as `4512527299444736`.
+- `slug` (String) The team's slug, such as `backend`.
+
+
 <a id="nestedatt--slack_channel"></a>
 ### Nested Schema for `slack_channel`
 
@@ -375,7 +615,7 @@ Read-Only:
 
 - `default_channel` (Boolean) Whether the channel is the workspace's default channel, which every member other than a guest belongs to and can't leave.
 - `id` (String) The ID Slack assigns the channel.
-- `private_channel` (Boolean) Whether the channel is private, meaning only its members can see it.
+- `private_channel` (Boolean) Whether the channel is private, meaning it is visible only to its members.
 - `team_id` (String) The ID of the workspace the channel belongs to.
 
 
@@ -398,12 +638,54 @@ Read-Only:
 - `team_id` (String) The ID Slack assigns the workspace, which its API calls the team ID.
 
 
+<a id="nestedatt--status"></a>
+### Nested Schema for `status`
+
+Read-Only:
+
+- `state` (String)
+- `sync_time` (String) The last time this resource was synchronized successfully with its downstream.
+
+
+<a id="nestedatt--supabase_organization"></a>
+### Nested Schema for `supabase_organization`
+
+Read-Only:
+
+- `slug` (String) The slug Supabase assigns the organization, which is also its ID. For example `abcdefghijklmnopqrst`.
+
+
+<a id="nestedatt--supabase_project"></a>
+### Nested Schema for `supabase_project`
+
+Read-Only:
+
+- `ref` (String) The reference ID Supabase assigns the project. For example `abcdefghijklmnopqrst`.
+
+
 <a id="nestedatt--tailscale_tailnet"></a>
 ### Nested Schema for `tailscale_tailnet`
 
 Read-Only:
 
 - `id` (String) The tailnet's ID, as Tailscale reports it on the tailnet's users.
+
+
+<a id="nestedatt--vercel_project"></a>
+### Nested Schema for `vercel_project`
+
+Read-Only:
+
+- `framework` (String) The framework preset the project builds with, such as `nextjs`, as Vercel names it. Empty for a project with no preset.
+- `id` (String) The ID Vercel assigns the project, such as `prj_pavWOn1iLObbXLRiwVvzmPrTWyTf`.
+
+
+<a id="nestedatt--vercel_team"></a>
+### Nested Schema for `vercel_team`
+
+Read-Only:
+
+- `id` (String) The ID Vercel assigns the team, such as `team_nllPyCtREAqxxdyFKbbMDlxd`.
 
 
 <a id="nestedatt--visibility"></a>

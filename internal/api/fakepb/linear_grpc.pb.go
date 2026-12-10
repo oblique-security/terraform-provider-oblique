@@ -46,7 +46,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type LinearClient interface {
 	// The workspace is a singleton: a Linear access token is granted for exactly
-	// one workspace, so a fake instance holds exactly one.
+	// one workspace, so a fake instance holds exactly one workspace.
 	GetOrganization(ctx context.Context, in *LinearGetOrganizationRequest, opts ...grpc.CallOption) (*LinearOrganization, error)
 	UpdateOrganization(ctx context.Context, in *LinearUpdateOrganizationRequest, opts ...grpc.CallOption) (*LinearOrganization, error)
 	CreateUser(ctx context.Context, in *LinearCreateUserRequest, opts ...grpc.CallOption) (*LinearUser, error)
@@ -278,7 +278,7 @@ func (c *linearClient) UpdateRateLimit(ctx context.Context, in *LinearUpdateRate
 // for forward compatibility.
 type LinearServer interface {
 	// The workspace is a singleton: a Linear access token is granted for exactly
-	// one workspace, so a fake instance holds exactly one.
+	// one workspace, so a fake instance holds exactly one workspace.
 	GetOrganization(context.Context, *LinearGetOrganizationRequest) (*LinearOrganization, error)
 	UpdateOrganization(context.Context, *LinearUpdateOrganizationRequest) (*LinearOrganization, error)
 	CreateUser(context.Context, *LinearCreateUserRequest) (*LinearUser, error)

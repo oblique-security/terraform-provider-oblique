@@ -21,149 +21,472 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// An authorization strategy for an RPC method.
-//
-// Each method lists the set of principals that are allowed to call it. A
-// principal is allowed if any value in the list matches. The values split
-// into independent dimensions:
-//
-//   - Human user policies: USER, ADMIN, OWNER, SELF. These apply only to
-//     human users and determine which humans can call the method.
-//   - Service account policy: SERVICE_ACCOUNT. This applies only to service
-//     accounts. A service account can only call a method if SERVICE_ACCOUNT
-//     is explicitly listed.
-//   - MCP policy: MCP. This applies only to MCP clients. A method is exposed
-//     to MCP clients only if MCP is explicitly listed. Read vs. write access
-//     is inferred from the method name (Get, List, BatchGet, and Preview are
-//     read; anything else is write).
-//
-// A method with no human policy cannot be called by any human. A method
-// without SERVICE_ACCOUNT cannot be called by any service account. A method
-// without MCP is not exposed to MCP clients.
-//
-// The service may choose to implement more fine-grained authorization
-// strategies in addition to the values listed on the method. For example,
-// requests have rules around which user is able to update or approve in
-// addition to the service level authorization strategy.
-type Authz int32
+// A way of reaching the API.
+type Method_Client int32
 
 const (
-	Authz_AUTHZ_UNSPECIFIED Authz = 0
-	// Any human user can interact with this method.
-	Authz_USER Authz = 4
-	// This method can be called by an admin.
-	Authz_ADMIN Authz = 1
-	// This method can be called by an owner or an admin.
-	Authz_OWNER Authz = 2
-	// Can be called by the user named in the request, or an admin. For example,
-	// a user can update their own profile.
-	Authz_SELF Authz = 3
-	// Service accounts can interact with this method. Can be combined with any
-	// human user policy to allow both humans and service accounts.
-	Authz_SERVICE_ACCOUNT Authz = 7
-	// No caller can use this method. Use it as the method's only value.
-	Authz_DISALLOW_ALL Authz = 6
-	// Method is exposed to MCP clients. Read vs. write access is inferred from
-	// the method name (Get, List, BatchGet, and Preview are read; anything else
-	// is write).
-	Authz_MCP Authz = 8
+	Method_CLIENT_UNSPECIFIED Method_Client = 0
+	// The Oblique web app.
+	Method_APP Method_Client = 1
+	// An MCP client.
+	Method_MCP Method_Client = 2
+	// An API key, including Terraform. Methods with this client show up in
+	// the docs.
+	Method_API_KEY Method_Client = 3
 )
 
-// Enum value maps for Authz.
+// Enum value maps for Method_Client.
 var (
-	Authz_name = map[int32]string{
-		0: "AUTHZ_UNSPECIFIED",
-		4: "USER",
-		1: "ADMIN",
-		2: "OWNER",
-		3: "SELF",
-		7: "SERVICE_ACCOUNT",
-		6: "DISALLOW_ALL",
-		8: "MCP",
+	Method_Client_name = map[int32]string{
+		0: "CLIENT_UNSPECIFIED",
+		1: "APP",
+		2: "MCP",
+		3: "API_KEY",
 	}
-	Authz_value = map[string]int32{
-		"AUTHZ_UNSPECIFIED": 0,
-		"USER":              4,
-		"ADMIN":             1,
-		"OWNER":             2,
-		"SELF":              3,
-		"SERVICE_ACCOUNT":   7,
-		"DISALLOW_ALL":      6,
-		"MCP":               8,
+	Method_Client_value = map[string]int32{
+		"CLIENT_UNSPECIFIED": 0,
+		"APP":                1,
+		"MCP":                2,
+		"API_KEY":            3,
 	}
 )
 
-func (x Authz) Enum() *Authz {
-	p := new(Authz)
+func (x Method_Client) Enum() *Method_Client {
+	p := new(Method_Client)
 	*p = x
 	return p
 }
 
-func (x Authz) String() string {
+func (x Method_Client) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (Authz) Descriptor() protoreflect.EnumDescriptor {
+func (Method_Client) Descriptor() protoreflect.EnumDescriptor {
 	return file_oblique_security_v1_auth_proto_enumTypes[0].Descriptor()
 }
 
-func (Authz) Type() protoreflect.EnumType {
+func (Method_Client) Type() protoreflect.EnumType {
 	return &file_oblique_security_v1_auth_proto_enumTypes[0]
 }
 
-func (x Authz) Number() protoreflect.EnumNumber {
+func (x Method_Client) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
+}
+
+// A scope of a user's MCP session.
+type Method_MCPScope int32
+
+const (
+	Method_MCP_SCOPE_UNSPECIFIED Method_MCPScope = 0
+	// The "mcp:standard" scope.
+	Method_STANDARD Method_MCPScope = 1
+	// The "mcp:privileged" scope.
+	Method_PRIVILEGED Method_MCPScope = 2
+)
+
+// Enum value maps for Method_MCPScope.
+var (
+	Method_MCPScope_name = map[int32]string{
+		0: "MCP_SCOPE_UNSPECIFIED",
+		1: "STANDARD",
+		2: "PRIVILEGED",
+	}
+	Method_MCPScope_value = map[string]int32{
+		"MCP_SCOPE_UNSPECIFIED": 0,
+		"STANDARD":              1,
+		"PRIVILEGED":            2,
+	}
+)
+
+func (x Method_MCPScope) Enum() *Method_MCPScope {
+	p := new(Method_MCPScope)
+	*p = x
+	return p
+}
+
+func (x Method_MCPScope) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Method_MCPScope) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_auth_proto_enumTypes[1].Descriptor()
+}
+
+func (Method_MCPScope) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_auth_proto_enumTypes[1]
+}
+
+func (x Method_MCPScope) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Which users can call a method.
+type Method_UserAuthorization int32
+
+const (
+	Method_USER_AUTHORIZATION_UNSPECIFIED Method_UserAuthorization = 0
+	// Any user.
+	Method_USER Method_UserAuthorization = 1
+	// An admin.
+	Method_ADMIN Method_UserAuthorization = 2
+	// An owner of the object the request names, or an admin.
+	Method_OWNER Method_UserAuthorization = 3
+	// The user the request names, or an admin.
+	Method_SELF Method_UserAuthorization = 4
+)
+
+// Enum value maps for Method_UserAuthorization.
+var (
+	Method_UserAuthorization_name = map[int32]string{
+		0: "USER_AUTHORIZATION_UNSPECIFIED",
+		1: "USER",
+		2: "ADMIN",
+		3: "OWNER",
+		4: "SELF",
+	}
+	Method_UserAuthorization_value = map[string]int32{
+		"USER_AUTHORIZATION_UNSPECIFIED": 0,
+		"USER":                           1,
+		"ADMIN":                          2,
+		"OWNER":                          3,
+		"SELF":                           4,
+	}
+)
+
+func (x Method_UserAuthorization) Enum() *Method_UserAuthorization {
+	p := new(Method_UserAuthorization)
+	*p = x
+	return p
+}
+
+func (x Method_UserAuthorization) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Method_UserAuthorization) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_auth_proto_enumTypes[2].Descriptor()
+}
+
+func (Method_UserAuthorization) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_auth_proto_enumTypes[2]
+}
+
+func (x Method_UserAuthorization) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// A kind of service account.
+type Method_ServiceAccountAuthorization int32
+
+const (
+	Method_SERVICE_ACCOUNT_AUTHORIZATION_UNSPECIFIED Method_ServiceAccountAuthorization = 0
+	// A service account with READ permissions.
+	Method_READ Method_ServiceAccountAuthorization = 1
+	// A service account with READ_WRITE permissions.
+	Method_WRITE Method_ServiceAccountAuthorization = 2
+	// A service account with ASSISTANT permissions.
+	Method_ASSISTANT Method_ServiceAccountAuthorization = 3
+)
+
+// Enum value maps for Method_ServiceAccountAuthorization.
+var (
+	Method_ServiceAccountAuthorization_name = map[int32]string{
+		0: "SERVICE_ACCOUNT_AUTHORIZATION_UNSPECIFIED",
+		1: "READ",
+		2: "WRITE",
+		3: "ASSISTANT",
+	}
+	Method_ServiceAccountAuthorization_value = map[string]int32{
+		"SERVICE_ACCOUNT_AUTHORIZATION_UNSPECIFIED": 0,
+		"READ":      1,
+		"WRITE":     2,
+		"ASSISTANT": 3,
+	}
+)
+
+func (x Method_ServiceAccountAuthorization) Enum() *Method_ServiceAccountAuthorization {
+	p := new(Method_ServiceAccountAuthorization)
+	*p = x
+	return p
+}
+
+func (x Method_ServiceAccountAuthorization) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Method_ServiceAccountAuthorization) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_auth_proto_enumTypes[3].Descriptor()
+}
+
+func (Method_ServiceAccountAuthorization) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_auth_proto_enumTypes[3]
+}
+
+func (x Method_ServiceAccountAuthorization) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// How a method is exposed and who can call it. Nothing is implied: a method
+// is only available to the clients, scopes, and principals listed.
+type Method struct {
+	state                                  protoimpl.MessageState               `protogen:"opaque.v1"`
+	xxx_hidden_Clients                     []Method_Client                      `protobuf:"varint,1,rep,packed,name=clients,enum=oblique.security.v1.Method_Client"`
+	xxx_hidden_McpScopes                   []Method_MCPScope                    `protobuf:"varint,2,rep,packed,name=mcp_scopes,json=mcpScopes,enum=oblique.security.v1.Method_MCPScope"`
+	xxx_hidden_UserAuthorization           Method_UserAuthorization             `protobuf:"varint,3,opt,name=user_authorization,json=userAuthorization,enum=oblique.security.v1.Method_UserAuthorization"`
+	xxx_hidden_ServiceAccountAuthorization []Method_ServiceAccountAuthorization `protobuf:"varint,4,rep,packed,name=service_account_authorization,json=serviceAccountAuthorization,enum=oblique.security.v1.Method_ServiceAccountAuthorization"`
+	xxx_hidden_FeatureFlag                 *string                              `protobuf:"bytes,5,opt,name=feature_flag,json=featureFlag"`
+	XXX_raceDetectHookData                 protoimpl.RaceDetectHookData
+	XXX_presence                           [1]uint32
+	unknownFields                          protoimpl.UnknownFields
+	sizeCache                              protoimpl.SizeCache
+}
+
+func (x *Method) Reset() {
+	*x = Method{}
+	mi := &file_oblique_security_v1_auth_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Method) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Method) ProtoMessage() {}
+
+func (x *Method) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_auth_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Method) GetClients() []Method_Client {
+	if x != nil {
+		return x.xxx_hidden_Clients
+	}
+	return nil
+}
+
+func (x *Method) GetMcpScopes() []Method_MCPScope {
+	if x != nil {
+		return x.xxx_hidden_McpScopes
+	}
+	return nil
+}
+
+func (x *Method) GetUserAuthorization() Method_UserAuthorization {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 2) {
+			return x.xxx_hidden_UserAuthorization
+		}
+	}
+	return Method_USER_AUTHORIZATION_UNSPECIFIED
+}
+
+func (x *Method) GetServiceAccountAuthorization() []Method_ServiceAccountAuthorization {
+	if x != nil {
+		return x.xxx_hidden_ServiceAccountAuthorization
+	}
+	return nil
+}
+
+func (x *Method) GetFeatureFlag() string {
+	if x != nil {
+		if x.xxx_hidden_FeatureFlag != nil {
+			return *x.xxx_hidden_FeatureFlag
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Method) SetClients(v []Method_Client) {
+	x.xxx_hidden_Clients = v
+}
+
+func (x *Method) SetMcpScopes(v []Method_MCPScope) {
+	x.xxx_hidden_McpScopes = v
+}
+
+func (x *Method) SetUserAuthorization(v Method_UserAuthorization) {
+	x.xxx_hidden_UserAuthorization = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *Method) SetServiceAccountAuthorization(v []Method_ServiceAccountAuthorization) {
+	x.xxx_hidden_ServiceAccountAuthorization = v
+}
+
+func (x *Method) SetFeatureFlag(v string) {
+	x.xxx_hidden_FeatureFlag = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *Method) HasUserAuthorization() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Method) HasFeatureFlag() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *Method) ClearUserAuthorization() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_UserAuthorization = Method_USER_AUTHORIZATION_UNSPECIFIED
+}
+
+func (x *Method) ClearFeatureFlag() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_FeatureFlag = nil
+}
+
+type Method_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Clients that can call the method.
+	Clients []Method_Client
+	// Scopes of a user's MCP session that can call the method. Does not apply
+	// to service accounts.
+	McpScopes []Method_MCPScope
+	// Users that can call the method. If unset, no user can.
+	UserAuthorization *Method_UserAuthorization
+	// Kinds of service account that can call the method.
+	ServiceAccountAuthorization []Method_ServiceAccountAuthorization
+	// ID of the feature flag the method is part of. Calls other than reads are
+	// rejected unless the feature is enabled. The method is left out of the
+	// docs and MCP until the feature is enabled in production.
+	FeatureFlag *string
+}
+
+func (b0 Method_builder) Build() *Method {
+	m0 := &Method{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Clients = b.Clients
+	x.xxx_hidden_McpScopes = b.McpScopes
+	if b.UserAuthorization != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_UserAuthorization = *b.UserAuthorization
+	}
+	x.xxx_hidden_ServiceAccountAuthorization = b.ServiceAccountAuthorization
+	if b.FeatureFlag != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_FeatureFlag = b.FeatureFlag
+	}
+	return m0
 }
 
 var file_oblique_security_v1_auth_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.MethodOptions)(nil),
-		ExtensionType: ([]Authz)(nil),
-		Field:         11198108,
-		Name:          "oblique.security.v1.authz",
-		Tag:           "varint,11198108,rep,packed,name=authz,enum=oblique.security.v1.Authz",
+		ExtensionType: (*Method)(nil),
+		Field:         11198109,
+		Name:          "oblique.security.v1.method",
+		Tag:           "bytes,11198109,opt,name=method",
+		Filename:      "oblique/security/v1/auth.proto",
+	},
+	{
+		ExtendedType:  (*descriptorpb.FieldOptions)(nil),
+		ExtensionType: (*string)(nil),
+		Field:         11198110,
+		Name:          "oblique.security.v1.feature",
+		Tag:           "bytes,11198110,opt,name=feature",
 		Filename:      "oblique/security/v1/auth.proto",
 	},
 }
 
 // Extension fields to descriptorpb.MethodOptions.
 var (
-	// Authorization options for this method.
+	// Availability and authorization of this method.
 	//
-	// repeated oblique.security.v1.Authz authz = 11198108;
-	E_Authz = &file_oblique_security_v1_auth_proto_extTypes[0]
+	// optional oblique.security.v1.Method method = 11198109;
+	E_Method = &file_oblique_security_v1_auth_proto_extTypes[0]
+)
+
+// Extension fields to descriptorpb.FieldOptions.
+var (
+	// ID of the feature flag the field is part of, as defined in the features
+	// directory. For example, "posthog-write". Requests that set the field are
+	// rejected unless the feature is enabled. The field is left out of the docs
+	// until the feature is enabled in production.
+	//
+	// optional string feature = 11198110;
+	E_Feature = &file_oblique_security_v1_auth_proto_extTypes[1]
 )
 
 var File_oblique_security_v1_auth_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x1eoblique/security/v1/auth.proto\x12\x13oblique.security.v1\x1a google/protobuf/descriptor.proto*x\n" +
-	"\x05Authz\x12\x15\n" +
-	"\x11AUTHZ_UNSPECIFIED\x10\x00\x12\b\n" +
-	"\x04USER\x10\x04\x12\t\n" +
-	"\x05ADMIN\x10\x01\x12\t\n" +
-	"\x05OWNER\x10\x02\x12\b\n" +
-	"\x04SELF\x10\x03\x12\x13\n" +
-	"\x0fSERVICE_ACCOUNT\x10\a\x12\x10\n" +
-	"\fDISALLOW_ALL\x10\x06\x12\a\n" +
-	"\x03MCP\x10\b:S\n" +
-	"\x05authz\x12\x1e.google.protobuf.MethodOptions\x18\x9c\xbd\xab\x05 \x03(\x0e2\x1a.oblique.security.v1.AuthzR\x05authzB\xce\x01\n" +
+	"\x1eoblique/security/v1/auth.proto\x12\x13oblique.security.v1\x1a google/protobuf/descriptor.proto\"\xe4\x05\n" +
+	"\x06Method\x12<\n" +
+	"\aclients\x18\x01 \x03(\x0e2\".oblique.security.v1.Method.ClientR\aclients\x12C\n" +
+	"\n" +
+	"mcp_scopes\x18\x02 \x03(\x0e2$.oblique.security.v1.Method.MCPScopeR\tmcpScopes\x12\\\n" +
+	"\x12user_authorization\x18\x03 \x01(\x0e2-.oblique.security.v1.Method.UserAuthorizationR\x11userAuthorization\x12{\n" +
+	"\x1dservice_account_authorization\x18\x04 \x03(\x0e27.oblique.security.v1.Method.ServiceAccountAuthorizationR\x1bserviceAccountAuthorization\x12!\n" +
+	"\ffeature_flag\x18\x05 \x01(\tR\vfeatureFlag\"?\n" +
+	"\x06Client\x12\x16\n" +
+	"\x12CLIENT_UNSPECIFIED\x10\x00\x12\a\n" +
+	"\x03APP\x10\x01\x12\a\n" +
+	"\x03MCP\x10\x02\x12\v\n" +
+	"\aAPI_KEY\x10\x03\"C\n" +
+	"\bMCPScope\x12\x19\n" +
+	"\x15MCP_SCOPE_UNSPECIFIED\x10\x00\x12\f\n" +
+	"\bSTANDARD\x10\x01\x12\x0e\n" +
+	"\n" +
+	"PRIVILEGED\x10\x02\"a\n" +
+	"\x11UserAuthorization\x12\"\n" +
+	"\x1eUSER_AUTHORIZATION_UNSPECIFIED\x10\x00\x12\b\n" +
+	"\x04USER\x10\x01\x12\t\n" +
+	"\x05ADMIN\x10\x02\x12\t\n" +
+	"\x05OWNER\x10\x03\x12\b\n" +
+	"\x04SELF\x10\x04\"p\n" +
+	"\x1bServiceAccountAuthorization\x12-\n" +
+	")SERVICE_ACCOUNT_AUTHORIZATION_UNSPECIFIED\x10\x00\x12\b\n" +
+	"\x04READ\x10\x01\x12\t\n" +
+	"\x05WRITE\x10\x02\x12\r\n" +
+	"\tASSISTANT\x10\x03:V\n" +
+	"\x06method\x12\x1e.google.protobuf.MethodOptions\x18\x9d\xbd\xab\x05 \x01(\v2\x1b.oblique.security.v1.MethodR\x06method::\n" +
+	"\afeature\x12\x1d.google.protobuf.FieldOptions\x18\x9e\xbd\xab\x05 \x01(\tR\afeatureB\xce\x01\n" +
 	"\x17com.oblique.security.v1B\tAuthProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_v1_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_oblique_security_v1_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_oblique_security_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_oblique_security_v1_auth_proto_goTypes = []any{
-	(Authz)(0),                         // 0: oblique.security.v1.Authz
-	(*descriptorpb.MethodOptions)(nil), // 1: google.protobuf.MethodOptions
+	(Method_Client)(0),                      // 0: oblique.security.v1.Method.Client
+	(Method_MCPScope)(0),                    // 1: oblique.security.v1.Method.MCPScope
+	(Method_UserAuthorization)(0),           // 2: oblique.security.v1.Method.UserAuthorization
+	(Method_ServiceAccountAuthorization)(0), // 3: oblique.security.v1.Method.ServiceAccountAuthorization
+	(*Method)(nil),                          // 4: oblique.security.v1.Method
+	(*descriptorpb.MethodOptions)(nil),      // 5: google.protobuf.MethodOptions
+	(*descriptorpb.FieldOptions)(nil),       // 6: google.protobuf.FieldOptions
 }
 var file_oblique_security_v1_auth_proto_depIdxs = []int32{
-	1, // 0: oblique.security.v1.authz:extendee -> google.protobuf.MethodOptions
-	0, // 1: oblique.security.v1.authz:type_name -> oblique.security.v1.Authz
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	1, // [1:2] is the sub-list for extension type_name
-	0, // [0:1] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: oblique.security.v1.Method.clients:type_name -> oblique.security.v1.Method.Client
+	1, // 1: oblique.security.v1.Method.mcp_scopes:type_name -> oblique.security.v1.Method.MCPScope
+	2, // 2: oblique.security.v1.Method.user_authorization:type_name -> oblique.security.v1.Method.UserAuthorization
+	3, // 3: oblique.security.v1.Method.service_account_authorization:type_name -> oblique.security.v1.Method.ServiceAccountAuthorization
+	5, // 4: oblique.security.v1.method:extendee -> google.protobuf.MethodOptions
+	6, // 5: oblique.security.v1.feature:extendee -> google.protobuf.FieldOptions
+	4, // 6: oblique.security.v1.method:type_name -> oblique.security.v1.Method
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	6, // [6:7] is the sub-list for extension type_name
+	4, // [4:6] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_auth_proto_init() }
@@ -176,14 +499,15 @@ func file_oblique_security_v1_auth_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_auth_proto_rawDesc), len(file_oblique_security_v1_auth_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   0,
-			NumExtensions: 1,
+			NumEnums:      4,
+			NumMessages:   1,
+			NumExtensions: 2,
 			NumServices:   0,
 		},
 		GoTypes:           file_oblique_security_v1_auth_proto_goTypes,
 		DependencyIndexes: file_oblique_security_v1_auth_proto_depIdxs,
 		EnumInfos:         file_oblique_security_v1_auth_proto_enumTypes,
+		MessageInfos:      file_oblique_security_v1_auth_proto_msgTypes,
 		ExtensionInfos:    file_oblique_security_v1_auth_proto_extTypes,
 	}.Build()
 	File_oblique_security_v1_auth_proto = out.File

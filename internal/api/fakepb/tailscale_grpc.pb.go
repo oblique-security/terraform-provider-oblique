@@ -33,9 +33,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type TailscaleClient interface {
-	// The tailnet is a singleton: it's the default tailnet of the tokens the
-	// fake mints, which is the one the users listing reads, so a fake instance
-	// serves exactly one. The organization's other tailnets are only listed.
+	// The tailnet is a singleton: it's the default tailnet of the tokens the fake
+	// mints, which is the one the users listing reads, so a fake instance serves
+	// exactly one tailnet. The organization's other tailnets are only listed.
 	GetTailnet(ctx context.Context, in *TailscaleGetTailnetRequest, opts ...grpc.CallOption) (*TailscaleTailnet, error)
 	UpdateTailnet(ctx context.Context, in *TailscaleUpdateTailnetRequest, opts ...grpc.CallOption) (*TailscaleTailnet, error)
 	CreateUser(ctx context.Context, in *TailscaleCreateUserRequest, opts ...grpc.CallOption) (*TailscaleUser, error)
@@ -127,9 +127,9 @@ func (c *tailscaleClient) DeleteUser(ctx context.Context, in *TailscaleDeleteUse
 // All implementations must embed UnimplementedTailscaleServer
 // for forward compatibility.
 type TailscaleServer interface {
-	// The tailnet is a singleton: it's the default tailnet of the tokens the
-	// fake mints, which is the one the users listing reads, so a fake instance
-	// serves exactly one. The organization's other tailnets are only listed.
+	// The tailnet is a singleton: it's the default tailnet of the tokens the fake
+	// mints, which is the one the users listing reads, so a fake instance serves
+	// exactly one tailnet. The organization's other tailnets are only listed.
 	GetTailnet(context.Context, *TailscaleGetTailnetRequest) (*TailscaleTailnet, error)
 	UpdateTailnet(context.Context, *TailscaleUpdateTailnetRequest) (*TailscaleTailnet, error)
 	CreateUser(context.Context, *TailscaleCreateUserRequest) (*TailscaleUser, error)

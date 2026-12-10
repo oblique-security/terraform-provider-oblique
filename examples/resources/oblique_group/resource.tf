@@ -31,9 +31,9 @@ data "oblique_user" "manager" {
 }
 
 # Reporting-line group: everyone who reports (directly or indirectly) to a
-# specific manager.
+# specific manager. Oblique names the group after the manager, so it takes no
+# display_name.
 resource "oblique_group" "managers_reports" {
-  display_name = "Manager's Organization"
   reporting = {
     manager          = data.oblique_user.manager.name
     include_indirect = true

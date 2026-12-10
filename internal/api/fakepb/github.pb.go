@@ -287,11 +287,11 @@ type GitHubOrganization_builder struct {
 	// The numeric ID the REST API reports. Assigned by the fake when zero.
 	DatabaseId *int64
 	// The display name on the organization's profile, empty when it has not set
-	// one.
+	// a display name.
 	Name *string
-	// The type of account, as GitHub reports it: "Organization", the default, or
-	// "User" for a personal account, which the App can be installed on but which
-	// holds no members or teams.
+	// The account type GitHub reports: "Organization", the default, or "User"
+	// for a personal account, which the App can be installed on but which holds
+	// no members or teams.
 	AccountType *string
 	// The installation the organization granted the App, which its access tokens
 	// are minted for. Zero when the App is not installed. Assigned by the fake
@@ -305,7 +305,7 @@ type GitHubOrganization_builder struct {
 	SamlSso *bool
 	// Whether the installation holds each of the App's permissions at read only,
 	// as one whose owner hasn't accepted the App's write permissions does. Its
-	// tokens can read the organization but not change it. Set by the install
+	// tokens can read but not change the organization. Set by the install
 	// page's read-only choice.
 	ReadOnlyInstallation *bool
 }
@@ -1015,8 +1015,8 @@ type GitHubMember_builder struct {
 	NodeId *string
 	// The user's public profile email, empty when they have not made one public.
 	Email *string
-	// The role the member holds in the organization, as GitHub's REST API names
-	// it: "admin" for an owner, or "member", the default.
+	// The member's role in the organization, named as in GitHub's REST API:
+	// "admin" for an owner, or "member", the default.
 	//
 	// https://docs.github.com/en/graphql/reference/orgs#enum-organizationmemberrole
 	Role *string
@@ -1025,7 +1025,7 @@ type GitHubMember_builder struct {
 	// The SAML NameID the user authenticates with when the organization uses
 	// SAML single sign-on, empty when they have not linked an identity.
 	SamlNameId *string
-	// The name on the user's profile, empty when they have not set one.
+	// The name on the user's profile, empty when they have not set a name.
 	Name *string
 }
 
@@ -1566,7 +1566,7 @@ func (b0 GitHubDeleteMemberRequest_builder) Build() *GitHubDeleteMemberRequest {
 }
 
 // GitHubOutsideCollaborator is a user granted one of an organization's
-// repositories without belonging to it.
+// repositories without belonging to the organization.
 //
 // https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators
 type GitHubOutsideCollaborator struct {
@@ -1750,7 +1750,7 @@ type GitHubOutsideCollaborator_builder struct {
 	NodeId *string
 	// Whether the user has two-factor authentication enabled.
 	TwoFactorEnabled *bool
-	// The name on the user's profile, empty when they have not set one.
+	// The name on the user's profile, empty when they have not set a name.
 	Name *string
 }
 
@@ -3217,7 +3217,7 @@ type GitHubTeamMember_builder struct {
 	TeamSlug *string
 	// Login of the organization member holding the membership.
 	Login *string
-	// The role the member holds on the team, as GitHub's REST API names it:
+	// The member's role on the team, named as in GitHub's REST API:
 	// "maintainer", or "member", the default.
 	//
 	// https://docs.github.com/en/graphql/reference/teams#enum-teammemberrole
@@ -4781,10 +4781,10 @@ type GitHubCollaborator_builder struct {
 	Org *string
 	// Name of the repository the access is held on.
 	Repository *string
-	// Login of the organization member holding it.
+	// Login of the organization member holding the access.
 	Login *string
 	// The permission they hold: "read" (the default), "triage",
-	// "triage_plus", "write", "maintain" or "admin".
+	// "moderate", "write", "maintain" or "admin".
 	Permission *string
 }
 
@@ -5563,7 +5563,7 @@ type GitHubTeamRepository_builder struct {
 	// Name of the repository the team reaches.
 	Repository *string
 	// The permission the team holds: "read" (the default), "triage",
-	// "triage_plus", "write", "maintain" or "admin".
+	// "moderate", "write", "maintain" or "admin".
 	Permission *string
 }
 
@@ -6985,9 +6985,9 @@ type GitHubOrganizationRoleTeam_builder struct {
 	Org *string
 	// Name of the role the team was assigned.
 	Role *string
-	// Slug of the team holding it.
+	// Slug of the team holding the role.
 	TeamSlug *string
-	// How the team holds it: "direct" (the default) if assigned to the team
+	// How the team holds the role: "direct" (the default) if assigned to the team
 	// itself, "indirect" if only through its parent, or "mixed" for both.
 	Assignment *string
 }
@@ -7764,7 +7764,7 @@ type GitHubOrganizationRoleUser_builder struct {
 	Role *string
 	// Login of the member holding it, who must belong to the organization.
 	Login *string
-	// How the member holds it: "direct" (the default) if assigned to them,
+	// How the member holds the role: "direct" (the default) if assigned to them,
 	// "indirect" if only through a team they belong to, or "mixed" for both.
 	Assignment *string
 }
@@ -8387,8 +8387,8 @@ func (b0 GitHubDeleteOrganizationRoleUserRequest_builder) Build() *GitHubDeleteO
 }
 
 // GitHubRateLimit is how the fake refuses the requests one installation makes
-// beyond its allowance, the way GitHub refuses them: a 403 or 429 whose
-// remaining is zero for REST and a 200 carrying a RATE_LIMITED error for
+// beyond its allowance, the way GitHub refuses such requests: a 403 or 429
+// whose remaining is zero for REST and a 200 carrying a RATE_LIMITED error for
 // GraphQL, alongside the headers GitHub reports the allowance in on every
 // response. GitHub meters a GitHub App per installation, so every organization
 // the App is installed on spends its own copy of this allowance.
@@ -8626,7 +8626,7 @@ type GitHubRateLimit_builder struct {
 	RetryAfter *durationpb.Duration
 	// The HTTP status a REST request beyond the allowance is refused with.
 	// GitHub serves 403 or 429; zero serves 403. A GraphQL query is always
-	// refused with a 200 naming the error, as GitHub refuses one.
+	// refused with a 200 naming the error, as GitHub does.
 	PrimaryStatus *int32
 }
 

@@ -30,6 +30,10 @@ func split() error {
 	if err := proto.Unmarshal(data, ds); err != nil {
 		return fmt.Errorf("parsing descriptor set file: %v", err)
 	}
+	// Start empty so a deleted .proto doesn't leave its descriptor behind.
+	if err := os.RemoveAll("descriptor_set"); err != nil {
+		return fmt.Errorf("removing descriptor_set directory: %v", err)
+	}
 	if err := os.MkdirAll("descriptor_set", 0755); err != nil {
 		return fmt.Errorf("creating descriptor_set directory")
 	}

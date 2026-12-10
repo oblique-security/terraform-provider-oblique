@@ -36,7 +36,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type NotionClient interface {
 	// The workspace is a singleton: a Notion access token is granted for exactly
-	// one workspace, so a fake instance holds exactly one.
+	// one workspace, so a fake instance holds exactly one workspace.
 	GetWorkspace(ctx context.Context, in *NotionGetWorkspaceRequest, opts ...grpc.CallOption) (*NotionWorkspace, error)
 	UpdateWorkspace(ctx context.Context, in *NotionUpdateWorkspaceRequest, opts ...grpc.CallOption) (*NotionWorkspace, error)
 	CreateUser(ctx context.Context, in *NotionCreateUserRequest, opts ...grpc.CallOption) (*NotionUser, error)
@@ -153,7 +153,7 @@ func (c *notionClient) UpdateRateLimit(ctx context.Context, in *NotionUpdateRate
 // for forward compatibility.
 type NotionServer interface {
 	// The workspace is a singleton: a Notion access token is granted for exactly
-	// one workspace, so a fake instance holds exactly one.
+	// one workspace, so a fake instance holds exactly one workspace.
 	GetWorkspace(context.Context, *NotionGetWorkspaceRequest) (*NotionWorkspace, error)
 	UpdateWorkspace(context.Context, *NotionUpdateWorkspaceRequest) (*NotionWorkspace, error)
 	CreateUser(context.Context, *NotionCreateUserRequest) (*NotionUser, error)

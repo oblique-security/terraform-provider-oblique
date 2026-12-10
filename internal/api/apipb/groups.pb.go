@@ -35,6 +35,12 @@ const (
 	// this will also match users that do not have the attribute at all. If
 	// a group needs to filter users, combine with an EQUAL condition.
 	Group_UserAttributeMatch_NOT_EQUAL Group_UserAttributeMatch_Operator = 2
+	// The user must have this attribute substring, case insensitive.
+	Group_UserAttributeMatch_CONTAINS Group_UserAttributeMatch_Operator = 3
+	// The user must NOT have this attribute substring, case insensitive.
+	// Like `NOT_EQUAL`, this also matches users that do not have the
+	// attribute at all.
+	Group_UserAttributeMatch_NOT_CONTAINS Group_UserAttributeMatch_Operator = 4
 )
 
 // Enum value maps for Group_UserAttributeMatch_Operator.
@@ -43,11 +49,15 @@ var (
 		0: "OPERATOR_UNSPECIFIED",
 		1: "EQUAL",
 		2: "NOT_EQUAL",
+		3: "CONTAINS",
+		4: "NOT_CONTAINS",
 	}
 	Group_UserAttributeMatch_Operator_value = map[string]int32{
 		"OPERATOR_UNSPECIFIED": 0,
 		"EQUAL":                1,
 		"NOT_EQUAL":            2,
+		"CONTAINS":             3,
+		"NOT_CONTAINS":         4,
 	}
 )
 
@@ -79,6 +89,7 @@ func (x Group_UserAttributeMatch_Operator) Number() protoreflect.EnumNumber {
 type Group struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Uri         *string                `protobuf:"bytes,12,opt,name=uri"`
 	xxx_hidden_CreateTime  *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
 	xxx_hidden_UpdateTime  *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
 	xxx_hidden_DeleteTime  *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=delete_time,json=deleteTime"`
@@ -122,6 +133,16 @@ func (x *Group) GetName() string {
 	if x != nil {
 		if x.xxx_hidden_Name != nil {
 			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Group) GetUri() string {
+	if x != nil {
+		if x.xxx_hidden_Uri != nil {
+			return *x.xxx_hidden_Uri
 		}
 		return ""
 	}
@@ -200,7 +221,12 @@ func (x *Group) GetUsers() []string {
 
 func (x *Group) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 10)
+}
+
+func (x *Group) SetUri(v string) {
+	x.xxx_hidden_Uri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 10)
 }
 
 func (x *Group) SetCreateTime(v *timestamppb.Timestamp) {
@@ -217,7 +243,7 @@ func (x *Group) SetDeleteTime(v *timestamppb.Timestamp) {
 
 func (x *Group) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 10)
 }
 
 func (x *Group) SetManagement(v *Management) {
@@ -226,7 +252,7 @@ func (x *Group) SetManagement(v *Management) {
 
 func (x *Group) SetMemberCount(v int32) {
 	x.xxx_hidden_MemberCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 10)
 }
 
 func (x *Group) SetAttributes(v *Group_Attributes) {
@@ -256,6 +282,13 @@ func (x *Group) HasName() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
+func (x *Group) HasUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
 func (x *Group) HasCreateTime() bool {
 	if x == nil {
 		return false
@@ -281,7 +314,7 @@ func (x *Group) HasDisplayName() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
 func (x *Group) HasManagement() bool {
@@ -295,7 +328,7 @@ func (x *Group) HasMemberCount() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
 }
 
 func (x *Group) HasSelection() bool {
@@ -326,6 +359,11 @@ func (x *Group) ClearName() {
 	x.xxx_hidden_Name = nil
 }
 
+func (x *Group) ClearUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Uri = nil
+}
+
 func (x *Group) ClearCreateTime() {
 	x.xxx_hidden_CreateTime = nil
 }
@@ -339,7 +377,7 @@ func (x *Group) ClearDeleteTime() {
 }
 
 func (x *Group) ClearDisplayName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
 	x.xxx_hidden_DisplayName = nil
 }
 
@@ -348,7 +386,7 @@ func (x *Group) ClearManagement() {
 }
 
 func (x *Group) ClearMemberCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
 	x.xxx_hidden_MemberCount = 0
 }
 
@@ -391,15 +429,21 @@ type Group_builder struct {
 
 	// Name of the group of the form "groups/{group}".
 	Name *string
+	// Link to the group's page in the Oblique app, for example
+	// "https://us.oblique.security/groups/abc".
+	Uri *string
 	// The time when this group was created.
 	CreateTime *timestamppb.Timestamp
 	// The time when this object was last updated. This does not correspond to
 	// any membership changes of this group.
 	UpdateTime *timestamppb.Timestamp
 	// Groups can only be soft-deleted to preserve logs and history. If this field
-	// is present, the group has been deleted and won't be returned in lists.
+	// is present, the group has been deleted and won't be returned in lists, but
+	// can still be fetched by name.
 	DeleteTime *timestamppb.Timestamp
-	// Human readable name of the group.
+	// Human readable name of the group. Required, except for reporting groups:
+	// Oblique names a reporting group after its manager, such as "Ada’s direct
+	// reports", and keeps the name current, replacing any name it's given.
 	DisplayName *string
 	// How this group is managed. Set automatically by the server based on the
 	// calling client. Omitted from responses when the group is manually
@@ -426,19 +470,23 @@ func (b0 Group_builder) Build() *Group {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 10)
 		x.xxx_hidden_Name = b.Name
+	}
+	if b.Uri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 10)
+		x.xxx_hidden_Uri = b.Uri
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_DeleteTime = b.DeleteTime
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 10)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	x.xxx_hidden_Management = b.Management
 	if b.MemberCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 10)
 		x.xxx_hidden_MemberCount = *b.MemberCount
 	}
 	if b.Attributes != nil {
@@ -795,7 +843,7 @@ type GroupOwner_builder struct {
 	// How this ownership is managed. Inherited from the parent group:
 	// owners of Terraform-managed groups are themselves Terraform managed
 	// and can only be created, updated, or deleted through the Terraform
-	// provider; manage the parent group to change this. Omitted from
+	// provider; manage the parent group to change this field. Omitted from
 	// responses when the parent group is manually managed (the default).
 	Management *Management
 }
@@ -1830,7 +1878,7 @@ type UpdateGroupRequest_builder struct {
 	// The list of fields to update.
 	UpdateMask *fieldmaskpb.FieldMask
 	// If set, validate the request and preview the group, but will not create
-	// or update it.
+	// or update the group.
 	ValidateOnly *bool
 }
 
@@ -4134,17 +4182,17 @@ var File_oblique_security_v1_groups_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_groups_proto_rawDesc = "" +
 	"\n" +
-	" oblique/security/v1/groups.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$oblique/security/v1/management.proto\"\xec\n" +
-	"\n" +
+	" oblique/security/v1/groups.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$oblique/security/v1/management.proto\"\xac\v\n" +
 	"\x05Group\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x15\n" +
+	"\x03uri\x18\f \x01(\tB\x03\xe0A\x03R\x03uri\x12@\n" +
 	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"createTime\x12@\n" +
 	"\vupdate_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime\x12@\n" +
 	"\vdelete_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"deleteTime\x12&\n" +
-	"\fdisplay_name\x18\x05 \x01(\tB\x03\xe0A\x02R\vdisplayName\x12D\n" +
+	"deleteTime\x12)\n" +
+	"\fdisplay_name\x18\x05 \x01(\tB\x06\xe0A\x01\xe0A\aR\vdisplayName\x12D\n" +
 	"\n" +
 	"management\x18\v \x01(\v2\x1f.oblique.security.v1.ManagementB\x03\xe0A\x01R\n" +
 	"management\x12&\n" +
@@ -4161,17 +4209,19 @@ const file_oblique_security_v1_groups_proto_rawDesc = "" +
 	"\x05match\x18\x01 \x03(\v2).oblique.security.v1.Group.AttributeMatchB\x03\xe0A\x02R\x05match\x1az\n" +
 	"\x0eAttributeMatch\x12[\n" +
 	"\x0euser_attribute\x18\x01 \x01(\v2-.oblique.security.v1.Group.UserAttributeMatchB\x03\xe0A\x02H\x00R\ruserAttributeB\v\n" +
-	"\tattribute\x1a\xaa\x02\n" +
+	"\tattribute\x1a\xca\x02\n" +
 	"\x12UserAttributeMatch\x12I\n" +
 	"\vintegration\x18\x01 \x01(\tB'\xe0A\x02\xfaA!\n" +
 	"\x1foblique.security.v1/IntegrationR\vintegration\x12\x15\n" +
 	"\x03key\x18\x02 \x01(\tB\x03\xe0A\x02R\x03key\x12\x19\n" +
 	"\x05value\x18\x03 \x01(\tB\x03\xe0A\x02R\x05value\x12W\n" +
-	"\boperator\x18\x04 \x01(\x0e26.oblique.security.v1.Group.UserAttributeMatch.OperatorB\x03\xe0A\x01R\boperator\">\n" +
+	"\boperator\x18\x04 \x01(\x0e26.oblique.security.v1.Group.UserAttributeMatch.OperatorB\x03\xe0A\x01R\boperator\"^\n" +
 	"\bOperator\x12\x18\n" +
 	"\x14OPERATOR_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05EQUAL\x10\x01\x12\r\n" +
-	"\tNOT_EQUAL\x10\x02\x1a\xdf\x01\n" +
+	"\tNOT_EQUAL\x10\x02\x12\f\n" +
+	"\bCONTAINS\x10\x03\x12\x10\n" +
+	"\fNOT_CONTAINS\x10\x04\x1a\xdf\x01\n" +
 	"\tReporting\x12:\n" +
 	"\amanager\x18\x01 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\amanager\x12.\n" +
@@ -4179,7 +4229,7 @@ const file_oblique_security_v1_groups_proto_rawDesc = "" +
 	"\x0finclude_manager\x18\x03 \x01(\bB\x03\xe0A\x01R\x0eincludeManager\x128\n" +
 	"\x14create_manager_owner\x18\x04 \x01(\bB\x06\xe0A\x04\xe0A\x01R\x12createManagerOwner:.\xeaA+\n" +
 	"\x19oblique.security.v1/Group\x12\x0egroups/{group}B\v\n" +
-	"\tselection\"\xe9\x01\n" +
+	"\tselectionJ\x04\b\x04\x10\x05\"\xe9\x01\n" +
 	"\vGroupMember\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x128\n" +
 	"\x06member\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
@@ -4230,10 +4280,10 @@ const file_oblique_security_v1_groups_proto_rawDesc = "" +
 	"\x06filter\x18\x04 \x01(\tB\x03\xe0A\x01R\x06filter\"p\n" +
 	"\x12ListGroupsResponse\x122\n" +
 	"\x06groups\x18\x01 \x03(\v2\x1a.oblique.security.v1.GroupR\x06groups\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x80\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"q\n" +
 	"\x12CreateGroupRequest\x12\x1e\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\x03\xe0A\x01R\agroupId\x125\n" +
-	"\x05group\x18\x02 \x01(\v2\x1a.oblique.security.v1.GroupB\x03\xe0A\x02R\x05groupJ\x04\b\x03\x10\x04R\rvalidate_only\"\xe1\x01\n" +
+	"\x05group\x18\x02 \x01(\v2\x1a.oblique.security.v1.GroupB\x03\xe0A\x02R\x05groupJ\x04\b\x03\x10\x04\"\xe1\x01\n" +
 	"\x12UpdateGroupRequest\x125\n" +
 	"\x05group\x18\x01 \x01(\v2\x1a.oblique.security.v1.GroupB\x03\xe0A\x02R\x05group\x12(\n" +
 	"\rallow_missing\x18\x02 \x01(\bB\x03\xe0A\x01R\fallowMissing\x12@\n" +

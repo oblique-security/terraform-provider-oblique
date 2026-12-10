@@ -38,11 +38,12 @@ resource "oblique_team" "engineering" {
 ### Read-Only
 
 - `create_time` (String) Create and update timestamps.
-- `delete_time` (String) Teams can only be soft-deleted to preserve logs and history.
+- `delete_time` (String) Teams can only be soft-deleted to preserve logs and history. If this field is present, the team has been deleted and won't be returned in lists, but can still be fetched by name.
 - `id` (String) The ID is a computed type that always matches 'name'. This exists to enable Terraform import.
 - `management` (Attributes) How this team is managed. Set automatically by the server based on the calling client. Omitted from responses when the team is manually managed (the default). (see [below for nested schema](#nestedatt--management))
 - `member_count` (Number) The number of members in the team.
 - `update_time` (String)
+- `uri` (String) Link to the team's page in the Oblique app, for example "https://us.oblique.security/teams/abc".
 
 <a id="nestedatt--management"></a>
 ### Nested Schema for `management`

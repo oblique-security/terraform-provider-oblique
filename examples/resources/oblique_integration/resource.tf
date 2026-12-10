@@ -13,7 +13,6 @@ resource "oblique_integration" "okta" {
     client_id       = "0oa1gjh63g214q0Hq0g4"
     client_secret   = var.okta_client_secret
     domain_base_uri = "https://your-org-admin.okta.com"
-    display_name    = "Okta"
   }
 }
 

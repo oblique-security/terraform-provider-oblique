@@ -27,9 +27,11 @@ const (
 type User struct {
 	state                        protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name              *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Uri               *string                `protobuf:"bytes,17,opt,name=uri"`
 	xxx_hidden_CreateTime        *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=create_time,json=createTime"`
 	xxx_hidden_UpdateTime        *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=update_time,json=updateTime"`
 	xxx_hidden_DeleteTime        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=delete_time,json=deleteTime"`
+	xxx_hidden_MergedUser        *string                `protobuf:"bytes,18,opt,name=merged_user,json=mergedUser"`
 	xxx_hidden_DisplayName       *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
 	xxx_hidden_Email             *string                `protobuf:"bytes,3,opt,name=email"`
 	xxx_hidden_SecondaryEmails   []string               `protobuf:"bytes,13,rep,name=secondary_emails,json=secondaryEmails"`
@@ -39,6 +41,7 @@ type User struct {
 	xxx_hidden_DirectReportCount int32                  `protobuf:"varint,11,opt,name=direct_report_count,json=directReportCount"`
 	xxx_hidden_TotalReportCount  int32                  `protobuf:"varint,12,opt,name=total_report_count,json=totalReportCount"`
 	xxx_hidden_LastLoginTime     *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=last_login_time,json=lastLoginTime"`
+	xxx_hidden_FirstLoginTime    *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=first_login_time,json=firstLoginTime"`
 	xxx_hidden_LoginCreated      bool                   `protobuf:"varint,16,opt,name=login_created,json=loginCreated"`
 	XXX_raceDetectHookData       protoimpl.RaceDetectHookData
 	XXX_presence                 [1]uint32
@@ -81,6 +84,16 @@ func (x *User) GetName() string {
 	return ""
 }
 
+func (x *User) GetUri() string {
+	if x != nil {
+		if x.xxx_hidden_Uri != nil {
+			return *x.xxx_hidden_Uri
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *User) GetCreateTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.xxx_hidden_CreateTime
@@ -100,6 +113,16 @@ func (x *User) GetDeleteTime() *timestamppb.Timestamp {
 		return x.xxx_hidden_DeleteTime
 	}
 	return nil
+}
+
+func (x *User) GetMergedUser() string {
+	if x != nil {
+		if x.xxx_hidden_MergedUser != nil {
+			return *x.xxx_hidden_MergedUser
+		}
+		return ""
+	}
+	return ""
 }
 
 func (x *User) GetDisplayName() string {
@@ -180,6 +203,13 @@ func (x *User) GetLastLoginTime() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *User) GetFirstLoginTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_FirstLoginTime
+	}
+	return nil
+}
+
 func (x *User) GetLoginCreated() bool {
 	if x != nil {
 		return x.xxx_hidden_LoginCreated
@@ -189,7 +219,12 @@ func (x *User) GetLoginCreated() bool {
 
 func (x *User) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 17)
+}
+
+func (x *User) SetUri(v string) {
+	x.xxx_hidden_Uri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 17)
 }
 
 func (x *User) SetCreateTime(v *timestamppb.Timestamp) {
@@ -204,14 +239,19 @@ func (x *User) SetDeleteTime(v *timestamppb.Timestamp) {
 	x.xxx_hidden_DeleteTime = v
 }
 
+func (x *User) SetMergedUser(v string) {
+	x.xxx_hidden_MergedUser = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 17)
+}
+
 func (x *User) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 17)
 }
 
 func (x *User) SetEmail(v string) {
 	x.xxx_hidden_Email = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 17)
 }
 
 func (x *User) SetSecondaryEmails(v []string) {
@@ -220,36 +260,40 @@ func (x *User) SetSecondaryEmails(v []string) {
 
 func (x *User) SetTitle(v string) {
 	x.xxx_hidden_Title = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 17)
 }
 
 func (x *User) SetManager(v string) {
 	x.xxx_hidden_Manager = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 17)
 }
 
 func (x *User) SetPictureUri(v string) {
 	x.xxx_hidden_PictureUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 17)
 }
 
 func (x *User) SetDirectReportCount(v int32) {
 	x.xxx_hidden_DirectReportCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 12, 17)
 }
 
 func (x *User) SetTotalReportCount(v int32) {
 	x.xxx_hidden_TotalReportCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 17)
 }
 
 func (x *User) SetLastLoginTime(v *timestamppb.Timestamp) {
 	x.xxx_hidden_LastLoginTime = v
 }
 
+func (x *User) SetFirstLoginTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_FirstLoginTime = v
+}
+
 func (x *User) SetLoginCreated(v bool) {
 	x.xxx_hidden_LoginCreated = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 14)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 16, 17)
 }
 
 func (x *User) HasName() bool {
@@ -257,6 +301,13 @@ func (x *User) HasName() bool {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *User) HasUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
 func (x *User) HasCreateTime() bool {
@@ -280,53 +331,60 @@ func (x *User) HasDeleteTime() bool {
 	return x.xxx_hidden_DeleteTime != nil
 }
 
-func (x *User) HasDisplayName() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
-}
-
-func (x *User) HasEmail() bool {
+func (x *User) HasMergedUser() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
-func (x *User) HasTitle() bool {
+func (x *User) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *User) HasEmail() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
 }
 
-func (x *User) HasManager() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
-}
-
-func (x *User) HasPictureUri() bool {
+func (x *User) HasTitle() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
 }
 
-func (x *User) HasDirectReportCount() bool {
+func (x *User) HasManager() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 10)
 }
 
-func (x *User) HasTotalReportCount() bool {
+func (x *User) HasPictureUri() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 11)
+}
+
+func (x *User) HasDirectReportCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 12)
+}
+
+func (x *User) HasTotalReportCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 13)
 }
 
 func (x *User) HasLastLoginTime() bool {
@@ -336,16 +394,28 @@ func (x *User) HasLastLoginTime() bool {
 	return x.xxx_hidden_LastLoginTime != nil
 }
 
+func (x *User) HasFirstLoginTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_FirstLoginTime != nil
+}
+
 func (x *User) HasLoginCreated() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 13)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 16)
 }
 
 func (x *User) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
+}
+
+func (x *User) ClearUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Uri = nil
 }
 
 func (x *User) ClearCreateTime() {
@@ -360,38 +430,43 @@ func (x *User) ClearDeleteTime() {
 	x.xxx_hidden_DeleteTime = nil
 }
 
+func (x *User) ClearMergedUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_MergedUser = nil
+}
+
 func (x *User) ClearDisplayName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
 	x.xxx_hidden_DisplayName = nil
 }
 
 func (x *User) ClearEmail() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
 	x.xxx_hidden_Email = nil
 }
 
 func (x *User) ClearTitle() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
 	x.xxx_hidden_Title = nil
 }
 
 func (x *User) ClearManager() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 10)
 	x.xxx_hidden_Manager = nil
 }
 
 func (x *User) ClearPictureUri() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 11)
 	x.xxx_hidden_PictureUri = nil
 }
 
 func (x *User) ClearDirectReportCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 10)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 12)
 	x.xxx_hidden_DirectReportCount = 0
 }
 
 func (x *User) ClearTotalReportCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 11)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 13)
 	x.xxx_hidden_TotalReportCount = 0
 }
 
@@ -399,8 +474,12 @@ func (x *User) ClearLastLoginTime() {
 	x.xxx_hidden_LastLoginTime = nil
 }
 
+func (x *User) ClearFirstLoginTime() {
+	x.xxx_hidden_FirstLoginTime = nil
+}
+
 func (x *User) ClearLoginCreated() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 13)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 16)
 	x.xxx_hidden_LoginCreated = false
 }
 
@@ -409,14 +488,25 @@ type User_builder struct {
 
 	// Format: `users/{id}`
 	Name *string
+	// Link to the user's page in the Oblique app, for example
+	// "https://us.oblique.security/people/abc".
+	Uri *string
 	// Create and update timestamps.
 	CreateTime *timestamppb.Timestamp
 	UpdateTime *timestamppb.Timestamp
-	// Users can only be soft-deleted to preserve logs and history.
+	// Users can only be soft-deleted to preserve logs and history. If this field
+	// is present, the user has been deleted and won't be returned in lists, but
+	// can still be fetched by name.
 	DeleteTime *timestamppb.Timestamp
+	// The user this user was merged into. Set when the user was deleted by a
+	// merge, and names the user that remains and now holds this user's email
+	// addresses.
+	//
+	// Format: `users/{user}`
+	MergedUser *string
 	// Primary display name of the user.
 	DisplayName *string
-	// Primary email of the user.
+	// Primary email of the user. Required for active users.
 	Email *string
 	// Additional emails of the user. These are in addition to the primary email.
 	SecondaryEmails []string
@@ -440,6 +530,8 @@ type User_builder struct {
 	TotalReportCount *int32
 	// The time the user last logged in. Not set if the user has never logged in.
 	LastLoginTime *timestamppb.Timestamp
+	// The time the user first logged in. Not set if the user has never logged in.
+	FirstLoginTime *timestamppb.Timestamp
 	// Whether the user was created by signing in, rather than by an
 	// integration.
 	LoginCreated *bool
@@ -450,44 +542,53 @@ func (b0 User_builder) Build() *User {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 17)
 		x.xxx_hidden_Name = b.Name
+	}
+	if b.Uri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 17)
+		x.xxx_hidden_Uri = b.Uri
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_DeleteTime = b.DeleteTime
+	if b.MergedUser != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 17)
+		x.xxx_hidden_MergedUser = b.MergedUser
+	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 17)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	if b.Email != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 17)
 		x.xxx_hidden_Email = b.Email
 	}
 	x.xxx_hidden_SecondaryEmails = b.SecondaryEmails
 	if b.Title != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 17)
 		x.xxx_hidden_Title = b.Title
 	}
 	if b.Manager != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 17)
 		x.xxx_hidden_Manager = b.Manager
 	}
 	if b.PictureUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 17)
 		x.xxx_hidden_PictureUri = b.PictureUri
 	}
 	if b.DirectReportCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 12, 17)
 		x.xxx_hidden_DirectReportCount = *b.DirectReportCount
 	}
 	if b.TotalReportCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 17)
 		x.xxx_hidden_TotalReportCount = *b.TotalReportCount
 	}
 	x.xxx_hidden_LastLoginTime = b.LastLoginTime
+	x.xxx_hidden_FirstLoginTime = b.FirstLoginTime
 	if b.LoginCreated != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 14)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 16, 17)
 		x.xxx_hidden_LoginCreated = *b.LoginCreated
 	}
 	return m0
@@ -1236,7 +1337,7 @@ type CurrentUser struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
 	xxx_hidden_User        *string                `protobuf:"bytes,2,opt,name=user"`
-	xxx_hidden_IsAdmin     bool                   `protobuf:"varint,3,opt,name=is_admin,json=isAdmin"`
+	xxx_hidden_Admin       bool                   `protobuf:"varint,4,opt,name=admin"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -1288,9 +1389,9 @@ func (x *CurrentUser) GetUser() string {
 	return ""
 }
 
-func (x *CurrentUser) GetIsAdmin() bool {
+func (x *CurrentUser) GetAdmin() bool {
 	if x != nil {
-		return x.xxx_hidden_IsAdmin
+		return x.xxx_hidden_Admin
 	}
 	return false
 }
@@ -1305,8 +1406,8 @@ func (x *CurrentUser) SetUser(v string) {
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
 }
 
-func (x *CurrentUser) SetIsAdmin(v bool) {
-	x.xxx_hidden_IsAdmin = v
+func (x *CurrentUser) SetAdmin(v bool) {
+	x.xxx_hidden_Admin = v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
 }
 
@@ -1324,7 +1425,7 @@ func (x *CurrentUser) HasUser() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
-func (x *CurrentUser) HasIsAdmin() bool {
+func (x *CurrentUser) HasAdmin() bool {
 	if x == nil {
 		return false
 	}
@@ -1341,9 +1442,9 @@ func (x *CurrentUser) ClearUser() {
 	x.xxx_hidden_User = nil
 }
 
-func (x *CurrentUser) ClearIsAdmin() {
+func (x *CurrentUser) ClearAdmin() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
-	x.xxx_hidden_IsAdmin = false
+	x.xxx_hidden_Admin = false
 }
 
 type CurrentUser_builder struct {
@@ -1356,7 +1457,7 @@ type CurrentUser_builder struct {
 	User *string
 	// Whether the user is an admin. This is used to determine if a user can see
 	// certain pages, such as audit logs, API keys, etc.
-	IsAdmin *bool
+	Admin *bool
 }
 
 func (b0 CurrentUser_builder) Build() *CurrentUser {
@@ -1371,9 +1472,9 @@ func (b0 CurrentUser_builder) Build() *CurrentUser {
 		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
 		x.xxx_hidden_User = b.User
 	}
-	if b.IsAdmin != nil {
+	if b.Admin != nil {
 		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
-		x.xxx_hidden_IsAdmin = *b.IsAdmin
+		x.xxx_hidden_Admin = *b.Admin
 	}
 	return m0
 }
@@ -1722,6 +1823,7 @@ type ListUsersRequest_builder struct {
 	PageToken *string
 	// Optional filter for search. The filter supports emails and display name
 	// with support for "*" wildcards and the case-insensitive "~=" comparator.
+	// Emails match ignoring case with either comparator.
 	//
 	//  email="janedoe@example.com"
 	//
@@ -2260,6 +2362,123 @@ func (b0 UndeleteUserRequest_builder) Build() *UndeleteUserRequest {
 	return m0
 }
 
+// Merge one user into another, moving everything held against the source
+// user to the user named and deleting the source.
+type MergeUserRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Source      *string                `protobuf:"bytes,2,opt,name=source"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *MergeUserRequest) Reset() {
+	*x = MergeUserRequest{}
+	mi := &file_oblique_security_v1_users_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MergeUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MergeUserRequest) ProtoMessage() {}
+
+func (x *MergeUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_users_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *MergeUserRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *MergeUserRequest) GetSource() string {
+	if x != nil {
+		if x.xxx_hidden_Source != nil {
+			return *x.xxx_hidden_Source
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *MergeUserRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *MergeUserRequest) SetSource(v string) {
+	x.xxx_hidden_Source = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *MergeUserRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *MergeUserRequest) HasSource() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *MergeUserRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *MergeUserRequest) ClearSource() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Source = nil
+}
+
+type MergeUserRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The user that remains after the merge.
+	// Format: "users/{user}".
+	Name *string
+	// The user merged into `name` and then deleted.
+	// Format: "users/{user}".
+	Source *string
+}
+
+func (b0 MergeUserRequest_builder) Build() *MergeUserRequest {
+	m0 := &MergeUserRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.Source != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Source = b.Source
+	}
+	return m0
+}
+
 type GetUserSettingsRequest struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
@@ -2271,7 +2490,7 @@ type GetUserSettingsRequest struct {
 
 func (x *GetUserSettingsRequest) Reset() {
 	*x = GetUserSettingsRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[14]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2283,7 +2502,7 @@ func (x *GetUserSettingsRequest) String() string {
 func (*GetUserSettingsRequest) ProtoMessage() {}
 
 func (x *GetUserSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[14]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2349,7 +2568,7 @@ type UpdateUserSettingsRequest struct {
 
 func (x *UpdateUserSettingsRequest) Reset() {
 	*x = UpdateUserSettingsRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[15]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2361,7 +2580,7 @@ func (x *UpdateUserSettingsRequest) String() string {
 func (*UpdateUserSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateUserSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[15]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2446,7 +2665,7 @@ type GetUserProfileRequest struct {
 
 func (x *GetUserProfileRequest) Reset() {
 	*x = GetUserProfileRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[16]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2458,7 +2677,7 @@ func (x *GetUserProfileRequest) String() string {
 func (*GetUserProfileRequest) ProtoMessage() {}
 
 func (x *GetUserProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[16]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2528,7 +2747,7 @@ type ListUserProfilesRequest struct {
 
 func (x *ListUserProfilesRequest) Reset() {
 	*x = ListUserProfilesRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[17]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2540,7 +2759,7 @@ func (x *ListUserProfilesRequest) String() string {
 func (*ListUserProfilesRequest) ProtoMessage() {}
 
 func (x *ListUserProfilesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[17]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2703,7 +2922,7 @@ type ListUserProfilesResponse struct {
 
 func (x *ListUserProfilesResponse) Reset() {
 	*x = ListUserProfilesResponse{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[18]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2715,7 +2934,7 @@ func (x *ListUserProfilesResponse) String() string {
 func (*ListUserProfilesResponse) ProtoMessage() {}
 
 func (x *ListUserProfilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[18]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2795,7 +3014,7 @@ type UpdateUserProfileRequest struct {
 
 func (x *UpdateUserProfileRequest) Reset() {
 	*x = UpdateUserProfileRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[19]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2807,7 +3026,7 @@ func (x *UpdateUserProfileRequest) String() string {
 func (*UpdateUserProfileRequest) ProtoMessage() {}
 
 func (x *UpdateUserProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[19]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2892,7 +3111,7 @@ type GetUserAttributeRequest struct {
 
 func (x *GetUserAttributeRequest) Reset() {
 	*x = GetUserAttributeRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[20]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2904,7 +3123,7 @@ func (x *GetUserAttributeRequest) String() string {
 func (*GetUserAttributeRequest) ProtoMessage() {}
 
 func (x *GetUserAttributeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[20]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2974,7 +3193,7 @@ type ListUserAttributesRequest struct {
 
 func (x *ListUserAttributesRequest) Reset() {
 	*x = ListUserAttributesRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[21]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2986,7 +3205,7 @@ func (x *ListUserAttributesRequest) String() string {
 func (*ListUserAttributesRequest) ProtoMessage() {}
 
 func (x *ListUserAttributesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[21]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3116,7 +3335,7 @@ type ListUserAttributesRequest_builder struct {
 	// Optional filter to be used. This currently only supports filtering by
 	// integration name:
 	//
-	// filter=integration="integrations/okta"
+	// integration="integrations/okta"
 	Filter *string
 }
 
@@ -3155,7 +3374,7 @@ type ListUserAttributesResponse struct {
 
 func (x *ListUserAttributesResponse) Reset() {
 	*x = ListUserAttributesResponse{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[22]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3167,7 +3386,7 @@ func (x *ListUserAttributesResponse) String() string {
 func (*ListUserAttributesResponse) ProtoMessage() {}
 
 func (x *ListUserAttributesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[22]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3250,7 +3469,7 @@ type CreateUserAttributeRequest struct {
 
 func (x *CreateUserAttributeRequest) Reset() {
 	*x = CreateUserAttributeRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[23]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3262,7 +3481,7 @@ func (x *CreateUserAttributeRequest) String() string {
 func (*CreateUserAttributeRequest) ProtoMessage() {}
 
 func (x *CreateUserAttributeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[23]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3392,7 +3611,7 @@ type UpdateUserAttributeRequest struct {
 
 func (x *UpdateUserAttributeRequest) Reset() {
 	*x = UpdateUserAttributeRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[24]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3404,7 +3623,7 @@ func (x *UpdateUserAttributeRequest) String() string {
 func (*UpdateUserAttributeRequest) ProtoMessage() {}
 
 func (x *UpdateUserAttributeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[24]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3520,7 +3739,7 @@ type DeleteUserAttributeRequest struct {
 
 func (x *DeleteUserAttributeRequest) Reset() {
 	*x = DeleteUserAttributeRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[25]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3532,7 +3751,7 @@ func (x *DeleteUserAttributeRequest) String() string {
 func (*DeleteUserAttributeRequest) ProtoMessage() {}
 
 func (x *DeleteUserAttributeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[25]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3602,7 +3821,7 @@ type ImpersonateUserRequest struct {
 
 func (x *ImpersonateUserRequest) Reset() {
 	*x = ImpersonateUserRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[26]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3614,7 +3833,7 @@ func (x *ImpersonateUserRequest) String() string {
 func (*ImpersonateUserRequest) ProtoMessage() {}
 
 func (x *ImpersonateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[26]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3679,7 +3898,7 @@ type ImpersonateUserResponse struct {
 
 func (x *ImpersonateUserResponse) Reset() {
 	*x = ImpersonateUserResponse{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[27]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3691,7 +3910,7 @@ func (x *ImpersonateUserResponse) String() string {
 func (*ImpersonateUserResponse) ProtoMessage() {}
 
 func (x *ImpersonateUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[27]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3725,7 +3944,7 @@ type GetCurrentUserRequest struct {
 
 func (x *GetCurrentUserRequest) Reset() {
 	*x = GetCurrentUserRequest{}
-	mi := &file_oblique_security_v1_users_proto_msgTypes[28]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3737,7 +3956,7 @@ func (x *GetCurrentUserRequest) String() string {
 func (*GetCurrentUserRequest) ProtoMessage() {}
 
 func (x *GetCurrentUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_users_proto_msgTypes[28]
+	mi := &file_oblique_security_v1_users_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3798,16 +4017,20 @@ var File_oblique_security_v1_users_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_users_proto_rawDesc = "" +
 	"\n" +
-	"\x1foblique/security/v1/users.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe3\x05\n" +
+	"\x1foblique/security/v1/users.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8e\a\n" +
 	"\x04User\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x15\n" +
+	"\x03uri\x18\x11 \x01(\tB\x03\xe0A\x03R\x03uri\x12@\n" +
 	"\vcreate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"createTime\x12@\n" +
 	"\vupdate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime\x12@\n" +
 	"\vdelete_time\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"deleteTime\x12&\n" +
+	"deleteTime\x12A\n" +
+	"\vmerged_user\x18\x12 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\n" +
+	"mergedUser\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x02R\vdisplayName\x12\x19\n" +
 	"\x05email\x18\x03 \x01(\tB\x03\xe0A\x02R\x05email\x12.\n" +
 	"\x10secondary_emails\x18\r \x03(\tB\x03\xe0A\x01R\x0fsecondaryEmails\x12\x19\n" +
@@ -3818,9 +4041,10 @@ const file_oblique_security_v1_users_proto_rawDesc = "" +
 	"pictureUri\x123\n" +
 	"\x13direct_report_count\x18\v \x01(\x05B\x03\xe0A\x03R\x11directReportCount\x121\n" +
 	"\x12total_report_count\x18\f \x01(\x05B\x03\xe0A\x03R\x10totalReportCount\x12G\n" +
-	"\x0flast_login_time\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\rlastLoginTime\x12(\n" +
+	"\x0flast_login_time\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\rlastLoginTime\x12I\n" +
+	"\x10first_login_time\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x0efirstLoginTime\x12(\n" +
 	"\rlogin_created\x18\x10 \x01(\bB\x03\xe0A\x03R\floginCreated:+\xeaA(\n" +
-	"\x18oblique.security.v1/User\x12\fusers/{user}J\x04\b\x0e\x10\x0f\"\xb8\x04\n" +
+	"\x18oblique.security.v1/User\x12\fusers/{user}J\x04\b\x06\x10\aJ\x04\b\x0e\x10\x0f\"\xb8\x04\n" +
 	"\vUserProfile\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
@@ -3857,13 +4081,13 @@ const file_oblique_security_v1_users_proto_rawDesc = "" +
 	"\x1foblique.security.v1/IntegrationR\vintegration\x12\x15\n" +
 	"\x03key\x18\x05 \x01(\tB\x03\xe0A\x02R\x03key\x12\x19\n" +
 	"\x05value\x18\x06 \x01(\tB\x03\xe0A\x02R\x05value:T\xeaAQ\n" +
-	"!oblique.security.v1/UserAttribute\x12,users/{user}/userattributes/{user_attribute}\"\xca\x01\n" +
+	"!oblique.security.v1/UserAttribute\x12,users/{user}/userattributes/{user_attribute}\"\xcb\x01\n" +
 	"\vCurrentUser\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x124\n" +
 	"\x04user\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04user\x12\x1e\n" +
-	"\bis_admin\x18\x03 \x01(\bB\x03\xe0A\x03R\aisAdmin:L\xeaAI\n" +
-	"\x1foblique.security.v1/CurrentUser\x12\vcurrentuser*\fcurrentusers2\vcurrentuser\"F\n" +
+	"\x18oblique.security.v1/UserR\x04user\x12\x19\n" +
+	"\x05admin\x18\x04 \x01(\bB\x03\xe0A\x03R\x05admin:L\xeaAI\n" +
+	"\x1foblique.security.v1/CurrentUser\x12\vcurrentuser*\fcurrentusers2\vcurrentuserJ\x04\b\x03\x10\x04\"F\n" +
 	"\x0eGetUserRequest\x124\n" +
 	"\x04name\x18\x01 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04name\"N\n" +
@@ -3894,7 +4118,12 @@ const file_oblique_security_v1_users_proto_rawDesc = "" +
 	"\x18oblique.security.v1/UserR\x04name\"K\n" +
 	"\x13UndeleteUserRequest\x124\n" +
 	"\x04name\x18\x01 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04name\"V\n" +
+	"\x18oblique.security.v1/UserR\x04name\"\x82\x01\n" +
+	"\x10MergeUserRequest\x124\n" +
+	"\x04name\x18\x01 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\x04name\x128\n" +
+	"\x06source\x18\x02 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\x06source\"V\n" +
 	"\x16GetUserSettingsRequest\x12<\n" +
 	"\x04name\x18\x01 \x01(\tB(\xe0A\x02\xfaA\"\n" +
 	" oblique.security.v1/UserSettingsR\x04name\"\xaa\x01\n" +
@@ -3954,7 +4183,7 @@ const file_oblique_security_v1_users_proto_rawDesc = "" +
 	"\x17com.oblique.security.v1B\n" +
 	"UsersProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_v1_users_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_oblique_security_v1_users_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_oblique_security_v1_users_proto_goTypes = []any{
 	(*User)(nil),                       // 0: oblique.security.v1.User
 	(*UserProfile)(nil),                // 1: oblique.security.v1.UserProfile
@@ -3970,55 +4199,57 @@ var file_oblique_security_v1_users_proto_goTypes = []any{
 	(*UpdateUserRequest)(nil),          // 11: oblique.security.v1.UpdateUserRequest
 	(*DeleteUserRequest)(nil),          // 12: oblique.security.v1.DeleteUserRequest
 	(*UndeleteUserRequest)(nil),        // 13: oblique.security.v1.UndeleteUserRequest
-	(*GetUserSettingsRequest)(nil),     // 14: oblique.security.v1.GetUserSettingsRequest
-	(*UpdateUserSettingsRequest)(nil),  // 15: oblique.security.v1.UpdateUserSettingsRequest
-	(*GetUserProfileRequest)(nil),      // 16: oblique.security.v1.GetUserProfileRequest
-	(*ListUserProfilesRequest)(nil),    // 17: oblique.security.v1.ListUserProfilesRequest
-	(*ListUserProfilesResponse)(nil),   // 18: oblique.security.v1.ListUserProfilesResponse
-	(*UpdateUserProfileRequest)(nil),   // 19: oblique.security.v1.UpdateUserProfileRequest
-	(*GetUserAttributeRequest)(nil),    // 20: oblique.security.v1.GetUserAttributeRequest
-	(*ListUserAttributesRequest)(nil),  // 21: oblique.security.v1.ListUserAttributesRequest
-	(*ListUserAttributesResponse)(nil), // 22: oblique.security.v1.ListUserAttributesResponse
-	(*CreateUserAttributeRequest)(nil), // 23: oblique.security.v1.CreateUserAttributeRequest
-	(*UpdateUserAttributeRequest)(nil), // 24: oblique.security.v1.UpdateUserAttributeRequest
-	(*DeleteUserAttributeRequest)(nil), // 25: oblique.security.v1.DeleteUserAttributeRequest
-	(*ImpersonateUserRequest)(nil),     // 26: oblique.security.v1.ImpersonateUserRequest
-	(*ImpersonateUserResponse)(nil),    // 27: oblique.security.v1.ImpersonateUserResponse
-	(*GetCurrentUserRequest)(nil),      // 28: oblique.security.v1.GetCurrentUserRequest
-	(*timestamppb.Timestamp)(nil),      // 29: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),      // 30: google.protobuf.FieldMask
+	(*MergeUserRequest)(nil),           // 14: oblique.security.v1.MergeUserRequest
+	(*GetUserSettingsRequest)(nil),     // 15: oblique.security.v1.GetUserSettingsRequest
+	(*UpdateUserSettingsRequest)(nil),  // 16: oblique.security.v1.UpdateUserSettingsRequest
+	(*GetUserProfileRequest)(nil),      // 17: oblique.security.v1.GetUserProfileRequest
+	(*ListUserProfilesRequest)(nil),    // 18: oblique.security.v1.ListUserProfilesRequest
+	(*ListUserProfilesResponse)(nil),   // 19: oblique.security.v1.ListUserProfilesResponse
+	(*UpdateUserProfileRequest)(nil),   // 20: oblique.security.v1.UpdateUserProfileRequest
+	(*GetUserAttributeRequest)(nil),    // 21: oblique.security.v1.GetUserAttributeRequest
+	(*ListUserAttributesRequest)(nil),  // 22: oblique.security.v1.ListUserAttributesRequest
+	(*ListUserAttributesResponse)(nil), // 23: oblique.security.v1.ListUserAttributesResponse
+	(*CreateUserAttributeRequest)(nil), // 24: oblique.security.v1.CreateUserAttributeRequest
+	(*UpdateUserAttributeRequest)(nil), // 25: oblique.security.v1.UpdateUserAttributeRequest
+	(*DeleteUserAttributeRequest)(nil), // 26: oblique.security.v1.DeleteUserAttributeRequest
+	(*ImpersonateUserRequest)(nil),     // 27: oblique.security.v1.ImpersonateUserRequest
+	(*ImpersonateUserResponse)(nil),    // 28: oblique.security.v1.ImpersonateUserResponse
+	(*GetCurrentUserRequest)(nil),      // 29: oblique.security.v1.GetCurrentUserRequest
+	(*timestamppb.Timestamp)(nil),      // 30: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),      // 31: google.protobuf.FieldMask
 }
 var file_oblique_security_v1_users_proto_depIdxs = []int32{
-	29, // 0: oblique.security.v1.User.create_time:type_name -> google.protobuf.Timestamp
-	29, // 1: oblique.security.v1.User.update_time:type_name -> google.protobuf.Timestamp
-	29, // 2: oblique.security.v1.User.delete_time:type_name -> google.protobuf.Timestamp
-	29, // 3: oblique.security.v1.User.last_login_time:type_name -> google.protobuf.Timestamp
-	29, // 4: oblique.security.v1.UserProfile.create_time:type_name -> google.protobuf.Timestamp
-	29, // 5: oblique.security.v1.UserProfile.update_time:type_name -> google.protobuf.Timestamp
-	29, // 6: oblique.security.v1.UserProfile.delete_time:type_name -> google.protobuf.Timestamp
-	29, // 7: oblique.security.v1.UserSettings.create_time:type_name -> google.protobuf.Timestamp
-	29, // 8: oblique.security.v1.UserSettings.update_time:type_name -> google.protobuf.Timestamp
-	29, // 9: oblique.security.v1.UserAttribute.create_time:type_name -> google.protobuf.Timestamp
-	29, // 10: oblique.security.v1.UserAttribute.update_time:type_name -> google.protobuf.Timestamp
-	0,  // 11: oblique.security.v1.BatchGetUsersResponse.users:type_name -> oblique.security.v1.User
-	0,  // 12: oblique.security.v1.ListUsersResponse.users:type_name -> oblique.security.v1.User
-	0,  // 13: oblique.security.v1.CreateUserRequest.user:type_name -> oblique.security.v1.User
-	0,  // 14: oblique.security.v1.UpdateUserRequest.user:type_name -> oblique.security.v1.User
-	30, // 15: oblique.security.v1.UpdateUserRequest.update_mask:type_name -> google.protobuf.FieldMask
-	2,  // 16: oblique.security.v1.UpdateUserSettingsRequest.user_settings:type_name -> oblique.security.v1.UserSettings
-	30, // 17: oblique.security.v1.UpdateUserSettingsRequest.update_mask:type_name -> google.protobuf.FieldMask
-	1,  // 18: oblique.security.v1.ListUserProfilesResponse.user_profiles:type_name -> oblique.security.v1.UserProfile
-	1,  // 19: oblique.security.v1.UpdateUserProfileRequest.user_profile:type_name -> oblique.security.v1.UserProfile
-	30, // 20: oblique.security.v1.UpdateUserProfileRequest.update_mask:type_name -> google.protobuf.FieldMask
-	3,  // 21: oblique.security.v1.ListUserAttributesResponse.user_attributes:type_name -> oblique.security.v1.UserAttribute
-	3,  // 22: oblique.security.v1.CreateUserAttributeRequest.user_attribute:type_name -> oblique.security.v1.UserAttribute
-	3,  // 23: oblique.security.v1.UpdateUserAttributeRequest.user_attribute:type_name -> oblique.security.v1.UserAttribute
-	30, // 24: oblique.security.v1.UpdateUserAttributeRequest.update_mask:type_name -> google.protobuf.FieldMask
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	30, // 0: oblique.security.v1.User.create_time:type_name -> google.protobuf.Timestamp
+	30, // 1: oblique.security.v1.User.update_time:type_name -> google.protobuf.Timestamp
+	30, // 2: oblique.security.v1.User.delete_time:type_name -> google.protobuf.Timestamp
+	30, // 3: oblique.security.v1.User.last_login_time:type_name -> google.protobuf.Timestamp
+	30, // 4: oblique.security.v1.User.first_login_time:type_name -> google.protobuf.Timestamp
+	30, // 5: oblique.security.v1.UserProfile.create_time:type_name -> google.protobuf.Timestamp
+	30, // 6: oblique.security.v1.UserProfile.update_time:type_name -> google.protobuf.Timestamp
+	30, // 7: oblique.security.v1.UserProfile.delete_time:type_name -> google.protobuf.Timestamp
+	30, // 8: oblique.security.v1.UserSettings.create_time:type_name -> google.protobuf.Timestamp
+	30, // 9: oblique.security.v1.UserSettings.update_time:type_name -> google.protobuf.Timestamp
+	30, // 10: oblique.security.v1.UserAttribute.create_time:type_name -> google.protobuf.Timestamp
+	30, // 11: oblique.security.v1.UserAttribute.update_time:type_name -> google.protobuf.Timestamp
+	0,  // 12: oblique.security.v1.BatchGetUsersResponse.users:type_name -> oblique.security.v1.User
+	0,  // 13: oblique.security.v1.ListUsersResponse.users:type_name -> oblique.security.v1.User
+	0,  // 14: oblique.security.v1.CreateUserRequest.user:type_name -> oblique.security.v1.User
+	0,  // 15: oblique.security.v1.UpdateUserRequest.user:type_name -> oblique.security.v1.User
+	31, // 16: oblique.security.v1.UpdateUserRequest.update_mask:type_name -> google.protobuf.FieldMask
+	2,  // 17: oblique.security.v1.UpdateUserSettingsRequest.user_settings:type_name -> oblique.security.v1.UserSettings
+	31, // 18: oblique.security.v1.UpdateUserSettingsRequest.update_mask:type_name -> google.protobuf.FieldMask
+	1,  // 19: oblique.security.v1.ListUserProfilesResponse.user_profiles:type_name -> oblique.security.v1.UserProfile
+	1,  // 20: oblique.security.v1.UpdateUserProfileRequest.user_profile:type_name -> oblique.security.v1.UserProfile
+	31, // 21: oblique.security.v1.UpdateUserProfileRequest.update_mask:type_name -> google.protobuf.FieldMask
+	3,  // 22: oblique.security.v1.ListUserAttributesResponse.user_attributes:type_name -> oblique.security.v1.UserAttribute
+	3,  // 23: oblique.security.v1.CreateUserAttributeRequest.user_attribute:type_name -> oblique.security.v1.UserAttribute
+	3,  // 24: oblique.security.v1.UpdateUserAttributeRequest.user_attribute:type_name -> oblique.security.v1.UserAttribute
+	31, // 25: oblique.security.v1.UpdateUserAttributeRequest.update_mask:type_name -> google.protobuf.FieldMask
+	26, // [26:26] is the sub-list for method output_type
+	26, // [26:26] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_users_proto_init() }
@@ -4032,7 +4263,7 @@ func file_oblique_security_v1_users_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_users_proto_rawDesc), len(file_oblique_security_v1_users_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   29,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

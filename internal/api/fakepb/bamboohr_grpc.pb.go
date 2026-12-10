@@ -39,7 +39,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BambooHRClient interface {
 	// The company is a singleton: a BambooHR authorization covers exactly one
-	// account, so a fake instance holds exactly one.
+	// account, so a fake instance holds exactly one company.
 	GetCompany(ctx context.Context, in *BambooHRGetCompanyRequest, opts ...grpc.CallOption) (*BambooHRCompany, error)
 	UpdateCompany(ctx context.Context, in *BambooHRUpdateCompanyRequest, opts ...grpc.CallOption) (*BambooHRCompany, error)
 	CreateEmployee(ctx context.Context, in *BambooHRCreateEmployeeRequest, opts ...grpc.CallOption) (*BambooHREmployee, error)
@@ -190,7 +190,7 @@ func (c *bambooHRClient) DeleteUser(ctx context.Context, in *BambooHRDeleteUserR
 // for forward compatibility.
 type BambooHRServer interface {
 	// The company is a singleton: a BambooHR authorization covers exactly one
-	// account, so a fake instance holds exactly one.
+	// account, so a fake instance holds exactly one company.
 	GetCompany(context.Context, *BambooHRGetCompanyRequest) (*BambooHRCompany, error)
 	UpdateCompany(context.Context, *BambooHRUpdateCompanyRequest) (*BambooHRCompany, error)
 	CreateEmployee(context.Context, *BambooHRCreateEmployeeRequest) (*BambooHREmployee, error)

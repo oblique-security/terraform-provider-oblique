@@ -445,7 +445,7 @@ type AccessScreenshot_builder struct {
 	// The URI the image is served from. It is a fixed path derived from the name,
 	// populated for every screenshot whose image has been uploaded. Empty until
 	// successful upload. A deleted screenshot keeps the uri path but it will
-	// no longer resolve - check `delete_time` before using it.
+	// no longer resolve - check `delete_time` before using the `uri`.
 	Uri *string
 	// The detected media type of the image as a MIME type, e.g. "image/png".
 	// Empty until the image has been uploaded.
@@ -464,7 +464,7 @@ type AccessScreenshot_builder struct {
 	Uploader *string
 	State    *AccessScreenshot_State
 	// The users and access read from the image, set once `state` is EXTRACTED.
-	// Reading the image again replaces it.
+	// Reading the image again replaces the table.
 	Table *PermissionTable
 	// Why the image could not be read, set once `state` is EXTRACTION_FAILED.
 	Error *status.Status

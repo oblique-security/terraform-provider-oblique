@@ -24,7 +24,7 @@ const (
 // Manager indicates how an API object is managed. API objects created or
 // updated through the Oblique Terraform provider are automatically
 // marked as TERRAFORM. Terraform-managed API objects cannot be updated
-// or deleted through other clients except to release them: send an
+// or deleted through other clients except to release those objects: send an
 // update with `update_mask=management` and no `management` field in
 // the request body. Releasing is a dedicated operation; no other
 // fields may be updated in the same request, and the management

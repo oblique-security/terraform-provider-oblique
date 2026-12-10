@@ -31,7 +31,7 @@ data "oblique_group_owner" "janedoe_engineering" {
 
 - `create_time` (String) The time when this object was created.
 - `id` (String) The ID is a computed type that always matches 'name'.
-- `management` (Attributes) How this ownership is managed. Inherited from the parent group: owners of Terraform-managed groups are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent group to change this. Omitted from responses when the parent group is manually managed (the default). (see [below for nested schema](#nestedatt--management))
+- `management` (Attributes) How this ownership is managed. Inherited from the parent group: owners of Terraform-managed groups are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent group to change this field. Omitted from responses when the parent group is manually managed (the default). (see [below for nested schema](#nestedatt--management))
 - `owner` (String) The owner of the group.
 - `update_time` (String) The time when this object was last updated.
 

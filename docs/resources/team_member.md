@@ -49,7 +49,7 @@ Format: `teams/{team}/members/{member}`
 
 - `create_time` (String) Create and update timestamps.
 - `id` (String) The ID is a computed type that always matches 'name'. This exists to enable Terraform import.
-- `management` (Attributes) How this membership is managed. Inherited from the parent team: memberships of Terraform-managed teams are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent team to change this. Omitted from responses when the parent team is manually managed (the default). (see [below for nested schema](#nestedatt--management))
+- `management` (Attributes) How this membership is managed. Inherited from the parent team: memberships of Terraform-managed teams are themselves Terraform managed and can only be created, updated, or deleted through the Terraform provider; manage the parent team to change this field. Omitted from responses when the parent team is manually managed (the default). (see [below for nested schema](#nestedatt--management))
 - `request` (String) If present, the request that most recently created or updated this membership.
 
 Format: `requests/{request}`

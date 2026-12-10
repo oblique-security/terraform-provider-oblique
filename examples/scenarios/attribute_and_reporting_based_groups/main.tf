@@ -59,9 +59,9 @@ data "oblique_user" "kevinsmith" {
   email = "kevinsmith@example.com"
 }
 
-# Groups can also be based on reporting lines
+# Groups can also be based on reporting lines. Oblique names a reporting
+# group after its manager.
 resource "oblique_group" "kevinsmiths_organization" {
-  display_name = "Kevin Smith's Organization"
   reporting = {
     manager          = data.oblique_user.kevinsmith.name
     include_indirect = true

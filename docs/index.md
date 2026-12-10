@@ -77,8 +77,8 @@ provider "oblique" {
   api_key  = var.oblique_api_key
   # repo_url and repo_dir are recorded on every Terraform-managed resource
   # so operators can trace each object back to the configuration that owns
-  # it. Both are optional — set them to point at the repository where this
-  # Terraform configuration lives.
+  # the object. Both are optional — set them to point at the repository where
+  # this Terraform configuration lives.
   repo_url = "https://github.com/example/infra"
   repo_dir = "/oblique"
 }
@@ -90,7 +90,6 @@ resource "oblique_integration" "okta" {
     client_id       = "0oa1gjh63g214q0Hq0g4"
     client_secret   = var.okta_client_secret
     domain_base_uri = "https://your-org-admin.okta.com"
-    display_name    = "Okta"
   }
 }
 
@@ -214,9 +213,9 @@ data "oblique_user" "kevinsmith" {
   email = "kevinsmith@example.com"
 }
 
-# Groups can also be based on reporting lines
+# Groups can also be based on reporting lines. Oblique names a reporting
+# group after its manager.
 resource "oblique_group" "kevinsmiths_organization" {
-  display_name = "Kevin Smith's Organization"
   reporting = {
     manager          = data.oblique_user.kevinsmith.name
     include_indirect = true

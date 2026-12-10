@@ -582,14 +582,11 @@ type AccessReviewApp_builder struct {
 	CreateTime *timestamppb.Timestamp
 	// The time the app was last updated.
 	UpdateTime *timestamppb.Timestamp
-	// A reference to an app in the catalog of well-known apps (for example
-	// "cloudflare"). Apps with a catalog entry resolve their display name and
-	// icon from the catalog.
+	// The ID of an app in the app catalog, the last segment of its AppMetadata
+	// name (for example "cloudflare"). Apps with a catalog entry resolve their
+	// display name and icon from the catalog.
 	//
 	// One of `display_name` or `key` must be set.
-	//
-	// (-- internal: Catalog currently defined on the frontend in
-	// sites/app/src/utils/accessReviewAppCatalog.ts --)
 	Key *string
 	// The app's name when it has no catalog entry.
 	//
@@ -1569,7 +1566,7 @@ func (b0 AccessReviewDecision_builder) Build() *AccessReviewDecision {
 // AccessReviewScreenshot is an image of an app's user list, uploaded as the
 // evidence for accounts recorded by hand. It ties an AccessScreenshot to the
 // app it was uploaded for, and outlives the extraction: the accounts read out
-// of it name it as their source for as long as the review keeps them.
+// of it name it as their source for as long as the review keeps those accounts.
 //
 // The upload and extraction state lives on the referenced AccessScreenshot,
 // which holds the image, the users read out of it, and any failure.
@@ -1779,7 +1776,8 @@ type AccessReviewScreenshot_builder struct {
 	// evidence. Empty when the upload carried no filename.
 	Filename *string
 	// The time the accounts read out of this screenshot were added to the review.
-	// Unset until they are imported.
+	// The accounts are added once the screenshot has been read. Unset until they
+	// are imported.
 	ImportTime *timestamppb.Timestamp
 }
 

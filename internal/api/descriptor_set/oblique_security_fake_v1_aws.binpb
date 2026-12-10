@@ -1,0 +1,1600 @@
+
+"oblique/security/fake/v1/aws.protooblique.security.fake.v1google/protobuf/empty.proto"N
+
+AWSAccount
+
+account_id (	R	accountId!
+account_name (	RaccountName"
+AWSGetAccountRequest"p
+AWSOrganizationAccount
+
+account_id (	R	accountId!
+account_name (	RaccountName
+state (	Rstate"q
+#AWSCreateOrganizationAccountRequestJ
+account (20.oblique.security.fake.v1.AWSOrganizationAccountRaccount"A
+ AWSGetOrganizationAccountRequest
+
+account_id (	R	accountId"$
+"AWSListOrganizationAccountsRequest"s
+#AWSListOrganizationAccountsResponseL
+accounts (20.oblique.security.fake.v1.AWSOrganizationAccountRaccounts"q
+#AWSUpdateOrganizationAccountRequestJ
+account (20.oblique.security.fake.v1.AWSOrganizationAccountRaccount"D
+#AWSDeleteOrganizationAccountRequest
+
+account_id (	R	accountId"Y
+AWSUpdateAccountRequest>
+account (2$.oblique.security.fake.v1.AWSAccountRaccount"Ø
+AWSUser
+user_id (	RuserId
+	user_name (	RuserName
+path (	Rpath
+arn (	Rarn)
+password_enabled (RpasswordEnabled
+
+mfa_active (R	mfaActive"l
+AWSCreateUserRequest5
+user (2!.oblique.security.fake.v1.AWSUserRuser
+
+account_id (	R	accountId"K
+AWSGetUserRequest
+user_id (	RuserId
+
+account_id (	R	accountId"4
+AWSListUsersRequest
+
+account_id (	R	accountId"O
+AWSListUsersResponse7
+users (2!.oblique.security.fake.v1.AWSUserRusers"l
+AWSUpdateUserRequest5
+user (2!.oblique.security.fake.v1.AWSUserRuser
+
+account_id (	R	accountId"N
+AWSDeleteUserRequest
+user_id (	RuserId
+
+account_id (	R	accountId"s
+AWSRole
+	role_name (	RroleName
+external_id (	R
+externalId
+actions (	Ractions
+arn (	Rarn"M
+AWSCreateRoleRequest5
+role (2!.oblique.security.fake.v1.AWSRoleRrole"0
+AWSGetRoleRequest
+	role_name (	RroleName"
+AWSListRolesRequest"O
+AWSListRolesResponse7
+roles (2!.oblique.security.fake.v1.AWSRoleRroles"M
+AWSUpdateRoleRequest5
+role (2!.oblique.security.fake.v1.AWSRoleRrole"3
+AWSDeleteRoleRequest
+	role_name (	RroleName"z
+AWSMemberRoles
+	role_name (	RroleNameK
+accounts (2/.oblique.security.fake.v1.AWSMemberRolesAccountRaccounts"k
+AWSMemberRolesAccount
+
+account_id (	R	accountId!
+account_name (	RaccountName
+arn (	Rarn"R
+AWSCreateMemberRolesRequest
+	role_name (	RroleName
+region (	Rregion"
+AWSListMemberRolesRequest"i
+AWSListMemberRolesResponseK
+member_roles (2(.oblique.security.fake.v1.AWSMemberRolesRmemberRoles":
+AWSDeleteMemberRolesRequest
+	role_name (	RroleName"¢
+AWSIdentityCenterUser
+user_id (	RuserId
+	user_name (	RuserName!
+display_name (	RdisplayName
+email (	Remail
+disabled (Rdisabled"i
+"AWSCreateIdentityCenterUserRequestC
+user (2/.oblique.security.fake.v1.AWSIdentityCenterUserRuser":
+AWSGetIdentityCenterUserRequest
+user_id (	RuserId"#
+!AWSListIdentityCenterUsersRequest"k
+"AWSListIdentityCenterUsersResponseE
+users (2/.oblique.security.fake.v1.AWSIdentityCenterUserRusers"i
+"AWSUpdateIdentityCenterUserRequestC
+user (2/.oblique.security.fake.v1.AWSIdentityCenterUserRuser"=
+"AWSDeleteIdentityCenterUserRequest
+user_id (	RuserId"ó
+AWSIdentityCenterGroup
+group_id (	RgroupId!
+display_name (	RdisplayName 
+description (	Rdescription
+
+member_ids (	R	memberIds"m
+#AWSCreateIdentityCenterGroupRequestF
+group (20.oblique.security.fake.v1.AWSIdentityCenterGroupRgroup"=
+ AWSGetIdentityCenterGroupRequest
+group_id (	RgroupId"$
+"AWSListIdentityCenterGroupsRequest"o
+#AWSListIdentityCenterGroupsResponseH
+groups (20.oblique.security.fake.v1.AWSIdentityCenterGroupRgroups"m
+#AWSUpdateIdentityCenterGroupRequestF
+group (20.oblique.security.fake.v1.AWSIdentityCenterGroupRgroup"@
+#AWSDeleteIdentityCenterGroupRequest
+group_id (	RgroupId"Ü
+AWSPermissionSet*
+permission_set_id (	RpermissionSetId
+name (	Rname 
+description (	Rdescription
+arn (	Rarn"r
+AWSCreatePermissionSetRequestQ
+permission_set (2*.oblique.security.fake.v1.AWSPermissionSetRpermissionSet"H
+AWSGetPermissionSetRequest*
+permission_set_id (	RpermissionSetId"
+AWSListPermissionSetsRequest"t
+AWSListPermissionSetsResponseS
+permission_sets (2*.oblique.security.fake.v1.AWSPermissionSetRpermissionSets"r
+AWSUpdatePermissionSetRequestQ
+permission_set (2*.oblique.security.fake.v1.AWSPermissionSetRpermissionSet"K
+AWSDeletePermissionSetRequest*
+permission_set_id (	RpermissionSetId"´
+AWSAccountAssignment
+
+account_id (	R	accountId*
+permission_set_id (	RpermissionSetId%
+principal_type (	RprincipalType!
+principal_id (	RprincipalId"s
+!AWSCreateAccountAssignmentRequestN
+
+assignment (2..oblique.security.fake.v1.AWSAccountAssignmentR
+assignment""
+ AWSListAccountAssignmentsRequest"u
+!AWSListAccountAssignmentsResponseP
+assignments (2..oblique.security.fake.v1.AWSAccountAssignmentRassignments"s
+!AWSDeleteAccountAssignmentRequestN
+
+assignment (2..oblique.security.fake.v1.AWSAccountAssignmentR
+assignment2Â#
+AWSb
+
+GetAccount..oblique.security.fake.v1.AWSGetAccountRequest$.oblique.security.fake.v1.AWSAccounth
+UpdateAccount1.oblique.security.fake.v1.AWSUpdateAccountRequest$.oblique.security.fake.v1.AWSAccountå
+CreateOrganizationAccount=.oblique.security.fake.v1.AWSCreateOrganizationAccountRequest0.oblique.security.fake.v1.AWSOrganizationAccountÜ
+GetOrganizationAccount:.oblique.security.fake.v1.AWSGetOrganizationAccountRequest0.oblique.security.fake.v1.AWSOrganizationAccountó
+ListOrganizationAccounts<.oblique.security.fake.v1.AWSListOrganizationAccountsRequest=.oblique.security.fake.v1.AWSListOrganizationAccountsResponseå
+UpdateOrganizationAccount=.oblique.security.fake.v1.AWSUpdateOrganizationAccountRequest0.oblique.security.fake.v1.AWSOrganizationAccountr
+DeleteOrganizationAccount=.oblique.security.fake.v1.AWSDeleteOrganizationAccountRequest.google.protobuf.Empty_
+
+CreateUser..oblique.security.fake.v1.AWSCreateUserRequest!.oblique.security.fake.v1.AWSUserY
+GetUser+.oblique.security.fake.v1.AWSGetUserRequest!.oblique.security.fake.v1.AWSUserj
+	ListUsers-.oblique.security.fake.v1.AWSListUsersRequest..oblique.security.fake.v1.AWSListUsersResponse_
+
+UpdateUser..oblique.security.fake.v1.AWSUpdateUserRequest!.oblique.security.fake.v1.AWSUserT
+
+DeleteUser..oblique.security.fake.v1.AWSDeleteUserRequest.google.protobuf.Empty_
+
+CreateRole..oblique.security.fake.v1.AWSCreateRoleRequest!.oblique.security.fake.v1.AWSRoleY
+GetRole+.oblique.security.fake.v1.AWSGetRoleRequest!.oblique.security.fake.v1.AWSRolej
+	ListRoles-.oblique.security.fake.v1.AWSListRolesRequest..oblique.security.fake.v1.AWSListRolesResponse_
+
+UpdateRole..oblique.security.fake.v1.AWSUpdateRoleRequest!.oblique.security.fake.v1.AWSRoleT
+
+DeleteRole..oblique.security.fake.v1.AWSDeleteRoleRequest.google.protobuf.Emptyt
+CreateMemberRoles5.oblique.security.fake.v1.AWSCreateMemberRolesRequest(.oblique.security.fake.v1.AWSMemberRoles|
+ListMemberRoles3.oblique.security.fake.v1.AWSListMemberRolesRequest4.oblique.security.fake.v1.AWSListMemberRolesResponseb
+DeleteMemberRoles5.oblique.security.fake.v1.AWSDeleteMemberRolesRequest.google.protobuf.Emptyâ
+CreateIdentityCenterUser<.oblique.security.fake.v1.AWSCreateIdentityCenterUserRequest/.oblique.security.fake.v1.AWSIdentityCenterUserÉ
+GetIdentityCenterUser9.oblique.security.fake.v1.AWSGetIdentityCenterUserRequest/.oblique.security.fake.v1.AWSIdentityCenterUserî
+ListIdentityCenterUsers;.oblique.security.fake.v1.AWSListIdentityCenterUsersRequest<.oblique.security.fake.v1.AWSListIdentityCenterUsersResponseâ
+UpdateIdentityCenterUser<.oblique.security.fake.v1.AWSUpdateIdentityCenterUserRequest/.oblique.security.fake.v1.AWSIdentityCenterUserp
+DeleteIdentityCenterUser<.oblique.security.fake.v1.AWSDeleteIdentityCenterUserRequest.google.protobuf.Emptyå
+CreateIdentityCenterGroup=.oblique.security.fake.v1.AWSCreateIdentityCenterGroupRequest0.oblique.security.fake.v1.AWSIdentityCenterGroupÜ
+GetIdentityCenterGroup:.oblique.security.fake.v1.AWSGetIdentityCenterGroupRequest0.oblique.security.fake.v1.AWSIdentityCenterGroupó
+ListIdentityCenterGroups<.oblique.security.fake.v1.AWSListIdentityCenterGroupsRequest=.oblique.security.fake.v1.AWSListIdentityCenterGroupsResponseå
+UpdateIdentityCenterGroup=.oblique.security.fake.v1.AWSUpdateIdentityCenterGroupRequest0.oblique.security.fake.v1.AWSIdentityCenterGroupr
+DeleteIdentityCenterGroup=.oblique.security.fake.v1.AWSDeleteIdentityCenterGroupRequest.google.protobuf.Emptyz
+CreatePermissionSet7.oblique.security.fake.v1.AWSCreatePermissionSetRequest*.oblique.security.fake.v1.AWSPermissionSett
+GetPermissionSet4.oblique.security.fake.v1.AWSGetPermissionSetRequest*.oblique.security.fake.v1.AWSPermissionSetÖ
+ListPermissionSets6.oblique.security.fake.v1.AWSListPermissionSetsRequest7.oblique.security.fake.v1.AWSListPermissionSetsResponsez
+UpdatePermissionSet7.oblique.security.fake.v1.AWSUpdatePermissionSetRequest*.oblique.security.fake.v1.AWSPermissionSetf
+DeletePermissionSet7.oblique.security.fake.v1.AWSDeletePermissionSetRequest.google.protobuf.EmptyÜ
+CreateAccountAssignment;.oblique.security.fake.v1.AWSCreateAccountAssignmentRequest..oblique.security.fake.v1.AWSAccountAssignmentë
+ListAccountAssignments:.oblique.security.fake.v1.AWSListAccountAssignmentsRequest;.oblique.security.fake.v1.AWSListAccountAssignmentsResponsen
+DeleteAccountAssignment;.oblique.security.fake.v1.AWSDeleteAccountAssignmentRequest.google.protobuf.EmptyJ˝u
+  †
+
+  
+
+ !
+	
+  %
+
+
+  A
+
+
+ 
+ë
+  	<É The account is a singleton: an integration's role belongs to exactly one
+ account, so a fake instance serves exactly one account.
+
+
+  	
+
+  	%
+
+  	0:
+
+ 
+B
+
+ 
+
+
+ 
++
+
+ 
+6@
+Ω
+ fØ The organization's accounts other than the fake's own, whose IAM users
+ the user methods address by account ID. They fail for a fake whose
+ account isn't in an organization.
+
+
+ 
+
+  C
+
+ Nd
+
+ `
+
+ 
+
+ =
+
+ H^
+
+ q
+
+ 
+
+ A
+
+ Lo
+
+ f
+
+ 
+
+  C
+
+ Nd
+
+ e
+
+ 
+
+  C
+
+ Nc
+
+ 9
+
+ 
+
+ %
+
+ 07
+
+ 3
+
+ 
+
+ 
+
+ *1
+
+ 	D
+
+ 	
+
+ 	#
+
+ 	.B
+
+ 
+9
+
+ 
+
+
+ 
+%
+
+ 
+07
+
+ G
+
+ 
+
+ %
+
+ 0E
+
+ 9
+
+ 
+
+ %
+
+ 07
+
+ 3
+
+ 
+
+ 
+
+ *1
+
+ D
+
+ 
+
+ #
+
+ .B
+
+ 9
+
+ 
+
+ %
+
+ 07
+
+ G
+
+ 
+
+ %
+
+ 0E
+„
+ $N’ The member roles stand in for the stacks that deploy them. Creating them
+ creates the stack, and deleting them deletes it: the StackSet the stack
+ is named for, and what the stack lets the role of their name do.
+
+
+ $
+
+ $3
+
+ $>L
+
+ %V
+
+ %
+
+ %/
+
+ %:T
+
+ &U
+
+ &
+
+ &3
+
+ &>S
+h
+ *c[ The organization's Identity Center instance. These fail for an
+ organization without one.
+
+
+ *
+
+ *A
+
+ *La
+
+ +]
+
+ +
+
+ +;
+
+ +F[
+
+ ,n
+
+ ,
+
+ ,?
+
+ ,Jl
+
+ -c
+
+ -
+
+ -A
+
+ -La
+
+ .c
+
+ .
+
+ .A
+
+ .La
+
+ 0f
+
+ 0
+
+ 0 C
+
+ 0Nd
+
+ 1`
+
+ 1
+
+ 1=
+
+ 1H^
+
+ 2q
+
+ 2
+
+ 2A
+
+ 2Lo
+
+ 3f
+
+ 3
+
+ 3 C
+
+ 3Nd
+
+ 4e
+
+ 4
+
+ 4 C
+
+ 4Nc
+
+ 6T
+
+ 6
+
+ 67
+
+ 6BR
+
+ 7N
+
+ 7
+
+ 71
+
+ 7<L
+
+  8_
+
+  8
+
+  85
+
+  8@]
+
+ !9T
+
+ !9
+
+ !97
+
+ !9BR
+
+ ":Y
+
+ ":
+
+ ":7
+
+ ":BW
+~
+ #>`q An assignment is identified by all of its fields, so like Identity
+ Center's own API, there's no Get or Update.
+
+
+ #>
+
+ #>?
+
+ #>J^
+
+ $?k
+
+ $?
+
+ $?=
+
+ $?Hi
+
+ %@a
+
+ %@
+
+ %@?
+
+ %@J_
+∆
+ G Kπ AWSAccount is the account the fake instance serves, as the Account
+ Management API describes it.
+
+ https://docs.aws.amazon.com/accounts/latest/reference/API_GetAccountInformation.html
+
+
+
+ G
+F
+  I9 The 12-digit ID of the account, which can't be changed.
+
+
+  I
+
+  I	
+
+  I
+
+ J
+
+ J
+
+ J	
+
+ J
+	
+M 
+
+
+M
+œ
+S Z¬ AWSOrganizationAccount is an account of the organization other than the
+ fake's own, as Organizations lists it.
+
+ https://docs.aws.amazon.com/organizations/latest/APIReference/API_Account.html
+
+
+
+S
+F
+ U9 The 12-digit ID of the account, which can't be changed.
+
+
+ U
+
+ U	
+
+ U
+
+V
+
+V
+
+V	
+
+V
+c
+YV The account's state: "ACTIVE", "SUSPENDED" or "PENDING_CLOSURE". Empty is
+ "ACTIVE".
+
+
+Y
+
+Y	
+
+Y
+
+
+\ _
+
+
+\+
+@
+ ^%3 An empty account ID has one assigned by the fake.
+
+
+ ^
+
+ ^ 
+
+ ^#$
+
+
+a c
+
+
+a(
+
+ b
+
+ b
+
+ b	
+
+ b
+	
+e -
+
+
+e*
+
+
+g i
+
+
+g+
+
+ h/
+
+ h
+
+
+ h!
+
+ h"*
+
+ h-.
+
+
+k m
+
+
+k+
+
+ l%
+
+ l
+
+ l 
+
+ l#$
+´
+r tû AWSDeleteOrganizationAccountRequest removes the account from the
+ organization, with its IAM users, member roles and the Identity Center
+ assignments in it.
+
+
+
+r+
+
+ s
+
+ s
+
+ s	
+
+ s
+
+
+	v x
+
+
+	v
+
+	 w
+
+	 w
+
+	 w
+
+	 w
+y
+
+} ël AWSUser is an IAM user of the account.
+
+ https://docs.aws.amazon.com/IAM/latest/APIReference/API_User.html
+
+
+
+
+}
+S
+
+ F The stable ID AWS assigns the user, such as "AIDACKCEVSQ6C2EXAMPLE".
+
+
+
+ 
+
+
+ 	
+
+
+ 
+D
+
+Å6 The user's name, which is unique within the account.
+
+
+
+Å
+
+
+Å	
+
+
+Å
+v
+
+Ñh The path the user is filed under, which begins and ends with a slash.
+ Empty files the user under "/".
+
+
+
+Ñ
+
+
+Ñ	
+
+
+Ñ
+j
+
+á\ The user's ARN, which the fake derives from the account, path and name.
+ Ignored on input.
+
+
+
+á
+
+
+á	
+
+
+á
+“
+
+ç√ Whether the user has a console password, which a person signs in with. A
+ user without one is used by workloads, through access keys. The
+ credential report reports it as password_enabled.
+
+ https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html#id_credentials_understanding_the_report_format
+
+
+
+ç
+
+
+ç
+
+
+ç
+q
+
+êc Whether the user signs in with an MFA device, which the credential report
+ reports as mfa_active.
+
+
+
+ê
+
+
+ê
+
+
+ê
+
+ì ò
+
+ì
+>
+ ï0 An empty user ID has one assigned by the fake.
+
+
+ ï	
+
+ ï
+
+
+ ï
+H
+ó: The account to add the user to. Empty is the fake's own.
+
+
+ó
+
+ó	
+
+ó
+
+ö û
+
+ö
+
+ õ
+
+ õ
+
+ õ	
+
+ õ
+F
+ù8 The account holding the user. Empty is the fake's own.
+
+
+ù
+
+ù	
+
+ù
+
+† £
+
+†
+I
+ ¢; The account whose users to list. Empty is the fake's own.
+
+
+ ¢
+
+ ¢	
+
+ ¢
+
+• ß
+
+•
+
+ ¶
+
+ ¶
+
+
+ ¶
+
+ ¶
+
+ ¶
+
+© ≠
+
+©
+
+ ™
+
+ ™	
+
+ ™
+
+
+ ™
+F
+¨8 The account holding the user. Empty is the fake's own.
+
+
+¨
+
+¨	
+
+¨
+
+Ø ≥
+
+Ø
+
+ ∞
+
+ ∞
+
+ ∞	
+
+ ∞
+F
+≤8 The account holding the user. Empty is the fake's own.
+
+
+≤
+
+≤	
+
+≤
+È
+ª …⁄ AWSRole is an IAM role of the account that Oblique's principal may assume,
+ as an integration's role stack creates one. The external ID and actions are
+ what the role's trust and permissions policies hold, which IAM reports as
+ policy documents rather than fields of the role.
+
+ https://docs.aws.amazon.com/IAM/latest/APIReference/API_Role.html
+
+
+ª
+Z
+ æL The role's name, which is unique within the account and can't be
+ changed.
+
+
+ æ
+
+ æ	
+
+ æ
+ú
+¡ç The external ID the role's trust policy requires of the principal. Empty
+ lets the principal assume the role with any external ID, or none.
+
+
+¡
+
+¡	
+
+¡
+ß
+≈ò The IAM actions the role's permissions policy allows, such as
+ "iam:ListUsers". Empty on creation grants what the integration's role
+ template grants.
+
+
+≈
+
+
+≈
+
+≈
+
+≈
+d
+»V The role's ARN, which the fake derives from the account and name. Ignored
+ on input.
+
+
+»
+
+»	
+
+»
+
+À Õ
+
+À
+
+ Ã
+
+ Ã	
+
+ Ã
+
+
+ Ã
+
+œ —
+
+œ
+
+ –
+
+ –
+
+ –	
+
+ –
+
+
+” 
+
+”
+
+’ ◊
+
+’
+
+ ÷
+
+ ÷
+
+
+ ÷
+
+ ÷
+
+ ÷
+
+Ÿ €
+
+Ÿ
+
+ ⁄
+
+ ⁄	
+
+ ⁄
+
+
+ ⁄
+
+› ﬂ
+
+›
+
+ ﬁ
+
+ ﬁ
+
+ ﬁ	
+
+ ﬁ
+ñ
+Ê Ïá AWSMemberRoles are the roles of one name in the organization's other
+ accounts, as the member roles' stack set deploys one to each account under
+ the organization's root.
+
+ https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html
+
+
+Ê
+x
+ Èj The name the roles share, which is the name of the role in the fake's own
+ account that may assume them.
+
+
+ È
+
+ È	
+
+ È
+8
+Î.* The accounts holding a role of the name.
+
+
+Î
+
+
+Î 
+
+Î!)
+
+Î,-
+_
+ ıQ AWSMemberRolesAccount is an account of the organization holding a member
+ role.
+
+
+
+
+ Ò
+
+ Ò
+
+ Ò	
+
+ Ò
+
+Ú
+
+Ú
+
+Ú	
+
+Ú
+5
+Ù' The ARN of the account's member role.
+
+
+Ù
+
+Ù	
+
+Ù
+ë
+˝ ÇÇ AWSCreateMemberRolesRequest creates the member roles' stack for the fake's
+ role of the name, as the organization setup's link would, deploying a role
+ of the name to each of the organization's active accounts. It fails where
+ AWS would: in a member account, or with no role of the name in the fake's
+ account. An account that already holds a role of the name gets a failed
+ instance.
+
+
+˝#
+
+ ˛
+
+ ˛
+
+ ˛	
+
+ ˛
+|
+Ån The region the stack is created in, such as "us-east-1", which the
+ StackSet deploys the roles in. Required.
+
+
+Å
+
+Å	
+
+Å
+
+
+Ñ $
+
+Ñ!
+
+Ü à
+
+Ü"
+
+ á+
+
+ á
+
+
+ á
+
+ á&
+
+ á)*
+
+ä å
+
+ä#
+
+ ã
+
+ ã
+
+ ã	
+
+ ã
+Ω
+í úÆ AWSIdentityCenterUser is a user of the Identity Center instance's identity
+ store.
+
+ https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_User.html
+
+
+í
+S
+ îE The ID the identity store assigns the user, which can't be changed.
+
+
+ î
+
+ î	
+
+ î
+K
+ñ= The user's name, which is unique within the identity store.
+
+
+ñ
+
+ñ	
+
+ñ
+
+ó
+
+ó
+
+ó	
+
+ó
+)
+ô The user's primary email.
+
+
+ô
+
+ô	
+
+ô
+/
+õ! Whether the user can't sign in.
+
+
+õ
+
+õ
+
+õ
+
+û °
+
+û*
+>
+ †!0 An empty user ID has one assigned by the fake.
+
+
+ †
+
+ †
+
+ † 
+
+ £ •
+
+ £'
+
+  §
+
+  §
+
+  §	
+
+  §
+
+
+!ß ,
+
+!ß)
+
+"© ´
+
+"©*
+
+" ™+
+
+" ™
+
+
+" ™ 
+
+" ™!&
+
+" ™)*
+
+#≠ Ø
+
+#≠*
+
+# Æ!
+
+# Æ
+
+# Æ
+
+# Æ 
+x
+$≥ µj AWSDeleteIdentityCenterUserRequest deletes the user, with the user's group
+ memberships and assignments.
+
+
+$≥*
+
+$ ¥
+
+$ ¥
+
+$ ¥	
+
+$ ¥
+È
+%º ƒ⁄ AWSIdentityCenterGroup is a group of the identity store. The identity store
+ reports its members as group memberships, which the fake holds on the group.
+
+ https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_Group.html
+ https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_GroupMembership.html
+
+
+%º
+T
+% æF The ID the identity store assigns the group, which can't be changed.
+
+
+% æ
+
+% æ	
+
+% æ
+L
+%¿> The group's name, which is unique within the identity store.
+
+
+%¿
+
+%¿	
+
+%¿
+
+%¡
+
+%¡
+
+%¡	
+
+%¡
+2
+%√!$ The IDs of the users in the group.
+
+
+%√
+
+
+%√
+
+%√
+
+%√ 
+
+&∆ …
+
+&∆+
+?
+& »#1 An empty group ID has one assigned by the fake.
+
+
+& »
+
+& »
+
+& »!"
+
+'À Õ
+
+'À(
+
+' Ã
+
+' Ã
+
+' Ã	
+
+' Ã
+
+
+(œ -
+
+(œ*
+
+)— ”
+
+)—+
+
+) “-
+
+) “
+
+
+) “!
+
+) “"(
+
+) “+,
+
+*’ ◊
+
+*’+
+
+* ÷#
+
+* ÷
+
+* ÷
+
+* ÷!"
+]
++€ ›O AWSDeleteIdentityCenterGroupRequest deletes the group, with its
+ assignments.
+
+
++€+
+
++ ‹
+
++ ‹
+
++ ‹	
+
++ ‹
+¨
+,‚ Ïù AWSPermissionSet is a permission set of the Identity Center instance.
+
+ https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_PermissionSet.html
+
+
+,‚
+g
+, ÂY The ID of the permission set, "ps-" followed by 16 characters, which
+ can't be changed.
+
+
+, Â
+
+, Â	
+
+, Â
+O
+,ÁA The permission set's name, which is unique within the instance.
+
+
+,Á
+
+,Á	
+
+,Á
+
+,Ë
+
+,Ë
+
+,Ë	
+
+,Ë
+m
+,Î_ The permission set's ARN, which the fake derives from the instance and
+ ID. Ignored on input.
+
+
+,Î
+
+,Î	
+
+,Î
+
+-Ó Ò
+
+-Ó%
+H
+- &: An empty permission set ID has one assigned by the fake.
+
+
+- 
+
+- !
+
+- $%
+
+.Û ı
+
+.Û"
+
+. Ù
+
+. Ù
+
+. Ù	
+
+. Ù
+
+
+/˜ '
+
+/˜$
+
+0˘ ˚
+
+0˘%
+
+0 ˙0
+
+0 ˙
+
+
+0 ˙
+
+0 ˙+
+
+0 ˙./
+
+1˝ ˇ
+
+1˝%
+
+1 ˛&
+
+1 ˛
+
+1 ˛!
+
+1 ˛$%
+`
+2É ÖR AWSDeletePermissionSetRequest deletes the permission set, with its
+ assignments.
+
+
+2É%
+
+2 Ñ
+
+2 Ñ
+
+2 Ñ	
+
+2 Ñ
+Ë
+3ã íŸ AWSAccountAssignment assigns a permission set to a user or group in an
+ account of the organization, the fake's own included.
+
+ https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_AccountAssignment.html
+
+
+3ã
+
+3 å
+
+3 å
+
+3 å	
+
+3 å
+
+3ç
+
+3ç
+
+3ç	
+
+3ç
+"
+3è "USER" or "GROUP".
+
+
+3è
+
+3è	
+
+3è
+,
+3ë The ID of the user or group.
+
+
+3ë
+
+3ë	
+
+3ë
+
+4î ñ
+
+4î)
+
+4 ï&
+
+4 ï
+
+4 ï!
+
+4 ï$%
+
+
+5ò +
+
+5ò(
+
+6ö ú
+
+6ö)
+
+6 õ0
+
+6 õ
+
+
+6 õ
+
+6 õ +
+
+6 õ./
+
+7û †
+
+7û)
+
+7 ü&
+
+7 ü
+
+7 ü!
+
+7 ü$%beditionspË

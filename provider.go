@@ -139,6 +139,7 @@ func (p *Provider) Functions(ctx context.Context) []func() function.Function {
 func allMessages() []proto.Message {
 	return []proto.Message{
 		&apipb.Admin{},
+		&apipb.AWSIntegrationSetup{},
 		&apipb.Entitlement{},
 		&apipb.Group{},
 		&apipb.GroupOwner{},
@@ -166,6 +167,8 @@ func allMessages() []proto.Message {
 //     so it follows the same rule.
 //   - Entitlement: granted and revoked through the Oblique request/grant
 //     flows and synced from integrations, not authored as Terraform configuration.
+//   - AWSIntegrationSetup: what an AWS integration's role is created with,
+//     which Oblique reports and nobody sets.
 func resourceMessages() []proto.Message {
 	var out []proto.Message
 	for _, m := range allMessages() {
@@ -174,7 +177,8 @@ func resourceMessages() []proto.Message {
 		_, isUser := m.(*apipb.User)
 		_, isUserProfile := m.(*apipb.UserProfile)
 		_, isEntitlement := m.(*apipb.Entitlement)
-		if isResource || isUserAttribute || isUser || isUserProfile || isEntitlement {
+		_, isAWSIntegrationSetup := m.(*apipb.AWSIntegrationSetup)
+		if isResource || isUserAttribute || isUser || isUserProfile || isEntitlement || isAWSIntegrationSetup {
 			continue
 		}
 		out = append(out, m)

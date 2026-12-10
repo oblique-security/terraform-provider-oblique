@@ -24,6 +24,105 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// A core attribute of a user, which one integration can be chosen to report.
+type CoreAttribute int32
+
+const (
+	CoreAttribute_CORE_ATTRIBUTE_UNSPECIFIED CoreAttribute = 0
+	// The user's job title.
+	CoreAttribute_TITLE CoreAttribute = 1
+	// The user's manager.
+	CoreAttribute_MANAGER CoreAttribute = 2
+	// The user's profile picture.
+	CoreAttribute_PICTURE CoreAttribute = 3
+)
+
+// Enum value maps for CoreAttribute.
+var (
+	CoreAttribute_name = map[int32]string{
+		0: "CORE_ATTRIBUTE_UNSPECIFIED",
+		1: "TITLE",
+		2: "MANAGER",
+		3: "PICTURE",
+	}
+	CoreAttribute_value = map[string]int32{
+		"CORE_ATTRIBUTE_UNSPECIFIED": 0,
+		"TITLE":                      1,
+		"MANAGER":                    2,
+		"PICTURE":                    3,
+	}
+)
+
+func (x CoreAttribute) Enum() *CoreAttribute {
+	p := new(CoreAttribute)
+	*p = x
+	return p
+}
+
+func (x CoreAttribute) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CoreAttribute) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[0].Descriptor()
+}
+
+func (CoreAttribute) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[0]
+}
+
+func (x CoreAttribute) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type Integration_Mode int32
+
+const (
+	// Oblique hasn't yet determined the access the integration holds.
+	Integration_MODE_UNSPECIFIED Integration_Mode = 0
+	// The integration can't write to any of the objects it reports.
+	Integration_READ Integration_Mode = 1
+	// The integration can write to at least one of the objects it reports.
+	// Some of its write capabilities may still be unavailable.
+	Integration_WRITE Integration_Mode = 2
+)
+
+// Enum value maps for Integration_Mode.
+var (
+	Integration_Mode_name = map[int32]string{
+		0: "MODE_UNSPECIFIED",
+		1: "READ",
+		2: "WRITE",
+	}
+	Integration_Mode_value = map[string]int32{
+		"MODE_UNSPECIFIED": 0,
+		"READ":             1,
+		"WRITE":            2,
+	}
+)
+
+func (x Integration_Mode) Enum() *Integration_Mode {
+	p := new(Integration_Mode)
+	*p = x
+	return p
+}
+
+func (x Integration_Mode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Integration_Mode) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[1].Descriptor()
+}
+
+func (Integration_Mode) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[1]
+}
+
+func (x Integration_Mode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 type IntegrationExecution_State int32
 
 const (
@@ -66,11 +165,11 @@ func (x IntegrationExecution_State) String() string {
 }
 
 func (IntegrationExecution_State) Descriptor() protoreflect.EnumDescriptor {
-	return file_oblique_security_v1_integrations_proto_enumTypes[0].Descriptor()
+	return file_oblique_security_v1_integrations_proto_enumTypes[2].Descriptor()
 }
 
 func (IntegrationExecution_State) Type() protoreflect.EnumType {
-	return &file_oblique_security_v1_integrations_proto_enumTypes[0]
+	return &file_oblique_security_v1_integrations_proto_enumTypes[2]
 }
 
 func (x IntegrationExecution_State) Number() protoreflect.EnumNumber {
@@ -83,7 +182,7 @@ type IntegrationAccount_SecondFactor int32
 const (
 	// The integration reports nothing about the account's second factor,
 	// either because the system has no such concept or because the
-	// integration can't read it.
+	// integration can't read the second factor.
 	IntegrationAccount_SECOND_FACTOR_UNSPECIFIED IntegrationAccount_SecondFactor = 0
 	// The account signs in with a second factor.
 	IntegrationAccount_ENABLED IntegrationAccount_SecondFactor = 1
@@ -116,14 +215,78 @@ func (x IntegrationAccount_SecondFactor) String() string {
 }
 
 func (IntegrationAccount_SecondFactor) Descriptor() protoreflect.EnumDescriptor {
-	return file_oblique_security_v1_integrations_proto_enumTypes[1].Descriptor()
+	return file_oblique_security_v1_integrations_proto_enumTypes[3].Descriptor()
 }
 
 func (IntegrationAccount_SecondFactor) Type() protoreflect.EnumType {
-	return &file_oblique_security_v1_integrations_proto_enumTypes[1]
+	return &file_oblique_security_v1_integrations_proto_enumTypes[3]
 }
 
 func (x IntegrationAccount_SecondFactor) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// When a user without an account is granted access to a resource, an account
+// needs to be provisioned first. In these cases, a stub integration account
+// will be generated in a CREATING state, indicating that an action needs to
+// be taken (an invite flow, manual configuration by an admin, or API-based
+// provisioning).
+//
+// Accounts are moved to ACTIVE when we observe the associated account.
+type IntegrationAccount_State int32
+
+const (
+	IntegrationAccount_STATE_UNSPECIFIED IntegrationAccount_State = 0
+	// The user should have an account, but the integration doesn't report one
+	// yet.
+	//
+	// Note that Oblique may not be able to take an action to create the
+	// account. So the CREATING state may encompass situations where a user
+	// should have an account, but an admin hasn't taken the manual steps needed
+	// to trigger the creation.
+	IntegrationAccount_CREATING IntegrationAccount_State = 1
+	// The integration reports the account.
+	IntegrationAccount_ACTIVE IntegrationAccount_State = 2
+	// The integration reports the account, but the user should no longer have
+	// one.
+	IntegrationAccount_DELETING IntegrationAccount_State = 3
+)
+
+// Enum value maps for IntegrationAccount_State.
+var (
+	IntegrationAccount_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "CREATING",
+		2: "ACTIVE",
+		3: "DELETING",
+	}
+	IntegrationAccount_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"CREATING":          1,
+		"ACTIVE":            2,
+		"DELETING":          3,
+	}
+)
+
+func (x IntegrationAccount_State) Enum() *IntegrationAccount_State {
+	p := new(IntegrationAccount_State)
+	*p = x
+	return p
+}
+
+func (x IntegrationAccount_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IntegrationAccount_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[4].Descriptor()
+}
+
+func (IntegrationAccount_State) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[4]
+}
+
+func (x IntegrationAccount_State) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
@@ -145,6 +308,10 @@ const (
 	// Connected with an OAuth 2.0 client ID and secret an administrator
 	// enters.
 	IntegrationMetadata_OAUTH2_CLIENT_CREDENTIALS IntegrationMetadata_Auth = 5
+	// Connected by an administrator granting access to the principal Oblique
+	// holds at the provider, such as an IAM role in their AWS account that
+	// Oblique's AWS principal may assume.
+	IntegrationMetadata_TRUSTED_PRINCIPAL IntegrationMetadata_Auth = 6
 )
 
 // Enum value maps for IntegrationMetadata_Auth.
@@ -156,6 +323,7 @@ var (
 		3: "API_KEY",
 		4: "GITHUB_APP",
 		5: "OAUTH2_CLIENT_CREDENTIALS",
+		6: "TRUSTED_PRINCIPAL",
 	}
 	IntegrationMetadata_Auth_value = map[string]int32{
 		"AUTH_UNSPECIFIED":          0,
@@ -164,6 +332,7 @@ var (
 		"API_KEY":                   3,
 		"GITHUB_APP":                4,
 		"OAUTH2_CLIENT_CREDENTIALS": 5,
+		"TRUSTED_PRINCIPAL":         6,
 	}
 )
 
@@ -178,23 +347,356 @@ func (x IntegrationMetadata_Auth) String() string {
 }
 
 func (IntegrationMetadata_Auth) Descriptor() protoreflect.EnumDescriptor {
-	return file_oblique_security_v1_integrations_proto_enumTypes[2].Descriptor()
+	return file_oblique_security_v1_integrations_proto_enumTypes[5].Descriptor()
 }
 
 func (IntegrationMetadata_Auth) Type() protoreflect.EnumType {
-	return &file_oblique_security_v1_integrations_proto_enumTypes[2]
+	return &file_oblique_security_v1_integrations_proto_enumTypes[5]
 }
 
 func (x IntegrationMetadata_Auth) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+// A job an integration does for a tenant, which the catalog filters by.
+type IntegrationMetadata_Category int32
+
+const (
+	// Unused.
+	IntegrationMetadata_CATEGORY_UNSPECIFIED IntegrationMetadata_Category = 0
+	// An app whose accounts and access Oblique syncs.
+	IntegrationMetadata_APP IntegrationMetadata_Category = 1
+	// An HR information system, the source of employees and their attributes.
+	IntegrationMetadata_HRIS IntegrationMetadata_Category = 2
+	// An identity provider, which signs people in and reports who works at
+	// the tenant.
+	IntegrationMetadata_IDENTITY_PROVIDER IntegrationMetadata_Category = 3
+	// Delivers notifications and approvals to people.
+	IntegrationMetadata_NOTIFICATIONS IntegrationMetadata_Category = 4
+	// A source of audit logs.
+	IntegrationMetadata_AUDIT_LOGS IntegrationMetadata_Category = 5
+	// A system that runs user access reviews.
+	IntegrationMetadata_ACCESS_REVIEWS IntegrationMetadata_Category = 6
+	// A ticketing system that requests and approvals can be filed in.
+	IntegrationMetadata_TICKETING IntegrationMetadata_Category = 7
+)
+
+// Enum value maps for IntegrationMetadata_Category.
+var (
+	IntegrationMetadata_Category_name = map[int32]string{
+		0: "CATEGORY_UNSPECIFIED",
+		1: "APP",
+		2: "HRIS",
+		3: "IDENTITY_PROVIDER",
+		4: "NOTIFICATIONS",
+		5: "AUDIT_LOGS",
+		6: "ACCESS_REVIEWS",
+		7: "TICKETING",
+	}
+	IntegrationMetadata_Category_value = map[string]int32{
+		"CATEGORY_UNSPECIFIED": 0,
+		"APP":                  1,
+		"HRIS":                 2,
+		"IDENTITY_PROVIDER":    3,
+		"NOTIFICATIONS":        4,
+		"AUDIT_LOGS":           5,
+		"ACCESS_REVIEWS":       6,
+		"TICKETING":            7,
+	}
+)
+
+func (x IntegrationMetadata_Category) Enum() *IntegrationMetadata_Category {
+	p := new(IntegrationMetadata_Category)
+	*p = x
+	return p
+}
+
+func (x IntegrationMetadata_Category) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IntegrationMetadata_Category) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[6].Descriptor()
+}
+
+func (IntegrationMetadata_Category) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[6]
+}
+
+func (x IntegrationMetadata_Category) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// A kind of app, which the catalog filters by. An app can be of several
+// kinds, such as an identity provider that is both SECURITY and IT.
+type AppMetadata_Category int32
+
+const (
+	// Unused.
+	AppMetadata_CATEGORY_UNSPECIFIED AppMetadata_Category = 0
+	// AI models, assistants and agents.
+	AppMetadata_AI AppMetadata_Category = 1
+	// Business intelligence, product analytics and data warehouses.
+	AppMetadata_ANALYTICS AppMetadata_Category = 2
+	// Chat, email, video meetings and phone systems.
+	AppMetadata_COMMUNICATION AppMetadata_Category = 3
+	// Design, whiteboarding and creative tools.
+	AppMetadata_DESIGN AppMetadata_Category = 4
+	// Source control, CI/CD, developer tools, testing, monitoring and incident
+	// response.
+	AppMetadata_ENGINEERING AppMetadata_Category = 5
+	// Accounting, spend management, payments, procurement, travel and legal.
+	AppMetadata_FINANCE AppMetadata_Category = 6
+	// HR information systems, payroll, benefits, recruiting, learning and
+	// performance.
+	AppMetadata_HR AppMetadata_Category = 7
+	// Cloud providers, hosting, databases, storage and networking.
+	AppMetadata_INFRASTRUCTURE AppMetadata_Category = 8
+	// Device management, IT service desks, remote monitoring and management,
+	// IT asset management and identity providers.
+	AppMetadata_IT AppMetadata_Category = 9
+	// Marketing automation, advertising, websites, social media and events.
+	AppMetadata_MARKETING AppMetadata_Category = 10
+	// Documents, project management, office suites and scheduling.
+	AppMetadata_PRODUCTIVITY AppMetadata_Category = 11
+	// CRM, prospecting, sales engagement, revenue intelligence and e-commerce.
+	AppMetadata_SALES AppMetadata_Category = 12
+	// Identity and access, password management, endpoint, email, network and
+	// application security, and compliance.
+	AppMetadata_SECURITY AppMetadata_Category = 13
+	// Customer support, help desks and customer success.
+	AppMetadata_SUPPORT AppMetadata_Category = 14
+)
+
+// Enum value maps for AppMetadata_Category.
+var (
+	AppMetadata_Category_name = map[int32]string{
+		0:  "CATEGORY_UNSPECIFIED",
+		1:  "AI",
+		2:  "ANALYTICS",
+		3:  "COMMUNICATION",
+		4:  "DESIGN",
+		5:  "ENGINEERING",
+		6:  "FINANCE",
+		7:  "HR",
+		8:  "INFRASTRUCTURE",
+		9:  "IT",
+		10: "MARKETING",
+		11: "PRODUCTIVITY",
+		12: "SALES",
+		13: "SECURITY",
+		14: "SUPPORT",
+	}
+	AppMetadata_Category_value = map[string]int32{
+		"CATEGORY_UNSPECIFIED": 0,
+		"AI":                   1,
+		"ANALYTICS":            2,
+		"COMMUNICATION":        3,
+		"DESIGN":               4,
+		"ENGINEERING":          5,
+		"FINANCE":              6,
+		"HR":                   7,
+		"INFRASTRUCTURE":       8,
+		"IT":                   9,
+		"MARKETING":            10,
+		"PRODUCTIVITY":         11,
+		"SALES":                12,
+		"SECURITY":             13,
+		"SUPPORT":              14,
+	}
+)
+
+func (x AppMetadata_Category) Enum() *AppMetadata_Category {
+	p := new(AppMetadata_Category)
+	*p = x
+	return p
+}
+
+func (x AppMetadata_Category) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AppMetadata_Category) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[7].Descriptor()
+}
+
+func (AppMetadata_Category) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[7]
+}
+
+func (x AppMetadata_Category) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type AWSOrganizationSetup_State int32
+
+const (
+	// The default value. This value is used if the state is omitted.
+	AWSOrganizationSetup_STATE_UNSPECIFIED AWSOrganizationSetup_State = 0
+	// The integration's role is in an account that belongs to no
+	// organization, or in the management account of an organization with no
+	// other active accounts, so there is nothing to deploy.
+	AWSOrganizationSetup_UNAVAILABLE AWSOrganizationSetup_State = 1
+	// The role can be deployed with `quick_create_uri`.
+	AWSOrganizationSetup_AVAILABLE AWSOrganizationSetup_State = 2
+	// The integration reads the IAM users of the organization's other
+	// accounts.
+	AWSOrganizationSetup_DEPLOYED AWSOrganizationSetup_State = 3
+	// The integration's role is in a member account of an organization, so
+	// it reads only that account. An integration connected in the
+	// organization's management account, `management_account_id`, reads
+	// every account.
+	AWSOrganizationSetup_MEMBER_ACCOUNT AWSOrganizationSetup_State = 4
+)
+
+// Enum value maps for AWSOrganizationSetup_State.
+var (
+	AWSOrganizationSetup_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "UNAVAILABLE",
+		2: "AVAILABLE",
+		3: "DEPLOYED",
+		4: "MEMBER_ACCOUNT",
+	}
+	AWSOrganizationSetup_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"UNAVAILABLE":       1,
+		"AVAILABLE":         2,
+		"DEPLOYED":          3,
+		"MEMBER_ACCOUNT":    4,
+	}
+)
+
+func (x AWSOrganizationSetup_State) Enum() *AWSOrganizationSetup_State {
+	p := new(AWSOrganizationSetup_State)
+	*p = x
+	return p
+}
+
+func (x AWSOrganizationSetup_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AWSOrganizationSetup_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[8].Descriptor()
+}
+
+func (AWSOrganizationSetup_State) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[8]
+}
+
+func (x AWSOrganizationSetup_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type AWSRoleSetup_State int32
+
+const (
+	// The default value. This value is used if the state is omitted.
+	AWSRoleSetup_STATE_UNSPECIFIED AWSRoleSetup_State = 0
+	// The role was created, or last updated, from the current template.
+	AWSRoleSetup_CURRENT AWSRoleSetup_State = 1
+	// The role predates the current template, so updating its stack with
+	// `template_uri` grants what newer features read.
+	AWSRoleSetup_UPDATE_AVAILABLE AWSRoleSetup_State = 2
+	// The role's template version tag holds something that isn't a version,
+	// so Oblique can't tell which template the role is from. The tag was
+	// changed outside CloudFormation, which doesn't set it back.
+	AWSRoleSetup_UNKNOWN_VERSION AWSRoleSetup_State = 3
+)
+
+// Enum value maps for AWSRoleSetup_State.
+var (
+	AWSRoleSetup_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "CURRENT",
+		2: "UPDATE_AVAILABLE",
+		3: "UNKNOWN_VERSION",
+	}
+	AWSRoleSetup_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"CURRENT":           1,
+		"UPDATE_AVAILABLE":  2,
+		"UNKNOWN_VERSION":   3,
+	}
+)
+
+func (x AWSRoleSetup_State) Enum() *AWSRoleSetup_State {
+	p := new(AWSRoleSetup_State)
+	*p = x
+	return p
+}
+
+func (x AWSRoleSetup_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AWSRoleSetup_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[9].Descriptor()
+}
+
+func (AWSRoleSetup_State) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[9]
+}
+
+func (x AWSRoleSetup_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type IntegrationInvite_State int32
+
+const (
+	IntegrationInvite_STATE_UNSPECIFIED IntegrationInvite_State = 0
+	// The invite should be sent, but the integration hasn't sent the invite
+	// yet.
+	IntegrationInvite_CREATING IntegrationInvite_State = 1
+	// The invite is pending in the app.
+	IntegrationInvite_ACTIVE IntegrationInvite_State = 2
+)
+
+// Enum value maps for IntegrationInvite_State.
+var (
+	IntegrationInvite_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "CREATING",
+		2: "ACTIVE",
+	}
+	IntegrationInvite_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"CREATING":          1,
+		"ACTIVE":            2,
+	}
+)
+
+func (x IntegrationInvite_State) Enum() *IntegrationInvite_State {
+	p := new(IntegrationInvite_State)
+	*p = x
+	return p
+}
+
+func (x IntegrationInvite_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IntegrationInvite_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_integrations_proto_enumTypes[10].Descriptor()
+}
+
+func (IntegrationInvite_State) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_integrations_proto_enumTypes[10]
+}
+
+func (x IntegrationInvite_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 // Integrations connect Oblique with external systems in your organization.
-// Oblique can both pull information from and push access decisions back to
+// Oblique can both read information from and write access decisions back to
 // integrations.
 type Integration struct {
 	state                           protoimpl.MessageState    `protogen:"opaque.v1"`
 	xxx_hidden_Name                 *string                   `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Uri                  *string                   `protobuf:"bytes,40,opt,name=uri"`
 	xxx_hidden_Management           *Management               `protobuf:"bytes,14,opt,name=management"`
 	xxx_hidden_DisplayName          *string                   `protobuf:"bytes,11,opt,name=display_name,json=displayName"`
 	xxx_hidden_CreateTime           *timestamppb.Timestamp    `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
@@ -203,6 +705,7 @@ type Integration struct {
 	xxx_hidden_CredentialUpdateTime *timestamppb.Timestamp    `protobuf:"bytes,29,opt,name=credential_update_time,json=credentialUpdateTime"`
 	xxx_hidden_ClientId             *string                   `protobuf:"bytes,31,opt,name=client_id,json=clientId"`
 	xxx_hidden_ClientSecret         *string                   `protobuf:"bytes,32,opt,name=client_secret,json=clientSecret"`
+	xxx_hidden_ApiKey               *string                   `protobuf:"bytes,43,opt,name=api_key,json=apiKey"`
 	xxx_hidden_Connector            *string                   `protobuf:"bytes,33,opt,name=connector"`
 	xxx_hidden_InstallLinkValue     *string                   `protobuf:"bytes,37,opt,name=install_link_value,json=installLinkValue"`
 	xxx_hidden_Integration          isIntegration_Integration `protobuf_oneof:"integration"`
@@ -210,13 +713,14 @@ type Integration struct {
 	xxx_hidden_ResourceCount        int32                     `protobuf:"varint,8,opt,name=resource_count,json=resourceCount"`
 	xxx_hidden_AccountCount         int32                     `protobuf:"varint,23,opt,name=account_count,json=accountCount"`
 	xxx_hidden_AttributeCount       int32                     `protobuf:"varint,24,opt,name=attribute_count,json=attributeCount"`
-	xxx_hidden_ResourcePushCount    int32                     `protobuf:"varint,9,opt,name=resource_push_count,json=resourcePushCount"`
-	xxx_hidden_ResourcePullCount    int32                     `protobuf:"varint,10,opt,name=resource_pull_count,json=resourcePullCount"`
-	xxx_hidden_SupportsPush         bool                      `protobuf:"varint,21,opt,name=supports_push,json=supportsPush"`
+	xxx_hidden_Mode                 Integration_Mode          `protobuf:"varint,57,opt,name=mode,enum=oblique.security.v1.Integration_Mode"`
 	xxx_hidden_SyncsUserAttributes  bool                      `protobuf:"varint,26,opt,name=syncs_user_attributes,json=syncsUserAttributes"`
 	xxx_hidden_SyncsUserPictures    bool                      `protobuf:"varint,36,opt,name=syncs_user_pictures,json=syncsUserPictures"`
 	xxx_hidden_NeedsReauth          bool                      `protobuf:"varint,22,opt,name=needs_reauth,json=needsReauth"`
 	xxx_hidden_NextSyncTime         *timestamppb.Timestamp    `protobuf:"bytes,27,opt,name=next_sync_time,json=nextSyncTime"`
+	xxx_hidden_AdminUri             *string                   `protobuf:"bytes,38,opt,name=admin_uri,json=adminUri"`
+	xxx_hidden_MembersUri           *string                   `protobuf:"bytes,39,opt,name=members_uri,json=membersUri"`
+	xxx_hidden_AppSlug              *string                   `protobuf:"bytes,56,opt,name=app_slug,json=appSlug"`
 	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
 	XXX_presence                    [1]uint32
 	unknownFields                   protoimpl.UnknownFields
@@ -252,6 +756,16 @@ func (x *Integration) GetName() string {
 	if x != nil {
 		if x.xxx_hidden_Name != nil {
 			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration) GetUri() string {
+	if x != nil {
+		if x.xxx_hidden_Uri != nil {
+			return *x.xxx_hidden_Uri
 		}
 		return ""
 	}
@@ -317,6 +831,16 @@ func (x *Integration) GetClientSecret() string {
 	if x != nil {
 		if x.xxx_hidden_ClientSecret != nil {
 			return *x.xxx_hidden_ClientSecret
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration) GetApiKey() string {
+	if x != nil {
+		if x.xxx_hidden_ApiKey != nil {
+			return *x.xxx_hidden_ApiKey
 		}
 		return ""
 	}
@@ -469,6 +993,132 @@ func (x *Integration) GetGong() *Integration_Gong {
 	return nil
 }
 
+func (x *Integration) GetAttio() *Integration_Attio {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Attio_); ok {
+			return x.Attio
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetSupabase() *Integration_Supabase {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Supabase_); ok {
+			return x.Supabase
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetApollo() *Integration_Apollo {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Apollo_); ok {
+			return x.Apollo
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetOpenai() *Integration_OpenAI {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Openai); ok {
+			return x.Openai
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetClickhouse() *Integration_ClickHouse {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Clickhouse); ok {
+			return x.Clickhouse
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetAws() *Integration_AWS {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Aws); ok {
+			return x.Aws
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetHubspot() *Integration_HubSpot {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Hubspot); ok {
+			return x.Hubspot
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetManual() *Integration_Manual {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Manual_); ok {
+			return x.Manual
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetVercel() *Integration_Vercel {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Vercel_); ok {
+			return x.Vercel
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetCalendly() *Integration_Calendly {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Calendly_); ok {
+			return x.Calendly
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetSentry() *Integration_Sentry {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Sentry_); ok {
+			return x.Sentry
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetBuildkite() *Integration_Buildkite {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Buildkite_); ok {
+			return x.Buildkite
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetHex() *Integration_Hex {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Hex_); ok {
+			return x.Hex
+		}
+	}
+	return nil
+}
+
+func (x *Integration) GetFivetran() *Integration_Fivetran {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Integration.(*integration_Fivetran_); ok {
+			return x.Fivetran
+		}
+	}
+	return nil
+}
+
 func (x *Integration) GetUserCount() int32 {
 	if x != nil {
 		return x.xxx_hidden_UserCount
@@ -497,25 +1147,13 @@ func (x *Integration) GetAttributeCount() int32 {
 	return 0
 }
 
-func (x *Integration) GetResourcePushCount() int32 {
+func (x *Integration) GetMode() Integration_Mode {
 	if x != nil {
-		return x.xxx_hidden_ResourcePushCount
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 18) {
+			return x.xxx_hidden_Mode
+		}
 	}
-	return 0
-}
-
-func (x *Integration) GetResourcePullCount() int32 {
-	if x != nil {
-		return x.xxx_hidden_ResourcePullCount
-	}
-	return 0
-}
-
-func (x *Integration) GetSupportsPush() bool {
-	if x != nil {
-		return x.xxx_hidden_SupportsPush
-	}
-	return false
+	return Integration_MODE_UNSPECIFIED
 }
 
 func (x *Integration) GetSyncsUserAttributes() bool {
@@ -546,9 +1184,44 @@ func (x *Integration) GetNextSyncTime() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Integration) GetAdminUri() string {
+	if x != nil {
+		if x.xxx_hidden_AdminUri != nil {
+			return *x.xxx_hidden_AdminUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration) GetMembersUri() string {
+	if x != nil {
+		if x.xxx_hidden_MembersUri != nil {
+			return *x.xxx_hidden_MembersUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration) GetAppSlug() string {
+	if x != nil {
+		if x.xxx_hidden_AppSlug != nil {
+			return *x.xxx_hidden_AppSlug
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *Integration) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 26)
+}
+
+func (x *Integration) SetUri(v string) {
+	x.xxx_hidden_Uri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 26)
 }
 
 func (x *Integration) SetManagement(v *Management) {
@@ -557,7 +1230,7 @@ func (x *Integration) SetManagement(v *Management) {
 
 func (x *Integration) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 26)
 }
 
 func (x *Integration) SetCreateTime(v *timestamppb.Timestamp) {
@@ -578,22 +1251,27 @@ func (x *Integration) SetCredentialUpdateTime(v *timestamppb.Timestamp) {
 
 func (x *Integration) SetClientId(v string) {
 	x.xxx_hidden_ClientId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 26)
 }
 
 func (x *Integration) SetClientSecret(v string) {
 	x.xxx_hidden_ClientSecret = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 26)
+}
+
+func (x *Integration) SetApiKey(v string) {
+	x.xxx_hidden_ApiKey = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 26)
 }
 
 func (x *Integration) SetConnector(v string) {
 	x.xxx_hidden_Connector = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 26)
 }
 
 func (x *Integration) SetInstallLinkValue(v string) {
 	x.xxx_hidden_InstallLinkValue = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 12, 26)
 }
 
 func (x *Integration) SetOkta(v *Integration_Okta) {
@@ -708,58 +1386,175 @@ func (x *Integration) SetGong(v *Integration_Gong) {
 	x.xxx_hidden_Integration = &integration_Gong_{v}
 }
 
+func (x *Integration) SetAttio(v *Integration_Attio) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Attio_{v}
+}
+
+func (x *Integration) SetSupabase(v *Integration_Supabase) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Supabase_{v}
+}
+
+func (x *Integration) SetApollo(v *Integration_Apollo) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Apollo_{v}
+}
+
+func (x *Integration) SetOpenai(v *Integration_OpenAI) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Openai{v}
+}
+
+func (x *Integration) SetClickhouse(v *Integration_ClickHouse) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Clickhouse{v}
+}
+
+func (x *Integration) SetAws(v *Integration_AWS) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Aws{v}
+}
+
+func (x *Integration) SetHubspot(v *Integration_HubSpot) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Hubspot{v}
+}
+
+func (x *Integration) SetManual(v *Integration_Manual) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Manual_{v}
+}
+
+func (x *Integration) SetVercel(v *Integration_Vercel) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Vercel_{v}
+}
+
+func (x *Integration) SetCalendly(v *Integration_Calendly) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Calendly_{v}
+}
+
+func (x *Integration) SetSentry(v *Integration_Sentry) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Sentry_{v}
+}
+
+func (x *Integration) SetBuildkite(v *Integration_Buildkite) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Buildkite_{v}
+}
+
+func (x *Integration) SetHex(v *Integration_Hex) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Hex_{v}
+}
+
+func (x *Integration) SetFivetran(v *Integration_Fivetran) {
+	if v == nil {
+		x.xxx_hidden_Integration = nil
+		return
+	}
+	x.xxx_hidden_Integration = &integration_Fivetran_{v}
+}
+
 func (x *Integration) SetUserCount(v int32) {
 	x.xxx_hidden_UserCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 12, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 26)
 }
 
 func (x *Integration) SetResourceCount(v int32) {
 	x.xxx_hidden_ResourceCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 26)
 }
 
 func (x *Integration) SetAccountCount(v int32) {
 	x.xxx_hidden_AccountCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 16, 26)
 }
 
 func (x *Integration) SetAttributeCount(v int32) {
 	x.xxx_hidden_AttributeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 17, 26)
 }
 
-func (x *Integration) SetResourcePushCount(v int32) {
-	x.xxx_hidden_ResourcePushCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 16, 23)
-}
-
-func (x *Integration) SetResourcePullCount(v int32) {
-	x.xxx_hidden_ResourcePullCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 17, 23)
-}
-
-func (x *Integration) SetSupportsPush(v bool) {
-	x.xxx_hidden_SupportsPush = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 18, 23)
+func (x *Integration) SetMode(v Integration_Mode) {
+	x.xxx_hidden_Mode = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 18, 26)
 }
 
 func (x *Integration) SetSyncsUserAttributes(v bool) {
 	x.xxx_hidden_SyncsUserAttributes = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 19, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 19, 26)
 }
 
 func (x *Integration) SetSyncsUserPictures(v bool) {
 	x.xxx_hidden_SyncsUserPictures = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 20, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 20, 26)
 }
 
 func (x *Integration) SetNeedsReauth(v bool) {
 	x.xxx_hidden_NeedsReauth = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 21, 23)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 21, 26)
 }
 
 func (x *Integration) SetNextSyncTime(v *timestamppb.Timestamp) {
 	x.xxx_hidden_NextSyncTime = v
+}
+
+func (x *Integration) SetAdminUri(v string) {
+	x.xxx_hidden_AdminUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 23, 26)
+}
+
+func (x *Integration) SetMembersUri(v string) {
+	x.xxx_hidden_MembersUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 24, 26)
+}
+
+func (x *Integration) SetAppSlug(v string) {
+	x.xxx_hidden_AppSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 25, 26)
 }
 
 func (x *Integration) HasName() bool {
@@ -767,6 +1562,13 @@ func (x *Integration) HasName() bool {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration) HasUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
 func (x *Integration) HasManagement() bool {
@@ -780,7 +1582,7 @@ func (x *Integration) HasDisplayName() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
 func (x *Integration) HasCreateTime() bool {
@@ -815,28 +1617,35 @@ func (x *Integration) HasClientId() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
 }
 
 func (x *Integration) HasClientSecret() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
+}
+
+func (x *Integration) HasApiKey() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 10)
 }
 
 func (x *Integration) HasConnector() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 11)
 }
 
 func (x *Integration) HasInstallLinkValue() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 10)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 12)
 }
 
 func (x *Integration) HasIntegration() bool {
@@ -958,49 +1767,147 @@ func (x *Integration) HasGong() bool {
 	return ok
 }
 
+func (x *Integration) HasAttio() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Attio_)
+	return ok
+}
+
+func (x *Integration) HasSupabase() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Supabase_)
+	return ok
+}
+
+func (x *Integration) HasApollo() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Apollo_)
+	return ok
+}
+
+func (x *Integration) HasOpenai() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Openai)
+	return ok
+}
+
+func (x *Integration) HasClickhouse() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Clickhouse)
+	return ok
+}
+
+func (x *Integration) HasAws() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Aws)
+	return ok
+}
+
+func (x *Integration) HasHubspot() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Hubspot)
+	return ok
+}
+
+func (x *Integration) HasManual() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Manual_)
+	return ok
+}
+
+func (x *Integration) HasVercel() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Vercel_)
+	return ok
+}
+
+func (x *Integration) HasCalendly() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Calendly_)
+	return ok
+}
+
+func (x *Integration) HasSentry() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Sentry_)
+	return ok
+}
+
+func (x *Integration) HasBuildkite() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Buildkite_)
+	return ok
+}
+
+func (x *Integration) HasHex() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Hex_)
+	return ok
+}
+
+func (x *Integration) HasFivetran() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Integration.(*integration_Fivetran_)
+	return ok
+}
+
 func (x *Integration) HasUserCount() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 12)
-}
-
-func (x *Integration) HasResourceCount() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 13)
-}
-
-func (x *Integration) HasAccountCount() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 14)
 }
 
-func (x *Integration) HasAttributeCount() bool {
+func (x *Integration) HasResourceCount() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 15)
 }
 
-func (x *Integration) HasResourcePushCount() bool {
+func (x *Integration) HasAccountCount() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 16)
 }
 
-func (x *Integration) HasResourcePullCount() bool {
+func (x *Integration) HasAttributeCount() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 17)
 }
 
-func (x *Integration) HasSupportsPush() bool {
+func (x *Integration) HasMode() bool {
 	if x == nil {
 		return false
 	}
@@ -1035,9 +1942,35 @@ func (x *Integration) HasNextSyncTime() bool {
 	return x.xxx_hidden_NextSyncTime != nil
 }
 
+func (x *Integration) HasAdminUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 23)
+}
+
+func (x *Integration) HasMembersUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 24)
+}
+
+func (x *Integration) HasAppSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 25)
+}
+
 func (x *Integration) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
+}
+
+func (x *Integration) ClearUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Uri = nil
 }
 
 func (x *Integration) ClearManagement() {
@@ -1045,7 +1978,7 @@ func (x *Integration) ClearManagement() {
 }
 
 func (x *Integration) ClearDisplayName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_DisplayName = nil
 }
 
@@ -1066,22 +1999,27 @@ func (x *Integration) ClearCredentialUpdateTime() {
 }
 
 func (x *Integration) ClearClientId() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
 	x.xxx_hidden_ClientId = nil
 }
 
 func (x *Integration) ClearClientSecret() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
 	x.xxx_hidden_ClientSecret = nil
 }
 
+func (x *Integration) ClearApiKey() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 10)
+	x.xxx_hidden_ApiKey = nil
+}
+
 func (x *Integration) ClearConnector() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 11)
 	x.xxx_hidden_Connector = nil
 }
 
 func (x *Integration) ClearInstallLinkValue() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 10)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 12)
 	x.xxx_hidden_InstallLinkValue = nil
 }
 
@@ -1173,39 +2111,113 @@ func (x *Integration) ClearGong() {
 	}
 }
 
+func (x *Integration) ClearAttio() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Attio_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearSupabase() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Supabase_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearApollo() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Apollo_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearOpenai() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Openai); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearClickhouse() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Clickhouse); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearAws() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Aws); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearHubspot() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Hubspot); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearManual() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Manual_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearVercel() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Vercel_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearCalendly() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Calendly_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearSentry() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Sentry_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearBuildkite() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Buildkite_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearHex() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Hex_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
+func (x *Integration) ClearFivetran() {
+	if _, ok := x.xxx_hidden_Integration.(*integration_Fivetran_); ok {
+		x.xxx_hidden_Integration = nil
+	}
+}
+
 func (x *Integration) ClearUserCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 12)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 14)
 	x.xxx_hidden_UserCount = 0
 }
 
 func (x *Integration) ClearResourceCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 13)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 15)
 	x.xxx_hidden_ResourceCount = 0
 }
 
 func (x *Integration) ClearAccountCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 14)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 16)
 	x.xxx_hidden_AccountCount = 0
 }
 
 func (x *Integration) ClearAttributeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 15)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 17)
 	x.xxx_hidden_AttributeCount = 0
 }
 
-func (x *Integration) ClearResourcePushCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 16)
-	x.xxx_hidden_ResourcePushCount = 0
-}
-
-func (x *Integration) ClearResourcePullCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 17)
-	x.xxx_hidden_ResourcePullCount = 0
-}
-
-func (x *Integration) ClearSupportsPush() {
+func (x *Integration) ClearMode() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 18)
-	x.xxx_hidden_SupportsPush = false
+	x.xxx_hidden_Mode = Integration_MODE_UNSPECIFIED
 }
 
 func (x *Integration) ClearSyncsUserAttributes() {
@@ -1227,6 +2239,21 @@ func (x *Integration) ClearNextSyncTime() {
 	x.xxx_hidden_NextSyncTime = nil
 }
 
+func (x *Integration) ClearAdminUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 23)
+	x.xxx_hidden_AdminUri = nil
+}
+
+func (x *Integration) ClearMembersUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 24)
+	x.xxx_hidden_MembersUri = nil
+}
+
+func (x *Integration) ClearAppSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 25)
+	x.xxx_hidden_AppSlug = nil
+}
+
 const Integration_Integration_not_set_case case_Integration_Integration = 0
 const Integration_Okta_case case_Integration_Integration = 4
 const Integration_Google_case case_Integration_Integration = 5
@@ -1242,6 +2269,20 @@ const Integration_Ramp_case case_Integration_Integration = 28
 const Integration_Tailscale_case case_Integration_Integration = 30
 const Integration_Onepassword_case case_Integration_Integration = 34
 const Integration_Gong_case case_Integration_Integration = 35
+const Integration_Attio_case case_Integration_Integration = 41
+const Integration_Supabase_case case_Integration_Integration = 42
+const Integration_Apollo_case case_Integration_Integration = 44
+const Integration_Openai_case case_Integration_Integration = 45
+const Integration_Clickhouse_case case_Integration_Integration = 46
+const Integration_Aws_case case_Integration_Integration = 47
+const Integration_Hubspot_case case_Integration_Integration = 48
+const Integration_Manual_case case_Integration_Integration = 49
+const Integration_Vercel_case case_Integration_Integration = 50
+const Integration_Calendly_case case_Integration_Integration = 51
+const Integration_Sentry_case case_Integration_Integration = 52
+const Integration_Buildkite_case case_Integration_Integration = 53
+const Integration_Hex_case case_Integration_Integration = 54
+const Integration_Fivetran_case case_Integration_Integration = 55
 
 func (x *Integration) WhichIntegration() case_Integration_Integration {
 	if x == nil {
@@ -1276,6 +2317,34 @@ func (x *Integration) WhichIntegration() case_Integration_Integration {
 		return Integration_Onepassword_case
 	case *integration_Gong_:
 		return Integration_Gong_case
+	case *integration_Attio_:
+		return Integration_Attio_case
+	case *integration_Supabase_:
+		return Integration_Supabase_case
+	case *integration_Apollo_:
+		return Integration_Apollo_case
+	case *integration_Openai:
+		return Integration_Openai_case
+	case *integration_Clickhouse:
+		return Integration_Clickhouse_case
+	case *integration_Aws:
+		return Integration_Aws_case
+	case *integration_Hubspot:
+		return Integration_Hubspot_case
+	case *integration_Manual_:
+		return Integration_Manual_case
+	case *integration_Vercel_:
+		return Integration_Vercel_case
+	case *integration_Calendly_:
+		return Integration_Calendly_case
+	case *integration_Sentry_:
+		return Integration_Sentry_case
+	case *integration_Buildkite_:
+		return Integration_Buildkite_case
+	case *integration_Hex_:
+		return Integration_Hex_case
+	case *integration_Fivetran_:
+		return Integration_Fivetran_case
 	default:
 		return Integration_Integration_not_set_case
 	}
@@ -1286,6 +2355,9 @@ type Integration_builder struct {
 
 	// Name of the integration of the format "integrations/{integration}".
 	Name *string
+	// Link to the integration's page in the Oblique app, for example
+	// "https://us.oblique.security/integrations/abc".
+	Uri *string
 	// How this integration is managed. Set automatically by the server based
 	// on the calling client. Omitted from responses when the integration is
 	// manually managed (the default).
@@ -1299,7 +2371,7 @@ type Integration_builder struct {
 	DeleteTime *timestamppb.Timestamp
 	// The time a person last connected new credentials for the integration, for
 	// example by adding it, reauthorizing it, or reinstalling its app. Automatic
-	// token refreshes don't change it.
+	// token refreshes don't change this time.
 	CredentialUpdateTime *timestamppb.Timestamp
 	// The ID of the OAuth client the integration authenticates with for
 	// integrations like Tailscale and 1Password. Required when such an
@@ -1310,6 +2382,11 @@ type Integration_builder struct {
 	// authenticates with OAuth client credentials is created, and never returned
 	// by the API. Provide alongside client_id to rotate client.
 	ClientSecret *string
+	// The API key the integration authenticates with, for integrations like
+	// Claude Console. Required when such an integration is created, rejected for
+	// other types, and never returned by the API. Provide it again to rotate the
+	// key.
+	ApiKey *string
 	// The user who last connected new credentials for the integration, at
 	// credential_update_time. Unset if they were connected by something other
 	// than a user, such as a service account.
@@ -1335,45 +2412,68 @@ type Integration_builder struct {
 	Tailscale     *Integration_Tailscale
 	Onepassword   *Integration_OnePassword
 	Gong          *Integration_Gong
+	Attio         *Integration_Attio
+	Supabase      *Integration_Supabase
+	Apollo        *Integration_Apollo
+	Openai        *Integration_OpenAI
+	Clickhouse    *Integration_ClickHouse
+	Aws           *Integration_AWS
+	Hubspot       *Integration_HubSpot
+	Manual        *Integration_Manual
+	Vercel        *Integration_Vercel
+	Calendly      *Integration_Calendly
+	Sentry        *Integration_Sentry
+	Buildkite     *Integration_Buildkite
+	Hex           *Integration_Hex
+	Fivetran      *Integration_Fivetran
 	// -- end of xxx_hidden_Integration
 	// The number of users that the system contains.
 	UserCount *int32
 	// The number of resources that the system manages.
 	ResourceCount *int32
 	// The number of accounts the integration reports, deactivated accounts
-	// included. Matches what ListIntegrationAccounts returns for it.
+	// included. Matches what ListIntegrationAccounts returns for the integration.
 	AccountCount *int32
 	// The number of user attributes the integration syncs.
 	AttributeCount *int32
-	// The number of resources that have been pushed to the integration.
-	ResourcePushCount *int32
-	// The number of resources that have been pulled from the integration.
-	ResourcePullCount *int32
-	// Whether the integration can push to at least one of the objects it reports.
-	// Some of its write capabilities may still be unavailable. Determined by the
-	// access the integration was granted, and re-evaluated on every sync.
-	SupportsPush *bool
+	// Whether Oblique reads from or also writes to the external system.
+	// Determined by the access the integration was granted, and re-evaluated on
+	// every sync.
+	Mode *Integration_Mode
 	// Whether the integration is a source of directory users and the attributes
-	// held against them. Only such an integration may be named the source of a
-	// core attribute. Reported by the integration's syncer, so it is unset until
-	// the integration has synced once.
+	// held against those users. Only such an integration may be named the source
+	// of a core attribute. Reported by the integration's syncer, so it is unset
+	// until the integration has synced once.
 	SyncsUserAttributes *bool
-	// Whether the integration reports users' profile photos. Only such an
-	// integration may be named the source of profile photos. Reported by the
+	// Whether the integration reports users' profile pictures. Only such an
+	// integration may be named the source of profile pictures. Reported by the
 	// integration's syncer, so it is unset until the integration has synced once.
 	SyncsUserPictures *bool
 	// Whether the integration is missing access that Oblique asks for, which is
-	// granted by reconnecting it. Re-evaluated on every sync.
+	// granted by reconnecting the integration. Re-evaluated on every sync.
 	NeedsReauth *bool
-	// When Oblique expects to sync the integration again, recorded at the end of
-	// every sync. An integration is synced again once its interval has passed,
-	// the part of the request budget its last sync spent has come back, and any
-	// rate limit that sync hit has reset, so a large organization or a busy API
-	// pushes this further out.
+	// When Oblique expects to sync the integration again. Some integrations are
+	// synced in parts, such as their users and accounts or a kind of resource,
+	// each on its own schedule, and this is the earliest of them. A part is
+	// synced again once the sync interval has passed and the integration's rate
+	// limits have room for another sync, so a large organization or a busy API
+	// pushes this further out. Each execution reports when its own part syncs
+	// again.
 	//
 	// Unset until the integration has synced once, and for the integrations
 	// whose syncers don't report a schedule.
 	NextSyncTime *timestamppb.Timestamp
+	// The provider's admin console for the integration's tenant, where an admin
+	// manages its members and settings. Unset when the provider's console can't
+	// be addressed from what the integration knows about its tenant.
+	AdminUri *string
+	// The provider's list of the members of the integration's tenant. Unset when
+	// it can't be addressed from what the integration knows about its tenant.
+	MembersUri *string
+	// The slug of the app the integration connects, matching that app's slug in
+	// the app catalog, such as "claude-console". For a manual integration, the
+	// slug of the app it tracks.
+	AppSlug *string
 }
 
 func (b0 Integration_builder) Build() *Integration {
@@ -1381,12 +2481,16 @@ func (b0 Integration_builder) Build() *Integration {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 26)
 		x.xxx_hidden_Name = b.Name
+	}
+	if b.Uri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 26)
+		x.xxx_hidden_Uri = b.Uri
 	}
 	x.xxx_hidden_Management = b.Management
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 26)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
@@ -1394,19 +2498,23 @@ func (b0 Integration_builder) Build() *Integration {
 	x.xxx_hidden_DeleteTime = b.DeleteTime
 	x.xxx_hidden_CredentialUpdateTime = b.CredentialUpdateTime
 	if b.ClientId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 26)
 		x.xxx_hidden_ClientId = b.ClientId
 	}
 	if b.ClientSecret != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 26)
 		x.xxx_hidden_ClientSecret = b.ClientSecret
 	}
+	if b.ApiKey != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 26)
+		x.xxx_hidden_ApiKey = b.ApiKey
+	}
 	if b.Connector != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 26)
 		x.xxx_hidden_Connector = b.Connector
 	}
 	if b.InstallLinkValue != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 12, 26)
 		x.xxx_hidden_InstallLinkValue = b.InstallLinkValue
 	}
 	if b.Okta != nil {
@@ -1451,47 +2559,93 @@ func (b0 Integration_builder) Build() *Integration {
 	if b.Gong != nil {
 		x.xxx_hidden_Integration = &integration_Gong_{b.Gong}
 	}
+	if b.Attio != nil {
+		x.xxx_hidden_Integration = &integration_Attio_{b.Attio}
+	}
+	if b.Supabase != nil {
+		x.xxx_hidden_Integration = &integration_Supabase_{b.Supabase}
+	}
+	if b.Apollo != nil {
+		x.xxx_hidden_Integration = &integration_Apollo_{b.Apollo}
+	}
+	if b.Openai != nil {
+		x.xxx_hidden_Integration = &integration_Openai{b.Openai}
+	}
+	if b.Clickhouse != nil {
+		x.xxx_hidden_Integration = &integration_Clickhouse{b.Clickhouse}
+	}
+	if b.Aws != nil {
+		x.xxx_hidden_Integration = &integration_Aws{b.Aws}
+	}
+	if b.Hubspot != nil {
+		x.xxx_hidden_Integration = &integration_Hubspot{b.Hubspot}
+	}
+	if b.Manual != nil {
+		x.xxx_hidden_Integration = &integration_Manual_{b.Manual}
+	}
+	if b.Vercel != nil {
+		x.xxx_hidden_Integration = &integration_Vercel_{b.Vercel}
+	}
+	if b.Calendly != nil {
+		x.xxx_hidden_Integration = &integration_Calendly_{b.Calendly}
+	}
+	if b.Sentry != nil {
+		x.xxx_hidden_Integration = &integration_Sentry_{b.Sentry}
+	}
+	if b.Buildkite != nil {
+		x.xxx_hidden_Integration = &integration_Buildkite_{b.Buildkite}
+	}
+	if b.Hex != nil {
+		x.xxx_hidden_Integration = &integration_Hex_{b.Hex}
+	}
+	if b.Fivetran != nil {
+		x.xxx_hidden_Integration = &integration_Fivetran_{b.Fivetran}
+	}
 	if b.UserCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 12, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 26)
 		x.xxx_hidden_UserCount = *b.UserCount
 	}
 	if b.ResourceCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 26)
 		x.xxx_hidden_ResourceCount = *b.ResourceCount
 	}
 	if b.AccountCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 16, 26)
 		x.xxx_hidden_AccountCount = *b.AccountCount
 	}
 	if b.AttributeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 17, 26)
 		x.xxx_hidden_AttributeCount = *b.AttributeCount
 	}
-	if b.ResourcePushCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 16, 23)
-		x.xxx_hidden_ResourcePushCount = *b.ResourcePushCount
-	}
-	if b.ResourcePullCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 17, 23)
-		x.xxx_hidden_ResourcePullCount = *b.ResourcePullCount
-	}
-	if b.SupportsPush != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 18, 23)
-		x.xxx_hidden_SupportsPush = *b.SupportsPush
+	if b.Mode != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 18, 26)
+		x.xxx_hidden_Mode = *b.Mode
 	}
 	if b.SyncsUserAttributes != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 19, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 19, 26)
 		x.xxx_hidden_SyncsUserAttributes = *b.SyncsUserAttributes
 	}
 	if b.SyncsUserPictures != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 20, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 20, 26)
 		x.xxx_hidden_SyncsUserPictures = *b.SyncsUserPictures
 	}
 	if b.NeedsReauth != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 21, 23)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 21, 26)
 		x.xxx_hidden_NeedsReauth = *b.NeedsReauth
 	}
 	x.xxx_hidden_NextSyncTime = b.NextSyncTime
+	if b.AdminUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 23, 26)
+		x.xxx_hidden_AdminUri = b.AdminUri
+	}
+	if b.MembersUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 24, 26)
+		x.xxx_hidden_MembersUri = b.MembersUri
+	}
+	if b.AppSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 25, 26)
+		x.xxx_hidden_AppSlug = b.AppSlug
+	}
 	return m0
 }
 
@@ -1565,6 +2719,62 @@ type integration_Gong_ struct {
 	Gong *Integration_Gong `protobuf:"bytes,35,opt,name=gong,oneof"`
 }
 
+type integration_Attio_ struct {
+	Attio *Integration_Attio `protobuf:"bytes,41,opt,name=attio,oneof"`
+}
+
+type integration_Supabase_ struct {
+	Supabase *Integration_Supabase `protobuf:"bytes,42,opt,name=supabase,oneof"`
+}
+
+type integration_Apollo_ struct {
+	Apollo *Integration_Apollo `protobuf:"bytes,44,opt,name=apollo,oneof"`
+}
+
+type integration_Openai struct {
+	Openai *Integration_OpenAI `protobuf:"bytes,45,opt,name=openai,oneof"`
+}
+
+type integration_Clickhouse struct {
+	Clickhouse *Integration_ClickHouse `protobuf:"bytes,46,opt,name=clickhouse,oneof"`
+}
+
+type integration_Aws struct {
+	Aws *Integration_AWS `protobuf:"bytes,47,opt,name=aws,oneof"`
+}
+
+type integration_Hubspot struct {
+	Hubspot *Integration_HubSpot `protobuf:"bytes,48,opt,name=hubspot,oneof"`
+}
+
+type integration_Manual_ struct {
+	Manual *Integration_Manual `protobuf:"bytes,49,opt,name=manual,oneof"`
+}
+
+type integration_Vercel_ struct {
+	Vercel *Integration_Vercel `protobuf:"bytes,50,opt,name=vercel,oneof"`
+}
+
+type integration_Calendly_ struct {
+	Calendly *Integration_Calendly `protobuf:"bytes,51,opt,name=calendly,oneof"`
+}
+
+type integration_Sentry_ struct {
+	Sentry *Integration_Sentry `protobuf:"bytes,52,opt,name=sentry,oneof"`
+}
+
+type integration_Buildkite_ struct {
+	Buildkite *Integration_Buildkite `protobuf:"bytes,53,opt,name=buildkite,oneof"`
+}
+
+type integration_Hex_ struct {
+	Hex *Integration_Hex `protobuf:"bytes,54,opt,name=hex,oneof"`
+}
+
+type integration_Fivetran_ struct {
+	Fivetran *Integration_Fivetran `protobuf:"bytes,55,opt,name=fivetran,oneof"`
+}
+
 func (*integration_Okta_) isIntegration_Integration() {}
 
 func (*integration_Google_) isIntegration_Integration() {}
@@ -1592,6 +2802,34 @@ func (*integration_Tailscale_) isIntegration_Integration() {}
 func (*integration_Onepassword) isIntegration_Integration() {}
 
 func (*integration_Gong_) isIntegration_Integration() {}
+
+func (*integration_Attio_) isIntegration_Integration() {}
+
+func (*integration_Supabase_) isIntegration_Integration() {}
+
+func (*integration_Apollo_) isIntegration_Integration() {}
+
+func (*integration_Openai) isIntegration_Integration() {}
+
+func (*integration_Clickhouse) isIntegration_Integration() {}
+
+func (*integration_Aws) isIntegration_Integration() {}
+
+func (*integration_Hubspot) isIntegration_Integration() {}
+
+func (*integration_Manual_) isIntegration_Integration() {}
+
+func (*integration_Vercel_) isIntegration_Integration() {}
+
+func (*integration_Calendly_) isIntegration_Integration() {}
+
+func (*integration_Sentry_) isIntegration_Integration() {}
+
+func (*integration_Buildkite_) isIntegration_Integration() {}
+
+func (*integration_Hex_) isIntegration_Integration() {}
+
+func (*integration_Fivetran_) isIntegration_Integration() {}
 
 // An IntegrationOwner is a user, team, or group that owns an integration. The
 // user who adds an integration is made its first owner.
@@ -1763,18 +3001,19 @@ func (b0 IntegrationOwner_builder) Build() *IntegrationOwner {
 }
 
 type IntegrationExecution struct {
-	state                  protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Name        *string                    `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_DisplayName *string                    `protobuf:"bytes,7,opt,name=display_name,json=displayName"`
-	xxx_hidden_CreateTime  *timestamppb.Timestamp     `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
-	xxx_hidden_UpdateTime  *timestamppb.Timestamp     `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
-	xxx_hidden_State       IntegrationExecution_State `protobuf:"varint,4,opt,name=state,enum=oblique.security.v1.IntegrationExecution_State"`
-	xxx_hidden_EventCount  int64                      `protobuf:"varint,6,opt,name=event_count,json=eventCount"`
-	xxx_hidden_Error       *status.Status             `protobuf:"bytes,5,opt,name=error"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
+	xxx_hidden_Name         *string                    `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_DisplayName  *string                    `protobuf:"bytes,7,opt,name=display_name,json=displayName"`
+	xxx_hidden_CreateTime   *timestamppb.Timestamp     `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime   *timestamppb.Timestamp     `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
+	xxx_hidden_State        IntegrationExecution_State `protobuf:"varint,4,opt,name=state,enum=oblique.security.v1.IntegrationExecution_State"`
+	xxx_hidden_EventCount   int64                      `protobuf:"varint,6,opt,name=event_count,json=eventCount"`
+	xxx_hidden_Error        *status.Status             `protobuf:"bytes,5,opt,name=error"`
+	xxx_hidden_NextSyncTime *timestamppb.Timestamp     `protobuf:"bytes,8,opt,name=next_sync_time,json=nextSyncTime"`
+	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
+	XXX_presence            [1]uint32
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *IntegrationExecution) Reset() {
@@ -1859,14 +3098,21 @@ func (x *IntegrationExecution) GetError() *status.Status {
 	return nil
 }
 
+func (x *IntegrationExecution) GetNextSyncTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_NextSyncTime
+	}
+	return nil
+}
+
 func (x *IntegrationExecution) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *IntegrationExecution) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
 }
 
 func (x *IntegrationExecution) SetCreateTime(v *timestamppb.Timestamp) {
@@ -1879,16 +3125,20 @@ func (x *IntegrationExecution) SetUpdateTime(v *timestamppb.Timestamp) {
 
 func (x *IntegrationExecution) SetState(v IntegrationExecution_State) {
 	x.xxx_hidden_State = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 8)
 }
 
 func (x *IntegrationExecution) SetEventCount(v int64) {
 	x.xxx_hidden_EventCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 8)
 }
 
 func (x *IntegrationExecution) SetError(v *status.Status) {
 	x.xxx_hidden_Error = v
+}
+
+func (x *IntegrationExecution) SetNextSyncTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_NextSyncTime = v
 }
 
 func (x *IntegrationExecution) HasName() bool {
@@ -1940,6 +3190,13 @@ func (x *IntegrationExecution) HasError() bool {
 	return x.xxx_hidden_Error != nil
 }
 
+func (x *IntegrationExecution) HasNextSyncTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_NextSyncTime != nil
+}
+
 func (x *IntegrationExecution) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -1972,6 +3229,10 @@ func (x *IntegrationExecution) ClearError() {
 	x.xxx_hidden_Error = nil
 }
 
+func (x *IntegrationExecution) ClearNextSyncTime() {
+	x.xxx_hidden_NextSyncTime = nil
+}
+
 type IntegrationExecution_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -1989,6 +3250,14 @@ type IntegrationExecution_builder struct {
 	EventCount *int64
 	// The error result of the operation in case of failure.
 	Error *status.Status
+	// When Oblique expects to sync this part of the integration again, recorded
+	// once the execution completes. Each part is scheduled on its own: once the
+	// sync interval has passed and the rate limits it draws on have room for
+	// another sync.
+	//
+	// Unset while the execution is active, and for a sync that was run once
+	// rather than on a schedule.
+	NextSyncTime *timestamppb.Timestamp
 }
 
 func (b0 IntegrationExecution_builder) Build() *IntegrationExecution {
@@ -1996,40 +3265,42 @@ func (b0 IntegrationExecution_builder) Build() *IntegrationExecution {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	if b.State != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 8)
 		x.xxx_hidden_State = *b.State
 	}
 	if b.EventCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 8)
 		x.xxx_hidden_EventCount = *b.EventCount
 	}
 	x.xxx_hidden_Error = b.Error
+	x.xxx_hidden_NextSyncTime = b.NextSyncTime
 	return m0
 }
 
 type IntegrationAttribute struct {
-	state                  protoimpl.MessageState         `protogen:"opaque.v1"`
-	xxx_hidden_Name        *string                        `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_CreateTime  *timestamppb.Timestamp         `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
-	xxx_hidden_UpdateTime  *timestamppb.Timestamp         `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
-	xxx_hidden_Key         *string                        `protobuf:"bytes,4,opt,name=key"`
-	xxx_hidden_Values      *[]*IntegrationAttribute_Value `protobuf:"bytes,5,rep,name=values"`
-	xxx_hidden_ValueCount  int64                          `protobuf:"varint,7,opt,name=value_count,json=valueCount"`
-	xxx_hidden_UnsetCount  int64                          `protobuf:"varint,6,opt,name=unset_count,json=unsetCount"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                    protoimpl.MessageState         `protogen:"opaque.v1"`
+	xxx_hidden_Name          *string                        `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_CreateTime    *timestamppb.Timestamp         `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime    *timestamppb.Timestamp         `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
+	xxx_hidden_Key           *string                        `protobuf:"bytes,4,opt,name=key"`
+	xxx_hidden_Values        *[]*IntegrationAttribute_Value `protobuf:"bytes,5,rep,name=values"`
+	xxx_hidden_ValueCount    int64                          `protobuf:"varint,7,opt,name=value_count,json=valueCount"`
+	xxx_hidden_UnsetCount    int64                          `protobuf:"varint,6,opt,name=unset_count,json=unsetCount"`
+	xxx_hidden_CoreAttribute CoreAttribute                  `protobuf:"varint,8,opt,name=core_attribute,json=coreAttribute,enum=oblique.security.v1.CoreAttribute"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *IntegrationAttribute) Reset() {
@@ -2114,9 +3385,18 @@ func (x *IntegrationAttribute) GetUnsetCount() int64 {
 	return 0
 }
 
+func (x *IntegrationAttribute) GetCoreAttribute() CoreAttribute {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 7) {
+			return x.xxx_hidden_CoreAttribute
+		}
+	}
+	return CoreAttribute_CORE_ATTRIBUTE_UNSPECIFIED
+}
+
 func (x *IntegrationAttribute) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *IntegrationAttribute) SetCreateTime(v *timestamppb.Timestamp) {
@@ -2129,7 +3409,7 @@ func (x *IntegrationAttribute) SetUpdateTime(v *timestamppb.Timestamp) {
 
 func (x *IntegrationAttribute) SetKey(v string) {
 	x.xxx_hidden_Key = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *IntegrationAttribute) SetValues(v []*IntegrationAttribute_Value) {
@@ -2138,12 +3418,17 @@ func (x *IntegrationAttribute) SetValues(v []*IntegrationAttribute_Value) {
 
 func (x *IntegrationAttribute) SetValueCount(v int64) {
 	x.xxx_hidden_ValueCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 8)
 }
 
 func (x *IntegrationAttribute) SetUnsetCount(v int64) {
 	x.xxx_hidden_UnsetCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+}
+
+func (x *IntegrationAttribute) SetCoreAttribute(v CoreAttribute) {
+	x.xxx_hidden_CoreAttribute = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 8)
 }
 
 func (x *IntegrationAttribute) HasName() bool {
@@ -2188,6 +3473,13 @@ func (x *IntegrationAttribute) HasUnsetCount() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
 }
 
+func (x *IntegrationAttribute) HasCoreAttribute() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
 func (x *IntegrationAttribute) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -2216,6 +3508,11 @@ func (x *IntegrationAttribute) ClearUnsetCount() {
 	x.xxx_hidden_UnsetCount = 0
 }
 
+func (x *IntegrationAttribute) ClearCoreAttribute() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_CoreAttribute = CoreAttribute_CORE_ATTRIBUTE_UNSPECIFIED
+}
+
 type IntegrationAttribute_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -2234,6 +3531,9 @@ type IntegrationAttribute_builder struct {
 	ValueCount *int64
 	// The number of users that don't have this field set.
 	UnsetCount *int64
+	// The core attribute this attribute reports, when the integration can be
+	// chosen as that core attribute's source. Unspecified otherwise.
+	CoreAttribute *CoreAttribute
 }
 
 func (b0 IntegrationAttribute_builder) Build() *IntegrationAttribute {
@@ -2241,23 +3541,27 @@ func (b0 IntegrationAttribute_builder) Build() *IntegrationAttribute {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Name = b.Name
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	if b.Key != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_Key = b.Key
 	}
 	x.xxx_hidden_Values = &b.Values
 	if b.ValueCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 8)
 		x.xxx_hidden_ValueCount = *b.ValueCount
 	}
 	if b.UnsetCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
 		x.xxx_hidden_UnsetCount = *b.UnsetCount
+	}
+	if b.CoreAttribute != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 8)
+		x.xxx_hidden_CoreAttribute = *b.CoreAttribute
 	}
 	return m0
 }
@@ -2267,20 +3571,23 @@ func (b0 IntegrationAttribute_builder) Build() *IntegrationAttribute {
 // reports, whether or not it maps to a directory user. A user with profiles in
 // many integrations has one IntegrationAccount per integration.
 type IntegrationAccount struct {
-	state                   protoimpl.MessageState          `protogen:"opaque.v1"`
-	xxx_hidden_Name         *string                         `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_CreateTime   *timestamppb.Timestamp          `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
-	xxx_hidden_UpdateTime   *timestamppb.Timestamp          `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
-	xxx_hidden_DeleteTime   *timestamppb.Timestamp          `protobuf:"bytes,12,opt,name=delete_time,json=deleteTime"`
-	xxx_hidden_AccountId    *string                         `protobuf:"bytes,4,opt,name=account_id,json=accountId"`
-	xxx_hidden_User         *string                         `protobuf:"bytes,5,opt,name=user"`
-	xxx_hidden_Account      isIntegrationAccount_Account    `protobuf_oneof:"account"`
-	xxx_hidden_DisplayName  *string                         `protobuf:"bytes,7,opt,name=display_name,json=displayName"`
-	xxx_hidden_SecondFactor IntegrationAccount_SecondFactor `protobuf:"varint,19,opt,name=second_factor,json=secondFactor,enum=oblique.security.v1.IntegrationAccount_SecondFactor"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state                            protoimpl.MessageState          `protogen:"opaque.v1"`
+	xxx_hidden_Name                  *string                         `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_CreateTime            *timestamppb.Timestamp          `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime            *timestamppb.Timestamp          `protobuf:"bytes,3,opt,name=update_time,json=updateTime"`
+	xxx_hidden_DeleteTime            *timestamppb.Timestamp          `protobuf:"bytes,12,opt,name=delete_time,json=deleteTime"`
+	xxx_hidden_AccountId             *string                         `protobuf:"bytes,4,opt,name=account_id,json=accountId"`
+	xxx_hidden_User                  *string                         `protobuf:"bytes,5,opt,name=user"`
+	xxx_hidden_RequiresManualLinking bool                            `protobuf:"varint,24,opt,name=requires_manual_linking,json=requiresManualLinking"`
+	xxx_hidden_Account               isIntegrationAccount_Account    `protobuf_oneof:"account"`
+	xxx_hidden_DisplayName           *string                         `protobuf:"bytes,7,opt,name=display_name,json=displayName"`
+	xxx_hidden_Email                 *string                         `protobuf:"bytes,25,opt,name=email"`
+	xxx_hidden_SecondFactor          IntegrationAccount_SecondFactor `protobuf:"varint,19,opt,name=second_factor,json=secondFactor,enum=oblique.security.v1.IntegrationAccount_SecondFactor"`
+	xxx_hidden_State                 IntegrationAccount_State        `protobuf:"varint,34,opt,name=state,enum=oblique.security.v1.IntegrationAccount_State"`
+	XXX_raceDetectHookData           protoimpl.RaceDetectHookData
+	XXX_presence                     [1]uint32
+	unknownFields                    protoimpl.UnknownFields
+	sizeCache                        protoimpl.SizeCache
 }
 
 func (x *IntegrationAccount) Reset() {
@@ -2357,6 +3664,13 @@ func (x *IntegrationAccount) GetUser() string {
 		return ""
 	}
 	return ""
+}
+
+func (x *IntegrationAccount) GetRequiresManualLinking() bool {
+	if x != nil {
+		return x.xxx_hidden_RequiresManualLinking
+	}
+	return false
 }
 
 func (x *IntegrationAccount) GetSlack() *IntegrationAccount_Slack {
@@ -2485,6 +3799,132 @@ func (x *IntegrationAccount) GetGong() *IntegrationAccount_Gong {
 	return nil
 }
 
+func (x *IntegrationAccount) GetAttio() *IntegrationAccount_Attio {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Attio_); ok {
+			return x.Attio
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetSupabase() *IntegrationAccount_Supabase {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Supabase_); ok {
+			return x.Supabase
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetApollo() *IntegrationAccount_Apollo {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Apollo_); ok {
+			return x.Apollo
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetOpenai() *IntegrationAccount_OpenAI {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Openai); ok {
+			return x.Openai
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetClickhouse() *IntegrationAccount_ClickHouse {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Clickhouse); ok {
+			return x.Clickhouse
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetAws() *IntegrationAccount_AWS {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Aws); ok {
+			return x.Aws
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetHubspot() *IntegrationAccount_HubSpot {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Hubspot); ok {
+			return x.Hubspot
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetVercel() *IntegrationAccount_Vercel {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Vercel_); ok {
+			return x.Vercel
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetManual() *IntegrationAccount_Manual {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Manual_); ok {
+			return x.Manual
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetCalendly() *IntegrationAccount_Calendly {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Calendly_); ok {
+			return x.Calendly
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetSentry() *IntegrationAccount_Sentry {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Sentry_); ok {
+			return x.Sentry
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetBuildkite() *IntegrationAccount_Buildkite {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Buildkite_); ok {
+			return x.Buildkite
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetHex() *IntegrationAccount_Hex {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Hex_); ok {
+			return x.Hex
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationAccount) GetFivetran() *IntegrationAccount_Fivetran {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Account.(*integrationAccount_Fivetran_); ok {
+			return x.Fivetran
+		}
+	}
+	return nil
+}
+
 func (x *IntegrationAccount) GetDisplayName() string {
 	if x != nil {
 		if x.xxx_hidden_DisplayName != nil {
@@ -2495,18 +3935,37 @@ func (x *IntegrationAccount) GetDisplayName() string {
 	return ""
 }
 
+func (x *IntegrationAccount) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *IntegrationAccount) GetSecondFactor() IntegrationAccount_SecondFactor {
 	if x != nil {
-		if protoimpl.X.Present(&(x.XXX_presence[0]), 8) {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 10) {
 			return x.xxx_hidden_SecondFactor
 		}
 	}
 	return IntegrationAccount_SECOND_FACTOR_UNSPECIFIED
 }
 
+func (x *IntegrationAccount) GetState() IntegrationAccount_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 11) {
+			return x.xxx_hidden_State
+		}
+	}
+	return IntegrationAccount_STATE_UNSPECIFIED
+}
+
 func (x *IntegrationAccount) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 12)
 }
 
 func (x *IntegrationAccount) SetCreateTime(v *timestamppb.Timestamp) {
@@ -2523,12 +3982,17 @@ func (x *IntegrationAccount) SetDeleteTime(v *timestamppb.Timestamp) {
 
 func (x *IntegrationAccount) SetAccountId(v string) {
 	x.xxx_hidden_AccountId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 12)
 }
 
 func (x *IntegrationAccount) SetUser(v string) {
 	x.xxx_hidden_User = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 12)
+}
+
+func (x *IntegrationAccount) SetRequiresManualLinking(v bool) {
+	x.xxx_hidden_RequiresManualLinking = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 12)
 }
 
 func (x *IntegrationAccount) SetSlack(v *IntegrationAccount_Slack) {
@@ -2643,14 +4107,136 @@ func (x *IntegrationAccount) SetGong(v *IntegrationAccount_Gong) {
 	x.xxx_hidden_Account = &integrationAccount_Gong_{v}
 }
 
+func (x *IntegrationAccount) SetAttio(v *IntegrationAccount_Attio) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Attio_{v}
+}
+
+func (x *IntegrationAccount) SetSupabase(v *IntegrationAccount_Supabase) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Supabase_{v}
+}
+
+func (x *IntegrationAccount) SetApollo(v *IntegrationAccount_Apollo) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Apollo_{v}
+}
+
+func (x *IntegrationAccount) SetOpenai(v *IntegrationAccount_OpenAI) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Openai{v}
+}
+
+func (x *IntegrationAccount) SetClickhouse(v *IntegrationAccount_ClickHouse) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Clickhouse{v}
+}
+
+func (x *IntegrationAccount) SetAws(v *IntegrationAccount_AWS) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Aws{v}
+}
+
+func (x *IntegrationAccount) SetHubspot(v *IntegrationAccount_HubSpot) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Hubspot{v}
+}
+
+func (x *IntegrationAccount) SetVercel(v *IntegrationAccount_Vercel) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Vercel_{v}
+}
+
+func (x *IntegrationAccount) SetManual(v *IntegrationAccount_Manual) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Manual_{v}
+}
+
+func (x *IntegrationAccount) SetCalendly(v *IntegrationAccount_Calendly) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Calendly_{v}
+}
+
+func (x *IntegrationAccount) SetSentry(v *IntegrationAccount_Sentry) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Sentry_{v}
+}
+
+func (x *IntegrationAccount) SetBuildkite(v *IntegrationAccount_Buildkite) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Buildkite_{v}
+}
+
+func (x *IntegrationAccount) SetHex(v *IntegrationAccount_Hex) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Hex_{v}
+}
+
+func (x *IntegrationAccount) SetFivetran(v *IntegrationAccount_Fivetran) {
+	if v == nil {
+		x.xxx_hidden_Account = nil
+		return
+	}
+	x.xxx_hidden_Account = &integrationAccount_Fivetran_{v}
+}
+
 func (x *IntegrationAccount) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 12)
+}
+
+func (x *IntegrationAccount) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 12)
 }
 
 func (x *IntegrationAccount) SetSecondFactor(v IntegrationAccount_SecondFactor) {
 	x.xxx_hidden_SecondFactor = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 12)
+}
+
+func (x *IntegrationAccount) SetState(v IntegrationAccount_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 12)
 }
 
 func (x *IntegrationAccount) HasName() bool {
@@ -2693,6 +4279,13 @@ func (x *IntegrationAccount) HasUser() bool {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *IntegrationAccount) HasRequiresManualLinking() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
 }
 
 func (x *IntegrationAccount) HasAccount() bool {
@@ -2814,18 +4407,144 @@ func (x *IntegrationAccount) HasGong() bool {
 	return ok
 }
 
+func (x *IntegrationAccount) HasAttio() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Attio_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasSupabase() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Supabase_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasApollo() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Apollo_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasOpenai() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Openai)
+	return ok
+}
+
+func (x *IntegrationAccount) HasClickhouse() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Clickhouse)
+	return ok
+}
+
+func (x *IntegrationAccount) HasAws() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Aws)
+	return ok
+}
+
+func (x *IntegrationAccount) HasHubspot() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Hubspot)
+	return ok
+}
+
+func (x *IntegrationAccount) HasVercel() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Vercel_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasManual() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Manual_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasCalendly() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Calendly_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasSentry() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Sentry_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasBuildkite() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Buildkite_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasHex() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Hex_)
+	return ok
+}
+
+func (x *IntegrationAccount) HasFivetran() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Account.(*integrationAccount_Fivetran_)
+	return ok
+}
+
 func (x *IntegrationAccount) HasDisplayName() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+}
+
+func (x *IntegrationAccount) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
 }
 
 func (x *IntegrationAccount) HasSecondFactor() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 10)
+}
+
+func (x *IntegrationAccount) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 11)
 }
 
 func (x *IntegrationAccount) ClearName() {
@@ -2853,6 +4572,11 @@ func (x *IntegrationAccount) ClearAccountId() {
 func (x *IntegrationAccount) ClearUser() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
 	x.xxx_hidden_User = nil
+}
+
+func (x *IntegrationAccount) ClearRequiresManualLinking() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_RequiresManualLinking = false
 }
 
 func (x *IntegrationAccount) ClearAccount() {
@@ -2943,14 +4667,108 @@ func (x *IntegrationAccount) ClearGong() {
 	}
 }
 
+func (x *IntegrationAccount) ClearAttio() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Attio_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearSupabase() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Supabase_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearApollo() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Apollo_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearOpenai() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Openai); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearClickhouse() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Clickhouse); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearAws() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Aws); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearHubspot() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Hubspot); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearVercel() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Vercel_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearManual() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Manual_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearCalendly() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Calendly_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearSentry() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Sentry_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearBuildkite() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Buildkite_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearHex() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Hex_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
+func (x *IntegrationAccount) ClearFivetran() {
+	if _, ok := x.xxx_hidden_Account.(*integrationAccount_Fivetran_); ok {
+		x.xxx_hidden_Account = nil
+	}
+}
+
 func (x *IntegrationAccount) ClearDisplayName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
 	x.xxx_hidden_DisplayName = nil
 }
 
+func (x *IntegrationAccount) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
+	x.xxx_hidden_Email = nil
+}
+
 func (x *IntegrationAccount) ClearSecondFactor() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 10)
 	x.xxx_hidden_SecondFactor = IntegrationAccount_SECOND_FACTOR_UNSPECIFIED
+}
+
+func (x *IntegrationAccount) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 11)
+	x.xxx_hidden_State = IntegrationAccount_STATE_UNSPECIFIED
 }
 
 const IntegrationAccount_Account_not_set_case case_IntegrationAccount_Account = 0
@@ -2968,6 +4786,20 @@ const IntegrationAccount_Ramp_case case_IntegrationAccount_Account = 20
 const IntegrationAccount_Tailscale_case case_IntegrationAccount_Account = 21
 const IntegrationAccount_Onepassword_case case_IntegrationAccount_Account = 22
 const IntegrationAccount_Gong_case case_IntegrationAccount_Account = 23
+const IntegrationAccount_Attio_case case_IntegrationAccount_Account = 26
+const IntegrationAccount_Supabase_case case_IntegrationAccount_Account = 27
+const IntegrationAccount_Apollo_case case_IntegrationAccount_Account = 28
+const IntegrationAccount_Openai_case case_IntegrationAccount_Account = 29
+const IntegrationAccount_Clickhouse_case case_IntegrationAccount_Account = 30
+const IntegrationAccount_Aws_case case_IntegrationAccount_Account = 31
+const IntegrationAccount_Hubspot_case case_IntegrationAccount_Account = 32
+const IntegrationAccount_Vercel_case case_IntegrationAccount_Account = 33
+const IntegrationAccount_Manual_case case_IntegrationAccount_Account = 35
+const IntegrationAccount_Calendly_case case_IntegrationAccount_Account = 36
+const IntegrationAccount_Sentry_case case_IntegrationAccount_Account = 37
+const IntegrationAccount_Buildkite_case case_IntegrationAccount_Account = 38
+const IntegrationAccount_Hex_case case_IntegrationAccount_Account = 39
+const IntegrationAccount_Fivetran_case case_IntegrationAccount_Account = 40
 
 func (x *IntegrationAccount) WhichAccount() case_IntegrationAccount_Account {
 	if x == nil {
@@ -3002,6 +4834,34 @@ func (x *IntegrationAccount) WhichAccount() case_IntegrationAccount_Account {
 		return IntegrationAccount_Onepassword_case
 	case *integrationAccount_Gong_:
 		return IntegrationAccount_Gong_case
+	case *integrationAccount_Attio_:
+		return IntegrationAccount_Attio_case
+	case *integrationAccount_Supabase_:
+		return IntegrationAccount_Supabase_case
+	case *integrationAccount_Apollo_:
+		return IntegrationAccount_Apollo_case
+	case *integrationAccount_Openai:
+		return IntegrationAccount_Openai_case
+	case *integrationAccount_Clickhouse:
+		return IntegrationAccount_Clickhouse_case
+	case *integrationAccount_Aws:
+		return IntegrationAccount_Aws_case
+	case *integrationAccount_Hubspot:
+		return IntegrationAccount_Hubspot_case
+	case *integrationAccount_Vercel_:
+		return IntegrationAccount_Vercel_case
+	case *integrationAccount_Manual_:
+		return IntegrationAccount_Manual_case
+	case *integrationAccount_Calendly_:
+		return IntegrationAccount_Calendly_case
+	case *integrationAccount_Sentry_:
+		return IntegrationAccount_Sentry_case
+	case *integrationAccount_Buildkite_:
+		return IntegrationAccount_Buildkite_case
+	case *integrationAccount_Hex_:
+		return IntegrationAccount_Hex_case
+	case *integrationAccount_Fivetran_:
+		return IntegrationAccount_Fivetran_case
 	default:
 		return IntegrationAccount_Account_not_set_case
 	}
@@ -3024,7 +4884,12 @@ type IntegrationAccount_builder struct {
 	AccountId *string
 	// The directory user this account maps to, matched on an identity field (such
 	// as email) where possible. Empty when no authoritative user matches.
+	// Settable for a manual integration's accounts.
 	User *string
+	// Whether an admin unlinked the account from a directory user. Syncs leave
+	// such an account matched to nobody, so only linking it again by hand sets a
+	// user.
+	RequiresManualLinking *bool
 	// The integration-specific profile. Exactly one variant is set; multiple
 	// accounts of the same type can exist across different integration instances.
 
@@ -3043,13 +4908,33 @@ type IntegrationAccount_builder struct {
 	Tailscale     *IntegrationAccount_Tailscale
 	Onepassword   *IntegrationAccount_OnePassword
 	Gong          *IntegrationAccount_Gong
+	Attio         *IntegrationAccount_Attio
+	Supabase      *IntegrationAccount_Supabase
+	Apollo        *IntegrationAccount_Apollo
+	Openai        *IntegrationAccount_OpenAI
+	Clickhouse    *IntegrationAccount_ClickHouse
+	Aws           *IntegrationAccount_AWS
+	Hubspot       *IntegrationAccount_HubSpot
+	Vercel        *IntegrationAccount_Vercel
+	// Required for a manual integration's accounts.
+	Manual    *IntegrationAccount_Manual
+	Calendly  *IntegrationAccount_Calendly
+	Sentry    *IntegrationAccount_Sentry
+	Buildkite *IntegrationAccount_Buildkite
+	Hex       *IntegrationAccount_Hex
+	Fivetran  *IntegrationAccount_Fivetran
 	// -- end of xxx_hidden_Account
 	// Human-readable display name for this account, derived from the
 	// integration-specific profile.
 	DisplayName *string
+	// The email address the integration reports for this account. Empty when it
+	// reports none.
+	Email *string
 	// Whether the account signs in with a second factor, as reported by the
-	// integration that owns it.
+	// integration that owns the account.
 	SecondFactor *IntegrationAccount_SecondFactor
+	// The state of the account.
+	State *IntegrationAccount_State
 }
 
 func (b0 IntegrationAccount_builder) Build() *IntegrationAccount {
@@ -3057,19 +4942,23 @@ func (b0 IntegrationAccount_builder) Build() *IntegrationAccount {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 12)
 		x.xxx_hidden_Name = b.Name
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_DeleteTime = b.DeleteTime
 	if b.AccountId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 12)
 		x.xxx_hidden_AccountId = b.AccountId
 	}
 	if b.User != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 12)
 		x.xxx_hidden_User = b.User
+	}
+	if b.RequiresManualLinking != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 12)
+		x.xxx_hidden_RequiresManualLinking = *b.RequiresManualLinking
 	}
 	if b.Slack != nil {
 		x.xxx_hidden_Account = &integrationAccount_Slack_{b.Slack}
@@ -3113,13 +5002,63 @@ func (b0 IntegrationAccount_builder) Build() *IntegrationAccount {
 	if b.Gong != nil {
 		x.xxx_hidden_Account = &integrationAccount_Gong_{b.Gong}
 	}
+	if b.Attio != nil {
+		x.xxx_hidden_Account = &integrationAccount_Attio_{b.Attio}
+	}
+	if b.Supabase != nil {
+		x.xxx_hidden_Account = &integrationAccount_Supabase_{b.Supabase}
+	}
+	if b.Apollo != nil {
+		x.xxx_hidden_Account = &integrationAccount_Apollo_{b.Apollo}
+	}
+	if b.Openai != nil {
+		x.xxx_hidden_Account = &integrationAccount_Openai{b.Openai}
+	}
+	if b.Clickhouse != nil {
+		x.xxx_hidden_Account = &integrationAccount_Clickhouse{b.Clickhouse}
+	}
+	if b.Aws != nil {
+		x.xxx_hidden_Account = &integrationAccount_Aws{b.Aws}
+	}
+	if b.Hubspot != nil {
+		x.xxx_hidden_Account = &integrationAccount_Hubspot{b.Hubspot}
+	}
+	if b.Vercel != nil {
+		x.xxx_hidden_Account = &integrationAccount_Vercel_{b.Vercel}
+	}
+	if b.Manual != nil {
+		x.xxx_hidden_Account = &integrationAccount_Manual_{b.Manual}
+	}
+	if b.Calendly != nil {
+		x.xxx_hidden_Account = &integrationAccount_Calendly_{b.Calendly}
+	}
+	if b.Sentry != nil {
+		x.xxx_hidden_Account = &integrationAccount_Sentry_{b.Sentry}
+	}
+	if b.Buildkite != nil {
+		x.xxx_hidden_Account = &integrationAccount_Buildkite_{b.Buildkite}
+	}
+	if b.Hex != nil {
+		x.xxx_hidden_Account = &integrationAccount_Hex_{b.Hex}
+	}
+	if b.Fivetran != nil {
+		x.xxx_hidden_Account = &integrationAccount_Fivetran_{b.Fivetran}
+	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 12)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 12)
+		x.xxx_hidden_Email = b.Email
+	}
 	if b.SecondFactor != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 12)
 		x.xxx_hidden_SecondFactor = *b.SecondFactor
+	}
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 12)
+		x.xxx_hidden_State = *b.State
 	}
 	return m0
 }
@@ -3194,6 +5133,63 @@ type integrationAccount_Gong_ struct {
 	Gong *IntegrationAccount_Gong `protobuf:"bytes,23,opt,name=gong,oneof"`
 }
 
+type integrationAccount_Attio_ struct {
+	Attio *IntegrationAccount_Attio `protobuf:"bytes,26,opt,name=attio,oneof"`
+}
+
+type integrationAccount_Supabase_ struct {
+	Supabase *IntegrationAccount_Supabase `protobuf:"bytes,27,opt,name=supabase,oneof"`
+}
+
+type integrationAccount_Apollo_ struct {
+	Apollo *IntegrationAccount_Apollo `protobuf:"bytes,28,opt,name=apollo,oneof"`
+}
+
+type integrationAccount_Openai struct {
+	Openai *IntegrationAccount_OpenAI `protobuf:"bytes,29,opt,name=openai,oneof"`
+}
+
+type integrationAccount_Clickhouse struct {
+	Clickhouse *IntegrationAccount_ClickHouse `protobuf:"bytes,30,opt,name=clickhouse,oneof"`
+}
+
+type integrationAccount_Aws struct {
+	Aws *IntegrationAccount_AWS `protobuf:"bytes,31,opt,name=aws,oneof"`
+}
+
+type integrationAccount_Hubspot struct {
+	Hubspot *IntegrationAccount_HubSpot `protobuf:"bytes,32,opt,name=hubspot,oneof"`
+}
+
+type integrationAccount_Vercel_ struct {
+	Vercel *IntegrationAccount_Vercel `protobuf:"bytes,33,opt,name=vercel,oneof"`
+}
+
+type integrationAccount_Manual_ struct {
+	// Required for a manual integration's accounts.
+	Manual *IntegrationAccount_Manual `protobuf:"bytes,35,opt,name=manual,oneof"`
+}
+
+type integrationAccount_Calendly_ struct {
+	Calendly *IntegrationAccount_Calendly `protobuf:"bytes,36,opt,name=calendly,oneof"`
+}
+
+type integrationAccount_Sentry_ struct {
+	Sentry *IntegrationAccount_Sentry `protobuf:"bytes,37,opt,name=sentry,oneof"`
+}
+
+type integrationAccount_Buildkite_ struct {
+	Buildkite *IntegrationAccount_Buildkite `protobuf:"bytes,38,opt,name=buildkite,oneof"`
+}
+
+type integrationAccount_Hex_ struct {
+	Hex *IntegrationAccount_Hex `protobuf:"bytes,39,opt,name=hex,oneof"`
+}
+
+type integrationAccount_Fivetran_ struct {
+	Fivetran *IntegrationAccount_Fivetran `protobuf:"bytes,40,opt,name=fivetran,oneof"`
+}
+
 func (*integrationAccount_Slack_) isIntegrationAccount_Account() {}
 
 func (*integrationAccount_Github) isIntegrationAccount_Account() {}
@@ -3222,6 +5218,34 @@ func (*integrationAccount_Onepassword) isIntegrationAccount_Account() {}
 
 func (*integrationAccount_Gong_) isIntegrationAccount_Account() {}
 
+func (*integrationAccount_Attio_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Supabase_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Apollo_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Openai) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Clickhouse) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Aws) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Hubspot) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Vercel_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Manual_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Calendly_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Sentry_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Buildkite_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Hex_) isIntegrationAccount_Account() {}
+
+func (*integrationAccount_Fivetran_) isIntegrationAccount_Account() {}
+
 // An integration role is a known role within an integration, naming a level of
 // access that can be granted on the integration's resources.
 type IntegrationRole struct {
@@ -3234,6 +5258,7 @@ type IntegrationRole struct {
 	xxx_hidden_DeleteTime    *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=delete_time,json=deleteTime"`
 	xxx_hidden_Id            *string                `protobuf:"bytes,3,opt,name=id"`
 	xxx_hidden_ResourceKinds []string               `protobuf:"bytes,4,rep,name=resource_kinds,json=resourceKinds"`
+	xxx_hidden_Resources     []string               `protobuf:"bytes,10,rep,name=resources"`
 	xxx_hidden_AccountCount  int32                  `protobuf:"varint,9,opt,name=account_count,json=accountCount"`
 	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
 	XXX_presence             [1]uint32
@@ -3334,6 +5359,13 @@ func (x *IntegrationRole) GetResourceKinds() []string {
 	return nil
 }
 
+func (x *IntegrationRole) GetResources() []string {
+	if x != nil {
+		return x.xxx_hidden_Resources
+	}
+	return nil
+}
+
 func (x *IntegrationRole) GetAccountCount() int32 {
 	if x != nil {
 		return x.xxx_hidden_AccountCount
@@ -3343,17 +5375,17 @@ func (x *IntegrationRole) GetAccountCount() int32 {
 
 func (x *IntegrationRole) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 10)
 }
 
 func (x *IntegrationRole) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 10)
 }
 
 func (x *IntegrationRole) SetDescription(v string) {
 	x.xxx_hidden_Description = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 10)
 }
 
 func (x *IntegrationRole) SetCreateTime(v *timestamppb.Timestamp) {
@@ -3370,16 +5402,20 @@ func (x *IntegrationRole) SetDeleteTime(v *timestamppb.Timestamp) {
 
 func (x *IntegrationRole) SetId(v string) {
 	x.xxx_hidden_Id = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 10)
 }
 
 func (x *IntegrationRole) SetResourceKinds(v []string) {
 	x.xxx_hidden_ResourceKinds = v
 }
 
+func (x *IntegrationRole) SetResources(v []string) {
+	x.xxx_hidden_Resources = v
+}
+
 func (x *IntegrationRole) SetAccountCount(v int32) {
 	x.xxx_hidden_AccountCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 10)
 }
 
 func (x *IntegrationRole) HasName() bool {
@@ -3435,7 +5471,7 @@ func (x *IntegrationRole) HasAccountCount() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
 }
 
 func (x *IntegrationRole) ClearName() {
@@ -3471,7 +5507,7 @@ func (x *IntegrationRole) ClearId() {
 }
 
 func (x *IntegrationRole) ClearAccountCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
 	x.xxx_hidden_AccountCount = 0
 }
 
@@ -3480,9 +5516,9 @@ type IntegrationRole_builder struct {
 
 	// Name of the role, of the format "integrations/{integration}/roles/{role}".
 	Name *string
-	// Human-readable name of the role, as the integration reports it.
+	// Human-readable name of the role, as reported by the integration.
 	DisplayName *string
-	// Human-readable description of the role, as the integration reports it.
+	// Human-readable description of the role, as reported by the integration.
 	// Not set if the integration doesn't describe its roles.
 	Description *string
 	// Create and update timestamps.
@@ -3506,6 +5542,10 @@ type IntegrationRole_builder struct {
 	// This corresponds to the resource metadata oneof, as well as the top level
 	// "kind" string, which can be matched against these values.
 	ResourceKinds []string
+	// The resources this role can be granted on, of the format
+	// "resources/{resource}". If empty, the role can be granted on every
+	// resource of its kinds.
+	Resources []string
 	// The number of accounts that hold this role across the integration's
 	// resources. An account granted the role on several resources is counted
 	// once, and an account matching no directory user is counted too.
@@ -3517,27 +5557,28 @@ func (b0 IntegrationRole_builder) Build() *IntegrationRole {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 10)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 10)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	if b.Description != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 10)
 		x.xxx_hidden_Description = b.Description
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_DeleteTime = b.DeleteTime
 	if b.Id != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 10)
 		x.xxx_hidden_Id = b.Id
 	}
 	x.xxx_hidden_ResourceKinds = b.ResourceKinds
+	x.xxx_hidden_Resources = b.Resources
 	if b.AccountCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 10)
 		x.xxx_hidden_AccountCount = *b.AccountCount
 	}
 	return m0
@@ -4113,15 +6154,25 @@ func (b0 ListIntegrationsResponse_builder) Build() *ListIntegrationsResponse {
 
 // IntegrationMetadata describes a kind of integration Oblique offers.
 type IntegrationMetadata struct {
-	state                    protoimpl.MessageState   `protogen:"opaque.v1"`
-	xxx_hidden_Name          *string                  `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_Auth          IntegrationMetadata_Auth `protobuf:"varint,2,opt,name=auth,enum=oblique.security.v1.IntegrationMetadata_Auth"`
-	xxx_hidden_SupportsWrite bool                     `protobuf:"varint,3,opt,name=supports_write,json=supportsWrite"`
-	xxx_hidden_ComingSoon    bool                     `protobuf:"varint,4,opt,name=coming_soon,json=comingSoon"`
-	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
-	XXX_presence             [1]uint32
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	state                        protoimpl.MessageState               `protogen:"opaque.v1"`
+	xxx_hidden_Name              *string                              `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Auth              IntegrationMetadata_Auth             `protobuf:"varint,2,opt,name=auth,enum=oblique.security.v1.IntegrationMetadata_Auth"`
+	xxx_hidden_SupportsWrite     bool                                 `protobuf:"varint,3,opt,name=supports_write,json=supportsWrite"`
+	xxx_hidden_ComingSoon        bool                                 `protobuf:"varint,4,opt,name=coming_soon,json=comingSoon"`
+	xxx_hidden_DocsUri           *string                              `protobuf:"bytes,5,opt,name=docs_uri,json=docsUri"`
+	xxx_hidden_Description       *string                              `protobuf:"bytes,6,opt,name=description"`
+	xxx_hidden_Categories        []IntegrationMetadata_Category       `protobuf:"varint,7,rep,packed,name=categories,enum=oblique.security.v1.IntegrationMetadata_Category"`
+	xxx_hidden_SyncsAttributes   bool                                 `protobuf:"varint,8,opt,name=syncs_attributes,json=syncsAttributes"`
+	xxx_hidden_CoreAttributes    []CoreAttribute                      `protobuf:"varint,9,rep,packed,name=core_attributes,json=coreAttributes,enum=oblique.security.v1.CoreAttribute"`
+	xxx_hidden_ResourceKinds     *[]*IntegrationMetadata_ResourceKind `protobuf:"bytes,10,rep,name=resource_kinds,json=resourceKinds"`
+	xxx_hidden_TenantNoun        *IntegrationMetadata_Noun            `protobuf:"bytes,11,opt,name=tenant_noun,json=tenantNoun"`
+	xxx_hidden_AccountNoun       *IntegrationMetadata_Noun            `protobuf:"bytes,12,opt,name=account_noun,json=accountNoun"`
+	xxx_hidden_UserAttributeNoun *IntegrationMetadata_Noun            `protobuf:"bytes,13,opt,name=user_attribute_noun,json=userAttributeNoun"`
+	xxx_hidden_RoleNoun          *IntegrationMetadata_Noun            `protobuf:"bytes,14,opt,name=role_noun,json=roleNoun"`
+	XXX_raceDetectHookData       protoimpl.RaceDetectHookData
+	XXX_presence                 [1]uint32
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *IntegrationMetadata) Reset() {
@@ -4182,24 +6233,145 @@ func (x *IntegrationMetadata) GetComingSoon() bool {
 	return false
 }
 
+func (x *IntegrationMetadata) GetDocsUri() string {
+	if x != nil {
+		if x.xxx_hidden_DocsUri != nil {
+			return *x.xxx_hidden_DocsUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata) GetDescription() string {
+	if x != nil {
+		if x.xxx_hidden_Description != nil {
+			return *x.xxx_hidden_Description
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata) GetCategories() []IntegrationMetadata_Category {
+	if x != nil {
+		return x.xxx_hidden_Categories
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata) GetSyncsAttributes() bool {
+	if x != nil {
+		return x.xxx_hidden_SyncsAttributes
+	}
+	return false
+}
+
+func (x *IntegrationMetadata) GetCoreAttributes() []CoreAttribute {
+	if x != nil {
+		return x.xxx_hidden_CoreAttributes
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata) GetResourceKinds() []*IntegrationMetadata_ResourceKind {
+	if x != nil {
+		if x.xxx_hidden_ResourceKinds != nil {
+			return *x.xxx_hidden_ResourceKinds
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata) GetTenantNoun() *IntegrationMetadata_Noun {
+	if x != nil {
+		return x.xxx_hidden_TenantNoun
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata) GetAccountNoun() *IntegrationMetadata_Noun {
+	if x != nil {
+		return x.xxx_hidden_AccountNoun
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata) GetUserAttributeNoun() *IntegrationMetadata_Noun {
+	if x != nil {
+		return x.xxx_hidden_UserAttributeNoun
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata) GetRoleNoun() *IntegrationMetadata_Noun {
+	if x != nil {
+		return x.xxx_hidden_RoleNoun
+	}
+	return nil
+}
+
 func (x *IntegrationMetadata) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 14)
 }
 
 func (x *IntegrationMetadata) SetAuth(v IntegrationMetadata_Auth) {
 	x.xxx_hidden_Auth = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 14)
 }
 
 func (x *IntegrationMetadata) SetSupportsWrite(v bool) {
 	x.xxx_hidden_SupportsWrite = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 14)
 }
 
 func (x *IntegrationMetadata) SetComingSoon(v bool) {
 	x.xxx_hidden_ComingSoon = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 14)
+}
+
+func (x *IntegrationMetadata) SetDocsUri(v string) {
+	x.xxx_hidden_DocsUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 14)
+}
+
+func (x *IntegrationMetadata) SetDescription(v string) {
+	x.xxx_hidden_Description = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 14)
+}
+
+func (x *IntegrationMetadata) SetCategories(v []IntegrationMetadata_Category) {
+	x.xxx_hidden_Categories = v
+}
+
+func (x *IntegrationMetadata) SetSyncsAttributes(v bool) {
+	x.xxx_hidden_SyncsAttributes = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 14)
+}
+
+func (x *IntegrationMetadata) SetCoreAttributes(v []CoreAttribute) {
+	x.xxx_hidden_CoreAttributes = v
+}
+
+func (x *IntegrationMetadata) SetResourceKinds(v []*IntegrationMetadata_ResourceKind) {
+	x.xxx_hidden_ResourceKinds = &v
+}
+
+func (x *IntegrationMetadata) SetTenantNoun(v *IntegrationMetadata_Noun) {
+	x.xxx_hidden_TenantNoun = v
+}
+
+func (x *IntegrationMetadata) SetAccountNoun(v *IntegrationMetadata_Noun) {
+	x.xxx_hidden_AccountNoun = v
+}
+
+func (x *IntegrationMetadata) SetUserAttributeNoun(v *IntegrationMetadata_Noun) {
+	x.xxx_hidden_UserAttributeNoun = v
+}
+
+func (x *IntegrationMetadata) SetRoleNoun(v *IntegrationMetadata_Noun) {
+	x.xxx_hidden_RoleNoun = v
 }
 
 func (x *IntegrationMetadata) HasName() bool {
@@ -4230,6 +6402,55 @@ func (x *IntegrationMetadata) HasComingSoon() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
+func (x *IntegrationMetadata) HasDocsUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *IntegrationMetadata) HasDescription() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *IntegrationMetadata) HasSyncsAttributes() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
+func (x *IntegrationMetadata) HasTenantNoun() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_TenantNoun != nil
+}
+
+func (x *IntegrationMetadata) HasAccountNoun() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_AccountNoun != nil
+}
+
+func (x *IntegrationMetadata) HasUserAttributeNoun() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_UserAttributeNoun != nil
+}
+
+func (x *IntegrationMetadata) HasRoleNoun() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_RoleNoun != nil
+}
+
 func (x *IntegrationMetadata) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -4250,6 +6471,37 @@ func (x *IntegrationMetadata) ClearComingSoon() {
 	x.xxx_hidden_ComingSoon = false
 }
 
+func (x *IntegrationMetadata) ClearDocsUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_DocsUri = nil
+}
+
+func (x *IntegrationMetadata) ClearDescription() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_Description = nil
+}
+
+func (x *IntegrationMetadata) ClearSyncsAttributes() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_SyncsAttributes = false
+}
+
+func (x *IntegrationMetadata) ClearTenantNoun() {
+	x.xxx_hidden_TenantNoun = nil
+}
+
+func (x *IntegrationMetadata) ClearAccountNoun() {
+	x.xxx_hidden_AccountNoun = nil
+}
+
+func (x *IntegrationMetadata) ClearUserAttributeNoun() {
+	x.xxx_hidden_UserAttributeNoun = nil
+}
+
+func (x *IntegrationMetadata) ClearRoleNoun() {
+	x.xxx_hidden_RoleNoun = nil
+}
+
 type IntegrationMetadata_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -4261,11 +6513,39 @@ type IntegrationMetadata_builder struct {
 	// How the integration authenticates to its provider.
 	Auth *IntegrationMetadata_Auth
 	// Whether Oblique can make changes in the provider, such as managing
-	// membership or granting access.
+	// membership or granting access: whether any member of a resource kind is
+	// writable.
 	SupportsWrite *bool
 	// Whether the integration has been announced but can't be connected or
 	// synced yet.
 	ComingSoon *bool
+	// The integration's page on the docs site. Unset when it has none.
+	DocsUri *string
+	// One line on what the integration syncs and manages, such as "Sync Linear
+	// workspace members and teams."
+	Description *string
+	// The jobs the integration does, most important first.
+	Categories []IntegrationMetadata_Category
+	// Whether the integration syncs its users' attributes, such as a title or
+	// department.
+	SyncsAttributes *bool
+	// The core attributes the integration reports, each of which it can be
+	// chosen as the source of. Empty when it syncs no attributes.
+	CoreAttributes []CoreAttribute
+	// The kinds of resource the integration syncs, in the order it syncs them.
+	ResourceKinds []*IntegrationMetadata_ResourceKind
+	// What the provider calls the tenant an integration connects to, such as
+	// "workspace". Unset for an integration with no sync.
+	TenantNoun *IntegrationMetadata_Noun
+	// What the provider calls its accounts, such as "member". Unset for an
+	// integration with no sync.
+	AccountNoun *IntegrationMetadata_Noun
+	// What the provider calls a user's attributes, such as "profile attribute".
+	// Set exactly when syncs_attributes is.
+	UserAttributeNoun *IntegrationMetadata_Noun
+	// What the provider calls the roles it grants, such as "permission group".
+	// Set exactly when a resource kind syncs its roles.
+	RoleNoun *IntegrationMetadata_Noun
 }
 
 func (b0 IntegrationMetadata_builder) Build() *IntegrationMetadata {
@@ -4273,21 +6553,40 @@ func (b0 IntegrationMetadata_builder) Build() *IntegrationMetadata {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 14)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.Auth != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 14)
 		x.xxx_hidden_Auth = *b.Auth
 	}
 	if b.SupportsWrite != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 14)
 		x.xxx_hidden_SupportsWrite = *b.SupportsWrite
 	}
 	if b.ComingSoon != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 14)
 		x.xxx_hidden_ComingSoon = *b.ComingSoon
 	}
+	if b.DocsUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 14)
+		x.xxx_hidden_DocsUri = b.DocsUri
+	}
+	if b.Description != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 14)
+		x.xxx_hidden_Description = b.Description
+	}
+	x.xxx_hidden_Categories = b.Categories
+	if b.SyncsAttributes != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 14)
+		x.xxx_hidden_SyncsAttributes = *b.SyncsAttributes
+	}
+	x.xxx_hidden_CoreAttributes = b.CoreAttributes
+	x.xxx_hidden_ResourceKinds = &b.ResourceKinds
+	x.xxx_hidden_TenantNoun = b.TenantNoun
+	x.xxx_hidden_AccountNoun = b.AccountNoun
+	x.xxx_hidden_UserAttributeNoun = b.UserAttributeNoun
+	x.xxx_hidden_RoleNoun = b.RoleNoun
 	return m0
 }
 
@@ -4573,6 +6872,724 @@ func (b0 ListIntegrationMetadataResponse_builder) Build() *ListIntegrationMetada
 	return m0
 }
 
+// AppMetadata describes a third-party app in Oblique's app catalog.
+type AppMetadata struct {
+	state                          protoimpl.MessageState      `protogen:"opaque.v1"`
+	xxx_hidden_Name                *string                     `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_DisplayName         *string                     `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
+	xxx_hidden_MarketingUri        *string                     `protobuf:"bytes,3,opt,name=marketing_uri,json=marketingUri"`
+	xxx_hidden_BrandDomain         *string                     `protobuf:"bytes,4,opt,name=brand_domain,json=brandDomain"`
+	xxx_hidden_Aliases             []string                    `protobuf:"bytes,5,rep,name=aliases"`
+	xxx_hidden_LoginUri            *string                     `protobuf:"bytes,6,opt,name=login_uri,json=loginUri"`
+	xxx_hidden_IntegrationMetadata *string                     `protobuf:"bytes,7,opt,name=integration_metadata,json=integrationMetadata"`
+	xxx_hidden_Slug                *string                     `protobuf:"bytes,12,opt,name=slug"`
+	xxx_hidden_CommonlyReviewed    bool                        `protobuf:"varint,8,opt,name=commonly_reviewed,json=commonlyReviewed"`
+	xxx_hidden_AccountLists        *[]*AppMetadata_AccountList `protobuf:"bytes,9,rep,name=account_lists,json=accountLists"`
+	xxx_hidden_LogoMark            *AppMetadata_LogoMark       `protobuf:"bytes,10,opt,name=logo_mark,json=logoMark"`
+	xxx_hidden_Categories          []AppMetadata_Category      `protobuf:"varint,11,rep,packed,name=categories,enum=oblique.security.v1.AppMetadata_Category"`
+	XXX_raceDetectHookData         protoimpl.RaceDetectHookData
+	XXX_presence                   [1]uint32
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
+}
+
+func (x *AppMetadata) Reset() {
+	*x = AppMetadata{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppMetadata) ProtoMessage() {}
+
+func (x *AppMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AppMetadata) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayName != nil {
+			return *x.xxx_hidden_DisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetMarketingUri() string {
+	if x != nil {
+		if x.xxx_hidden_MarketingUri != nil {
+			return *x.xxx_hidden_MarketingUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetBrandDomain() string {
+	if x != nil {
+		if x.xxx_hidden_BrandDomain != nil {
+			return *x.xxx_hidden_BrandDomain
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetAliases() []string {
+	if x != nil {
+		return x.xxx_hidden_Aliases
+	}
+	return nil
+}
+
+func (x *AppMetadata) GetLoginUri() string {
+	if x != nil {
+		if x.xxx_hidden_LoginUri != nil {
+			return *x.xxx_hidden_LoginUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetIntegrationMetadata() string {
+	if x != nil {
+		if x.xxx_hidden_IntegrationMetadata != nil {
+			return *x.xxx_hidden_IntegrationMetadata
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetSlug() string {
+	if x != nil {
+		if x.xxx_hidden_Slug != nil {
+			return *x.xxx_hidden_Slug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata) GetCommonlyReviewed() bool {
+	if x != nil {
+		return x.xxx_hidden_CommonlyReviewed
+	}
+	return false
+}
+
+func (x *AppMetadata) GetAccountLists() []*AppMetadata_AccountList {
+	if x != nil {
+		if x.xxx_hidden_AccountLists != nil {
+			return *x.xxx_hidden_AccountLists
+		}
+	}
+	return nil
+}
+
+func (x *AppMetadata) GetLogoMark() *AppMetadata_LogoMark {
+	if x != nil {
+		return x.xxx_hidden_LogoMark
+	}
+	return nil
+}
+
+func (x *AppMetadata) GetCategories() []AppMetadata_Category {
+	if x != nil {
+		return x.xxx_hidden_Categories
+	}
+	return nil
+}
+
+func (x *AppMetadata) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 12)
+}
+
+func (x *AppMetadata) SetDisplayName(v string) {
+	x.xxx_hidden_DisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 12)
+}
+
+func (x *AppMetadata) SetMarketingUri(v string) {
+	x.xxx_hidden_MarketingUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 12)
+}
+
+func (x *AppMetadata) SetBrandDomain(v string) {
+	x.xxx_hidden_BrandDomain = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 12)
+}
+
+func (x *AppMetadata) SetAliases(v []string) {
+	x.xxx_hidden_Aliases = v
+}
+
+func (x *AppMetadata) SetLoginUri(v string) {
+	x.xxx_hidden_LoginUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 12)
+}
+
+func (x *AppMetadata) SetIntegrationMetadata(v string) {
+	x.xxx_hidden_IntegrationMetadata = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 12)
+}
+
+func (x *AppMetadata) SetSlug(v string) {
+	x.xxx_hidden_Slug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 12)
+}
+
+func (x *AppMetadata) SetCommonlyReviewed(v bool) {
+	x.xxx_hidden_CommonlyReviewed = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 12)
+}
+
+func (x *AppMetadata) SetAccountLists(v []*AppMetadata_AccountList) {
+	x.xxx_hidden_AccountLists = &v
+}
+
+func (x *AppMetadata) SetLogoMark(v *AppMetadata_LogoMark) {
+	x.xxx_hidden_LogoMark = v
+}
+
+func (x *AppMetadata) SetCategories(v []AppMetadata_Category) {
+	x.xxx_hidden_Categories = v
+}
+
+func (x *AppMetadata) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AppMetadata) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AppMetadata) HasMarketingUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AppMetadata) HasBrandDomain() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *AppMetadata) HasLoginUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *AppMetadata) HasIntegrationMetadata() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *AppMetadata) HasSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
+func (x *AppMetadata) HasCommonlyReviewed() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+}
+
+func (x *AppMetadata) HasLogoMark() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_LogoMark != nil
+}
+
+func (x *AppMetadata) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *AppMetadata) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_DisplayName = nil
+}
+
+func (x *AppMetadata) ClearMarketingUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_MarketingUri = nil
+}
+
+func (x *AppMetadata) ClearBrandDomain() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_BrandDomain = nil
+}
+
+func (x *AppMetadata) ClearLoginUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_LoginUri = nil
+}
+
+func (x *AppMetadata) ClearIntegrationMetadata() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_IntegrationMetadata = nil
+}
+
+func (x *AppMetadata) ClearSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_Slug = nil
+}
+
+func (x *AppMetadata) ClearCommonlyReviewed() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	x.xxx_hidden_CommonlyReviewed = false
+}
+
+func (x *AppMetadata) ClearLogoMark() {
+	x.xxx_hidden_LogoMark = nil
+}
+
+type AppMetadata_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the app of the format "appmetadata/{app_metadata}", such as
+	// "appmetadata/google-workspace".
+	Name *string
+	// The app's name, such as "Google Workspace".
+	DisplayName *string
+	// The app's product or marketing site.
+	MarketingUri *string
+	// Domain the app's brand icon is looked up by, such as "aws.com".
+	BrandDomain *string
+	// Other names the app is known by. Matched ignoring case and whitespace.
+	Aliases []string
+	// The app's sign-in page. May contain a placeholder for a tenant value,
+	// such as "https://{org}.example.com/login". Unset when unknown.
+	LoginUri *string
+	// Kind of integration that connects the app, of the format
+	// "integrationmetadata/{integration_metadata}". Unset when Oblique offers
+	// none.
+	IntegrationMetadata *string
+	// The one value that identifies the app across Oblique: the kind of
+	// integration that connects the app in kebab case, such as
+	// "claude-console", or, for an app Oblique offers no integration for, the
+	// ID in the app's name, such as "figma".
+	Slug *string
+	// Whether the app is commonly included in access reviews.
+	CommonlyReviewed *bool
+	// Where the app lists its accounts.
+	AccountLists []*AppMetadata_AccountList
+	// The app's logo. Unset when Oblique has none for the app.
+	LogoMark *AppMetadata_LogoMark
+	// The kinds of app it is, most relevant first.
+	Categories []AppMetadata_Category
+}
+
+func (b0 AppMetadata_builder) Build() *AppMetadata {
+	m0 := &AppMetadata{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 12)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.DisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 12)
+		x.xxx_hidden_DisplayName = b.DisplayName
+	}
+	if b.MarketingUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 12)
+		x.xxx_hidden_MarketingUri = b.MarketingUri
+	}
+	if b.BrandDomain != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 12)
+		x.xxx_hidden_BrandDomain = b.BrandDomain
+	}
+	x.xxx_hidden_Aliases = b.Aliases
+	if b.LoginUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 12)
+		x.xxx_hidden_LoginUri = b.LoginUri
+	}
+	if b.IntegrationMetadata != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 12)
+		x.xxx_hidden_IntegrationMetadata = b.IntegrationMetadata
+	}
+	if b.Slug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 12)
+		x.xxx_hidden_Slug = b.Slug
+	}
+	if b.CommonlyReviewed != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 12)
+		x.xxx_hidden_CommonlyReviewed = *b.CommonlyReviewed
+	}
+	x.xxx_hidden_AccountLists = &b.AccountLists
+	x.xxx_hidden_LogoMark = b.LogoMark
+	x.xxx_hidden_Categories = b.Categories
+	return m0
+}
+
+type GetAppMetadataRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetAppMetadataRequest) Reset() {
+	*x = GetAppMetadataRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAppMetadataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAppMetadataRequest) ProtoMessage() {}
+
+func (x *GetAppMetadataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetAppMetadataRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetAppMetadataRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetAppMetadataRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetAppMetadataRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetAppMetadataRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the app metadata of the format "appmetadata/{app_metadata}".
+	Name *string
+}
+
+func (b0 GetAppMetadataRequest_builder) Build() *GetAppMetadataRequest {
+	m0 := &GetAppMetadataRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+type ListAppMetadataRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_PageSize    int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize"`
+	xxx_hidden_PageToken   *string                `protobuf:"bytes,2,opt,name=page_token,json=pageToken"`
+	xxx_hidden_Filter      *string                `protobuf:"bytes,3,opt,name=filter"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ListAppMetadataRequest) Reset() {
+	*x = ListAppMetadataRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAppMetadataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAppMetadataRequest) ProtoMessage() {}
+
+func (x *ListAppMetadataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListAppMetadataRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.xxx_hidden_PageSize
+	}
+	return 0
+}
+
+func (x *ListAppMetadataRequest) GetPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_PageToken != nil {
+			return *x.xxx_hidden_PageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListAppMetadataRequest) GetFilter() string {
+	if x != nil {
+		if x.xxx_hidden_Filter != nil {
+			return *x.xxx_hidden_Filter
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListAppMetadataRequest) SetPageSize(v int32) {
+	x.xxx_hidden_PageSize = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *ListAppMetadataRequest) SetPageToken(v string) {
+	x.xxx_hidden_PageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *ListAppMetadataRequest) SetFilter(v string) {
+	x.xxx_hidden_Filter = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *ListAppMetadataRequest) HasPageSize() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ListAppMetadataRequest) HasPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListAppMetadataRequest) HasFilter() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ListAppMetadataRequest) ClearPageSize() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_PageSize = 0
+}
+
+func (x *ListAppMetadataRequest) ClearPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PageToken = nil
+}
+
+func (x *ListAppMetadataRequest) ClearFilter() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Filter = nil
+}
+
+type ListAppMetadataRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	PageSize  *int32
+	PageToken *string
+	// Optional filter. Supports lookup by display name, which also matches an
+	// app's aliases:
+	//
+	//  displayName="Figma"
+	//
+	//  // Case-insensitive, matches "Google Workspace" and "Google Cloud"
+	//  displayName ~= "google *"
+	//
+	//  displayName ~= "*slack*" OR displayName ~= "*zoom*"
+	Filter *string
+}
+
+func (b0 ListAppMetadataRequest_builder) Build() *ListAppMetadataRequest {
+	m0 := &ListAppMetadataRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.PageSize != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_PageSize = *b.PageSize
+	}
+	if b.PageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_PageToken = b.PageToken
+	}
+	if b.Filter != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Filter = b.Filter
+	}
+	return m0
+}
+
+type ListAppMetadataResponse struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_AppMetadata   *[]*AppMetadata        `protobuf:"bytes,1,rep,name=app_metadata,json=appMetadata"`
+	xxx_hidden_NextPageToken *string                `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *ListAppMetadataResponse) Reset() {
+	*x = ListAppMetadataResponse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAppMetadataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAppMetadataResponse) ProtoMessage() {}
+
+func (x *ListAppMetadataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListAppMetadataResponse) GetAppMetadata() []*AppMetadata {
+	if x != nil {
+		if x.xxx_hidden_AppMetadata != nil {
+			return *x.xxx_hidden_AppMetadata
+		}
+	}
+	return nil
+}
+
+func (x *ListAppMetadataResponse) GetNextPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_NextPageToken != nil {
+			return *x.xxx_hidden_NextPageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListAppMetadataResponse) SetAppMetadata(v []*AppMetadata) {
+	x.xxx_hidden_AppMetadata = &v
+}
+
+func (x *ListAppMetadataResponse) SetNextPageToken(v string) {
+	x.xxx_hidden_NextPageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ListAppMetadataResponse) HasNextPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListAppMetadataResponse) ClearNextPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_NextPageToken = nil
+}
+
+type ListAppMetadataResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	AppMetadata   []*AppMetadata
+	NextPageToken *string
+}
+
+func (b0 ListAppMetadataResponse_builder) Build() *ListAppMetadataResponse {
+	m0 := &ListAppMetadataResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_AppMetadata = &b.AppMetadata
+	if b.NextPageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_NextPageToken = b.NextPageToken
+	}
+	return m0
+}
+
 type CreateIntegrationRequest struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Integration   *Integration           `protobuf:"bytes,1,opt,name=integration"`
@@ -4585,7 +7602,7 @@ type CreateIntegrationRequest struct {
 
 func (x *CreateIntegrationRequest) Reset() {
 	*x = CreateIntegrationRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[16]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4597,7 +7614,7 @@ func (x *CreateIntegrationRequest) String() string {
 func (*CreateIntegrationRequest) ProtoMessage() {}
 
 func (x *CreateIntegrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[16]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4692,7 +7709,7 @@ type UpdateIntegrationRequest struct {
 
 func (x *UpdateIntegrationRequest) Reset() {
 	*x = UpdateIntegrationRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[17]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4704,7 +7721,7 @@ func (x *UpdateIntegrationRequest) String() string {
 func (*UpdateIntegrationRequest) ProtoMessage() {}
 
 func (x *UpdateIntegrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[17]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4823,7 +7840,7 @@ type DeleteIntegrationRequest struct {
 
 func (x *DeleteIntegrationRequest) Reset() {
 	*x = DeleteIntegrationRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[18]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4835,7 +7852,7 @@ func (x *DeleteIntegrationRequest) String() string {
 func (*DeleteIntegrationRequest) ProtoMessage() {}
 
 func (x *DeleteIntegrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[18]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4891,8 +7908,1258 @@ func (b0 DeleteIntegrationRequest_builder) Build() *DeleteIntegrationRequest {
 	return m0
 }
 
+// AWSIntegrationSetup is what an administrator creates the IAM role of an AWS
+// integration with. It is a [singleton API object](https://google.aip.dev/156),
+// whose values are the same for every request in a tenant and differ between
+// tenants, since the external ID names the tenant.
+type AWSIntegrationSetup struct {
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name           *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_PrincipalArn   *string                `protobuf:"bytes,2,opt,name=principal_arn,json=principalArn"`
+	xxx_hidden_ExternalId     *string                `protobuf:"bytes,3,opt,name=external_id,json=externalId"`
+	xxx_hidden_QuickCreateUri *string                `protobuf:"bytes,4,opt,name=quick_create_uri,json=quickCreateUri"`
+	xxx_hidden_StacksUri      *string                `protobuf:"bytes,5,opt,name=stacks_uri,json=stacksUri"`
+	xxx_hidden_Stack          *string                `protobuf:"bytes,6,opt,name=stack"`
+	xxx_hidden_StackTemplate  *AWSStackTemplate      `protobuf:"bytes,7,opt,name=stack_template,json=stackTemplate"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *AWSIntegrationSetup) Reset() {
+	*x = AWSIntegrationSetup{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AWSIntegrationSetup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AWSIntegrationSetup) ProtoMessage() {}
+
+func (x *AWSIntegrationSetup) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AWSIntegrationSetup) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSIntegrationSetup) GetPrincipalArn() string {
+	if x != nil {
+		if x.xxx_hidden_PrincipalArn != nil {
+			return *x.xxx_hidden_PrincipalArn
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSIntegrationSetup) GetExternalId() string {
+	if x != nil {
+		if x.xxx_hidden_ExternalId != nil {
+			return *x.xxx_hidden_ExternalId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSIntegrationSetup) GetQuickCreateUri() string {
+	if x != nil {
+		if x.xxx_hidden_QuickCreateUri != nil {
+			return *x.xxx_hidden_QuickCreateUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSIntegrationSetup) GetStacksUri() string {
+	if x != nil {
+		if x.xxx_hidden_StacksUri != nil {
+			return *x.xxx_hidden_StacksUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSIntegrationSetup) GetStack() string {
+	if x != nil {
+		if x.xxx_hidden_Stack != nil {
+			return *x.xxx_hidden_Stack
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSIntegrationSetup) GetStackTemplate() *AWSStackTemplate {
+	if x != nil {
+		return x.xxx_hidden_StackTemplate
+	}
+	return nil
+}
+
+func (x *AWSIntegrationSetup) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+}
+
+func (x *AWSIntegrationSetup) SetPrincipalArn(v string) {
+	x.xxx_hidden_PrincipalArn = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+}
+
+func (x *AWSIntegrationSetup) SetExternalId(v string) {
+	x.xxx_hidden_ExternalId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
+}
+
+func (x *AWSIntegrationSetup) SetQuickCreateUri(v string) {
+	x.xxx_hidden_QuickCreateUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+}
+
+func (x *AWSIntegrationSetup) SetStacksUri(v string) {
+	x.xxx_hidden_StacksUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 7)
+}
+
+func (x *AWSIntegrationSetup) SetStack(v string) {
+	x.xxx_hidden_Stack = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+}
+
+func (x *AWSIntegrationSetup) SetStackTemplate(v *AWSStackTemplate) {
+	x.xxx_hidden_StackTemplate = v
+}
+
+func (x *AWSIntegrationSetup) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AWSIntegrationSetup) HasPrincipalArn() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AWSIntegrationSetup) HasExternalId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AWSIntegrationSetup) HasQuickCreateUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *AWSIntegrationSetup) HasStacksUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *AWSIntegrationSetup) HasStack() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *AWSIntegrationSetup) HasStackTemplate() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_StackTemplate != nil
+}
+
+func (x *AWSIntegrationSetup) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *AWSIntegrationSetup) ClearPrincipalArn() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PrincipalArn = nil
+}
+
+func (x *AWSIntegrationSetup) ClearExternalId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ExternalId = nil
+}
+
+func (x *AWSIntegrationSetup) ClearQuickCreateUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_QuickCreateUri = nil
+}
+
+func (x *AWSIntegrationSetup) ClearStacksUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_StacksUri = nil
+}
+
+func (x *AWSIntegrationSetup) ClearStack() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_Stack = nil
+}
+
+func (x *AWSIntegrationSetup) ClearStackTemplate() {
+	x.xxx_hidden_StackTemplate = nil
+}
+
+type AWSIntegrationSetup_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the setup, a singleton.
+	// Format: "awsintegrationsetup".
+	Name *string
+	// The ARN of Oblique's AWS principal, which the role's trust policy allows
+	// to assume the role.
+	PrincipalArn *string
+	// The external ID the role's trust policy requires in its `sts:ExternalId`
+	// condition. It is the same for every AWS integration connected.
+	ExternalId *string
+	// A link to the AWS console that creates the role from Oblique's
+	// CloudFormation template, with the principal and the external ID filled
+	// in. Unset when Oblique offers no template.
+	QuickCreateUri *string
+	// A link to the AWS console listing the CloudFormation stacks that create
+	// the integration's roles: the one `quick_create_uri` creates, and the one
+	// that deploys the role to an organization's other accounts. Deleting the
+	// stacks removes the roles.
+	StacksUri *string
+	// The name of the CloudFormation stack `quick_create_uri` creates, which
+	// is also the name of the role the stack creates.
+	Stack *string
+	// The stack `quick_create_uri` creates, for creating it another way, such
+	// as with Terraform. Unset when Oblique offers no template.
+	StackTemplate *AWSStackTemplate
+}
+
+func (b0 AWSIntegrationSetup_builder) Build() *AWSIntegrationSetup {
+	m0 := &AWSIntegrationSetup{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.PrincipalArn != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		x.xxx_hidden_PrincipalArn = b.PrincipalArn
+	}
+	if b.ExternalId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		x.xxx_hidden_ExternalId = b.ExternalId
+	}
+	if b.QuickCreateUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		x.xxx_hidden_QuickCreateUri = b.QuickCreateUri
+	}
+	if b.StacksUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 7)
+		x.xxx_hidden_StacksUri = b.StacksUri
+	}
+	if b.Stack != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		x.xxx_hidden_Stack = b.Stack
+	}
+	x.xxx_hidden_StackTemplate = b.StackTemplate
+	return m0
+}
+
+// AWSStackTemplate is a CloudFormation stack created from one of Oblique's
+// templates, with its parameters filled in as a quick-create link fills them.
+type AWSStackTemplate struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Stack       *string                `protobuf:"bytes,1,opt,name=stack"`
+	xxx_hidden_TemplateUri *string                `protobuf:"bytes,2,opt,name=template_uri,json=templateUri"`
+	xxx_hidden_Parameters  map[string]string      `protobuf:"bytes,3,rep,name=parameters" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *AWSStackTemplate) Reset() {
+	*x = AWSStackTemplate{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AWSStackTemplate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AWSStackTemplate) ProtoMessage() {}
+
+func (x *AWSStackTemplate) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AWSStackTemplate) GetStack() string {
+	if x != nil {
+		if x.xxx_hidden_Stack != nil {
+			return *x.xxx_hidden_Stack
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSStackTemplate) GetTemplateUri() string {
+	if x != nil {
+		if x.xxx_hidden_TemplateUri != nil {
+			return *x.xxx_hidden_TemplateUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSStackTemplate) GetParameters() map[string]string {
+	if x != nil {
+		return x.xxx_hidden_Parameters
+	}
+	return nil
+}
+
+func (x *AWSStackTemplate) SetStack(v string) {
+	x.xxx_hidden_Stack = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *AWSStackTemplate) SetTemplateUri(v string) {
+	x.xxx_hidden_TemplateUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *AWSStackTemplate) SetParameters(v map[string]string) {
+	x.xxx_hidden_Parameters = v
+}
+
+func (x *AWSStackTemplate) HasStack() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AWSStackTemplate) HasTemplateUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AWSStackTemplate) ClearStack() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Stack = nil
+}
+
+func (x *AWSStackTemplate) ClearTemplateUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_TemplateUri = nil
+}
+
+type AWSStackTemplate_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The name of the stack.
+	Stack *string
+	// The S3 URL of the template the stack is created from.
+	TemplateUri *string
+	// The values of the template's parameters, keyed by parameter name.
+	Parameters map[string]string
+}
+
+func (b0 AWSStackTemplate_builder) Build() *AWSStackTemplate {
+	m0 := &AWSStackTemplate{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Stack != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Stack = b.Stack
+	}
+	if b.TemplateUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_TemplateUri = b.TemplateUri
+	}
+	x.xxx_hidden_Parameters = b.Parameters
+	return m0
+}
+
+type GetAWSIntegrationSetupRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetAWSIntegrationSetupRequest) Reset() {
+	*x = GetAWSIntegrationSetupRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAWSIntegrationSetupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAWSIntegrationSetupRequest) ProtoMessage() {}
+
+func (x *GetAWSIntegrationSetupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetAWSIntegrationSetupRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetAWSIntegrationSetupRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetAWSIntegrationSetupRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetAWSIntegrationSetupRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetAWSIntegrationSetupRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the setup, a singleton.
+	// Format: "awsintegrationsetup".
+	Name *string
+}
+
+func (b0 GetAWSIntegrationSetupRequest_builder) Build() *GetAWSIntegrationSetupRequest {
+	m0 := &GetAWSIntegrationSetupRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+// AWSOrganizationSetup is what deploying an AWS integration's role to the
+// other accounts of its organization takes, which lets the integration read
+// their IAM users. Only an integration connected in an organization's
+// management account can deploy it. It is a
+// [singleton API object](https://google.aip.dev/156).
+type AWSOrganizationSetup struct {
+	state                          protoimpl.MessageState     `protogen:"opaque.v1"`
+	xxx_hidden_Name                *string                    `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_State               AWSOrganizationSetup_State `protobuf:"varint,2,opt,name=state,enum=oblique.security.v1.AWSOrganizationSetup_State"`
+	xxx_hidden_QuickCreateUri      *string                    `protobuf:"bytes,3,opt,name=quick_create_uri,json=quickCreateUri"`
+	xxx_hidden_ManagementAccountId *string                    `protobuf:"bytes,4,opt,name=management_account_id,json=managementAccountId"`
+	xxx_hidden_AccountIntegrations []string                   `protobuf:"bytes,5,rep,name=account_integrations,json=accountIntegrations"`
+	xxx_hidden_StackTemplate       *AWSStackTemplate          `protobuf:"bytes,7,opt,name=stack_template,json=stackTemplate"`
+	XXX_raceDetectHookData         protoimpl.RaceDetectHookData
+	XXX_presence                   [1]uint32
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
+}
+
+func (x *AWSOrganizationSetup) Reset() {
+	*x = AWSOrganizationSetup{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AWSOrganizationSetup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AWSOrganizationSetup) ProtoMessage() {}
+
+func (x *AWSOrganizationSetup) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AWSOrganizationSetup) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSOrganizationSetup) GetState() AWSOrganizationSetup_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 1) {
+			return x.xxx_hidden_State
+		}
+	}
+	return AWSOrganizationSetup_STATE_UNSPECIFIED
+}
+
+func (x *AWSOrganizationSetup) GetQuickCreateUri() string {
+	if x != nil {
+		if x.xxx_hidden_QuickCreateUri != nil {
+			return *x.xxx_hidden_QuickCreateUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSOrganizationSetup) GetManagementAccountId() string {
+	if x != nil {
+		if x.xxx_hidden_ManagementAccountId != nil {
+			return *x.xxx_hidden_ManagementAccountId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSOrganizationSetup) GetAccountIntegrations() []string {
+	if x != nil {
+		return x.xxx_hidden_AccountIntegrations
+	}
+	return nil
+}
+
+func (x *AWSOrganizationSetup) GetStackTemplate() *AWSStackTemplate {
+	if x != nil {
+		return x.xxx_hidden_StackTemplate
+	}
+	return nil
+}
+
+func (x *AWSOrganizationSetup) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+}
+
+func (x *AWSOrganizationSetup) SetState(v AWSOrganizationSetup_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+}
+
+func (x *AWSOrganizationSetup) SetQuickCreateUri(v string) {
+	x.xxx_hidden_QuickCreateUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+}
+
+func (x *AWSOrganizationSetup) SetManagementAccountId(v string) {
+	x.xxx_hidden_ManagementAccountId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+}
+
+func (x *AWSOrganizationSetup) SetAccountIntegrations(v []string) {
+	x.xxx_hidden_AccountIntegrations = v
+}
+
+func (x *AWSOrganizationSetup) SetStackTemplate(v *AWSStackTemplate) {
+	x.xxx_hidden_StackTemplate = v
+}
+
+func (x *AWSOrganizationSetup) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AWSOrganizationSetup) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AWSOrganizationSetup) HasQuickCreateUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AWSOrganizationSetup) HasManagementAccountId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *AWSOrganizationSetup) HasStackTemplate() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_StackTemplate != nil
+}
+
+func (x *AWSOrganizationSetup) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *AWSOrganizationSetup) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_State = AWSOrganizationSetup_STATE_UNSPECIFIED
+}
+
+func (x *AWSOrganizationSetup) ClearQuickCreateUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_QuickCreateUri = nil
+}
+
+func (x *AWSOrganizationSetup) ClearManagementAccountId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_ManagementAccountId = nil
+}
+
+func (x *AWSOrganizationSetup) ClearStackTemplate() {
+	x.xxx_hidden_StackTemplate = nil
+}
+
+type AWSOrganizationSetup_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the setup, a singleton.
+	// Format: "integrations/{integration}/awsorganizationsetup".
+	Name *string
+	// How far deploying the role has come.
+	State *AWSOrganizationSetup_State
+	// A link to the AWS console that creates the stack deploying the role, with
+	// the role and the organization's root filled in. Set while the state is
+	// `AVAILABLE`, unless Oblique offers no template.
+	QuickCreateUri *string
+	// The 12-digit ID of the organization's management account. Set while the
+	// state is `MEMBER_ACCOUNT`.
+	ManagementAccountId *string
+	// The tenant's other AWS integrations connected in the organization's
+	// other accounts, which this integration reads once the member roles are
+	// deployed. A role of the same name in such an account, as the
+	// integration's own stack creates, stops the member roles' stack from
+	// deploying. Set while the integration's role is in the organization's
+	// management account.
+	AccountIntegrations []string
+	// The stack `quick_create_uri` creates, for creating it another way, such
+	// as with Terraform. Set whenever `quick_create_uri` is.
+	StackTemplate *AWSStackTemplate
+}
+
+func (b0 AWSOrganizationSetup_builder) Build() *AWSOrganizationSetup {
+	m0 := &AWSOrganizationSetup{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		x.xxx_hidden_State = *b.State
+	}
+	if b.QuickCreateUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		x.xxx_hidden_QuickCreateUri = b.QuickCreateUri
+	}
+	if b.ManagementAccountId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		x.xxx_hidden_ManagementAccountId = b.ManagementAccountId
+	}
+	x.xxx_hidden_AccountIntegrations = b.AccountIntegrations
+	x.xxx_hidden_StackTemplate = b.StackTemplate
+	return m0
+}
+
+type GetAWSOrganizationSetupRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetAWSOrganizationSetupRequest) Reset() {
+	*x = GetAWSOrganizationSetupRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAWSOrganizationSetupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAWSOrganizationSetupRequest) ProtoMessage() {}
+
+func (x *GetAWSOrganizationSetupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetAWSOrganizationSetupRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetAWSOrganizationSetupRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetAWSOrganizationSetupRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetAWSOrganizationSetupRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetAWSOrganizationSetupRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the setup.
+	// Format: "integrations/{integration}/awsorganizationsetup".
+	Name *string
+}
+
+func (b0 GetAWSOrganizationSetupRequest_builder) Build() *GetAWSOrganizationSetupRequest {
+	m0 := &GetAWSOrganizationSetupRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+// AWSRoleSetup is how the IAM role an AWS integration assumes compares with
+// Oblique's current CloudFormation template for the role. A newer template
+// can grant permissions that newer features read, and updating the stack
+// that created the role adds them without changing the role's ARN.
+type AWSRoleSetup struct {
+	state                             protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name                   *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_State                  AWSRoleSetup_State     `protobuf:"varint,2,opt,name=state,enum=oblique.security.v1.AWSRoleSetup_State"`
+	xxx_hidden_TemplateVersion        int32                  `protobuf:"varint,3,opt,name=template_version,json=templateVersion"`
+	xxx_hidden_CurrentTemplateVersion int32                  `protobuf:"varint,4,opt,name=current_template_version,json=currentTemplateVersion"`
+	xxx_hidden_TemplateUri            *string                `protobuf:"bytes,5,opt,name=template_uri,json=templateUri"`
+	xxx_hidden_Stack                  *string                `protobuf:"bytes,6,opt,name=stack"`
+	xxx_hidden_StacksUri              *string                `protobuf:"bytes,7,opt,name=stacks_uri,json=stacksUri"`
+	xxx_hidden_TemplateVersionTag     *string                `protobuf:"bytes,8,opt,name=template_version_tag,json=templateVersionTag"`
+	xxx_hidden_RoleTagsUri            *string                `protobuf:"bytes,9,opt,name=role_tags_uri,json=roleTagsUri"`
+	XXX_raceDetectHookData            protoimpl.RaceDetectHookData
+	XXX_presence                      [1]uint32
+	unknownFields                     protoimpl.UnknownFields
+	sizeCache                         protoimpl.SizeCache
+}
+
+func (x *AWSRoleSetup) Reset() {
+	*x = AWSRoleSetup{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AWSRoleSetup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AWSRoleSetup) ProtoMessage() {}
+
+func (x *AWSRoleSetup) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AWSRoleSetup) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSRoleSetup) GetState() AWSRoleSetup_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 1) {
+			return x.xxx_hidden_State
+		}
+	}
+	return AWSRoleSetup_STATE_UNSPECIFIED
+}
+
+func (x *AWSRoleSetup) GetTemplateVersion() int32 {
+	if x != nil {
+		return x.xxx_hidden_TemplateVersion
+	}
+	return 0
+}
+
+func (x *AWSRoleSetup) GetCurrentTemplateVersion() int32 {
+	if x != nil {
+		return x.xxx_hidden_CurrentTemplateVersion
+	}
+	return 0
+}
+
+func (x *AWSRoleSetup) GetTemplateUri() string {
+	if x != nil {
+		if x.xxx_hidden_TemplateUri != nil {
+			return *x.xxx_hidden_TemplateUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSRoleSetup) GetStack() string {
+	if x != nil {
+		if x.xxx_hidden_Stack != nil {
+			return *x.xxx_hidden_Stack
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSRoleSetup) GetStacksUri() string {
+	if x != nil {
+		if x.xxx_hidden_StacksUri != nil {
+			return *x.xxx_hidden_StacksUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSRoleSetup) GetTemplateVersionTag() string {
+	if x != nil {
+		if x.xxx_hidden_TemplateVersionTag != nil {
+			return *x.xxx_hidden_TemplateVersionTag
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSRoleSetup) GetRoleTagsUri() string {
+	if x != nil {
+		if x.xxx_hidden_RoleTagsUri != nil {
+			return *x.xxx_hidden_RoleTagsUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AWSRoleSetup) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
+}
+
+func (x *AWSRoleSetup) SetState(v AWSRoleSetup_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 9)
+}
+
+func (x *AWSRoleSetup) SetTemplateVersion(v int32) {
+	x.xxx_hidden_TemplateVersion = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 9)
+}
+
+func (x *AWSRoleSetup) SetCurrentTemplateVersion(v int32) {
+	x.xxx_hidden_CurrentTemplateVersion = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 9)
+}
+
+func (x *AWSRoleSetup) SetTemplateUri(v string) {
+	x.xxx_hidden_TemplateUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 9)
+}
+
+func (x *AWSRoleSetup) SetStack(v string) {
+	x.xxx_hidden_Stack = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 9)
+}
+
+func (x *AWSRoleSetup) SetStacksUri(v string) {
+	x.xxx_hidden_StacksUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 9)
+}
+
+func (x *AWSRoleSetup) SetTemplateVersionTag(v string) {
+	x.xxx_hidden_TemplateVersionTag = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 9)
+}
+
+func (x *AWSRoleSetup) SetRoleTagsUri(v string) {
+	x.xxx_hidden_RoleTagsUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 9)
+}
+
+func (x *AWSRoleSetup) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AWSRoleSetup) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AWSRoleSetup) HasTemplateVersion() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AWSRoleSetup) HasCurrentTemplateVersion() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *AWSRoleSetup) HasTemplateUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *AWSRoleSetup) HasStack() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *AWSRoleSetup) HasStacksUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *AWSRoleSetup) HasTemplateVersionTag() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
+func (x *AWSRoleSetup) HasRoleTagsUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+}
+
+func (x *AWSRoleSetup) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *AWSRoleSetup) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_State = AWSRoleSetup_STATE_UNSPECIFIED
+}
+
+func (x *AWSRoleSetup) ClearTemplateVersion() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_TemplateVersion = 0
+}
+
+func (x *AWSRoleSetup) ClearCurrentTemplateVersion() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_CurrentTemplateVersion = 0
+}
+
+func (x *AWSRoleSetup) ClearTemplateUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_TemplateUri = nil
+}
+
+func (x *AWSRoleSetup) ClearStack() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_Stack = nil
+}
+
+func (x *AWSRoleSetup) ClearStacksUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_StacksUri = nil
+}
+
+func (x *AWSRoleSetup) ClearTemplateVersionTag() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_TemplateVersionTag = nil
+}
+
+func (x *AWSRoleSetup) ClearRoleTagsUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	x.xxx_hidden_RoleTagsUri = nil
+}
+
+type AWSRoleSetup_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the setup, a singleton.
+	// Format: "integrations/{integration}/awsrolesetup".
+	Name *string
+	// How the role compares with the current template.
+	State *AWSRoleSetup_State
+	// The version of the template the role was created or last updated from,
+	// which the template tags the role with. Zero for a role that carries no
+	// version: one created by hand, or from a template older than versioning.
+	TemplateVersion *int32
+	// The version of the current template.
+	CurrentTemplateVersion *int32
+	// The S3 URL of the current template, which the stack that created the
+	// role is updated with. Unset when Oblique offers no template.
+	TemplateUri *string
+	// The name of the CloudFormation stack Oblique's setup creates the role
+	// with, whose update updates the role.
+	Stack *string
+	// A link to the CloudFormation console listing the stack.
+	StacksUri *string
+	// The value of the role's template version tag, when the state is
+	// UNKNOWN_VERSION.
+	TemplateVersionTag *string
+	// A link to the role's tags in the IAM console, where the template version
+	// tag is set.
+	RoleTagsUri *string
+}
+
+func (b0 AWSRoleSetup_builder) Build() *AWSRoleSetup {
+	m0 := &AWSRoleSetup{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 9)
+		x.xxx_hidden_State = *b.State
+	}
+	if b.TemplateVersion != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 9)
+		x.xxx_hidden_TemplateVersion = *b.TemplateVersion
+	}
+	if b.CurrentTemplateVersion != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 9)
+		x.xxx_hidden_CurrentTemplateVersion = *b.CurrentTemplateVersion
+	}
+	if b.TemplateUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 9)
+		x.xxx_hidden_TemplateUri = b.TemplateUri
+	}
+	if b.Stack != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 9)
+		x.xxx_hidden_Stack = b.Stack
+	}
+	if b.StacksUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 9)
+		x.xxx_hidden_StacksUri = b.StacksUri
+	}
+	if b.TemplateVersionTag != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 9)
+		x.xxx_hidden_TemplateVersionTag = b.TemplateVersionTag
+	}
+	if b.RoleTagsUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 9)
+		x.xxx_hidden_RoleTagsUri = b.RoleTagsUri
+	}
+	return m0
+}
+
+type GetAWSRoleSetupRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetAWSRoleSetupRequest) Reset() {
+	*x = GetAWSRoleSetupRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAWSRoleSetupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAWSRoleSetupRequest) ProtoMessage() {}
+
+func (x *GetAWSRoleSetupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetAWSRoleSetupRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetAWSRoleSetupRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetAWSRoleSetupRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetAWSRoleSetupRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetAWSRoleSetupRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the setup.
+	// Format: "integrations/{integration}/awsrolesetup".
+	Name *string
+}
+
+func (b0 GetAWSRoleSetupRequest_builder) Build() *GetAWSRoleSetupRequest {
+	m0 := &GetAWSRoleSetupRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
 // IntegrationInstallLink lets a user who isn't an admin connect one integration
-// of a given kind. The link's name is the secret that grants this, so it is
+// of a given kind. The link's URI holds the secret that grants this, so it is
 // only returned when the link is created.
 type IntegrationInstallLink struct {
 	state                          protoimpl.MessageState `protogen:"opaque.v1"`
@@ -4908,7 +9175,7 @@ type IntegrationInstallLink struct {
 
 func (x *IntegrationInstallLink) Reset() {
 	*x = IntegrationInstallLink{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[19]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4920,7 +9187,7 @@ func (x *IntegrationInstallLink) String() string {
 func (*IntegrationInstallLink) ProtoMessage() {}
 
 func (x *IntegrationInstallLink) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[19]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5043,7 +9310,9 @@ type IntegrationInstallLink_builder struct {
 	// Kind of integration the link can connect, of the format
 	// "integrationmetadata/{integration_metadata}".
 	IntegrationMetadata *string
-	// URL to send to the user who will connect the integration.
+	// URL to send to the user who will connect the integration. Contains the
+	// secret that grants the right to connect, so it is only returned by
+	// CreateIntegrationInstallLink.
 	Uri *string
 	// Time after which the link can't be used.
 	ExpireTime *timestamppb.Timestamp
@@ -5071,8 +9340,7 @@ func (b0 IntegrationInstallLink_builder) Build() *IntegrationInstallLink {
 
 // (-- api-linter: core::0133::request-id-field=disabled
 //
-//	aip.dev/not-precedent: A link's name is the secret that grants it, so the
-//	server always picks it. --)
+//	aip.dev/not-precedent: The server always picks a link's name. --)
 type CreateIntegrationInstallLinkRequest struct {
 	state                             protoimpl.MessageState  `protogen:"opaque.v1"`
 	xxx_hidden_IntegrationInstallLink *IntegrationInstallLink `protobuf:"bytes,1,opt,name=integration_install_link,json=integrationInstallLink"`
@@ -5082,7 +9350,7 @@ type CreateIntegrationInstallLinkRequest struct {
 
 func (x *CreateIntegrationInstallLinkRequest) Reset() {
 	*x = CreateIntegrationInstallLinkRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[20]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5094,7 +9362,7 @@ func (x *CreateIntegrationInstallLinkRequest) String() string {
 func (*CreateIntegrationInstallLinkRequest) ProtoMessage() {}
 
 func (x *CreateIntegrationInstallLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[20]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5153,7 +9421,7 @@ type GetIntegrationInstallLinkRequest struct {
 
 func (x *GetIntegrationInstallLinkRequest) Reset() {
 	*x = GetIntegrationInstallLinkRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[21]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5165,7 +9433,7 @@ func (x *GetIntegrationInstallLinkRequest) String() string {
 func (*GetIntegrationInstallLinkRequest) ProtoMessage() {}
 
 func (x *GetIntegrationInstallLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[21]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5222,6 +9490,243 @@ func (b0 GetIntegrationInstallLinkRequest_builder) Build() *GetIntegrationInstal
 	return m0
 }
 
+type ListIntegrationInstallLinksRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_PageSize    int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize"`
+	xxx_hidden_PageToken   *string                `protobuf:"bytes,2,opt,name=page_token,json=pageToken"`
+	xxx_hidden_Filter      *string                `protobuf:"bytes,3,opt,name=filter"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ListIntegrationInstallLinksRequest) Reset() {
+	*x = ListIntegrationInstallLinksRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationInstallLinksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationInstallLinksRequest) ProtoMessage() {}
+
+func (x *ListIntegrationInstallLinksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListIntegrationInstallLinksRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.xxx_hidden_PageSize
+	}
+	return 0
+}
+
+func (x *ListIntegrationInstallLinksRequest) GetPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_PageToken != nil {
+			return *x.xxx_hidden_PageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationInstallLinksRequest) GetFilter() string {
+	if x != nil {
+		if x.xxx_hidden_Filter != nil {
+			return *x.xxx_hidden_Filter
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationInstallLinksRequest) SetPageSize(v int32) {
+	x.xxx_hidden_PageSize = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *ListIntegrationInstallLinksRequest) SetPageToken(v string) {
+	x.xxx_hidden_PageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *ListIntegrationInstallLinksRequest) SetFilter(v string) {
+	x.xxx_hidden_Filter = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *ListIntegrationInstallLinksRequest) HasPageSize() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ListIntegrationInstallLinksRequest) HasPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListIntegrationInstallLinksRequest) HasFilter() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ListIntegrationInstallLinksRequest) ClearPageSize() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_PageSize = 0
+}
+
+func (x *ListIntegrationInstallLinksRequest) ClearPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PageToken = nil
+}
+
+func (x *ListIntegrationInstallLinksRequest) ClearFilter() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Filter = nil
+}
+
+type ListIntegrationInstallLinksRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	PageSize  *int32
+	PageToken *string
+	// Filter selecting the install link with a given value, of the form
+	// value="{value}". Required for callers who aren't admins.
+	Filter *string
+}
+
+func (b0 ListIntegrationInstallLinksRequest_builder) Build() *ListIntegrationInstallLinksRequest {
+	m0 := &ListIntegrationInstallLinksRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.PageSize != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_PageSize = *b.PageSize
+	}
+	if b.PageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_PageToken = b.PageToken
+	}
+	if b.Filter != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Filter = b.Filter
+	}
+	return m0
+}
+
+type ListIntegrationInstallLinksResponse struct {
+	state                              protoimpl.MessageState     `protogen:"opaque.v1"`
+	xxx_hidden_IntegrationInstallLinks *[]*IntegrationInstallLink `protobuf:"bytes,1,rep,name=integration_install_links,json=integrationInstallLinks"`
+	xxx_hidden_NextPageToken           *string                    `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken"`
+	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
+	XXX_presence                       [1]uint32
+	unknownFields                      protoimpl.UnknownFields
+	sizeCache                          protoimpl.SizeCache
+}
+
+func (x *ListIntegrationInstallLinksResponse) Reset() {
+	*x = ListIntegrationInstallLinksResponse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationInstallLinksResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationInstallLinksResponse) ProtoMessage() {}
+
+func (x *ListIntegrationInstallLinksResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListIntegrationInstallLinksResponse) GetIntegrationInstallLinks() []*IntegrationInstallLink {
+	if x != nil {
+		if x.xxx_hidden_IntegrationInstallLinks != nil {
+			return *x.xxx_hidden_IntegrationInstallLinks
+		}
+	}
+	return nil
+}
+
+func (x *ListIntegrationInstallLinksResponse) GetNextPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_NextPageToken != nil {
+			return *x.xxx_hidden_NextPageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationInstallLinksResponse) SetIntegrationInstallLinks(v []*IntegrationInstallLink) {
+	x.xxx_hidden_IntegrationInstallLinks = &v
+}
+
+func (x *ListIntegrationInstallLinksResponse) SetNextPageToken(v string) {
+	x.xxx_hidden_NextPageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ListIntegrationInstallLinksResponse) HasNextPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListIntegrationInstallLinksResponse) ClearNextPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_NextPageToken = nil
+}
+
+type ListIntegrationInstallLinksResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	IntegrationInstallLinks []*IntegrationInstallLink
+	NextPageToken           *string
+}
+
+func (b0 ListIntegrationInstallLinksResponse_builder) Build() *ListIntegrationInstallLinksResponse {
+	m0 := &ListIntegrationInstallLinksResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_IntegrationInstallLinks = &b.IntegrationInstallLinks
+	if b.NextPageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_NextPageToken = b.NextPageToken
+	}
+	return m0
+}
+
 type GetIntegrationOwnerRequest struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
@@ -5233,7 +9738,7 @@ type GetIntegrationOwnerRequest struct {
 
 func (x *GetIntegrationOwnerRequest) Reset() {
 	*x = GetIntegrationOwnerRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[22]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5245,7 +9750,7 @@ func (x *GetIntegrationOwnerRequest) String() string {
 func (*GetIntegrationOwnerRequest) ProtoMessage() {}
 
 func (x *GetIntegrationOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[22]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5314,7 +9819,7 @@ type ListIntegrationOwnersRequest struct {
 
 func (x *ListIntegrationOwnersRequest) Reset() {
 	*x = ListIntegrationOwnersRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[23]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5326,7 +9831,7 @@ func (x *ListIntegrationOwnersRequest) String() string {
 func (*ListIntegrationOwnersRequest) ProtoMessage() {}
 
 func (x *ListIntegrationOwnersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[23]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5458,7 +9963,7 @@ type ListIntegrationOwnersResponse struct {
 
 func (x *ListIntegrationOwnersResponse) Reset() {
 	*x = ListIntegrationOwnersResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[24]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5470,7 +9975,7 @@ func (x *ListIntegrationOwnersResponse) String() string {
 func (*ListIntegrationOwnersResponse) ProtoMessage() {}
 
 func (x *ListIntegrationOwnersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[24]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5554,7 +10059,7 @@ type CreateIntegrationOwnerRequest struct {
 
 func (x *CreateIntegrationOwnerRequest) Reset() {
 	*x = CreateIntegrationOwnerRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[25]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5566,7 +10071,7 @@ func (x *CreateIntegrationOwnerRequest) String() string {
 func (*CreateIntegrationOwnerRequest) ProtoMessage() {}
 
 func (x *CreateIntegrationOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[25]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5691,7 +10196,7 @@ type DeleteIntegrationOwnerRequest struct {
 
 func (x *DeleteIntegrationOwnerRequest) Reset() {
 	*x = DeleteIntegrationOwnerRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[26]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5703,7 +10208,7 @@ func (x *DeleteIntegrationOwnerRequest) String() string {
 func (*DeleteIntegrationOwnerRequest) ProtoMessage() {}
 
 func (x *DeleteIntegrationOwnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[26]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5770,7 +10275,7 @@ type GetIntegrationExecutionRequest struct {
 
 func (x *GetIntegrationExecutionRequest) Reset() {
 	*x = GetIntegrationExecutionRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[27]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5782,7 +10287,7 @@ func (x *GetIntegrationExecutionRequest) String() string {
 func (*GetIntegrationExecutionRequest) ProtoMessage() {}
 
 func (x *GetIntegrationExecutionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[27]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5852,7 +10357,7 @@ type ListIntegrationExecutionsRequest struct {
 
 func (x *ListIntegrationExecutionsRequest) Reset() {
 	*x = ListIntegrationExecutionsRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[28]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5864,7 +10369,7 @@ func (x *ListIntegrationExecutionsRequest) String() string {
 func (*ListIntegrationExecutionsRequest) ProtoMessage() {}
 
 func (x *ListIntegrationExecutionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[28]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5993,7 +10498,7 @@ type ListIntegrationExecutionsResponse struct {
 
 func (x *ListIntegrationExecutionsResponse) Reset() {
 	*x = ListIntegrationExecutionsResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[29]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6005,7 +10510,7 @@ func (x *ListIntegrationExecutionsResponse) String() string {
 func (*ListIntegrationExecutionsResponse) ProtoMessage() {}
 
 func (x *ListIntegrationExecutionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[29]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6086,7 +10591,7 @@ type GetIntegrationAttributeRequest struct {
 
 func (x *GetIntegrationAttributeRequest) Reset() {
 	*x = GetIntegrationAttributeRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[30]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6098,7 +10603,7 @@ func (x *GetIntegrationAttributeRequest) String() string {
 func (*GetIntegrationAttributeRequest) ProtoMessage() {}
 
 func (x *GetIntegrationAttributeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[30]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6168,7 +10673,7 @@ type ListIntegrationAttributesRequest struct {
 
 func (x *ListIntegrationAttributesRequest) Reset() {
 	*x = ListIntegrationAttributesRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[31]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6180,7 +10685,7 @@ func (x *ListIntegrationAttributesRequest) String() string {
 func (*ListIntegrationAttributesRequest) ProtoMessage() {}
 
 func (x *ListIntegrationAttributesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[31]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6311,7 +10816,7 @@ type ListIntegrationAttributesResponse struct {
 
 func (x *ListIntegrationAttributesResponse) Reset() {
 	*x = ListIntegrationAttributesResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[32]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6323,7 +10828,7 @@ func (x *ListIntegrationAttributesResponse) String() string {
 func (*ListIntegrationAttributesResponse) ProtoMessage() {}
 
 func (x *ListIntegrationAttributesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[32]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6404,7 +10909,7 @@ type ExportIntegrationAttributesRequest struct {
 
 func (x *ExportIntegrationAttributesRequest) Reset() {
 	*x = ExportIntegrationAttributesRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[33]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6416,7 +10921,7 @@ func (x *ExportIntegrationAttributesRequest) String() string {
 func (*ExportIntegrationAttributesRequest) ProtoMessage() {}
 
 func (x *ExportIntegrationAttributesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[33]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6483,7 +10988,7 @@ type ExportIntegrationAttributesResponse struct {
 
 func (x *ExportIntegrationAttributesResponse) Reset() {
 	*x = ExportIntegrationAttributesResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[34]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6495,7 +11000,7 @@ func (x *ExportIntegrationAttributesResponse) String() string {
 func (*ExportIntegrationAttributesResponse) ProtoMessage() {}
 
 func (x *ExportIntegrationAttributesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[34]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6553,7 +11058,7 @@ func (b0 ExportIntegrationAttributesResponse_builder) Build() *ExportIntegration
 
 // OAuthApp is a third-party application that users in the integration's domain
 // have signed in to. OAuth apps are imported, read-only records used for access
-// reviews; Oblique does not manage access to them.
+// reviews; Oblique does not manage access to these apps.
 //
 // Apps are derived from the sign-in activity Oblique has observed over the
 // trailing 180 days, so an app stops being listed once every sign-in to it
@@ -6576,7 +11081,7 @@ type OAuthApp struct {
 
 func (x *OAuthApp) Reset() {
 	*x = OAuthApp{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[35]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6588,7 +11093,7 @@ func (x *OAuthApp) String() string {
 func (*OAuthApp) ProtoMessage() {}
 
 func (x *OAuthApp) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[35]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6852,7 +11357,7 @@ type GetOAuthAppRequest struct {
 
 func (x *GetOAuthAppRequest) Reset() {
 	*x = GetOAuthAppRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[36]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6864,7 +11369,7 @@ func (x *GetOAuthAppRequest) String() string {
 func (*GetOAuthAppRequest) ProtoMessage() {}
 
 func (x *GetOAuthAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[36]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6934,7 +11439,7 @@ type ListOAuthAppsRequest struct {
 
 func (x *ListOAuthAppsRequest) Reset() {
 	*x = ListOAuthAppsRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[37]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6946,7 +11451,7 @@ func (x *ListOAuthAppsRequest) String() string {
 func (*ListOAuthAppsRequest) ProtoMessage() {}
 
 func (x *ListOAuthAppsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[37]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7079,7 +11584,7 @@ type ListOAuthAppsResponse struct {
 
 func (x *ListOAuthAppsResponse) Reset() {
 	*x = ListOAuthAppsResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[38]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7091,7 +11596,7 @@ func (x *ListOAuthAppsResponse) String() string {
 func (*ListOAuthAppsResponse) ProtoMessage() {}
 
 func (x *ListOAuthAppsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[38]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7172,7 +11677,7 @@ type GetSlackChannelsRequest struct {
 
 func (x *GetSlackChannelsRequest) Reset() {
 	*x = GetSlackChannelsRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[39]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7184,7 +11689,7 @@ func (x *GetSlackChannelsRequest) String() string {
 func (*GetSlackChannelsRequest) ProtoMessage() {}
 
 func (x *GetSlackChannelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[39]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7253,7 +11758,7 @@ type SendSlackTestNotificationRequest struct {
 
 func (x *SendSlackTestNotificationRequest) Reset() {
 	*x = SendSlackTestNotificationRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[40]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7265,7 +11770,7 @@ func (x *SendSlackTestNotificationRequest) String() string {
 func (*SendSlackTestNotificationRequest) ProtoMessage() {}
 
 func (x *SendSlackTestNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[40]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7362,7 +11867,7 @@ type SendSlackTestNotificationResponse struct {
 
 func (x *SendSlackTestNotificationResponse) Reset() {
 	*x = SendSlackTestNotificationResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[41]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7374,7 +11879,7 @@ func (x *SendSlackTestNotificationResponse) String() string {
 func (*SendSlackTestNotificationResponse) ProtoMessage() {}
 
 func (x *SendSlackTestNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[41]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7408,7 +11913,7 @@ type GetIntegrationAccountRequest struct {
 
 func (x *GetIntegrationAccountRequest) Reset() {
 	*x = GetIntegrationAccountRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[42]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7420,7 +11925,7 @@ func (x *GetIntegrationAccountRequest) String() string {
 func (*GetIntegrationAccountRequest) ProtoMessage() {}
 
 func (x *GetIntegrationAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[42]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7477,6 +11982,481 @@ func (b0 GetIntegrationAccountRequest_builder) Build() *GetIntegrationAccountReq
 	return m0
 }
 
+type CreateIntegrationAccountRequest struct {
+	state                           protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Parent               *string                `protobuf:"bytes,1,opt,name=parent"`
+	xxx_hidden_IntegrationAccount   *IntegrationAccount    `protobuf:"bytes,2,opt,name=integration_account,json=integrationAccount"`
+	xxx_hidden_IntegrationAccountId *string                `protobuf:"bytes,3,opt,name=integration_account_id,json=integrationAccountId"`
+	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
+	XXX_presence                    [1]uint32
+	unknownFields                   protoimpl.UnknownFields
+	sizeCache                       protoimpl.SizeCache
+}
+
+func (x *CreateIntegrationAccountRequest) Reset() {
+	*x = CreateIntegrationAccountRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateIntegrationAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateIntegrationAccountRequest) ProtoMessage() {}
+
+func (x *CreateIntegrationAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *CreateIntegrationAccountRequest) GetParent() string {
+	if x != nil {
+		if x.xxx_hidden_Parent != nil {
+			return *x.xxx_hidden_Parent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *CreateIntegrationAccountRequest) GetIntegrationAccount() *IntegrationAccount {
+	if x != nil {
+		return x.xxx_hidden_IntegrationAccount
+	}
+	return nil
+}
+
+func (x *CreateIntegrationAccountRequest) GetIntegrationAccountId() string {
+	if x != nil {
+		if x.xxx_hidden_IntegrationAccountId != nil {
+			return *x.xxx_hidden_IntegrationAccountId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *CreateIntegrationAccountRequest) SetParent(v string) {
+	x.xxx_hidden_Parent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *CreateIntegrationAccountRequest) SetIntegrationAccount(v *IntegrationAccount) {
+	x.xxx_hidden_IntegrationAccount = v
+}
+
+func (x *CreateIntegrationAccountRequest) SetIntegrationAccountId(v string) {
+	x.xxx_hidden_IntegrationAccountId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *CreateIntegrationAccountRequest) HasParent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *CreateIntegrationAccountRequest) HasIntegrationAccount() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_IntegrationAccount != nil
+}
+
+func (x *CreateIntegrationAccountRequest) HasIntegrationAccountId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *CreateIntegrationAccountRequest) ClearParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Parent = nil
+}
+
+func (x *CreateIntegrationAccountRequest) ClearIntegrationAccount() {
+	x.xxx_hidden_IntegrationAccount = nil
+}
+
+func (x *CreateIntegrationAccountRequest) ClearIntegrationAccountId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_IntegrationAccountId = nil
+}
+
+type CreateIntegrationAccountRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The manual integration to create the account in.
+	// Format: "integrations/{integration}".
+	Parent *string
+	// Account to be created.
+	IntegrationAccount *IntegrationAccount
+	// ID of the account to create. This value should be 4-63 characters.
+	// Valid characters are `/[a-z][0-9]-/`.
+	IntegrationAccountId *string
+}
+
+func (b0 CreateIntegrationAccountRequest_builder) Build() *CreateIntegrationAccountRequest {
+	m0 := &CreateIntegrationAccountRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Parent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Parent = b.Parent
+	}
+	x.xxx_hidden_IntegrationAccount = b.IntegrationAccount
+	if b.IntegrationAccountId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_IntegrationAccountId = b.IntegrationAccountId
+	}
+	return m0
+}
+
+type BatchCreateIntegrationAccountsRequest struct {
+	state                  protoimpl.MessageState              `protogen:"opaque.v1"`
+	xxx_hidden_Parent      *string                             `protobuf:"bytes,1,opt,name=parent"`
+	xxx_hidden_Requests    *[]*CreateIntegrationAccountRequest `protobuf:"bytes,2,rep,name=requests"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) Reset() {
+	*x = BatchCreateIntegrationAccountsRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchCreateIntegrationAccountsRequest) ProtoMessage() {}
+
+func (x *BatchCreateIntegrationAccountsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) GetParent() string {
+	if x != nil {
+		if x.xxx_hidden_Parent != nil {
+			return *x.xxx_hidden_Parent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) GetRequests() []*CreateIntegrationAccountRequest {
+	if x != nil {
+		if x.xxx_hidden_Requests != nil {
+			return *x.xxx_hidden_Requests
+		}
+	}
+	return nil
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) SetParent(v string) {
+	x.xxx_hidden_Parent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) SetRequests(v []*CreateIntegrationAccountRequest) {
+	x.xxx_hidden_Requests = &v
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) HasParent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *BatchCreateIntegrationAccountsRequest) ClearParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Parent = nil
+}
+
+type BatchCreateIntegrationAccountsRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The manual integration to create the accounts in.
+	// Format: "integrations/{integration}".
+	Parent *string
+	// The accounts to create. Each request's parent must be empty or match the
+	// parent above.
+	Requests []*CreateIntegrationAccountRequest
+}
+
+func (b0 BatchCreateIntegrationAccountsRequest_builder) Build() *BatchCreateIntegrationAccountsRequest {
+	m0 := &BatchCreateIntegrationAccountsRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Parent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Parent = b.Parent
+	}
+	x.xxx_hidden_Requests = &b.Requests
+	return m0
+}
+
+type BatchCreateIntegrationAccountsResponse struct {
+	state                          protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_IntegrationAccounts *[]*IntegrationAccount `protobuf:"bytes,1,rep,name=integration_accounts,json=integrationAccounts"`
+	unknownFields                  protoimpl.UnknownFields
+	sizeCache                      protoimpl.SizeCache
+}
+
+func (x *BatchCreateIntegrationAccountsResponse) Reset() {
+	*x = BatchCreateIntegrationAccountsResponse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchCreateIntegrationAccountsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchCreateIntegrationAccountsResponse) ProtoMessage() {}
+
+func (x *BatchCreateIntegrationAccountsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BatchCreateIntegrationAccountsResponse) GetIntegrationAccounts() []*IntegrationAccount {
+	if x != nil {
+		if x.xxx_hidden_IntegrationAccounts != nil {
+			return *x.xxx_hidden_IntegrationAccounts
+		}
+	}
+	return nil
+}
+
+func (x *BatchCreateIntegrationAccountsResponse) SetIntegrationAccounts(v []*IntegrationAccount) {
+	x.xxx_hidden_IntegrationAccounts = &v
+}
+
+type BatchCreateIntegrationAccountsResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The created accounts.
+	IntegrationAccounts []*IntegrationAccount
+}
+
+func (b0 BatchCreateIntegrationAccountsResponse_builder) Build() *BatchCreateIntegrationAccountsResponse {
+	m0 := &BatchCreateIntegrationAccountsResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_IntegrationAccounts = &b.IntegrationAccounts
+	return m0
+}
+
+type DeleteIntegrationAccountRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *DeleteIntegrationAccountRequest) Reset() {
+	*x = DeleteIntegrationAccountRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteIntegrationAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteIntegrationAccountRequest) ProtoMessage() {}
+
+func (x *DeleteIntegrationAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *DeleteIntegrationAccountRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *DeleteIntegrationAccountRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *DeleteIntegrationAccountRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *DeleteIntegrationAccountRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type DeleteIntegrationAccountRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the account of the format
+	// "integrations/{integration}/accounts/{account}".
+	Name *string
+}
+
+func (b0 DeleteIntegrationAccountRequest_builder) Build() *DeleteIntegrationAccountRequest {
+	m0 := &DeleteIntegrationAccountRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+type BatchDeleteIntegrationAccountsRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Parent      *string                `protobuf:"bytes,1,opt,name=parent"`
+	xxx_hidden_Names       []string               `protobuf:"bytes,2,rep,name=names"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) Reset() {
+	*x = BatchDeleteIntegrationAccountsRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchDeleteIntegrationAccountsRequest) ProtoMessage() {}
+
+func (x *BatchDeleteIntegrationAccountsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) GetParent() string {
+	if x != nil {
+		if x.xxx_hidden_Parent != nil {
+			return *x.xxx_hidden_Parent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) GetNames() []string {
+	if x != nil {
+		return x.xxx_hidden_Names
+	}
+	return nil
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) SetParent(v string) {
+	x.xxx_hidden_Parent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) SetNames(v []string) {
+	x.xxx_hidden_Names = v
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) HasParent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *BatchDeleteIntegrationAccountsRequest) ClearParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Parent = nil
+}
+
+type BatchDeleteIntegrationAccountsRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The manual integration to delete the accounts from.
+	// Format: "integrations/{integration}".
+	Parent *string
+	// Names of the accounts to delete, all under the given parent. Format:
+	// "integrations/{integration}/accounts/{account}".
+	Names []string
+}
+
+func (b0 BatchDeleteIntegrationAccountsRequest_builder) Build() *BatchDeleteIntegrationAccountsRequest {
+	m0 := &BatchDeleteIntegrationAccountsRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Parent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Parent = b.Parent
+	}
+	x.xxx_hidden_Names = b.Names
+	return m0
+}
+
 type ListIntegrationAccountsRequest struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Parent      *string                `protobuf:"bytes,1,opt,name=parent"`
@@ -7492,7 +12472,7 @@ type ListIntegrationAccountsRequest struct {
 
 func (x *ListIntegrationAccountsRequest) Reset() {
 	*x = ListIntegrationAccountsRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[43]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7504,7 +12484,7 @@ func (x *ListIntegrationAccountsRequest) String() string {
 func (*ListIntegrationAccountsRequest) ProtoMessage() {}
 
 func (x *ListIntegrationAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[43]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7703,7 +12683,7 @@ type ListIntegrationAccountsResponse struct {
 
 func (x *ListIntegrationAccountsResponse) Reset() {
 	*x = ListIntegrationAccountsResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[44]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7715,7 +12695,7 @@ func (x *ListIntegrationAccountsResponse) String() string {
 func (*ListIntegrationAccountsResponse) ProtoMessage() {}
 
 func (x *ListIntegrationAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[44]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7797,7 +12777,7 @@ type LinkIntegrationAccountRequest struct {
 
 func (x *LinkIntegrationAccountRequest) Reset() {
 	*x = LinkIntegrationAccountRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[45]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7809,7 +12789,7 @@ func (x *LinkIntegrationAccountRequest) String() string {
 func (*LinkIntegrationAccountRequest) ProtoMessage() {}
 
 func (x *LinkIntegrationAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[45]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7899,6 +12879,1337 @@ func (b0 LinkIntegrationAccountRequest_builder) Build() *LinkIntegrationAccountR
 	return m0
 }
 
+type UnlinkIntegrationAccountRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *UnlinkIntegrationAccountRequest) Reset() {
+	*x = UnlinkIntegrationAccountRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnlinkIntegrationAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnlinkIntegrationAccountRequest) ProtoMessage() {}
+
+func (x *UnlinkIntegrationAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UnlinkIntegrationAccountRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *UnlinkIntegrationAccountRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *UnlinkIntegrationAccountRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *UnlinkIntegrationAccountRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type UnlinkIntegrationAccountRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the account of the format
+	// "integrations/{integration}/accounts/{account}".
+	Name *string
+}
+
+func (b0 UnlinkIntegrationAccountRequest_builder) Build() *UnlinkIntegrationAccountRequest {
+	m0 := &UnlinkIntegrationAccountRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+// IntegrationUser is a directory user as an integration that syncs users
+// reports them: the ID the integration knows the person by and the email
+// addresses it reports for them. One is recorded for every user the
+// integration lists, whether or not it reports them as active, and is dropped
+// once the integration stops listing them. A user reported by several
+// integrations has one IntegrationUser per integration.
+type IntegrationUser struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name          *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_User          *string                `protobuf:"bytes,2,opt,name=user"`
+	xxx_hidden_IntegrationId *string                `protobuf:"bytes,3,opt,name=integration_id,json=integrationId"`
+	xxx_hidden_Emails        []string               `protobuf:"bytes,4,rep,name=emails"`
+	xxx_hidden_CreateTime    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=update_time,json=updateTime"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *IntegrationUser) Reset() {
+	*x = IntegrationUser{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationUser) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationUser) ProtoMessage() {}
+
+func (x *IntegrationUser) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationUser) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationUser) GetUser() string {
+	if x != nil {
+		if x.xxx_hidden_User != nil {
+			return *x.xxx_hidden_User
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationUser) GetIntegrationId() string {
+	if x != nil {
+		if x.xxx_hidden_IntegrationId != nil {
+			return *x.xxx_hidden_IntegrationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationUser) GetEmails() []string {
+	if x != nil {
+		return x.xxx_hidden_Emails
+	}
+	return nil
+}
+
+func (x *IntegrationUser) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_CreateTime
+	}
+	return nil
+}
+
+func (x *IntegrationUser) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_UpdateTime
+	}
+	return nil
+}
+
+func (x *IntegrationUser) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+}
+
+func (x *IntegrationUser) SetUser(v string) {
+	x.xxx_hidden_User = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+}
+
+func (x *IntegrationUser) SetIntegrationId(v string) {
+	x.xxx_hidden_IntegrationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+}
+
+func (x *IntegrationUser) SetEmails(v []string) {
+	x.xxx_hidden_Emails = v
+}
+
+func (x *IntegrationUser) SetCreateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_CreateTime = v
+}
+
+func (x *IntegrationUser) SetUpdateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_UpdateTime = v
+}
+
+func (x *IntegrationUser) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationUser) HasUser() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationUser) HasIntegrationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *IntegrationUser) HasCreateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_CreateTime != nil
+}
+
+func (x *IntegrationUser) HasUpdateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_UpdateTime != nil
+}
+
+func (x *IntegrationUser) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *IntegrationUser) ClearUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_User = nil
+}
+
+func (x *IntegrationUser) ClearIntegrationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_IntegrationId = nil
+}
+
+func (x *IntegrationUser) ClearCreateTime() {
+	x.xxx_hidden_CreateTime = nil
+}
+
+func (x *IntegrationUser) ClearUpdateTime() {
+	x.xxx_hidden_UpdateTime = nil
+}
+
+type IntegrationUser_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the integration user, of the format
+	// "integrations/{integration}/users/{user}".
+	Name *string
+	// The directory user the integration's user is matched to. Empty for one
+	// matched to nobody.
+	//
+	// Format: `users/{user}`
+	User *string
+	// The ID the integration knows the user by, such as a Google Workspace
+	// user ID. An integration reports each ID once.
+	IntegrationId *string
+	// Every email address the integration reports for the user, most
+	// authoritative first.
+	Emails []string
+	// Create and update timestamps.
+	CreateTime *timestamppb.Timestamp
+	UpdateTime *timestamppb.Timestamp
+}
+
+func (b0 IntegrationUser_builder) Build() *IntegrationUser {
+	m0 := &IntegrationUser{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.User != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		x.xxx_hidden_User = b.User
+	}
+	if b.IntegrationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		x.xxx_hidden_IntegrationId = b.IntegrationId
+	}
+	x.xxx_hidden_Emails = b.Emails
+	x.xxx_hidden_CreateTime = b.CreateTime
+	x.xxx_hidden_UpdateTime = b.UpdateTime
+	return m0
+}
+
+type GetIntegrationUserRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetIntegrationUserRequest) Reset() {
+	*x = GetIntegrationUserRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetIntegrationUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIntegrationUserRequest) ProtoMessage() {}
+
+func (x *GetIntegrationUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetIntegrationUserRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetIntegrationUserRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetIntegrationUserRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetIntegrationUserRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetIntegrationUserRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the integration user of the format
+	// "integrations/{integration}/users/{user}".
+	Name *string
+}
+
+func (b0 GetIntegrationUserRequest_builder) Build() *GetIntegrationUserRequest {
+	m0 := &GetIntegrationUserRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+type ListIntegrationUsersRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Parent      *string                `protobuf:"bytes,1,opt,name=parent"`
+	xxx_hidden_PageSize    int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize"`
+	xxx_hidden_PageToken   *string                `protobuf:"bytes,3,opt,name=page_token,json=pageToken"`
+	xxx_hidden_Filter      *string                `protobuf:"bytes,4,opt,name=filter"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ListIntegrationUsersRequest) Reset() {
+	*x = ListIntegrationUsersRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationUsersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationUsersRequest) ProtoMessage() {}
+
+func (x *ListIntegrationUsersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListIntegrationUsersRequest) GetParent() string {
+	if x != nil {
+		if x.xxx_hidden_Parent != nil {
+			return *x.xxx_hidden_Parent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationUsersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.xxx_hidden_PageSize
+	}
+	return 0
+}
+
+func (x *ListIntegrationUsersRequest) GetPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_PageToken != nil {
+			return *x.xxx_hidden_PageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationUsersRequest) GetFilter() string {
+	if x != nil {
+		if x.xxx_hidden_Filter != nil {
+			return *x.xxx_hidden_Filter
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationUsersRequest) SetParent(v string) {
+	x.xxx_hidden_Parent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *ListIntegrationUsersRequest) SetPageSize(v int32) {
+	x.xxx_hidden_PageSize = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *ListIntegrationUsersRequest) SetPageToken(v string) {
+	x.xxx_hidden_PageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *ListIntegrationUsersRequest) SetFilter(v string) {
+	x.xxx_hidden_Filter = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *ListIntegrationUsersRequest) HasParent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ListIntegrationUsersRequest) HasPageSize() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListIntegrationUsersRequest) HasPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ListIntegrationUsersRequest) HasFilter() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *ListIntegrationUsersRequest) ClearParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Parent = nil
+}
+
+func (x *ListIntegrationUsersRequest) ClearPageSize() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PageSize = 0
+}
+
+func (x *ListIntegrationUsersRequest) ClearPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_PageToken = nil
+}
+
+func (x *ListIntegrationUsersRequest) ClearFilter() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Filter = nil
+}
+
+type ListIntegrationUsersRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The parent integration. May be "integrations/-" to list across all
+	// integrations.
+	// Format: "integrations/{integration}" or "integrations/-".
+	Parent    *string
+	PageSize  *int32
+	PageToken *string
+	// Optional filter. Supports lookup by directory user, which with a parent of
+	// "integrations/-" lists the integrations that report one person:
+	//
+	//  user="users/janedoe"
+	Filter *string
+}
+
+func (b0 ListIntegrationUsersRequest_builder) Build() *ListIntegrationUsersRequest {
+	m0 := &ListIntegrationUsersRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Parent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_Parent = b.Parent
+	}
+	if b.PageSize != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_PageSize = *b.PageSize
+	}
+	if b.PageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_PageToken = b.PageToken
+	}
+	if b.Filter != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_Filter = b.Filter
+	}
+	return m0
+}
+
+type ListIntegrationUsersResponse struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_IntegrationUsers *[]*IntegrationUser    `protobuf:"bytes,1,rep,name=integration_users,json=integrationUsers"`
+	xxx_hidden_NextPageToken    *string                `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *ListIntegrationUsersResponse) Reset() {
+	*x = ListIntegrationUsersResponse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationUsersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationUsersResponse) ProtoMessage() {}
+
+func (x *ListIntegrationUsersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListIntegrationUsersResponse) GetIntegrationUsers() []*IntegrationUser {
+	if x != nil {
+		if x.xxx_hidden_IntegrationUsers != nil {
+			return *x.xxx_hidden_IntegrationUsers
+		}
+	}
+	return nil
+}
+
+func (x *ListIntegrationUsersResponse) GetNextPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_NextPageToken != nil {
+			return *x.xxx_hidden_NextPageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationUsersResponse) SetIntegrationUsers(v []*IntegrationUser) {
+	x.xxx_hidden_IntegrationUsers = &v
+}
+
+func (x *ListIntegrationUsersResponse) SetNextPageToken(v string) {
+	x.xxx_hidden_NextPageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ListIntegrationUsersResponse) HasNextPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListIntegrationUsersResponse) ClearNextPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_NextPageToken = nil
+}
+
+type ListIntegrationUsersResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	IntegrationUsers []*IntegrationUser
+	NextPageToken    *string
+}
+
+func (b0 ListIntegrationUsersResponse_builder) Build() *ListIntegrationUsersResponse {
+	m0 := &ListIntegrationUsersResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_IntegrationUsers = &b.IntegrationUsers
+	if b.NextPageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_NextPageToken = b.NextPageToken
+	}
+	return m0
+}
+
+type UnlinkIntegrationUserRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *UnlinkIntegrationUserRequest) Reset() {
+	*x = UnlinkIntegrationUserRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnlinkIntegrationUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnlinkIntegrationUserRequest) ProtoMessage() {}
+
+func (x *UnlinkIntegrationUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UnlinkIntegrationUserRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *UnlinkIntegrationUserRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *UnlinkIntegrationUserRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *UnlinkIntegrationUserRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type UnlinkIntegrationUserRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the integration user of the format
+	// "integrations/{integration}/users/{user}".
+	Name *string
+}
+
+func (b0 UnlinkIntegrationUserRequest_builder) Build() *UnlinkIntegrationUserRequest {
+	m0 := &UnlinkIntegrationUserRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+// IntegrationInvite is a pending invitation to join the app an integration
+// connects to. One is recorded for every invite Oblique sends or is about to
+// send through the integration, and for every pending invite the integration
+// reports.
+type IntegrationInvite struct {
+	state                  protoimpl.MessageState  `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                 `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Account     *string                 `protobuf:"bytes,2,opt,name=account"`
+	xxx_hidden_ExternalId  *string                 `protobuf:"bytes,3,opt,name=external_id,json=externalId"`
+	xxx_hidden_TargetEmail *string                 `protobuf:"bytes,4,opt,name=target_email,json=targetEmail"`
+	xxx_hidden_CreateTime  *timestamppb.Timestamp  `protobuf:"bytes,5,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime  *timestamppb.Timestamp  `protobuf:"bytes,6,opt,name=update_time,json=updateTime"`
+	xxx_hidden_State       IntegrationInvite_State `protobuf:"varint,7,opt,name=state,enum=oblique.security.v1.IntegrationInvite_State"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationInvite) Reset() {
+	*x = IntegrationInvite{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationInvite) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationInvite) ProtoMessage() {}
+
+func (x *IntegrationInvite) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationInvite) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationInvite) GetAccount() string {
+	if x != nil {
+		if x.xxx_hidden_Account != nil {
+			return *x.xxx_hidden_Account
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationInvite) GetExternalId() string {
+	if x != nil {
+		if x.xxx_hidden_ExternalId != nil {
+			return *x.xxx_hidden_ExternalId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationInvite) GetTargetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_TargetEmail != nil {
+			return *x.xxx_hidden_TargetEmail
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationInvite) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_CreateTime
+	}
+	return nil
+}
+
+func (x *IntegrationInvite) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_UpdateTime
+	}
+	return nil
+}
+
+func (x *IntegrationInvite) GetState() IntegrationInvite_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 6) {
+			return x.xxx_hidden_State
+		}
+	}
+	return IntegrationInvite_STATE_UNSPECIFIED
+}
+
+func (x *IntegrationInvite) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+}
+
+func (x *IntegrationInvite) SetAccount(v string) {
+	x.xxx_hidden_Account = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+}
+
+func (x *IntegrationInvite) SetExternalId(v string) {
+	x.xxx_hidden_ExternalId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
+}
+
+func (x *IntegrationInvite) SetTargetEmail(v string) {
+	x.xxx_hidden_TargetEmail = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+}
+
+func (x *IntegrationInvite) SetCreateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_CreateTime = v
+}
+
+func (x *IntegrationInvite) SetUpdateTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_UpdateTime = v
+}
+
+func (x *IntegrationInvite) SetState(v IntegrationInvite_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
+}
+
+func (x *IntegrationInvite) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationInvite) HasAccount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationInvite) HasExternalId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *IntegrationInvite) HasTargetEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *IntegrationInvite) HasCreateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_CreateTime != nil
+}
+
+func (x *IntegrationInvite) HasUpdateTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_UpdateTime != nil
+}
+
+func (x *IntegrationInvite) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *IntegrationInvite) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *IntegrationInvite) ClearAccount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Account = nil
+}
+
+func (x *IntegrationInvite) ClearExternalId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ExternalId = nil
+}
+
+func (x *IntegrationInvite) ClearTargetEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_TargetEmail = nil
+}
+
+func (x *IntegrationInvite) ClearCreateTime() {
+	x.xxx_hidden_CreateTime = nil
+}
+
+func (x *IntegrationInvite) ClearUpdateTime() {
+	x.xxx_hidden_UpdateTime = nil
+}
+
+func (x *IntegrationInvite) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_State = IntegrationInvite_STATE_UNSPECIFIED
+}
+
+type IntegrationInvite_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the invite, of the format
+	// "integrations/{integration}/invites/{invite}".
+	Name *string
+	// The associated account for this invite. May be empty if Oblique isn't able
+	// to match a remote invite to an account.
+	//
+	// Format: `integrations/{integration}/accounts/{account}`
+	Account *string
+	// The ID the integration knows the invite by. Empty when the integration
+	// reports none.
+	ExternalId *string
+	// The email address the invite was sent to. Empty for an invite that sends
+	// no email.
+	TargetEmail *string
+	// Create and update timestamps.
+	CreateTime *timestamppb.Timestamp
+	UpdateTime *timestamppb.Timestamp
+	// The state of the invite.
+	State *IntegrationInvite_State
+}
+
+func (b0 IntegrationInvite_builder) Build() *IntegrationInvite {
+	m0 := &IntegrationInvite{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.Account != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		x.xxx_hidden_Account = b.Account
+	}
+	if b.ExternalId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		x.xxx_hidden_ExternalId = b.ExternalId
+	}
+	if b.TargetEmail != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		x.xxx_hidden_TargetEmail = b.TargetEmail
+	}
+	x.xxx_hidden_CreateTime = b.CreateTime
+	x.xxx_hidden_UpdateTime = b.UpdateTime
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		x.xxx_hidden_State = *b.State
+	}
+	return m0
+}
+
+type GetIntegrationInviteRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *GetIntegrationInviteRequest) Reset() {
+	*x = GetIntegrationInviteRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetIntegrationInviteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIntegrationInviteRequest) ProtoMessage() {}
+
+func (x *GetIntegrationInviteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *GetIntegrationInviteRequest) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *GetIntegrationInviteRequest) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *GetIntegrationInviteRequest) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *GetIntegrationInviteRequest) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+type GetIntegrationInviteRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Name of the invite of the format
+	// "integrations/{integration}/invites/{invite}".
+	Name *string
+}
+
+func (b0 GetIntegrationInviteRequest_builder) Build() *GetIntegrationInviteRequest {
+	m0 := &GetIntegrationInviteRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Name = b.Name
+	}
+	return m0
+}
+
+type ListIntegrationInvitesRequest struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Parent      *string                `protobuf:"bytes,1,opt,name=parent"`
+	xxx_hidden_PageSize    int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize"`
+	xxx_hidden_PageToken   *string                `protobuf:"bytes,3,opt,name=page_token,json=pageToken"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ListIntegrationInvitesRequest) Reset() {
+	*x = ListIntegrationInvitesRequest{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationInvitesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationInvitesRequest) ProtoMessage() {}
+
+func (x *ListIntegrationInvitesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListIntegrationInvitesRequest) GetParent() string {
+	if x != nil {
+		if x.xxx_hidden_Parent != nil {
+			return *x.xxx_hidden_Parent
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationInvitesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.xxx_hidden_PageSize
+	}
+	return 0
+}
+
+func (x *ListIntegrationInvitesRequest) GetPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_PageToken != nil {
+			return *x.xxx_hidden_PageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationInvitesRequest) SetParent(v string) {
+	x.xxx_hidden_Parent = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *ListIntegrationInvitesRequest) SetPageSize(v int32) {
+	x.xxx_hidden_PageSize = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *ListIntegrationInvitesRequest) SetPageToken(v string) {
+	x.xxx_hidden_PageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *ListIntegrationInvitesRequest) HasParent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ListIntegrationInvitesRequest) HasPageSize() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListIntegrationInvitesRequest) HasPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ListIntegrationInvitesRequest) ClearParent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Parent = nil
+}
+
+func (x *ListIntegrationInvitesRequest) ClearPageSize() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PageSize = 0
+}
+
+func (x *ListIntegrationInvitesRequest) ClearPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_PageToken = nil
+}
+
+type ListIntegrationInvitesRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The parent integration of the format "integrations/{integration}".
+	Parent    *string
+	PageSize  *int32
+	PageToken *string
+}
+
+func (b0 ListIntegrationInvitesRequest_builder) Build() *ListIntegrationInvitesRequest {
+	m0 := &ListIntegrationInvitesRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Parent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Parent = b.Parent
+	}
+	if b.PageSize != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_PageSize = *b.PageSize
+	}
+	if b.PageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_PageToken = b.PageToken
+	}
+	return m0
+}
+
+type ListIntegrationInvitesResponse struct {
+	state                         protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_IntegrationInvites *[]*IntegrationInvite  `protobuf:"bytes,1,rep,name=integration_invites,json=integrationInvites"`
+	xxx_hidden_NextPageToken      *string                `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken"`
+	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
+	XXX_presence                  [1]uint32
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *ListIntegrationInvitesResponse) Reset() {
+	*x = ListIntegrationInvitesResponse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIntegrationInvitesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIntegrationInvitesResponse) ProtoMessage() {}
+
+func (x *ListIntegrationInvitesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ListIntegrationInvitesResponse) GetIntegrationInvites() []*IntegrationInvite {
+	if x != nil {
+		if x.xxx_hidden_IntegrationInvites != nil {
+			return *x.xxx_hidden_IntegrationInvites
+		}
+	}
+	return nil
+}
+
+func (x *ListIntegrationInvitesResponse) GetNextPageToken() string {
+	if x != nil {
+		if x.xxx_hidden_NextPageToken != nil {
+			return *x.xxx_hidden_NextPageToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ListIntegrationInvitesResponse) SetIntegrationInvites(v []*IntegrationInvite) {
+	x.xxx_hidden_IntegrationInvites = &v
+}
+
+func (x *ListIntegrationInvitesResponse) SetNextPageToken(v string) {
+	x.xxx_hidden_NextPageToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ListIntegrationInvitesResponse) HasNextPageToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ListIntegrationInvitesResponse) ClearNextPageToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_NextPageToken = nil
+}
+
+type ListIntegrationInvitesResponse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	IntegrationInvites []*IntegrationInvite
+	NextPageToken      *string
+}
+
+func (b0 ListIntegrationInvitesResponse_builder) Build() *ListIntegrationInvitesResponse {
+	m0 := &ListIntegrationInvitesResponse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_IntegrationInvites = &b.IntegrationInvites
+	if b.NextPageToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_NextPageToken = b.NextPageToken
+	}
+	return m0
+}
+
 type GetIntegrationRoleRequest struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
@@ -7910,7 +14221,7 @@ type GetIntegrationRoleRequest struct {
 
 func (x *GetIntegrationRoleRequest) Reset() {
 	*x = GetIntegrationRoleRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[46]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7922,7 +14233,7 @@ func (x *GetIntegrationRoleRequest) String() string {
 func (*GetIntegrationRoleRequest) ProtoMessage() {}
 
 func (x *GetIntegrationRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[46]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7992,7 +14303,7 @@ type ListIntegrationRolesRequest struct {
 
 func (x *ListIntegrationRolesRequest) Reset() {
 	*x = ListIntegrationRolesRequest{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[47]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8004,7 +14315,7 @@ func (x *ListIntegrationRolesRequest) String() string {
 func (*ListIntegrationRolesRequest) ProtoMessage() {}
 
 func (x *ListIntegrationRolesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[47]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8163,7 +14474,7 @@ type ListIntegrationRolesResponse struct {
 
 func (x *ListIntegrationRolesResponse) Reset() {
 	*x = ListIntegrationRolesResponse{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[48]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8175,7 +14486,7 @@ func (x *ListIntegrationRolesResponse) String() string {
 func (*ListIntegrationRolesResponse) ProtoMessage() {}
 
 func (x *ListIntegrationRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[48]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8246,23 +14557,21 @@ func (b0 ListIntegrationRolesResponse_builder) Build() *ListIntegrationRolesResp
 }
 
 type Integration_Okta struct {
-	state                      protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_ClientId        *string                `protobuf:"bytes,6,opt,name=client_id,json=clientId"`
-	xxx_hidden_ClientSecret    *string                `protobuf:"bytes,7,opt,name=client_secret,json=clientSecret"`
-	xxx_hidden_DomainBaseUri   *string                `protobuf:"bytes,3,opt,name=domain_base_uri,json=domainBaseUri"`
-	xxx_hidden_DisplayName     *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
-	xxx_hidden_OrganizationId  *string                `protobuf:"bytes,4,opt,name=organization_id,json=organizationId"`
-	xxx_hidden_ManageResources bool                   `protobuf:"varint,8,opt,name=manage_resources,json=manageResources"`
-	xxx_hidden_ReadOnly        bool                   `protobuf:"varint,9,opt,name=read_only,json=readOnly"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_ClientId       *string                `protobuf:"bytes,6,opt,name=client_id,json=clientId"`
+	xxx_hidden_ClientSecret   *string                `protobuf:"bytes,7,opt,name=client_secret,json=clientSecret"`
+	xxx_hidden_DomainBaseUri  *string                `protobuf:"bytes,3,opt,name=domain_base_uri,json=domainBaseUri"`
+	xxx_hidden_OrganizationId *string                `protobuf:"bytes,4,opt,name=organization_id,json=organizationId"`
+	xxx_hidden_ReadOnly       bool                   `protobuf:"varint,9,opt,name=read_only,json=readOnly"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *Integration_Okta) Reset() {
 	*x = Integration_Okta{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[49]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8274,7 +14583,7 @@ func (x *Integration_Okta) String() string {
 func (*Integration_Okta) ProtoMessage() {}
 
 func (x *Integration_Okta) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[49]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8315,16 +14624,6 @@ func (x *Integration_Okta) GetDomainBaseUri() string {
 	return ""
 }
 
-func (x *Integration_Okta) GetDisplayName() string {
-	if x != nil {
-		if x.xxx_hidden_DisplayName != nil {
-			return *x.xxx_hidden_DisplayName
-		}
-		return ""
-	}
-	return ""
-}
-
 func (x *Integration_Okta) GetOrganizationId() string {
 	if x != nil {
 		if x.xxx_hidden_OrganizationId != nil {
@@ -8333,13 +14632,6 @@ func (x *Integration_Okta) GetOrganizationId() string {
 		return ""
 	}
 	return ""
-}
-
-func (x *Integration_Okta) GetManageResources() bool {
-	if x != nil {
-		return x.xxx_hidden_ManageResources
-	}
-	return false
 }
 
 func (x *Integration_Okta) GetReadOnly() bool {
@@ -8351,37 +14643,27 @@ func (x *Integration_Okta) GetReadOnly() bool {
 
 func (x *Integration_Okta) SetClientId(v string) {
 	x.xxx_hidden_ClientId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
 }
 
 func (x *Integration_Okta) SetClientSecret(v string) {
 	x.xxx_hidden_ClientSecret = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
 }
 
 func (x *Integration_Okta) SetDomainBaseUri(v string) {
 	x.xxx_hidden_DomainBaseUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
-}
-
-func (x *Integration_Okta) SetDisplayName(v string) {
-	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
 }
 
 func (x *Integration_Okta) SetOrganizationId(v string) {
 	x.xxx_hidden_OrganizationId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 7)
-}
-
-func (x *Integration_Okta) SetManageResources(v bool) {
-	x.xxx_hidden_ManageResources = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
 }
 
 func (x *Integration_Okta) SetReadOnly(v bool) {
 	x.xxx_hidden_ReadOnly = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
 }
 
 func (x *Integration_Okta) HasClientId() bool {
@@ -8405,32 +14687,18 @@ func (x *Integration_Okta) HasDomainBaseUri() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
 }
 
-func (x *Integration_Okta) HasDisplayName() bool {
+func (x *Integration_Okta) HasOrganizationId() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
-func (x *Integration_Okta) HasOrganizationId() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
-}
-
-func (x *Integration_Okta) HasManageResources() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
-}
-
 func (x *Integration_Okta) HasReadOnly() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
 }
 
 func (x *Integration_Okta) ClearClientId() {
@@ -8448,23 +14716,13 @@ func (x *Integration_Okta) ClearDomainBaseUri() {
 	x.xxx_hidden_DomainBaseUri = nil
 }
 
-func (x *Integration_Okta) ClearDisplayName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
-	x.xxx_hidden_DisplayName = nil
-}
-
 func (x *Integration_Okta) ClearOrganizationId() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_OrganizationId = nil
 }
 
-func (x *Integration_Okta) ClearManageResources() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
-	x.xxx_hidden_ManageResources = false
-}
-
 func (x *Integration_Okta) ClearReadOnly() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
 	x.xxx_hidden_ReadOnly = false
 }
 
@@ -8482,32 +14740,22 @@ type Integration_Okta_builder struct {
 	// Full base URL of the Okta domain, including the schema. For example:
 	// `https://dev-45752433-admin.okta.com`
 	DomainBaseUri *string
-	// Will be removed in the future in favor of top level `display_name`.
-	DisplayName *string
 	// The tenant ID of the Okta organization. This is detected on first
 	// creation of the integration and is not editable.
 	OrganizationId *string
-	// Whether Oblique manages the org's groups and applications, creating
-	// groups and changing membership and assignments, which a resource in
-	// push mode needs. False when the connection is read-only, either because
-	// read_only holds Oblique to reading or because the Oblique app in Okta
-	// wasn't granted the scopes to manage them. Either way the connection
-	// imports users, groups, applications, and their memberships, and writes
-	// nothing back to Okta.
-	ManageResources *bool
 	// Whether Oblique asks Okta only for the access to read the org. The
 	// Oblique app is installed with the scopes to manage groups and
 	// applications, so this keeps a connection read-only without editing the
 	// app's grants in Okta. Set when the integration is created and not
-	// editable afterwards: create the integration again to change it.
+	// editable afterwards: create the integration again to change this setting.
 	//
 	// Oblique won't write to Okta while this is set, but it is Oblique's own
 	// setting rather than a limit Okta enforces: the app keeps the scopes it
 	// was installed with.
 	//
 	// A connection that leaves this unset can still be read-only, when the
-	// Oblique app wasn't granted those scopes. Either way, manage_resources
-	// reports whether the connection writes to Okta.
+	// Oblique app wasn't granted those scopes. Either way, the integration's
+	// mode reports whether the connection writes to Okta.
 	ReadOnly *bool
 }
 
@@ -8516,31 +14764,23 @@ func (b0 Integration_Okta_builder) Build() *Integration_Okta {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.ClientId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
 		x.xxx_hidden_ClientId = b.ClientId
 	}
 	if b.ClientSecret != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
 		x.xxx_hidden_ClientSecret = b.ClientSecret
 	}
 	if b.DomainBaseUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
 		x.xxx_hidden_DomainBaseUri = b.DomainBaseUri
 	}
-	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
-		x.xxx_hidden_DisplayName = b.DisplayName
-	}
 	if b.OrganizationId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
 		x.xxx_hidden_OrganizationId = b.OrganizationId
 	}
-	if b.ManageResources != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
-		x.xxx_hidden_ManageResources = *b.ManageResources
-	}
 	if b.ReadOnly != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
 		x.xxx_hidden_ReadOnly = *b.ReadOnly
 	}
 	return m0
@@ -8559,7 +14799,7 @@ type Integration_Google struct {
 
 func (x *Integration_Google) Reset() {
 	*x = Integration_Google{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[50]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8571,7 +14811,7 @@ func (x *Integration_Google) String() string {
 func (*Integration_Google) ProtoMessage() {}
 
 func (x *Integration_Google) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[50]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8692,22 +14932,25 @@ func (b0 Integration_Google_builder) Build() *Integration_Google {
 }
 
 type Integration_Slack struct {
-	state                            protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_TeamId                *string                `protobuf:"bytes,1,opt,name=team_id,json=teamId"`
-	xxx_hidden_TeamName              *string                `protobuf:"bytes,3,opt,name=team_name,json=teamName"`
-	xxx_hidden_ChannelIds            []string               `protobuf:"bytes,2,rep,name=channel_ids,json=channelIds"`
-	xxx_hidden_DmDisabled            bool                   `protobuf:"varint,4,opt,name=dm_disabled,json=dmDisabled"`
-	xxx_hidden_DomainBaseUri         *string                `protobuf:"bytes,5,opt,name=domain_base_uri,json=domainBaseUri"`
-	xxx_hidden_AllowApprovalWorkflow bool                   `protobuf:"varint,6,opt,name=allow_approval_workflow,json=allowApprovalWorkflow"`
-	XXX_raceDetectHookData           protoimpl.RaceDetectHookData
-	XXX_presence                     [1]uint32
-	unknownFields                    protoimpl.UnknownFields
-	sizeCache                        protoimpl.SizeCache
+	state                               protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_TeamId                   *string                `protobuf:"bytes,1,opt,name=team_id,json=teamId"`
+	xxx_hidden_TeamName                 *string                `protobuf:"bytes,3,opt,name=team_name,json=teamName"`
+	xxx_hidden_ChannelIds               []string               `protobuf:"bytes,2,rep,name=channel_ids,json=channelIds"`
+	xxx_hidden_DmDisabled               bool                   `protobuf:"varint,4,opt,name=dm_disabled,json=dmDisabled"`
+	xxx_hidden_DomainBaseUri            *string                `protobuf:"bytes,5,opt,name=domain_base_uri,json=domainBaseUri"`
+	xxx_hidden_AllowApprovalWorkflow    bool                   `protobuf:"varint,6,opt,name=allow_approval_workflow,json=allowApprovalWorkflow"`
+	xxx_hidden_AccessRequestChannelId   *string                `protobuf:"bytes,7,opt,name=access_request_channel_id,json=accessRequestChannelId"`
+	xxx_hidden_AccessRequestChannelName *string                `protobuf:"bytes,8,opt,name=access_request_channel_name,json=accessRequestChannelName"`
+	xxx_hidden_MentionsGranted          bool                   `protobuf:"varint,9,opt,name=mentions_granted,json=mentionsGranted"`
+	XXX_raceDetectHookData              protoimpl.RaceDetectHookData
+	XXX_presence                        [1]uint32
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
 }
 
 func (x *Integration_Slack) Reset() {
 	*x = Integration_Slack{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[51]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8719,7 +14962,7 @@ func (x *Integration_Slack) String() string {
 func (*Integration_Slack) ProtoMessage() {}
 
 func (x *Integration_Slack) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[51]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8781,14 +15024,41 @@ func (x *Integration_Slack) GetAllowApprovalWorkflow() bool {
 	return false
 }
 
+func (x *Integration_Slack) GetAccessRequestChannelId() string {
+	if x != nil {
+		if x.xxx_hidden_AccessRequestChannelId != nil {
+			return *x.xxx_hidden_AccessRequestChannelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Slack) GetAccessRequestChannelName() string {
+	if x != nil {
+		if x.xxx_hidden_AccessRequestChannelName != nil {
+			return *x.xxx_hidden_AccessRequestChannelName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Slack) GetMentionsGranted() bool {
+	if x != nil {
+		return x.xxx_hidden_MentionsGranted
+	}
+	return false
+}
+
 func (x *Integration_Slack) SetTeamId(v string) {
 	x.xxx_hidden_TeamId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
 }
 
 func (x *Integration_Slack) SetTeamName(v string) {
 	x.xxx_hidden_TeamName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 9)
 }
 
 func (x *Integration_Slack) SetChannelIds(v []string) {
@@ -8797,17 +15067,32 @@ func (x *Integration_Slack) SetChannelIds(v []string) {
 
 func (x *Integration_Slack) SetDmDisabled(v bool) {
 	x.xxx_hidden_DmDisabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 9)
 }
 
 func (x *Integration_Slack) SetDomainBaseUri(v string) {
 	x.xxx_hidden_DomainBaseUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 9)
 }
 
 func (x *Integration_Slack) SetAllowApprovalWorkflow(v bool) {
 	x.xxx_hidden_AllowApprovalWorkflow = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 9)
+}
+
+func (x *Integration_Slack) SetAccessRequestChannelId(v string) {
+	x.xxx_hidden_AccessRequestChannelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 9)
+}
+
+func (x *Integration_Slack) SetAccessRequestChannelName(v string) {
+	x.xxx_hidden_AccessRequestChannelName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 9)
+}
+
+func (x *Integration_Slack) SetMentionsGranted(v bool) {
+	x.xxx_hidden_MentionsGranted = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 8, 9)
 }
 
 func (x *Integration_Slack) HasTeamId() bool {
@@ -8845,6 +15130,27 @@ func (x *Integration_Slack) HasAllowApprovalWorkflow() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
 }
 
+func (x *Integration_Slack) HasAccessRequestChannelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *Integration_Slack) HasAccessRequestChannelName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
+}
+
+func (x *Integration_Slack) HasMentionsGranted() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 8)
+}
+
 func (x *Integration_Slack) ClearTeamId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_TeamId = nil
@@ -8870,6 +15176,21 @@ func (x *Integration_Slack) ClearAllowApprovalWorkflow() {
 	x.xxx_hidden_AllowApprovalWorkflow = false
 }
 
+func (x *Integration_Slack) ClearAccessRequestChannelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_AccessRequestChannelId = nil
+}
+
+func (x *Integration_Slack) ClearAccessRequestChannelName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 7)
+	x.xxx_hidden_AccessRequestChannelName = nil
+}
+
+func (x *Integration_Slack) ClearMentionsGranted() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 8)
+	x.xxx_hidden_MentionsGranted = false
+}
+
 type Integration_Slack_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -8892,6 +15213,21 @@ type Integration_Slack_builder struct {
 	// Whether reviewers can approve requests directly from the Slack
 	// notification. This is true by default.
 	AllowApprovalWorkflow *bool
+	// A public channel people are pointed to when they ask for access to a
+	// resource Oblique can't grant, in place of messaging its owners. Unset by
+	// default. Setting a private or unknown channel is rejected.
+	AccessRequestChannelId *string
+	// The name of access_request_channel_id, as Slack reported it when the
+	// channel was set.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "name" in the Slack API --)
+	AccessRequestChannelName *string
+	// Whether the workspace lets Oblique's Slack app read mentions of it and
+	// the threads they're in, which the app answers where Oblique's agent is
+	// available. A workspace connected before then has to be reconnected to
+	// grant it.
+	MentionsGranted *bool
 }
 
 func (b0 Integration_Slack_builder) Build() *Integration_Slack {
@@ -8899,25 +15235,37 @@ func (b0 Integration_Slack_builder) Build() *Integration_Slack {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.TeamId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
 		x.xxx_hidden_TeamId = b.TeamId
 	}
 	if b.TeamName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 9)
 		x.xxx_hidden_TeamName = b.TeamName
 	}
 	x.xxx_hidden_ChannelIds = b.ChannelIds
 	if b.DmDisabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 9)
 		x.xxx_hidden_DmDisabled = *b.DmDisabled
 	}
 	if b.DomainBaseUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 9)
 		x.xxx_hidden_DomainBaseUri = b.DomainBaseUri
 	}
 	if b.AllowApprovalWorkflow != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 9)
 		x.xxx_hidden_AllowApprovalWorkflow = *b.AllowApprovalWorkflow
+	}
+	if b.AccessRequestChannelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 9)
+		x.xxx_hidden_AccessRequestChannelId = b.AccessRequestChannelId
+	}
+	if b.AccessRequestChannelName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 9)
+		x.xxx_hidden_AccessRequestChannelName = b.AccessRequestChannelName
+	}
+	if b.MentionsGranted != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 8, 9)
+		x.xxx_hidden_MentionsGranted = *b.MentionsGranted
 	}
 	return m0
 }
@@ -8936,7 +15284,7 @@ type Integration_GitHub struct {
 
 func (x *Integration_GitHub) Reset() {
 	*x = Integration_GitHub{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[52]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8948,7 +15296,7 @@ func (x *Integration_GitHub) String() string {
 func (*Integration_GitHub) ProtoMessage() {}
 
 func (x *Integration_GitHub) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[52]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9080,7 +15428,7 @@ type Integration_GitHub_builder struct {
 	// to manage organization membership, teams and repository access, so this
 	// keeps a connection read-only without changing the app.
 	//
-	// GitHub enforces it: every access token Oblique uses for the
+	// GitHub enforces the setting: every access token Oblique uses for the
 	// organization holds the app's permissions at read access only. The app
 	// itself keeps the permissions it was installed with.
 	//
@@ -9125,7 +15473,7 @@ type Integration_Cloudflare struct {
 
 func (x *Integration_Cloudflare) Reset() {
 	*x = Integration_Cloudflare{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[53]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9137,7 +15485,7 @@ func (x *Integration_Cloudflare) String() string {
 func (*Integration_Cloudflare) ProtoMessage() {}
 
 func (x *Integration_Cloudflare) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[53]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9245,7 +15593,7 @@ type Integration_Notion struct {
 
 func (x *Integration_Notion) Reset() {
 	*x = Integration_Notion{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[54]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9257,7 +15605,7 @@ func (x *Integration_Notion) String() string {
 func (*Integration_Notion) ProtoMessage() {}
 
 func (x *Integration_Notion) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[54]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9366,7 +15714,7 @@ type Integration_Linear struct {
 
 func (x *Integration_Linear) Reset() {
 	*x = Integration_Linear{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[55]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9378,7 +15726,7 @@ func (x *Integration_Linear) String() string {
 func (*Integration_Linear) ProtoMessage() {}
 
 func (x *Integration_Linear) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[55]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9509,7 +15857,6 @@ func (b0 Integration_Linear_builder) Build() *Integration_Linear {
 
 type Integration_ClaudeConsole struct {
 	state                       protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_ApiKey           *string                `protobuf:"bytes,1,opt,name=api_key,json=apiKey"`
 	xxx_hidden_OrganizationId   *string                `protobuf:"bytes,2,opt,name=organization_id,json=organizationId"`
 	xxx_hidden_OrganizationName *string                `protobuf:"bytes,3,opt,name=organization_name,json=organizationName"`
 	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
@@ -9520,7 +15867,7 @@ type Integration_ClaudeConsole struct {
 
 func (x *Integration_ClaudeConsole) Reset() {
 	*x = Integration_ClaudeConsole{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[56]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9532,7 +15879,7 @@ func (x *Integration_ClaudeConsole) String() string {
 func (*Integration_ClaudeConsole) ProtoMessage() {}
 
 func (x *Integration_ClaudeConsole) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[56]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9541,16 +15888,6 @@ func (x *Integration_ClaudeConsole) ProtoReflect() protoreflect.Message {
 		return ms
 	}
 	return mi.MessageOf(x)
-}
-
-func (x *Integration_ClaudeConsole) GetApiKey() string {
-	if x != nil {
-		if x.xxx_hidden_ApiKey != nil {
-			return *x.xxx_hidden_ApiKey
-		}
-		return ""
-	}
-	return ""
 }
 
 func (x *Integration_ClaudeConsole) GetOrganizationId() string {
@@ -9573,70 +15910,49 @@ func (x *Integration_ClaudeConsole) GetOrganizationName() string {
 	return ""
 }
 
-func (x *Integration_ClaudeConsole) SetApiKey(v string) {
-	x.xxx_hidden_ApiKey = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
-}
-
 func (x *Integration_ClaudeConsole) SetOrganizationId(v string) {
 	x.xxx_hidden_OrganizationId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
 }
 
 func (x *Integration_ClaudeConsole) SetOrganizationName(v string) {
 	x.xxx_hidden_OrganizationName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
-}
-
-func (x *Integration_ClaudeConsole) HasApiKey() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
 }
 
 func (x *Integration_ClaudeConsole) HasOrganizationId() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
 func (x *Integration_ClaudeConsole) HasOrganizationName() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
-}
-
-func (x *Integration_ClaudeConsole) ClearApiKey() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
-	x.xxx_hidden_ApiKey = nil
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
 func (x *Integration_ClaudeConsole) ClearOrganizationId() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_OrganizationId = nil
 }
 
 func (x *Integration_ClaudeConsole) ClearOrganizationName() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
 	x.xxx_hidden_OrganizationName = nil
 }
 
 type Integration_ClaudeConsole_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The admin API key used to read the organization's members and
-	// workspaces. Required when the integration is created, and never returned
-	// by the API. Provide it again to rotate the key.
-	ApiKey *string
-	// The ID of the Anthropic organization that members and workspaces are
+	// The ID of the Claude Console organization that members and workspaces are
 	// synced from. Determined by the organization the API key belongs to, and
 	// not editable afterwards.
 	OrganizationId *string
-	// The human readable name of the Anthropic organization, read from
-	// Anthropic when the integration is connected.
+	// The human readable name of the Claude Console organization, read from
+	// Claude Console when the integration is connected.
 	//
 	// (-- api-linter: core::0122::name-suffix=disabled
 	//     aip.dev/not-precedent: This is called "name" in the Anthropic API --)
@@ -9647,16 +15963,12 @@ func (b0 Integration_ClaudeConsole_builder) Build() *Integration_ClaudeConsole {
 	m0 := &Integration_ClaudeConsole{}
 	b, x := &b0, m0
 	_, _ = b, x
-	if b.ApiKey != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
-		x.xxx_hidden_ApiKey = b.ApiKey
-	}
 	if b.OrganizationId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
 		x.xxx_hidden_OrganizationId = b.OrganizationId
 	}
 	if b.OrganizationName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
 		x.xxx_hidden_OrganizationName = b.OrganizationName
 	}
 	return m0
@@ -9675,7 +15987,7 @@ type Integration_PostHog struct {
 
 func (x *Integration_PostHog) Reset() {
 	*x = Integration_PostHog{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[57]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9687,7 +15999,7 @@ func (x *Integration_PostHog) String() string {
 func (*Integration_PostHog) ProtoMessage() {}
 
 func (x *Integration_PostHog) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[57]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9827,7 +16139,7 @@ type Integration_BambooHR struct {
 
 func (x *Integration_BambooHR) Reset() {
 	*x = Integration_BambooHR{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[58]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9839,7 +16151,7 @@ func (x *Integration_BambooHR) String() string {
 func (*Integration_BambooHR) ProtoMessage() {}
 
 func (x *Integration_BambooHR) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[58]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9911,7 +16223,7 @@ type Integration_Ramp struct {
 
 func (x *Integration_Ramp) Reset() {
 	*x = Integration_Ramp{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[59]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9923,7 +16235,7 @@ func (x *Integration_Ramp) String() string {
 func (*Integration_Ramp) ProtoMessage() {}
 
 func (x *Integration_Ramp) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[59]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9996,7 +16308,7 @@ type Integration_Ramp_builder struct {
 	// editable afterwards.
 	BusinessId *string
 	// The legal name of the Ramp business, read from Ramp when the integration
-	// is connected. Empty if Ramp reports the business without one.
+	// is connected. Empty if Ramp reports the business without a legal name.
 	//
 	// (-- api-linter: core::0122::name-suffix=disabled
 	//     aip.dev/not-precedent: This is called "business_name_legal" in the Ramp API --)
@@ -10033,7 +16345,7 @@ type Integration_Tailscale struct {
 
 func (x *Integration_Tailscale) Reset() {
 	*x = Integration_Tailscale{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[60]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10045,7 +16357,7 @@ func (x *Integration_Tailscale) String() string {
 func (*Integration_Tailscale) ProtoMessage() {}
 
 func (x *Integration_Tailscale) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[60]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10119,9 +16431,9 @@ type Integration_Tailscale_builder struct {
 	// and not editable afterwards.
 	TailnetId *string
 	// The human readable name of the tailnet, read from Tailscale when the
-	// integration is connected: the name of the organization's earliest
-	// created tailnet. Empty when the OAuth client lacks the `tailnets:read`
-	// scope.
+	// integration is connected and refreshed on each sync: the name of the
+	// organization's earliest created tailnet. Empty when the OAuth client
+	// lacks the `tailnets:read` scope.
 	//
 	// (-- api-linter: core::0122::name-suffix=disabled
 	//     aip.dev/not-precedent: This is called "displayName" in the Tailscale API --)
@@ -10158,7 +16470,7 @@ type Integration_OnePassword struct {
 
 func (x *Integration_OnePassword) Reset() {
 	*x = Integration_OnePassword{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[61]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10170,7 +16482,7 @@ func (x *Integration_OnePassword) String() string {
 func (*Integration_OnePassword) ProtoMessage() {}
 
 func (x *Integration_OnePassword) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[61]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10269,6 +16581,7 @@ func (b0 Integration_OnePassword_builder) Build() *Integration_OnePassword {
 type Integration_Gong struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_BaseUri     *string                `protobuf:"bytes,1,opt,name=base_uri,json=baseUri"`
+	xxx_hidden_Domain      *string                `protobuf:"bytes,2,opt,name=domain"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -10277,7 +16590,7 @@ type Integration_Gong struct {
 
 func (x *Integration_Gong) Reset() {
 	*x = Integration_Gong{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[62]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10289,7 +16602,7 @@ func (x *Integration_Gong) String() string {
 func (*Integration_Gong) ProtoMessage() {}
 
 func (x *Integration_Gong) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[62]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10310,9 +16623,24 @@ func (x *Integration_Gong) GetBaseUri() string {
 	return ""
 }
 
+func (x *Integration_Gong) GetDomain() string {
+	if x != nil {
+		if x.xxx_hidden_Domain != nil {
+			return *x.xxx_hidden_Domain
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *Integration_Gong) SetBaseUri(v string) {
 	x.xxx_hidden_BaseUri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_Gong) SetDomain(v string) {
+	x.xxx_hidden_Domain = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
 }
 
 func (x *Integration_Gong) HasBaseUri() bool {
@@ -10322,9 +16650,21 @@ func (x *Integration_Gong) HasBaseUri() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
+func (x *Integration_Gong) HasDomain() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
 func (x *Integration_Gong) ClearBaseUri() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_BaseUri = nil
+}
+
+func (x *Integration_Gong) ClearDomain() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Domain = nil
 }
 
 type Integration_Gong_builder struct {
@@ -10335,6 +16675,10 @@ type Integration_Gong_builder struct {
 	// connects, since every company is served from a host of its own, and it
 	// is not editable afterwards.
 	BaseUri *string
+	// The email domain most of the company's users share, such as
+	// `example.com`. Gong reports no name for a company, so the integration
+	// is named by this domain, which is recorded when the admin connects.
+	Domain *string
 }
 
 func (b0 Integration_Gong_builder) Build() *Integration_Gong {
@@ -10342,8 +16686,1957 @@ func (b0 Integration_Gong_builder) Build() *Integration_Gong {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.BaseUri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
 		x.xxx_hidden_BaseUri = b.BaseUri
+	}
+	if b.Domain != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Domain = b.Domain
+	}
+	return m0
+}
+
+type Integration_Attio struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WorkspaceId   *string                `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId"`
+	xxx_hidden_WorkspaceName *string                `protobuf:"bytes,2,opt,name=workspace_name,json=workspaceName"`
+	xxx_hidden_WorkspaceSlug *string                `protobuf:"bytes,3,opt,name=workspace_slug,json=workspaceSlug"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *Integration_Attio) Reset() {
+	*x = Integration_Attio{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[91]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Attio) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Attio) ProtoMessage() {}
+
+func (x *Integration_Attio) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[91]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Attio) GetWorkspaceId() string {
+	if x != nil {
+		if x.xxx_hidden_WorkspaceId != nil {
+			return *x.xxx_hidden_WorkspaceId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Attio) GetWorkspaceName() string {
+	if x != nil {
+		if x.xxx_hidden_WorkspaceName != nil {
+			return *x.xxx_hidden_WorkspaceName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Attio) GetWorkspaceSlug() string {
+	if x != nil {
+		if x.xxx_hidden_WorkspaceSlug != nil {
+			return *x.xxx_hidden_WorkspaceSlug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Attio) SetWorkspaceId(v string) {
+	x.xxx_hidden_WorkspaceId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Integration_Attio) SetWorkspaceName(v string) {
+	x.xxx_hidden_WorkspaceName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Integration_Attio) SetWorkspaceSlug(v string) {
+	x.xxx_hidden_WorkspaceSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *Integration_Attio) HasWorkspaceId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Attio) HasWorkspaceName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Attio) HasWorkspaceSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Integration_Attio) ClearWorkspaceId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WorkspaceId = nil
+}
+
+func (x *Integration_Attio) ClearWorkspaceName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WorkspaceName = nil
+}
+
+func (x *Integration_Attio) ClearWorkspaceSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_WorkspaceSlug = nil
+}
+
+type Integration_Attio_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the Attio workspace that members, lists and teams are synced
+	// from. Determined by the workspace the admin grants access to when
+	// connecting, and not editable afterwards.
+	WorkspaceId *string
+	// The human readable name of the Attio workspace, read from Attio when the
+	// integration is connected.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "workspace_name" in the Attio API --)
+	WorkspaceName *string
+	// The slug of the Attio workspace, used to build links into Attio. For
+	// example `oblique` for `https://app.attio.com/oblique`.
+	WorkspaceSlug *string
+}
+
+func (b0 Integration_Attio_builder) Build() *Integration_Attio {
+	m0 := &Integration_Attio{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WorkspaceId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_WorkspaceId = b.WorkspaceId
+	}
+	if b.WorkspaceName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_WorkspaceName = b.WorkspaceName
+	}
+	if b.WorkspaceSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_WorkspaceSlug = b.WorkspaceSlug
+	}
+	return m0
+}
+
+type Integration_OpenAI struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrganizationId   *string                `protobuf:"bytes,1,opt,name=organization_id,json=organizationId"`
+	xxx_hidden_OrganizationName *string                `protobuf:"bytes,2,opt,name=organization_name,json=organizationName"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Integration_OpenAI) Reset() {
+	*x = Integration_OpenAI{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[92]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_OpenAI) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_OpenAI) ProtoMessage() {}
+
+func (x *Integration_OpenAI) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[92]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_OpenAI) GetOrganizationId() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationId != nil {
+			return *x.xxx_hidden_OrganizationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_OpenAI) GetOrganizationName() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationName != nil {
+			return *x.xxx_hidden_OrganizationName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_OpenAI) SetOrganizationId(v string) {
+	x.xxx_hidden_OrganizationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_OpenAI) SetOrganizationName(v string) {
+	x.xxx_hidden_OrganizationName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_OpenAI) HasOrganizationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_OpenAI) HasOrganizationName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_OpenAI) ClearOrganizationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_OrganizationId = nil
+}
+
+func (x *Integration_OpenAI) ClearOrganizationName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_OrganizationName = nil
+}
+
+type Integration_OpenAI_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the OpenAI organization that members, projects and groups are
+	// synced from, such as `org-…`. Determined by the organization the API key
+	// belongs to, and not editable afterwards.
+	OrganizationId *string
+	// The human readable name of the OpenAI organization, read from OpenAI
+	// when the integration is connected.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is the organization's name in the OpenAI platform --)
+	OrganizationName *string
+}
+
+func (b0 Integration_OpenAI_builder) Build() *Integration_OpenAI {
+	m0 := &Integration_OpenAI{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.OrganizationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_OrganizationId = b.OrganizationId
+	}
+	if b.OrganizationName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_OrganizationName = b.OrganizationName
+	}
+	return m0
+}
+
+// A ClickHouse Cloud organization, connected with an organization API key
+// given in `api_key` as its key ID and key secret joined by a colon:
+// `<key ID>:<key secret>`.
+type Integration_ClickHouse struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrganizationId   *string                `protobuf:"bytes,1,opt,name=organization_id,json=organizationId"`
+	xxx_hidden_OrganizationName *string                `protobuf:"bytes,2,opt,name=organization_name,json=organizationName"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Integration_ClickHouse) Reset() {
+	*x = Integration_ClickHouse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[93]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_ClickHouse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_ClickHouse) ProtoMessage() {}
+
+func (x *Integration_ClickHouse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[93]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_ClickHouse) GetOrganizationId() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationId != nil {
+			return *x.xxx_hidden_OrganizationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_ClickHouse) GetOrganizationName() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationName != nil {
+			return *x.xxx_hidden_OrganizationName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_ClickHouse) SetOrganizationId(v string) {
+	x.xxx_hidden_OrganizationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_ClickHouse) SetOrganizationName(v string) {
+	x.xxx_hidden_OrganizationName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_ClickHouse) HasOrganizationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_ClickHouse) HasOrganizationName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_ClickHouse) ClearOrganizationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_OrganizationId = nil
+}
+
+func (x *Integration_ClickHouse) ClearOrganizationName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_OrganizationName = nil
+}
+
+type Integration_ClickHouse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the ClickHouse Cloud organization that members are synced
+	// from, a UUID. Determined by the organization the API key belongs to,
+	// and not editable afterwards.
+	OrganizationId *string
+	// The human readable name of the ClickHouse Cloud organization, read from
+	// ClickHouse when the integration is connected.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is the organization's name in ClickHouse Cloud --)
+	OrganizationName *string
+}
+
+func (b0 Integration_ClickHouse_builder) Build() *Integration_ClickHouse {
+	m0 := &Integration_ClickHouse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.OrganizationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_OrganizationId = b.OrganizationId
+	}
+	if b.OrganizationName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_OrganizationName = b.OrganizationName
+	}
+	return m0
+}
+
+type Integration_AWS struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_RoleArn     *string                `protobuf:"bytes,1,opt,name=role_arn,json=roleArn"`
+	xxx_hidden_AccountId   *string                `protobuf:"bytes,2,opt,name=account_id,json=accountId"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Integration_AWS) Reset() {
+	*x = Integration_AWS{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[94]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_AWS) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_AWS) ProtoMessage() {}
+
+func (x *Integration_AWS) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[94]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_AWS) GetRoleArn() string {
+	if x != nil {
+		if x.xxx_hidden_RoleArn != nil {
+			return *x.xxx_hidden_RoleArn
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_AWS) GetAccountId() string {
+	if x != nil {
+		if x.xxx_hidden_AccountId != nil {
+			return *x.xxx_hidden_AccountId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_AWS) SetRoleArn(v string) {
+	x.xxx_hidden_RoleArn = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_AWS) SetAccountId(v string) {
+	x.xxx_hidden_AccountId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_AWS) HasRoleArn() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_AWS) HasAccountId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_AWS) ClearRoleArn() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_RoleArn = nil
+}
+
+func (x *Integration_AWS) ClearAccountId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_AccountId = nil
+}
+
+type Integration_AWS_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ARN of the IAM role Oblique assumes to read the AWS account, such
+	// as `arn:aws:iam::123456789012:role/ObliqueIntegration`. In an account
+	// that manages its organization's IAM Identity Center, as the management
+	// account or a delegated administrator, the role also reads the
+	// organization's accounts and Identity Center. The role's trust
+	// policy names Oblique's AWS principal and requires the tenant's external
+	// ID, both of which the app shows when connecting the integration.
+	RoleArn *string
+	// The 12-digit ID of the AWS account the role belongs to. Determined by
+	// the role, and not editable afterwards.
+	AccountId *string
+}
+
+func (b0 Integration_AWS_builder) Build() *Integration_AWS {
+	m0 := &Integration_AWS{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.RoleArn != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_RoleArn = b.RoleArn
+	}
+	if b.AccountId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_AccountId = b.AccountId
+	}
+	return m0
+}
+
+type Integration_Apollo struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WorkspaceId *string                `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId"`
+	xxx_hidden_Domain      *string                `protobuf:"bytes,2,opt,name=domain"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Integration_Apollo) Reset() {
+	*x = Integration_Apollo{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[95]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Apollo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Apollo) ProtoMessage() {}
+
+func (x *Integration_Apollo) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[95]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Apollo) GetWorkspaceId() string {
+	if x != nil {
+		if x.xxx_hidden_WorkspaceId != nil {
+			return *x.xxx_hidden_WorkspaceId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Apollo) GetDomain() string {
+	if x != nil {
+		if x.xxx_hidden_Domain != nil {
+			return *x.xxx_hidden_Domain
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Apollo) SetWorkspaceId(v string) {
+	x.xxx_hidden_WorkspaceId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_Apollo) SetDomain(v string) {
+	x.xxx_hidden_Domain = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_Apollo) HasWorkspaceId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Apollo) HasDomain() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Apollo) ClearWorkspaceId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WorkspaceId = nil
+}
+
+func (x *Integration_Apollo) ClearDomain() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Domain = nil
+}
+
+type Integration_Apollo_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the Apollo workspace that users are synced from, which
+	// Apollo's API calls a team. Determined by the workspace of the user who
+	// connects the integration, and not editable afterwards.
+	WorkspaceId *string
+	// The domain of the email of the user who connected the integration, such
+	// as `example.com`. Apollo reports no name for a workspace, so the
+	// integration is named by this domain.
+	Domain *string
+}
+
+func (b0 Integration_Apollo_builder) Build() *Integration_Apollo {
+	m0 := &Integration_Apollo{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WorkspaceId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_WorkspaceId = b.WorkspaceId
+	}
+	if b.Domain != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Domain = b.Domain
+	}
+	return m0
+}
+
+type Integration_Supabase struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrganizationSlug *string                `protobuf:"bytes,1,opt,name=organization_slug,json=organizationSlug"`
+	xxx_hidden_OrganizationName *string                `protobuf:"bytes,2,opt,name=organization_name,json=organizationName"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Integration_Supabase) Reset() {
+	*x = Integration_Supabase{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Supabase) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Supabase) ProtoMessage() {}
+
+func (x *Integration_Supabase) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Supabase) GetOrganizationSlug() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationSlug != nil {
+			return *x.xxx_hidden_OrganizationSlug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Supabase) GetOrganizationName() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationName != nil {
+			return *x.xxx_hidden_OrganizationName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Supabase) SetOrganizationSlug(v string) {
+	x.xxx_hidden_OrganizationSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_Supabase) SetOrganizationName(v string) {
+	x.xxx_hidden_OrganizationName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_Supabase) HasOrganizationSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Supabase) HasOrganizationName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Supabase) ClearOrganizationSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_OrganizationSlug = nil
+}
+
+func (x *Integration_Supabase) ClearOrganizationName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_OrganizationName = nil
+}
+
+type Integration_Supabase_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The slug of the Supabase organization that members and projects are
+	// synced from, which Supabase also uses as the organization's ID.
+	// Determined by the organization the member chooses when connecting, and
+	// not editable afterwards.
+	OrganizationSlug *string
+	// The human readable name of the Supabase organization, read from Supabase
+	// when the integration is connected.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "name" on the organization in the Supabase API --)
+	OrganizationName *string
+}
+
+func (b0 Integration_Supabase_builder) Build() *Integration_Supabase {
+	m0 := &Integration_Supabase{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.OrganizationSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_OrganizationSlug = b.OrganizationSlug
+	}
+	if b.OrganizationName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_OrganizationName = b.OrganizationName
+	}
+	return m0
+}
+
+type Integration_HubSpot struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_HubId       *string                `protobuf:"bytes,1,opt,name=hub_id,json=hubId"`
+	xxx_hidden_AccountName *string                `protobuf:"bytes,2,opt,name=account_name,json=accountName"`
+	xxx_hidden_UiDomain    *string                `protobuf:"bytes,3,opt,name=ui_domain,json=uiDomain"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Integration_HubSpot) Reset() {
+	*x = Integration_HubSpot{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_HubSpot) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_HubSpot) ProtoMessage() {}
+
+func (x *Integration_HubSpot) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_HubSpot) GetHubId() string {
+	if x != nil {
+		if x.xxx_hidden_HubId != nil {
+			return *x.xxx_hidden_HubId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_HubSpot) GetAccountName() string {
+	if x != nil {
+		if x.xxx_hidden_AccountName != nil {
+			return *x.xxx_hidden_AccountName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_HubSpot) GetUiDomain() string {
+	if x != nil {
+		if x.xxx_hidden_UiDomain != nil {
+			return *x.xxx_hidden_UiDomain
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_HubSpot) SetHubId(v string) {
+	x.xxx_hidden_HubId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Integration_HubSpot) SetAccountName(v string) {
+	x.xxx_hidden_AccountName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Integration_HubSpot) SetUiDomain(v string) {
+	x.xxx_hidden_UiDomain = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *Integration_HubSpot) HasHubId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_HubSpot) HasAccountName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_HubSpot) HasUiDomain() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Integration_HubSpot) ClearHubId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_HubId = nil
+}
+
+func (x *Integration_HubSpot) ClearAccountName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_AccountName = nil
+}
+
+func (x *Integration_HubSpot) ClearUiDomain() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_UiDomain = nil
+}
+
+type Integration_HubSpot_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the HubSpot account that users and teams are synced from,
+	// which HubSpot also calls the hub ID or portal ID. For example
+	// `12345678`. Determined by the account the admin installs the app in,
+	// and not editable afterwards.
+	HubId *string
+	// The human readable name of the HubSpot account, read from HubSpot when
+	// the integration is connected. Empty when the account has no name.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "portalName" in the HubSpot API --)
+	AccountName *string
+	// The host HubSpot serves the account's web app from, which depends on
+	// where the account's data is hosted. For example `app.hubspot.com` or
+	// `app-eu1.hubspot.com`.
+	UiDomain *string
+}
+
+func (b0 Integration_HubSpot_builder) Build() *Integration_HubSpot {
+	m0 := &Integration_HubSpot{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.HubId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_HubId = b.HubId
+	}
+	if b.AccountName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_AccountName = b.AccountName
+	}
+	if b.UiDomain != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_UiDomain = b.UiDomain
+	}
+	return m0
+}
+
+type Integration_Calendly struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrganizationId   *string                `protobuf:"bytes,1,opt,name=organization_id,json=organizationId"`
+	xxx_hidden_OrganizationName *string                `protobuf:"bytes,2,opt,name=organization_name,json=organizationName"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Integration_Calendly) Reset() {
+	*x = Integration_Calendly{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Calendly) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Calendly) ProtoMessage() {}
+
+func (x *Integration_Calendly) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Calendly) GetOrganizationId() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationId != nil {
+			return *x.xxx_hidden_OrganizationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Calendly) GetOrganizationName() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationName != nil {
+			return *x.xxx_hidden_OrganizationName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Calendly) SetOrganizationId(v string) {
+	x.xxx_hidden_OrganizationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_Calendly) SetOrganizationName(v string) {
+	x.xxx_hidden_OrganizationName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_Calendly) HasOrganizationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Calendly) HasOrganizationName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Calendly) ClearOrganizationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_OrganizationId = nil
+}
+
+func (x *Integration_Calendly) ClearOrganizationName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_OrganizationName = nil
+}
+
+type Integration_Calendly_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The UUID of the Calendly organization that users are synced from.
+	// Determined by the organization of the user who connects the integration,
+	// and not editable afterwards.
+	OrganizationId *string
+	// The human readable name of the Calendly organization, read from Calendly
+	// when the integration is connected and on every sync. It defaults to the
+	// name of the organization's owner.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "name" on the organization in the Calendly API --)
+	OrganizationName *string
+}
+
+func (b0 Integration_Calendly_builder) Build() *Integration_Calendly {
+	m0 := &Integration_Calendly{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.OrganizationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_OrganizationId = b.OrganizationId
+	}
+	if b.OrganizationName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_OrganizationName = b.OrganizationName
+	}
+	return m0
+}
+
+// An app Oblique isn't connected to, which the integration's owners manage
+// by hand.
+type Integration_Manual struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_App         *string                `protobuf:"bytes,1,opt,name=app"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Integration_Manual) Reset() {
+	*x = Integration_Manual{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Manual) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Manual) ProtoMessage() {}
+
+func (x *Integration_Manual) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Manual) GetApp() string {
+	if x != nil {
+		if x.xxx_hidden_App != nil {
+			return *x.xxx_hidden_App
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Manual) SetApp(v string) {
+	x.xxx_hidden_App = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Integration_Manual) HasApp() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Manual) ClearApp() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_App = nil
+}
+
+type Integration_Manual_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of an app in the app catalog, the last segment of its AppMetadata
+	// name, such as `figma`. Required.
+	App *string
+}
+
+func (b0 Integration_Manual_builder) Build() *Integration_Manual {
+	m0 := &Integration_Manual{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.App != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_App = b.App
+	}
+	return m0
+}
+
+// A Vercel integration is connected by installing Oblique's Vercel
+// integration on a team. The team's members and projects are synced from
+// it.
+type Integration_Vercel struct {
+	state                      protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_TeamId          *string                `protobuf:"bytes,1,opt,name=team_id,json=teamId"`
+	xxx_hidden_TeamSlug        *string                `protobuf:"bytes,2,opt,name=team_slug,json=teamSlug"`
+	xxx_hidden_TeamName        *string                `protobuf:"bytes,3,opt,name=team_name,json=teamName"`
+	xxx_hidden_ConfigurationId *string                `protobuf:"bytes,4,opt,name=configuration_id,json=configurationId"`
+	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
+	XXX_presence               [1]uint32
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *Integration_Vercel) Reset() {
+	*x = Integration_Vercel{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Vercel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Vercel) ProtoMessage() {}
+
+func (x *Integration_Vercel) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Vercel) GetTeamId() string {
+	if x != nil {
+		if x.xxx_hidden_TeamId != nil {
+			return *x.xxx_hidden_TeamId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Vercel) GetTeamSlug() string {
+	if x != nil {
+		if x.xxx_hidden_TeamSlug != nil {
+			return *x.xxx_hidden_TeamSlug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Vercel) GetTeamName() string {
+	if x != nil {
+		if x.xxx_hidden_TeamName != nil {
+			return *x.xxx_hidden_TeamName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Vercel) GetConfigurationId() string {
+	if x != nil {
+		if x.xxx_hidden_ConfigurationId != nil {
+			return *x.xxx_hidden_ConfigurationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Vercel) SetTeamId(v string) {
+	x.xxx_hidden_TeamId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *Integration_Vercel) SetTeamSlug(v string) {
+	x.xxx_hidden_TeamSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *Integration_Vercel) SetTeamName(v string) {
+	x.xxx_hidden_TeamName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *Integration_Vercel) SetConfigurationId(v string) {
+	x.xxx_hidden_ConfigurationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *Integration_Vercel) HasTeamId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Vercel) HasTeamSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Vercel) HasTeamName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Integration_Vercel) HasConfigurationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Integration_Vercel) ClearTeamId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_TeamId = nil
+}
+
+func (x *Integration_Vercel) ClearTeamSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_TeamSlug = nil
+}
+
+func (x *Integration_Vercel) ClearTeamName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_TeamName = nil
+}
+
+func (x *Integration_Vercel) ClearConfigurationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_ConfigurationId = nil
+}
+
+type Integration_Vercel_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the Vercel team that members and projects are synced from,
+	// such as `team_nllPyCtREAqxxdyFKbbMDlxd`. Determined by the team the
+	// admin installs the integration on, and not editable afterwards.
+	TeamId *string
+	// The team's URL slug, such as `acme` for a team reached at
+	// https://vercel.com/acme, read from Vercel when the integration is
+	// connected.
+	TeamSlug *string
+	// The human readable name of the Vercel team, read from Vercel when the
+	// integration is connected.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "name" in the Vercel API --)
+	TeamName *string
+	// The ID of the installation Vercel records for the integration on the
+	// team, such as `icfg_3bwCLgxL8qt5kjRLcv2Dit7F`. Syncs mint access
+	// tokens for this installation. Uninstalling the integration invalidates
+	// it, and reconnecting after a reinstall records the new one.
+	//
+	// (-- api-linter: core::0140::abbreviations=disabled
+	//     aip.dev/not-precedent: This is called "configurationId" in the Vercel API --)
+	ConfigurationId *string
+}
+
+func (b0 Integration_Vercel_builder) Build() *Integration_Vercel {
+	m0 := &Integration_Vercel{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.TeamId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_TeamId = b.TeamId
+	}
+	if b.TeamSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_TeamSlug = b.TeamSlug
+	}
+	if b.TeamName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_TeamName = b.TeamName
+	}
+	if b.ConfigurationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_ConfigurationId = b.ConfigurationId
+	}
+	return m0
+}
+
+// A Sentry integration is connected by installing Oblique's Sentry
+// integration on an organization. The organization's members and teams are
+// synced from it.
+type Integration_Sentry struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrganizationId   *string                `protobuf:"bytes,1,opt,name=organization_id,json=organizationId"`
+	xxx_hidden_OrganizationSlug *string                `protobuf:"bytes,2,opt,name=organization_slug,json=organizationSlug"`
+	xxx_hidden_OrganizationName *string                `protobuf:"bytes,3,opt,name=organization_name,json=organizationName"`
+	xxx_hidden_InstallationId   *string                `protobuf:"bytes,4,opt,name=installation_id,json=installationId"`
+	xxx_hidden_RegionUri        *string                `protobuf:"bytes,5,opt,name=region_uri,json=regionUri"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Integration_Sentry) Reset() {
+	*x = Integration_Sentry{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Sentry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Sentry) ProtoMessage() {}
+
+func (x *Integration_Sentry) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Sentry) GetOrganizationId() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationId != nil {
+			return *x.xxx_hidden_OrganizationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Sentry) GetOrganizationSlug() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationSlug != nil {
+			return *x.xxx_hidden_OrganizationSlug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Sentry) GetOrganizationName() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationName != nil {
+			return *x.xxx_hidden_OrganizationName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Sentry) GetInstallationId() string {
+	if x != nil {
+		if x.xxx_hidden_InstallationId != nil {
+			return *x.xxx_hidden_InstallationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Sentry) GetRegionUri() string {
+	if x != nil {
+		if x.xxx_hidden_RegionUri != nil {
+			return *x.xxx_hidden_RegionUri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Sentry) SetOrganizationId(v string) {
+	x.xxx_hidden_OrganizationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *Integration_Sentry) SetOrganizationSlug(v string) {
+	x.xxx_hidden_OrganizationSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *Integration_Sentry) SetOrganizationName(v string) {
+	x.xxx_hidden_OrganizationName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *Integration_Sentry) SetInstallationId(v string) {
+	x.xxx_hidden_InstallationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *Integration_Sentry) SetRegionUri(v string) {
+	x.xxx_hidden_RegionUri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *Integration_Sentry) HasOrganizationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Sentry) HasOrganizationSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Sentry) HasOrganizationName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Integration_Sentry) HasInstallationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Integration_Sentry) HasRegionUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *Integration_Sentry) ClearOrganizationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_OrganizationId = nil
+}
+
+func (x *Integration_Sentry) ClearOrganizationSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_OrganizationSlug = nil
+}
+
+func (x *Integration_Sentry) ClearOrganizationName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_OrganizationName = nil
+}
+
+func (x *Integration_Sentry) ClearInstallationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_InstallationId = nil
+}
+
+func (x *Integration_Sentry) ClearRegionUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_RegionUri = nil
+}
+
+type Integration_Sentry_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID of the Sentry organization that members and teams are synced
+	// from, such as `4512523978997760`. Determined by the organization the
+	// admin installs the integration on, and not editable afterwards.
+	OrganizationId *string
+	// The organization's slug, such as `acme` for an organization reached at
+	// https://acme.sentry.io, read from Sentry when the integration is
+	// connected.
+	OrganizationSlug *string
+	// The human readable name of the Sentry organization, read from Sentry
+	// when the integration is connected.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "name" in the Sentry API --)
+	OrganizationName *string
+	// The ID of the installation Sentry records for the integration on the
+	// organization, such as `23ead6e4-864c-4cf5-9d58-4435f3a48410`. Syncs
+	// refresh their access tokens through this installation. Uninstalling the
+	// integration invalidates it, and reconnecting after a reinstall records
+	// the new one.
+	InstallationId *string
+	// The URL of the Sentry region that stores the organization's data, such
+	// as `https://us.sentry.io` or `https://de.sentry.io`, which syncs read
+	// the organization from.
+	RegionUri *string
+}
+
+func (b0 Integration_Sentry_builder) Build() *Integration_Sentry {
+	m0 := &Integration_Sentry{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.OrganizationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_OrganizationId = b.OrganizationId
+	}
+	if b.OrganizationSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_OrganizationSlug = b.OrganizationSlug
+	}
+	if b.OrganizationName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_OrganizationName = b.OrganizationName
+	}
+	if b.InstallationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_InstallationId = b.InstallationId
+	}
+	if b.RegionUri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_RegionUri = b.RegionUri
+	}
+	return m0
+}
+
+// A Hex workspace, connected with a workspace token given in `api_key`,
+// such as `hxtw_...`. The token must have Read access to Users and Groups.
+type Integration_Hex struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WorkspaceId   *string                `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId"`
+	xxx_hidden_WorkspaceName *string                `protobuf:"bytes,2,opt,name=workspace_name,json=workspaceName"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *Integration_Hex) Reset() {
+	*x = Integration_Hex{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Hex) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Hex) ProtoMessage() {}
+
+func (x *Integration_Hex) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Hex) GetWorkspaceId() string {
+	if x != nil {
+		if x.xxx_hidden_WorkspaceId != nil {
+			return *x.xxx_hidden_WorkspaceId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Hex) GetWorkspaceName() string {
+	if x != nil {
+		if x.xxx_hidden_WorkspaceName != nil {
+			return *x.xxx_hidden_WorkspaceName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Hex) SetWorkspaceId(v string) {
+	x.xxx_hidden_WorkspaceId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_Hex) SetWorkspaceName(v string) {
+	x.xxx_hidden_WorkspaceName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_Hex) HasWorkspaceId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Hex) HasWorkspaceName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Hex) ClearWorkspaceId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WorkspaceId = nil
+}
+
+func (x *Integration_Hex) ClearWorkspaceName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WorkspaceName = nil
+}
+
+type Integration_Hex_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Hex assigns the workspace that users and groups are synced from,
+	// such as `01a239c9-8d58-71b2-a09f-3a7ba331708e`. Determined by the
+	// workspace the token belongs to, and not editable afterwards.
+	WorkspaceId *string
+	// The workspace's name, such as `Acme`. Hex's API doesn't report it, so
+	// it's guessed when the integration is connected from the email domain
+	// most of the workspace's users share, as Hex names a new workspace, and
+	// can differ from the name Hex shows.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "Workspace name" in Hex --)
+	WorkspaceName *string
+}
+
+func (b0 Integration_Hex_builder) Build() *Integration_Hex {
+	m0 := &Integration_Hex{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WorkspaceId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_WorkspaceId = b.WorkspaceId
+	}
+	if b.WorkspaceName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_WorkspaceName = b.WorkspaceName
+	}
+	return m0
+}
+
+// A Fivetran account, connected with the API key and secret of a service
+// user given in `api_key` as `<key>:<secret>`. The service user must hold
+// the Account Reviewer account role, or one that reads at least as much.
+type Integration_Fivetran struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_AccountId   *string                `protobuf:"bytes,1,opt,name=account_id,json=accountId"`
+	xxx_hidden_AccountName *string                `protobuf:"bytes,2,opt,name=account_name,json=accountName"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Integration_Fivetran) Reset() {
+	*x = Integration_Fivetran{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[103]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Fivetran) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Fivetran) ProtoMessage() {}
+
+func (x *Integration_Fivetran) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[103]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Fivetran) GetAccountId() string {
+	if x != nil {
+		if x.xxx_hidden_AccountId != nil {
+			return *x.xxx_hidden_AccountId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Fivetran) GetAccountName() string {
+	if x != nil {
+		if x.xxx_hidden_AccountName != nil {
+			return *x.xxx_hidden_AccountName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Fivetran) SetAccountId(v string) {
+	x.xxx_hidden_AccountId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Integration_Fivetran) SetAccountName(v string) {
+	x.xxx_hidden_AccountName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Integration_Fivetran) HasAccountId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Fivetran) HasAccountName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Fivetran) ClearAccountId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_AccountId = nil
+}
+
+func (x *Integration_Fivetran) ClearAccountName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_AccountName = nil
+}
+
+type Integration_Fivetran_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The ID Fivetran assigns the account that users and connections are
+	// synced from, such as `befallen_structural`. Determined by the account
+	// the API key belongs to, and not editable afterwards.
+	AccountId *string
+	// The account's name, such as `Acme`, read from Fivetran when the
+	// integration is connected and on every sync.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "account_name" in the Fivetran API --)
+	AccountName *string
+}
+
+func (b0 Integration_Fivetran_builder) Build() *Integration_Fivetran {
+	m0 := &Integration_Fivetran{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.AccountId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_AccountId = b.AccountId
+	}
+	if b.AccountName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_AccountName = b.AccountName
+	}
+	return m0
+}
+
+// A Buildkite organization, connected with an API access token given in
+// `api_key`, such as `bkua_...`. The token must belong to an administrator
+// of the organization, reach only that organization, and carry the
+// `read_organizations`, `read_teams` and `read_user` REST scopes.
+type Integration_Buildkite struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_OrganizationId   *string                `protobuf:"bytes,1,opt,name=organization_id,json=organizationId"`
+	xxx_hidden_OrganizationSlug *string                `protobuf:"bytes,2,opt,name=organization_slug,json=organizationSlug"`
+	xxx_hidden_OrganizationName *string                `protobuf:"bytes,3,opt,name=organization_name,json=organizationName"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Integration_Buildkite) Reset() {
+	*x = Integration_Buildkite{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Integration_Buildkite) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Integration_Buildkite) ProtoMessage() {}
+
+func (x *Integration_Buildkite) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Integration_Buildkite) GetOrganizationId() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationId != nil {
+			return *x.xxx_hidden_OrganizationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Buildkite) GetOrganizationSlug() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationSlug != nil {
+			return *x.xxx_hidden_OrganizationSlug
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Buildkite) GetOrganizationName() string {
+	if x != nil {
+		if x.xxx_hidden_OrganizationName != nil {
+			return *x.xxx_hidden_OrganizationName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Integration_Buildkite) SetOrganizationId(v string) {
+	x.xxx_hidden_OrganizationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Integration_Buildkite) SetOrganizationSlug(v string) {
+	x.xxx_hidden_OrganizationSlug = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Integration_Buildkite) SetOrganizationName(v string) {
+	x.xxx_hidden_OrganizationName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *Integration_Buildkite) HasOrganizationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Integration_Buildkite) HasOrganizationSlug() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Integration_Buildkite) HasOrganizationName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Integration_Buildkite) ClearOrganizationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_OrganizationId = nil
+}
+
+func (x *Integration_Buildkite) ClearOrganizationSlug() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_OrganizationSlug = nil
+}
+
+func (x *Integration_Buildkite) ClearOrganizationName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_OrganizationName = nil
+}
+
+type Integration_Buildkite_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The UUID Buildkite assigns the organization that members and teams are
+	// synced from, such as `0198f1c2-6b4f-4a3e-9d21-5c7e8a9b0c1d`. Determined
+	// by the organization the API access token reaches, and not editable
+	// afterwards.
+	OrganizationId *string
+	// The organization's slug, such as `acme-inc` for an organization reached
+	// at https://buildkite.com/acme-inc, read from Buildkite when the
+	// integration is connected and on every sync.
+	OrganizationSlug *string
+	// The human readable name of the Buildkite organization, read from
+	// Buildkite when the integration is connected and on every sync.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "name" in the Buildkite API --)
+	OrganizationName *string
+}
+
+func (b0 Integration_Buildkite_builder) Build() *Integration_Buildkite {
+	m0 := &Integration_Buildkite{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.OrganizationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_OrganizationId = b.OrganizationId
+	}
+	if b.OrganizationSlug != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_OrganizationSlug = b.OrganizationSlug
+	}
+	if b.OrganizationName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_OrganizationName = b.OrganizationName
 	}
 	return m0
 }
@@ -10360,7 +18653,7 @@ type IntegrationAttribute_Value struct {
 
 func (x *IntegrationAttribute_Value) Reset() {
 	*x = IntegrationAttribute_Value{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[63]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10372,7 +18665,7 @@ func (x *IntegrationAttribute_Value) String() string {
 func (*IntegrationAttribute_Value) ProtoMessage() {}
 
 func (x *IntegrationAttribute_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[63]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10471,7 +18764,7 @@ type IntegrationAccount_Slack struct {
 
 func (x *IntegrationAccount_Slack) Reset() {
 	*x = IntegrationAccount_Slack{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[64]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10483,7 +18776,7 @@ func (x *IntegrationAccount_Slack) String() string {
 func (*IntegrationAccount_Slack) ProtoMessage() {}
 
 func (x *IntegrationAccount_Slack) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[64]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10587,7 +18880,7 @@ type IntegrationAccount_GitHub struct {
 
 func (x *IntegrationAccount_GitHub) Reset() {
 	*x = IntegrationAccount_GitHub{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[65]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10599,7 +18892,7 @@ func (x *IntegrationAccount_GitHub) String() string {
 func (*IntegrationAccount_GitHub) ProtoMessage() {}
 
 func (x *IntegrationAccount_GitHub) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[65]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10757,7 +19050,7 @@ type IntegrationAccount_GitHub_builder struct {
 	// SAML SSO (GitHub Enterprise Cloud only).
 	SamlNameId *string
 	// The name on the account's GitHub profile, for example "Jane Doe". Empty
-	// when the user has not set one.
+	// when the user has not set a name.
 	DisplayName *string
 }
 
@@ -10800,7 +19093,7 @@ type IntegrationAccount_Okta struct {
 
 func (x *IntegrationAccount_Okta) Reset() {
 	*x = IntegrationAccount_Okta{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[66]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10812,7 +19105,7 @@ func (x *IntegrationAccount_Okta) String() string {
 func (*IntegrationAccount_Okta) ProtoMessage() {}
 
 func (x *IntegrationAccount_Okta) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[66]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10883,7 +19176,7 @@ type IntegrationAccount_Okta_builder struct {
 	// The account's primary email in Okta, which the directory user is matched
 	// on.
 	Email *string
-	// The account's secondary email in Okta, when it has one.
+	// The account's secondary email in Okta, if set.
 	SecondEmail *string
 }
 
@@ -10914,7 +19207,7 @@ type IntegrationAccount_Google struct {
 
 func (x *IntegrationAccount_Google) Reset() {
 	*x = IntegrationAccount_Google{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[67]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10926,7 +19219,7 @@ func (x *IntegrationAccount_Google) String() string {
 func (*IntegrationAccount_Google) ProtoMessage() {}
 
 func (x *IntegrationAccount_Google) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[67]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11024,7 +19317,7 @@ type IntegrationAccount_Cloudflare struct {
 
 func (x *IntegrationAccount_Cloudflare) Reset() {
 	*x = IntegrationAccount_Cloudflare{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[68]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11036,7 +19329,7 @@ func (x *IntegrationAccount_Cloudflare) String() string {
 func (*IntegrationAccount_Cloudflare) ProtoMessage() {}
 
 func (x *IntegrationAccount_Cloudflare) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[68]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11104,7 +19397,7 @@ type IntegrationAccount_Notion struct {
 
 func (x *IntegrationAccount_Notion) Reset() {
 	*x = IntegrationAccount_Notion{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[69]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11116,7 +19409,7 @@ func (x *IntegrationAccount_Notion) String() string {
 func (*IntegrationAccount_Notion) ProtoMessage() {}
 
 func (x *IntegrationAccount_Notion) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[69]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11185,7 +19478,7 @@ type IntegrationAccount_Linear struct {
 
 func (x *IntegrationAccount_Linear) Reset() {
 	*x = IntegrationAccount_Linear{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[70]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11197,7 +19490,7 @@ func (x *IntegrationAccount_Linear) String() string {
 func (*IntegrationAccount_Linear) ProtoMessage() {}
 
 func (x *IntegrationAccount_Linear) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[70]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11299,7 +19592,7 @@ type IntegrationAccount_ClaudeConsole struct {
 
 func (x *IntegrationAccount_ClaudeConsole) Reset() {
 	*x = IntegrationAccount_ClaudeConsole{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[71]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11311,7 +19604,7 @@ func (x *IntegrationAccount_ClaudeConsole) String() string {
 func (*IntegrationAccount_ClaudeConsole) ProtoMessage() {}
 
 func (x *IntegrationAccount_ClaudeConsole) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[71]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11352,7 +19645,7 @@ func (x *IntegrationAccount_ClaudeConsole) ClearEmail() {
 type IntegrationAccount_ClaudeConsole_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// The account's email in the Anthropic organization, which the directory
+	// The account's email in the Claude Console organization, which the directory
 	// user is matched on.
 	Email *string
 }
@@ -11379,7 +19672,7 @@ type IntegrationAccount_PostHog struct {
 
 func (x *IntegrationAccount_PostHog) Reset() {
 	*x = IntegrationAccount_PostHog{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[72]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11391,7 +19684,7 @@ func (x *IntegrationAccount_PostHog) String() string {
 func (*IntegrationAccount_PostHog) ProtoMessage() {}
 
 func (x *IntegrationAccount_PostHog) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[72]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11461,7 +19754,7 @@ type IntegrationAccount_BambooHR struct {
 
 func (x *IntegrationAccount_BambooHR) Reset() {
 	*x = IntegrationAccount_BambooHR{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[73]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11473,7 +19766,7 @@ func (x *IntegrationAccount_BambooHR) String() string {
 func (*IntegrationAccount_BambooHR) ProtoMessage() {}
 
 func (x *IntegrationAccount_BambooHR) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[73]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11608,7 +19901,7 @@ type IntegrationAccount_Ramp struct {
 
 func (x *IntegrationAccount_Ramp) Reset() {
 	*x = IntegrationAccount_Ramp{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[74]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11620,7 +19913,7 @@ func (x *IntegrationAccount_Ramp) String() string {
 func (*IntegrationAccount_Ramp) ProtoMessage() {}
 
 func (x *IntegrationAccount_Ramp) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[74]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11687,7 +19980,7 @@ type IntegrationAccount_Tailscale struct {
 
 func (x *IntegrationAccount_Tailscale) Reset() {
 	*x = IntegrationAccount_Tailscale{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[75]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11699,7 +19992,7 @@ func (x *IntegrationAccount_Tailscale) String() string {
 func (*IntegrationAccount_Tailscale) ProtoMessage() {}
 
 func (x *IntegrationAccount_Tailscale) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[75]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11770,7 +20063,7 @@ type IntegrationAccount_OnePassword struct {
 
 func (x *IntegrationAccount_OnePassword) Reset() {
 	*x = IntegrationAccount_OnePassword{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[76]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11782,7 +20075,7 @@ func (x *IntegrationAccount_OnePassword) String() string {
 func (*IntegrationAccount_OnePassword) ProtoMessage() {}
 
 func (x *IntegrationAccount_OnePassword) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[76]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11850,7 +20143,7 @@ type IntegrationAccount_Gong struct {
 
 func (x *IntegrationAccount_Gong) Reset() {
 	*x = IntegrationAccount_Gong{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[77]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11862,7 +20155,7 @@ func (x *IntegrationAccount_Gong) String() string {
 func (*IntegrationAccount_Gong) ProtoMessage() {}
 
 func (x *IntegrationAccount_Gong) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[77]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11918,6 +20211,1442 @@ func (b0 IntegrationAccount_Gong_builder) Build() *IntegrationAccount_Gong {
 	return m0
 }
 
+type IntegrationAccount_Attio struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Attio) Reset() {
+	*x = IntegrationAccount_Attio{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[120]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Attio) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Attio) ProtoMessage() {}
+
+func (x *IntegrationAccount_Attio) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[120]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Attio) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Attio) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_Attio) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Attio) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_Attio_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the Attio workspace, which the directory user is
+	// matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_Attio_builder) Build() *IntegrationAccount_Attio {
+	m0 := &IntegrationAccount_Attio{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_OpenAI struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_OpenAI) Reset() {
+	*x = IntegrationAccount_OpenAI{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[121]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_OpenAI) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_OpenAI) ProtoMessage() {}
+
+func (x *IntegrationAccount_OpenAI) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[121]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_OpenAI) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_OpenAI) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_OpenAI) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_OpenAI) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_OpenAI_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the OpenAI organization, which the directory user
+	// is matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_OpenAI_builder) Build() *IntegrationAccount_OpenAI {
+	m0 := &IntegrationAccount_OpenAI{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_ClickHouse struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_ClickHouse) Reset() {
+	*x = IntegrationAccount_ClickHouse{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[122]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_ClickHouse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_ClickHouse) ProtoMessage() {}
+
+func (x *IntegrationAccount_ClickHouse) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[122]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_ClickHouse) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_ClickHouse) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_ClickHouse) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_ClickHouse) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_ClickHouse_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the ClickHouse Cloud organization, which the
+	// directory user is matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_ClickHouse_builder) Build() *IntegrationAccount_ClickHouse {
+	m0 := &IntegrationAccount_ClickHouse{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_AWS struct {
+	state                      protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_UserName        *string                `protobuf:"bytes,1,opt,name=user_name,json=userName"`
+	xxx_hidden_Arn             *string                `protobuf:"bytes,2,opt,name=arn"`
+	xxx_hidden_Email           *string                `protobuf:"bytes,3,opt,name=email"`
+	xxx_hidden_IdentityStoreId *string                `protobuf:"bytes,4,opt,name=identity_store_id,json=identityStoreId"`
+	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
+	XXX_presence               [1]uint32
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_AWS) Reset() {
+	*x = IntegrationAccount_AWS{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[123]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_AWS) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_AWS) ProtoMessage() {}
+
+func (x *IntegrationAccount_AWS) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[123]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_AWS) GetUserName() string {
+	if x != nil {
+		if x.xxx_hidden_UserName != nil {
+			return *x.xxx_hidden_UserName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_AWS) GetArn() string {
+	if x != nil {
+		if x.xxx_hidden_Arn != nil {
+			return *x.xxx_hidden_Arn
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_AWS) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_AWS) GetIdentityStoreId() string {
+	if x != nil {
+		if x.xxx_hidden_IdentityStoreId != nil {
+			return *x.xxx_hidden_IdentityStoreId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_AWS) SetUserName(v string) {
+	x.xxx_hidden_UserName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *IntegrationAccount_AWS) SetArn(v string) {
+	x.xxx_hidden_Arn = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *IntegrationAccount_AWS) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *IntegrationAccount_AWS) SetIdentityStoreId(v string) {
+	x.xxx_hidden_IdentityStoreId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *IntegrationAccount_AWS) HasUserName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_AWS) HasArn() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationAccount_AWS) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *IntegrationAccount_AWS) HasIdentityStoreId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *IntegrationAccount_AWS) ClearUserName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_UserName = nil
+}
+
+func (x *IntegrationAccount_AWS) ClearArn() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Arn = nil
+}
+
+func (x *IntegrationAccount_AWS) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Email = nil
+}
+
+func (x *IntegrationAccount_AWS) ClearIdentityStoreId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_IdentityStoreId = nil
+}
+
+type IntegrationAccount_AWS_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The name of the IAM user, which is unique within the AWS account, or of
+	// the IAM Identity Center user, which is unique within its identity
+	// store.
+	//
+	// (-- api-linter: core::0122::name-suffix=disabled
+	//     aip.dev/not-precedent: This is called "UserName" in the IAM API --)
+	UserName *string
+	// The ARN of the IAM user, such as
+	// `arn:aws:iam::123456789012:user/jane@example.com`. Empty for an
+	// Identity Center user.
+	Arn *string
+	// The email the directory user is matched on. IAM users hold no email, so
+	// an IAM user has one only when its name is an email address. An Identity
+	// Center user has its primary email.
+	Email *string
+	// The ID of the Identity Center identity store that holds the user, such
+	// as `d-1234567890`. Empty for an IAM user.
+	IdentityStoreId *string
+}
+
+func (b0 IntegrationAccount_AWS_builder) Build() *IntegrationAccount_AWS {
+	m0 := &IntegrationAccount_AWS{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.UserName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_UserName = b.UserName
+	}
+	if b.Arn != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_Arn = b.Arn
+	}
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_Email = b.Email
+	}
+	if b.IdentityStoreId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_IdentityStoreId = b.IdentityStoreId
+	}
+	return m0
+}
+
+type IntegrationAccount_Apollo struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Apollo) Reset() {
+	*x = IntegrationAccount_Apollo{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[124]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Apollo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Apollo) ProtoMessage() {}
+
+func (x *IntegrationAccount_Apollo) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[124]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Apollo) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Apollo) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_Apollo) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Apollo) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_Apollo_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the Apollo workspace, which the directory user is
+	// matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_Apollo_builder) Build() *IntegrationAccount_Apollo {
+	m0 := &IntegrationAccount_Apollo{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_Supabase struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	xxx_hidden_Username    *string                `protobuf:"bytes,2,opt,name=username"`
+	xxx_hidden_Sso         bool                   `protobuf:"varint,3,opt,name=sso"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Supabase) Reset() {
+	*x = IntegrationAccount_Supabase{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[125]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Supabase) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Supabase) ProtoMessage() {}
+
+func (x *IntegrationAccount_Supabase) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[125]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Supabase) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Supabase) GetUsername() string {
+	if x != nil {
+		if x.xxx_hidden_Username != nil {
+			return *x.xxx_hidden_Username
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Supabase) GetSso() bool {
+	if x != nil {
+		return x.xxx_hidden_Sso
+	}
+	return false
+}
+
+func (x *IntegrationAccount_Supabase) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *IntegrationAccount_Supabase) SetUsername(v string) {
+	x.xxx_hidden_Username = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *IntegrationAccount_Supabase) SetSso(v bool) {
+	x.xxx_hidden_Sso = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *IntegrationAccount_Supabase) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Supabase) HasUsername() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationAccount_Supabase) HasSso() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *IntegrationAccount_Supabase) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+func (x *IntegrationAccount_Supabase) ClearUsername() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Username = nil
+}
+
+func (x *IntegrationAccount_Supabase) ClearSso() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Sso = false
+}
+
+type IntegrationAccount_Supabase_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's primary email in Supabase, which the directory user is
+	// matched on.
+	Email *string
+	// The account's Supabase username. For example "janedoe" for an account
+	// that signs in with GitHub, or the email for one that signs in with a
+	// password.
+	Username *string
+	// Whether the account signs in to Supabase through the organization's
+	// single sign-on provider.
+	Sso *bool
+}
+
+func (b0 IntegrationAccount_Supabase_builder) Build() *IntegrationAccount_Supabase {
+	m0 := &IntegrationAccount_Supabase{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Email = b.Email
+	}
+	if b.Username != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Username = b.Username
+	}
+	if b.Sso != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Sso = *b.Sso
+	}
+	return m0
+}
+
+type IntegrationAccount_HubSpot struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_HubSpot) Reset() {
+	*x = IntegrationAccount_HubSpot{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[126]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_HubSpot) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_HubSpot) ProtoMessage() {}
+
+func (x *IntegrationAccount_HubSpot) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[126]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_HubSpot) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_HubSpot) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_HubSpot) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_HubSpot) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_HubSpot_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The user's email in the HubSpot account, which the directory user is
+	// matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_HubSpot_builder) Build() *IntegrationAccount_HubSpot {
+	m0 := &IntegrationAccount_HubSpot{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_Calendly struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Calendly) Reset() {
+	*x = IntegrationAccount_Calendly{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[127]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Calendly) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Calendly) ProtoMessage() {}
+
+func (x *IntegrationAccount_Calendly) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[127]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Calendly) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Calendly) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_Calendly) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Calendly) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_Calendly_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The user's email in the Calendly organization, which the directory user
+	// is matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_Calendly_builder) Build() *IntegrationAccount_Calendly {
+	m0 := &IntegrationAccount_Calendly{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_Vercel struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	xxx_hidden_Username    *string                `protobuf:"bytes,2,opt,name=username"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Vercel) Reset() {
+	*x = IntegrationAccount_Vercel{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[128]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Vercel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Vercel) ProtoMessage() {}
+
+func (x *IntegrationAccount_Vercel) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[128]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Vercel) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Vercel) GetUsername() string {
+	if x != nil {
+		if x.xxx_hidden_Username != nil {
+			return *x.xxx_hidden_Username
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Vercel) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *IntegrationAccount_Vercel) SetUsername(v string) {
+	x.xxx_hidden_Username = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *IntegrationAccount_Vercel) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Vercel) HasUsername() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationAccount_Vercel) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+func (x *IntegrationAccount_Vercel) ClearUsername() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Username = nil
+}
+
+type IntegrationAccount_Vercel_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in Vercel, which the directory user is matched on.
+	Email *string
+	// The account's username in Vercel, which is unique across Vercel.
+	Username *string
+}
+
+func (b0 IntegrationAccount_Vercel_builder) Build() *IntegrationAccount_Vercel {
+	m0 := &IntegrationAccount_Vercel{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Email = b.Email
+	}
+	if b.Username != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Username = b.Username
+	}
+	return m0
+}
+
+// An account of a manual integration, recorded by hand. At least one field
+// is required.
+type IntegrationAccount_Manual struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	xxx_hidden_DisplayName *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
+	xxx_hidden_Handle      *string                `protobuf:"bytes,3,opt,name=handle"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Manual) Reset() {
+	*x = IntegrationAccount_Manual{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[129]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Manual) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Manual) ProtoMessage() {}
+
+func (x *IntegrationAccount_Manual) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[129]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Manual) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Manual) GetDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayName != nil {
+			return *x.xxx_hidden_DisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Manual) GetHandle() string {
+	if x != nil {
+		if x.xxx_hidden_Handle != nil {
+			return *x.xxx_hidden_Handle
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Manual) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *IntegrationAccount_Manual) SetDisplayName(v string) {
+	x.xxx_hidden_DisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *IntegrationAccount_Manual) SetHandle(v string) {
+	x.xxx_hidden_Handle = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *IntegrationAccount_Manual) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Manual) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationAccount_Manual) HasHandle() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *IntegrationAccount_Manual) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+func (x *IntegrationAccount_Manual) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_DisplayName = nil
+}
+
+func (x *IntegrationAccount_Manual) ClearHandle() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Handle = nil
+}
+
+type IntegrationAccount_Manual_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the app.
+	Email *string
+	// The account's name in the app.
+	DisplayName *string
+	// The account's handle or username in the app.
+	Handle *string
+}
+
+func (b0 IntegrationAccount_Manual_builder) Build() *IntegrationAccount_Manual {
+	m0 := &IntegrationAccount_Manual{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Email = b.Email
+	}
+	if b.DisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_DisplayName = b.DisplayName
+	}
+	if b.Handle != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Handle = b.Handle
+	}
+	return m0
+}
+
+type IntegrationAccount_Sentry struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	xxx_hidden_Username    *string                `protobuf:"bytes,2,opt,name=username"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Sentry) Reset() {
+	*x = IntegrationAccount_Sentry{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Sentry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Sentry) ProtoMessage() {}
+
+func (x *IntegrationAccount_Sentry) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Sentry) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Sentry) GetUsername() string {
+	if x != nil {
+		if x.xxx_hidden_Username != nil {
+			return *x.xxx_hidden_Username
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Sentry) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *IntegrationAccount_Sentry) SetUsername(v string) {
+	x.xxx_hidden_Username = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *IntegrationAccount_Sentry) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Sentry) HasUsername() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationAccount_Sentry) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+func (x *IntegrationAccount_Sentry) ClearUsername() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Username = nil
+}
+
+type IntegrationAccount_Sentry_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the Sentry organization, which the directory
+	// user is matched on.
+	Email *string
+	// The account's username in Sentry, which is unique across Sentry and is
+	// often the account's email.
+	Username *string
+}
+
+func (b0 IntegrationAccount_Sentry_builder) Build() *IntegrationAccount_Sentry {
+	m0 := &IntegrationAccount_Sentry{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Email = b.Email
+	}
+	if b.Username != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Username = b.Username
+	}
+	return m0
+}
+
+type IntegrationAccount_Hex struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Hex) Reset() {
+	*x = IntegrationAccount_Hex{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[131]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Hex) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Hex) ProtoMessage() {}
+
+func (x *IntegrationAccount_Hex) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[131]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Hex) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Hex) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_Hex) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Hex) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_Hex_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the Hex workspace, which the directory user is
+	// matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_Hex_builder) Build() *IntegrationAccount_Hex {
+	m0 := &IntegrationAccount_Hex{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_Fivetran struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Fivetran) Reset() {
+	*x = IntegrationAccount_Fivetran{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[132]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Fivetran) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Fivetran) ProtoMessage() {}
+
+func (x *IntegrationAccount_Fivetran) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[132]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Fivetran) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Fivetran) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_Fivetran) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Fivetran) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_Fivetran_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the Fivetran account, which the directory user
+	// is matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_Fivetran_builder) Build() *IntegrationAccount_Fivetran {
+	m0 := &IntegrationAccount_Fivetran{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
+type IntegrationAccount_Buildkite struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Email       *string                `protobuf:"bytes,1,opt,name=email"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationAccount_Buildkite) Reset() {
+	*x = IntegrationAccount_Buildkite{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[133]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationAccount_Buildkite) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationAccount_Buildkite) ProtoMessage() {}
+
+func (x *IntegrationAccount_Buildkite) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[133]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationAccount_Buildkite) GetEmail() string {
+	if x != nil {
+		if x.xxx_hidden_Email != nil {
+			return *x.xxx_hidden_Email
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationAccount_Buildkite) SetEmail(v string) {
+	x.xxx_hidden_Email = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *IntegrationAccount_Buildkite) HasEmail() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationAccount_Buildkite) ClearEmail() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Email = nil
+}
+
+type IntegrationAccount_Buildkite_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The account's email in the Buildkite organization, which the directory
+	// user is matched on.
+	Email *string
+}
+
+func (b0 IntegrationAccount_Buildkite_builder) Build() *IntegrationAccount_Buildkite {
+	m0 := &IntegrationAccount_Buildkite{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Email != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Email = b.Email
+	}
+	return m0
+}
+
 type SlackChannels_Channel struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
@@ -11931,7 +21660,7 @@ type SlackChannels_Channel struct {
 
 func (x *SlackChannels_Channel) Reset() {
 	*x = SlackChannels_Channel{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[78]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11943,7 +21672,7 @@ func (x *SlackChannels_Channel) String() string {
 func (*SlackChannels_Channel) ProtoMessage() {}
 
 func (x *SlackChannels_Channel) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[78]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12062,6 +21791,921 @@ func (b0 SlackChannels_Channel_builder) Build() *SlackChannels_Channel {
 	return m0
 }
 
+// A kind of resource an integration syncs.
+type IntegrationMetadata_ResourceKind struct {
+	state                      protoimpl.MessageState                      `protogen:"opaque.v1"`
+	xxx_hidden_Kind            *string                                     `protobuf:"bytes,1,opt,name=kind"`
+	xxx_hidden_Name            *string                                     `protobuf:"bytes,2,opt,name=name"`
+	xxx_hidden_SyncsRoles      bool                                        `protobuf:"varint,3,opt,name=syncs_roles,json=syncsRoles"`
+	xxx_hidden_Members         *[]*IntegrationMetadata_ResourceKind_Member `protobuf:"bytes,4,rep,name=members"`
+	xxx_hidden_ResourceNoun    *IntegrationMetadata_Noun                   `protobuf:"bytes,5,opt,name=resource_noun,json=resourceNoun"`
+	xxx_hidden_EntitlementNoun *IntegrationMetadata_Noun                   `protobuf:"bytes,6,opt,name=entitlement_noun,json=entitlementNoun"`
+	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
+	XXX_presence               [1]uint32
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *IntegrationMetadata_ResourceKind) Reset() {
+	*x = IntegrationMetadata_ResourceKind{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[135]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationMetadata_ResourceKind) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationMetadata_ResourceKind) ProtoMessage() {}
+
+func (x *IntegrationMetadata_ResourceKind) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[135]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationMetadata_ResourceKind) GetKind() string {
+	if x != nil {
+		if x.xxx_hidden_Kind != nil {
+			return *x.xxx_hidden_Kind
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata_ResourceKind) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata_ResourceKind) GetSyncsRoles() bool {
+	if x != nil {
+		return x.xxx_hidden_SyncsRoles
+	}
+	return false
+}
+
+func (x *IntegrationMetadata_ResourceKind) GetMembers() []*IntegrationMetadata_ResourceKind_Member {
+	if x != nil {
+		if x.xxx_hidden_Members != nil {
+			return *x.xxx_hidden_Members
+		}
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) GetResourceNoun() *IntegrationMetadata_Noun {
+	if x != nil {
+		return x.xxx_hidden_ResourceNoun
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) GetEntitlementNoun() *IntegrationMetadata_Noun {
+	if x != nil {
+		return x.xxx_hidden_EntitlementNoun
+	}
+	return nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) SetKind(v string) {
+	x.xxx_hidden_Kind = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+}
+
+func (x *IntegrationMetadata_ResourceKind) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+}
+
+func (x *IntegrationMetadata_ResourceKind) SetSyncsRoles(v bool) {
+	x.xxx_hidden_SyncsRoles = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+}
+
+func (x *IntegrationMetadata_ResourceKind) SetMembers(v []*IntegrationMetadata_ResourceKind_Member) {
+	x.xxx_hidden_Members = &v
+}
+
+func (x *IntegrationMetadata_ResourceKind) SetResourceNoun(v *IntegrationMetadata_Noun) {
+	x.xxx_hidden_ResourceNoun = v
+}
+
+func (x *IntegrationMetadata_ResourceKind) SetEntitlementNoun(v *IntegrationMetadata_Noun) {
+	x.xxx_hidden_EntitlementNoun = v
+}
+
+func (x *IntegrationMetadata_ResourceKind) HasKind() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationMetadata_ResourceKind) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationMetadata_ResourceKind) HasSyncsRoles() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *IntegrationMetadata_ResourceKind) HasResourceNoun() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ResourceNoun != nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) HasEntitlementNoun() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_EntitlementNoun != nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) ClearKind() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Kind = nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) ClearSyncsRoles() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_SyncsRoles = false
+}
+
+func (x *IntegrationMetadata_ResourceKind) ClearResourceNoun() {
+	x.xxx_hidden_ResourceNoun = nil
+}
+
+func (x *IntegrationMetadata_ResourceKind) ClearEntitlementNoun() {
+	x.xxx_hidden_EntitlementNoun = nil
+}
+
+type IntegrationMetadata_ResourceKind_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The kind, as the field of a resource's metadata that holds it is named
+	// in JSON, such as "githubTeam".
+	Kind *string
+	// The kind as people name it, such as "GitHub team".
+	Name *string
+	// Whether the integration reports the roles resources of the kind grant.
+	SyncsRoles *bool
+	// The kinds of member that hold resources of the kind.
+	Members []*IntegrationMetadata_ResourceKind_Member
+	// What the provider calls a resource of the kind, such as "team".
+	ResourceNoun *IntegrationMetadata_Noun
+	// What the provider calls access to a resource of the kind, such as
+	// "team membership".
+	EntitlementNoun *IntegrationMetadata_Noun
+}
+
+func (b0 IntegrationMetadata_ResourceKind_builder) Build() *IntegrationMetadata_ResourceKind {
+	m0 := &IntegrationMetadata_ResourceKind{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Kind != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		x.xxx_hidden_Kind = b.Kind
+	}
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.SyncsRoles != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		x.xxx_hidden_SyncsRoles = *b.SyncsRoles
+	}
+	x.xxx_hidden_Members = &b.Members
+	x.xxx_hidden_ResourceNoun = b.ResourceNoun
+	x.xxx_hidden_EntitlementNoun = b.EntitlementNoun
+	return m0
+}
+
+// A word the provider uses, in lower case, in both forms, for counts such as
+// "1 team" and "3 teams".
+type IntegrationMetadata_Noun struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Singular    *string                `protobuf:"bytes,1,opt,name=singular"`
+	xxx_hidden_Plural      *string                `protobuf:"bytes,2,opt,name=plural"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationMetadata_Noun) Reset() {
+	*x = IntegrationMetadata_Noun{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[136]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationMetadata_Noun) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationMetadata_Noun) ProtoMessage() {}
+
+func (x *IntegrationMetadata_Noun) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[136]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationMetadata_Noun) GetSingular() string {
+	if x != nil {
+		if x.xxx_hidden_Singular != nil {
+			return *x.xxx_hidden_Singular
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata_Noun) GetPlural() string {
+	if x != nil {
+		if x.xxx_hidden_Plural != nil {
+			return *x.xxx_hidden_Plural
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata_Noun) SetSingular(v string) {
+	x.xxx_hidden_Singular = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *IntegrationMetadata_Noun) SetPlural(v string) {
+	x.xxx_hidden_Plural = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *IntegrationMetadata_Noun) HasSingular() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationMetadata_Noun) HasPlural() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationMetadata_Noun) ClearSingular() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Singular = nil
+}
+
+func (x *IntegrationMetadata_Noun) ClearPlural() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Plural = nil
+}
+
+type IntegrationMetadata_Noun_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Singular *string
+	Plural   *string
+}
+
+func (b0 IntegrationMetadata_Noun_builder) Build() *IntegrationMetadata_Noun {
+	m0 := &IntegrationMetadata_Noun{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Singular != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Singular = b.Singular
+	}
+	if b.Plural != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Plural = b.Plural
+	}
+	return m0
+}
+
+// A kind of member that holds resources of a kind.
+type IntegrationMetadata_ResourceKind_Member struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Kind        *string                `protobuf:"bytes,1,opt,name=kind"`
+	xxx_hidden_Writable    bool                   `protobuf:"varint,2,opt,name=writable"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) Reset() {
+	*x = IntegrationMetadata_ResourceKind_Member{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[137]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntegrationMetadata_ResourceKind_Member) ProtoMessage() {}
+
+func (x *IntegrationMetadata_ResourceKind_Member) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[137]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) GetKind() string {
+	if x != nil {
+		if x.xxx_hidden_Kind != nil {
+			return *x.xxx_hidden_Kind
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) GetWritable() bool {
+	if x != nil {
+		return x.xxx_hidden_Writable
+	}
+	return false
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) SetKind(v string) {
+	x.xxx_hidden_Kind = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) SetWritable(v bool) {
+	x.xxx_hidden_Writable = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) HasKind() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) HasWritable() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) ClearKind() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Kind = nil
+}
+
+func (x *IntegrationMetadata_ResourceKind_Member) ClearWritable() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Writable = false
+}
+
+type IntegrationMetadata_ResourceKind_Member_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// "account" for the integration's accounts, or a kind of resource of the
+	// same integration, named as ResourceKind.kind is.
+	Kind *string
+	// Whether Oblique changes which members of the kind hold such a
+	// resource, on a connection with write access.
+	Writable *bool
+}
+
+func (b0 IntegrationMetadata_ResourceKind_Member_builder) Build() *IntegrationMetadata_ResourceKind_Member {
+	m0 := &IntegrationMetadata_ResourceKind_Member{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Kind != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Kind = b.Kind
+	}
+	if b.Writable != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Writable = *b.Writable
+	}
+	return m0
+}
+
+// A place in the app that lists its accounts.
+type AppMetadata_AccountList struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Label       *string                `protobuf:"bytes,1,opt,name=label"`
+	xxx_hidden_Location    []string               `protobuf:"bytes,2,rep,name=location"`
+	xxx_hidden_Uri         *string                `protobuf:"bytes,3,opt,name=uri"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *AppMetadata_AccountList) Reset() {
+	*x = AppMetadata_AccountList{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[138]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppMetadata_AccountList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppMetadata_AccountList) ProtoMessage() {}
+
+func (x *AppMetadata_AccountList) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[138]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AppMetadata_AccountList) GetLabel() string {
+	if x != nil {
+		if x.xxx_hidden_Label != nil {
+			return *x.xxx_hidden_Label
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata_AccountList) GetLocation() []string {
+	if x != nil {
+		return x.xxx_hidden_Location
+	}
+	return nil
+}
+
+func (x *AppMetadata_AccountList) GetUri() string {
+	if x != nil {
+		if x.xxx_hidden_Uri != nil {
+			return *x.xxx_hidden_Uri
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata_AccountList) SetLabel(v string) {
+	x.xxx_hidden_Label = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *AppMetadata_AccountList) SetLocation(v []string) {
+	x.xxx_hidden_Location = v
+}
+
+func (x *AppMetadata_AccountList) SetUri(v string) {
+	x.xxx_hidden_Uri = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *AppMetadata_AccountList) HasLabel() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AppMetadata_AccountList) HasUri() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AppMetadata_AccountList) ClearLabel() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Label = nil
+}
+
+func (x *AppMetadata_AccountList) ClearUri() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Uri = nil
+}
+
+type AppMetadata_AccountList_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Which accounts the list holds, such as "Admins". Unset when the app has
+	// a single list.
+	Label *string
+	// Menu items that lead to the list, in order, such as "Settings" then
+	// "Members".
+	Location []string
+	// Link to the list. May contain a placeholder for a tenant value, such as
+	// "https://github.com/orgs/{org}/people". Unset when unknown.
+	Uri *string
+}
+
+func (b0 AppMetadata_AccountList_builder) Build() *AppMetadata_AccountList {
+	m0 := &AppMetadata_AccountList{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Label != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Label = b.Label
+	}
+	x.xxx_hidden_Location = b.Location
+	if b.Uri != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Uri = b.Uri
+	}
+	return m0
+}
+
+// A vector logo drawn as filled SVG paths.
+type AppMetadata_LogoMark struct {
+	state                  protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_ViewBox     *string                       `protobuf:"bytes,1,opt,name=view_box,json=viewBox"`
+	xxx_hidden_Paths       *[]*AppMetadata_LogoMark_Path `protobuf:"bytes,2,rep,name=paths"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *AppMetadata_LogoMark) Reset() {
+	*x = AppMetadata_LogoMark{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[139]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppMetadata_LogoMark) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppMetadata_LogoMark) ProtoMessage() {}
+
+func (x *AppMetadata_LogoMark) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[139]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AppMetadata_LogoMark) GetViewBox() string {
+	if x != nil {
+		if x.xxx_hidden_ViewBox != nil {
+			return *x.xxx_hidden_ViewBox
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata_LogoMark) GetPaths() []*AppMetadata_LogoMark_Path {
+	if x != nil {
+		if x.xxx_hidden_Paths != nil {
+			return *x.xxx_hidden_Paths
+		}
+	}
+	return nil
+}
+
+func (x *AppMetadata_LogoMark) SetViewBox(v string) {
+	x.xxx_hidden_ViewBox = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *AppMetadata_LogoMark) SetPaths(v []*AppMetadata_LogoMark_Path) {
+	x.xxx_hidden_Paths = &v
+}
+
+func (x *AppMetadata_LogoMark) HasViewBox() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AppMetadata_LogoMark) ClearViewBox() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_ViewBox = nil
+}
+
+type AppMetadata_LogoMark_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Coordinate system the paths are drawn in, in the syntax of an SVG's
+	// "viewBox" attribute, such as "0 0 24 24".
+	ViewBox *string
+	// Shapes of the logo, drawn in order.
+	Paths []*AppMetadata_LogoMark_Path
+}
+
+func (b0 AppMetadata_LogoMark_builder) Build() *AppMetadata_LogoMark {
+	m0 := &AppMetadata_LogoMark{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.ViewBox != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_ViewBox = b.ViewBox
+	}
+	x.xxx_hidden_Paths = &b.Paths
+	return m0
+}
+
+// One filled shape of a logo.
+type AppMetadata_LogoMark_Path struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Data             *string                `protobuf:"bytes,1,opt,name=data"`
+	xxx_hidden_Fill             *string                `protobuf:"bytes,2,opt,name=fill"`
+	xxx_hidden_DarkFill         *string                `protobuf:"bytes,3,opt,name=dark_fill,json=darkFill"`
+	xxx_hidden_Opacity          float32                `protobuf:"fixed32,4,opt,name=opacity"`
+	xxx_hidden_EvenOdd          bool                   `protobuf:"varint,5,opt,name=even_odd,json=evenOdd"`
+	xxx_hidden_GrayscaleOpacity float32                `protobuf:"fixed32,6,opt,name=grayscale_opacity,json=grayscaleOpacity"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *AppMetadata_LogoMark_Path) Reset() {
+	*x = AppMetadata_LogoMark_Path{}
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[140]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppMetadata_LogoMark_Path) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppMetadata_LogoMark_Path) ProtoMessage() {}
+
+func (x *AppMetadata_LogoMark_Path) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[140]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *AppMetadata_LogoMark_Path) GetData() string {
+	if x != nil {
+		if x.xxx_hidden_Data != nil {
+			return *x.xxx_hidden_Data
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata_LogoMark_Path) GetFill() string {
+	if x != nil {
+		if x.xxx_hidden_Fill != nil {
+			return *x.xxx_hidden_Fill
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata_LogoMark_Path) GetDarkFill() string {
+	if x != nil {
+		if x.xxx_hidden_DarkFill != nil {
+			return *x.xxx_hidden_DarkFill
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *AppMetadata_LogoMark_Path) GetOpacity() float32 {
+	if x != nil {
+		return x.xxx_hidden_Opacity
+	}
+	return 0
+}
+
+func (x *AppMetadata_LogoMark_Path) GetEvenOdd() bool {
+	if x != nil {
+		return x.xxx_hidden_EvenOdd
+	}
+	return false
+}
+
+func (x *AppMetadata_LogoMark_Path) GetGrayscaleOpacity() float32 {
+	if x != nil {
+		return x.xxx_hidden_GrayscaleOpacity
+	}
+	return 0
+}
+
+func (x *AppMetadata_LogoMark_Path) SetData(v string) {
+	x.xxx_hidden_Data = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+}
+
+func (x *AppMetadata_LogoMark_Path) SetFill(v string) {
+	x.xxx_hidden_Fill = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+}
+
+func (x *AppMetadata_LogoMark_Path) SetDarkFill(v string) {
+	x.xxx_hidden_DarkFill = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+}
+
+func (x *AppMetadata_LogoMark_Path) SetOpacity(v float32) {
+	x.xxx_hidden_Opacity = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+}
+
+func (x *AppMetadata_LogoMark_Path) SetEvenOdd(v bool) {
+	x.xxx_hidden_EvenOdd = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+}
+
+func (x *AppMetadata_LogoMark_Path) SetGrayscaleOpacity(v float32) {
+	x.xxx_hidden_GrayscaleOpacity = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
+}
+
+func (x *AppMetadata_LogoMark_Path) HasData() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *AppMetadata_LogoMark_Path) HasFill() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *AppMetadata_LogoMark_Path) HasDarkFill() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *AppMetadata_LogoMark_Path) HasOpacity() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *AppMetadata_LogoMark_Path) HasEvenOdd() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *AppMetadata_LogoMark_Path) HasGrayscaleOpacity() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *AppMetadata_LogoMark_Path) ClearData() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Data = nil
+}
+
+func (x *AppMetadata_LogoMark_Path) ClearFill() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Fill = nil
+}
+
+func (x *AppMetadata_LogoMark_Path) ClearDarkFill() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_DarkFill = nil
+}
+
+func (x *AppMetadata_LogoMark_Path) ClearOpacity() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Opacity = 0
+}
+
+func (x *AppMetadata_LogoMark_Path) ClearEvenOdd() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_EvenOdd = false
+}
+
+func (x *AppMetadata_LogoMark_Path) ClearGrayscaleOpacity() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_GrayscaleOpacity = 0
+}
+
+type AppMetadata_LogoMark_Path_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The shape's outline, in the syntax of an SVG path's "d" attribute.
+	Data *string
+	// Fill color as a hex color, such as "#191919".
+	Fill *string
+	// Fill color on a dark background, as a hex color. Unset when it matches
+	// fill.
+	DarkFill *string
+	// Opacity from 0 to 1 the shape is drawn at. Unset when fully opaque.
+	Opacity *float32
+	// Whether the shape is filled by the even-odd rule rather than nonzero.
+	EvenOdd *bool
+	// Opacity from 0 to 1 the shape is drawn at, in place of opacity, when
+	// the logo is drawn in a single color. Unset when it matches opacity.
+	GrayscaleOpacity *float32
+}
+
+func (b0 AppMetadata_LogoMark_Path_builder) Build() *AppMetadata_LogoMark_Path {
+	m0 := &AppMetadata_LogoMark_Path{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Data != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		x.xxx_hidden_Data = b.Data
+	}
+	if b.Fill != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		x.xxx_hidden_Fill = b.Fill
+	}
+	if b.DarkFill != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		x.xxx_hidden_DarkFill = b.DarkFill
+	}
+	if b.Opacity != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		x.xxx_hidden_Opacity = *b.Opacity
+	}
+	if b.EvenOdd != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
+		x.xxx_hidden_EvenOdd = *b.EvenOdd
+	}
+	if b.GrayscaleOpacity != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
+		x.xxx_hidden_GrayscaleOpacity = *b.GrayscaleOpacity
+	}
+	return m0
+}
+
 // Member is a user who has signed in to the application.
 type OAuthApp_Member struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
@@ -12075,7 +22719,7 @@ type OAuthApp_Member struct {
 
 func (x *OAuthApp_Member) Reset() {
 	*x = OAuthApp_Member{}
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[79]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12087,7 +22731,7 @@ func (x *OAuthApp_Member) String() string {
 func (*OAuthApp_Member) ProtoMessage() {}
 
 func (x *OAuthApp_Member) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_integrations_proto_msgTypes[79]
+	mi := &file_oblique_security_v1_integrations_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12174,9 +22818,10 @@ var File_oblique_security_v1_integrations_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\n" +
-	"&oblique/security/v1/integrations.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17google/rpc/status.proto\x1a$oblique/security/v1/management.proto\"\xc7!\n" +
+	"&oblique/security/v1/integrations.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17google/rpc/status.proto\x1a$oblique/security/v1/management.proto\"\x947\n" +
 	"\vIntegration\x12\x17\n" +
-	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12D\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x15\n" +
+	"\x03uri\x18( \x01(\tB\x03\xe0A\x03R\x03uri\x12D\n" +
 	"\n" +
 	"management\x18\x0e \x01(\v2\x1f.oblique.security.v1.ManagementB\x03\xe0A\x01R\n" +
 	"management\x12&\n" +
@@ -12189,7 +22834,8 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"deleteTime\x12U\n" +
 	"\x16credential_update_time\x18\x1d \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x14credentialUpdateTime\x12 \n" +
 	"\tclient_id\x18\x1f \x01(\tB\x03\xe0A\x01R\bclientId\x12+\n" +
-	"\rclient_secret\x18  \x01(\tB\x06\xe0A\x04\xe0A\x01R\fclientSecret\x12>\n" +
+	"\rclient_secret\x18  \x01(\tB\x06\xe0A\x04\xe0A\x01R\fclientSecret\x12\x1f\n" +
+	"\aapi_key\x18+ \x01(\tB\x06\xe0A\x04\xe0A\x01R\x06apiKey\x12>\n" +
 	"\tconnector\x18! \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\tconnector\x124\n" +
 	"\x12install_link_value\x18% \x01(\tB\x06\xe0A\x04\xe0A\x01R\x10installLinkValue\x12@\n" +
@@ -12208,32 +22854,47 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x04ramp\x18\x1c \x01(\v2%.oblique.security.v1.Integration.RampB\x03\xe0A\x01H\x00R\x04ramp\x12O\n" +
 	"\ttailscale\x18\x1e \x01(\v2*.oblique.security.v1.Integration.TailscaleB\x03\xe0A\x01H\x00R\ttailscale\x12U\n" +
 	"\vonepassword\x18\" \x01(\v2,.oblique.security.v1.Integration.OnePasswordB\x03\xe0A\x01H\x00R\vonepassword\x12@\n" +
-	"\x04gong\x18# \x01(\v2%.oblique.security.v1.Integration.GongB\x03\xe0A\x01H\x00R\x04gong\x12\"\n" +
+	"\x04gong\x18# \x01(\v2%.oblique.security.v1.Integration.GongB\x03\xe0A\x01H\x00R\x04gong\x12C\n" +
+	"\x05attio\x18) \x01(\v2&.oblique.security.v1.Integration.AttioB\x03\xe0A\x01H\x00R\x05attio\x12L\n" +
+	"\bsupabase\x18* \x01(\v2).oblique.security.v1.Integration.SupabaseB\x03\xe0A\x01H\x00R\bsupabase\x12F\n" +
+	"\x06apollo\x18, \x01(\v2'.oblique.security.v1.Integration.ApolloB\x03\xe0A\x01H\x00R\x06apollo\x12F\n" +
+	"\x06openai\x18- \x01(\v2'.oblique.security.v1.Integration.OpenAIB\x03\xe0A\x01H\x00R\x06openai\x12R\n" +
+	"\n" +
+	"clickhouse\x18. \x01(\v2+.oblique.security.v1.Integration.ClickHouseB\x03\xe0A\x01H\x00R\n" +
+	"clickhouse\x12=\n" +
+	"\x03aws\x18/ \x01(\v2$.oblique.security.v1.Integration.AWSB\x03\xe0A\x01H\x00R\x03aws\x12I\n" +
+	"\ahubspot\x180 \x01(\v2(.oblique.security.v1.Integration.HubSpotB\x03\xe0A\x01H\x00R\ahubspot\x12F\n" +
+	"\x06manual\x181 \x01(\v2'.oblique.security.v1.Integration.ManualB\x03\xe0A\x01H\x00R\x06manual\x12F\n" +
+	"\x06vercel\x182 \x01(\v2'.oblique.security.v1.Integration.VercelB\x03\xe0A\x01H\x00R\x06vercel\x12L\n" +
+	"\bcalendly\x183 \x01(\v2).oblique.security.v1.Integration.CalendlyB\x03\xe0A\x01H\x00R\bcalendly\x12F\n" +
+	"\x06sentry\x184 \x01(\v2'.oblique.security.v1.Integration.SentryB\x03\xe0A\x01H\x00R\x06sentry\x12O\n" +
+	"\tbuildkite\x185 \x01(\v2*.oblique.security.v1.Integration.BuildkiteB\x03\xe0A\x01H\x00R\tbuildkite\x12=\n" +
+	"\x03hex\x186 \x01(\v2$.oblique.security.v1.Integration.HexB\x03\xe0A\x01H\x00R\x03hex\x12L\n" +
+	"\bfivetran\x187 \x01(\v2).oblique.security.v1.Integration.FivetranB\x03\xe0A\x01H\x00R\bfivetran\x12\"\n" +
 	"\n" +
 	"user_count\x18\a \x01(\x05B\x03\xe0A\x03R\tuserCount\x12*\n" +
 	"\x0eresource_count\x18\b \x01(\x05B\x03\xe0A\x03R\rresourceCount\x12(\n" +
 	"\raccount_count\x18\x17 \x01(\x05B\x03\xe0A\x03R\faccountCount\x12,\n" +
-	"\x0fattribute_count\x18\x18 \x01(\x05B\x03\xe0A\x03R\x0eattributeCount\x123\n" +
-	"\x13resource_push_count\x18\t \x01(\x05B\x03\xe0A\x03R\x11resourcePushCount\x123\n" +
-	"\x13resource_pull_count\x18\n" +
-	" \x01(\x05B\x03\xe0A\x03R\x11resourcePullCount\x12(\n" +
-	"\rsupports_push\x18\x15 \x01(\bB\x03\xe0A\x03R\fsupportsPush\x127\n" +
+	"\x0fattribute_count\x18\x18 \x01(\x05B\x03\xe0A\x03R\x0eattributeCount\x12>\n" +
+	"\x04mode\x189 \x01(\x0e2%.oblique.security.v1.Integration.ModeB\x03\xe0A\x03R\x04mode\x127\n" +
 	"\x15syncs_user_attributes\x18\x1a \x01(\bB\x03\xe0A\x03R\x13syncsUserAttributes\x123\n" +
 	"\x13syncs_user_pictures\x18$ \x01(\bB\x03\xe0A\x03R\x11syncsUserPictures\x12&\n" +
 	"\fneeds_reauth\x18\x16 \x01(\bB\x03\xe0A\x03R\vneedsReauth\x12E\n" +
-	"\x0enext_sync_time\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\fnextSyncTime\x1a\xd2\x02\n" +
+	"\x0enext_sync_time\x18\x1b \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\fnextSyncTime\x12 \n" +
+	"\tadmin_uri\x18& \x01(\tB\x03\xe0A\x03R\badminUri\x12$\n" +
+	"\vmembers_uri\x18' \x01(\tB\x03\xe0A\x03R\n" +
+	"membersUri\x12\x1e\n" +
+	"\bapp_slug\x188 \x01(\tB\x03\xe0A\x03R\aappSlug\x1a\xed\x01\n" +
 	"\x04Okta\x12 \n" +
 	"\tclient_id\x18\x06 \x01(\tB\x03\xe0A\x02R\bclientId\x12+\n" +
 	"\rclient_secret\x18\a \x01(\tB\x06\xe0A\x04\xe0A\x02R\fclientSecret\x12+\n" +
-	"\x0fdomain_base_uri\x18\x03 \x01(\tB\x03\xe0A\x02R\rdomainBaseUri\x12&\n" +
-	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x01R\vdisplayName\x12,\n" +
-	"\x0forganization_id\x18\x04 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x12.\n" +
-	"\x10manage_resources\x18\b \x01(\bB\x03\xe0A\x03R\x0fmanageResources\x12#\n" +
-	"\tread_only\x18\t \x01(\bB\x06\xe0A\x01\xe0A\x05R\breadOnlyJ\x04\b\x05\x10\x06J\x04\b\x01\x10\x02R\fignore_usersR\tapi_token\x1a\xb8\x01\n" +
+	"\x0fdomain_base_uri\x18\x03 \x01(\tB\x03\xe0A\x02R\rdomainBaseUri\x12,\n" +
+	"\x0forganization_id\x18\x04 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x12#\n" +
+	"\tread_only\x18\t \x01(\bB\x06\xe0A\x01\xe0A\x05R\breadOnlyJ\x04\b\x05\x10\x06J\x04\b\x01\x10\x02J\x04\b\x02\x10\x03J\x04\b\b\x10\t\x1a\xa9\x01\n" +
 	"\x06Google\x12\x1b\n" +
 	"\x06domain\x18\x04 \x01(\tB\x03\xe0A\x02R\x06domain\x129\n" +
 	"\x16missing_reports_scopes\x18\x05 \x01(\bB\x03\xe0A\x03R\x14missingReportsScopes\x12;\n" +
-	"\x17connected_account_email\x18\x06 \x01(\tB\x03\xe0A\x03R\x15connectedAccountEmailJ\x04\b\x01\x10\x04J\x04\b\a\x10\bR\rmanage_groups\x1a\xfd\x01\n" +
+	"\x17connected_account_email\x18\x06 \x01(\tB\x03\xe0A\x03R\x15connectedAccountEmailJ\x04\b\x01\x10\x04J\x04\b\a\x10\b\x1a\xb1\x03\n" +
 	"\x05Slack\x12\x1c\n" +
 	"\ateam_id\x18\x01 \x01(\tB\x03\xe0A\x02R\x06teamId\x12 \n" +
 	"\tteam_name\x18\x03 \x01(\tB\x03\xe0A\x03R\bteamName\x12$\n" +
@@ -12242,12 +22903,15 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\vdm_disabled\x18\x04 \x01(\bB\x03\xe0A\x01R\n" +
 	"dmDisabled\x12+\n" +
 	"\x0fdomain_base_uri\x18\x05 \x01(\tB\x03\xe0A\x03R\rdomainBaseUri\x12;\n" +
-	"\x17allow_approval_workflow\x18\x06 \x01(\bB\x03\xe0A\x01R\x15allowApprovalWorkflow\x1a\xaf\x01\n" +
+	"\x17allow_approval_workflow\x18\x06 \x01(\bB\x03\xe0A\x01R\x15allowApprovalWorkflow\x12>\n" +
+	"\x19access_request_channel_id\x18\a \x01(\tB\x03\xe0A\x01R\x16accessRequestChannelId\x12B\n" +
+	"\x1baccess_request_channel_name\x18\b \x01(\tB\x03\xe0A\x03R\x18accessRequestChannelName\x12.\n" +
+	"\x10mentions_granted\x18\t \x01(\bB\x03\xe0A\x03R\x0fmentionsGranted\x1a\x97\x01\n" +
 	"\x06GitHub\x12\x15\n" +
 	"\x03org\x18\x01 \x01(\tB\x03\xe0A\x02R\x03org\x12\x1a\n" +
 	"\x06org_id\x18\x02 \x01(\tB\x03\xe0A\x03R\x05orgId\x12,\n" +
 	"\x0finstallation_id\x18\x03 \x01(\tB\x03\xe0A\x03R\x0einstallationId\x12 \n" +
-	"\tread_only\x18\x06 \x01(\bB\x03\xe0A\x01R\breadOnlyJ\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\bbase_uriR\fdisplay_name\x1aX\n" +
+	"\tread_only\x18\x06 \x01(\bB\x03\xe0A\x01R\breadOnlyJ\x04\b\x04\x10\x05J\x04\b\x05\x10\x06\x1aX\n" +
 	"\n" +
 	"Cloudflare\x12\"\n" +
 	"\n" +
@@ -12259,11 +22923,10 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x06Linear\x12&\n" +
 	"\fworkspace_id\x18\x01 \x01(\tB\x03\xe0A\x03R\vworkspaceId\x12*\n" +
 	"\x0eworkspace_name\x18\x02 \x01(\tB\x03\xe0A\x03R\rworkspaceName\x12\x1c\n" +
-	"\auri_key\x18\x03 \x01(\tB\x03\xe0A\x03R\x06uriKey\x1a\x90\x01\n" +
-	"\rClaudeConsole\x12\x1f\n" +
-	"\aapi_key\x18\x01 \x01(\tB\x06\xe0A\x04\xe0A\x02R\x06apiKey\x12,\n" +
+	"\auri_key\x18\x03 \x01(\tB\x03\xe0A\x03R\x06uriKey\x1au\n" +
+	"\rClaudeConsole\x12,\n" +
 	"\x0forganization_id\x18\x02 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
-	"\x11organization_name\x18\x03 \x01(\tB\x03\xe0A\x03R\x10organizationName\x1a\x89\x01\n" +
+	"\x11organization_name\x18\x03 \x01(\tB\x03\xe0A\x03R\x10organizationNameJ\x04\b\x01\x10\x02\x1a\x89\x01\n" +
 	"\aPostHog\x12,\n" +
 	"\x0forganization_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
 	"\x11organization_name\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationName\x12\x1e\n" +
@@ -12273,19 +22936,79 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x04Ramp\x12$\n" +
 	"\vbusiness_id\x18\x01 \x01(\tB\x03\xe0A\x03R\n" +
 	"businessId\x12(\n" +
-	"\rbusiness_name\x18\x02 \x01(\tB\x03\xe0A\x03R\fbusinessName\x1a}\n" +
+	"\rbusiness_name\x18\x02 \x01(\tB\x03\xe0A\x03R\fbusinessName\x1ac\n" +
 	"\tTailscale\x12\"\n" +
 	"\n" +
 	"tailnet_id\x18\x03 \x01(\tB\x03\xe0A\x03R\ttailnetId\x12&\n" +
-	"\ftailnet_name\x18\x04 \x01(\tB\x03\xe0A\x03R\vtailnetNameJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\tclient_idR\rclient_secret\x1ab\n" +
+	"\ftailnet_name\x18\x04 \x01(\tB\x03\xe0A\x03R\vtailnetNameJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03\x1aZ\n" +
 	"\vOnePassword\x12%\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tB\x06\xe0A\x02\xe0A\x05R\taccountId\x12\x1e\n" +
-	"\x06domain\x18\x03 \x01(\tB\x06\xe0A\x02\xe0A\x05R\x06domainJ\x04\b\x02\x10\x03R\x06region\x1a&\n" +
+	"\x06domain\x18\x03 \x01(\tB\x06\xe0A\x02\xe0A\x05R\x06domainJ\x04\b\x02\x10\x03\x1aC\n" +
 	"\x04Gong\x12\x1e\n" +
-	"\bbase_uri\x18\x01 \x01(\tB\x03\xe0A\x03R\abaseUri:@\xeaA=\n" +
+	"\bbase_uri\x18\x01 \x01(\tB\x03\xe0A\x03R\abaseUri\x12\x1b\n" +
+	"\x06domain\x18\x02 \x01(\tB\x03\xe0A\x03R\x06domain\x1a\x87\x01\n" +
+	"\x05Attio\x12&\n" +
+	"\fworkspace_id\x18\x01 \x01(\tB\x03\xe0A\x03R\vworkspaceId\x12*\n" +
+	"\x0eworkspace_name\x18\x02 \x01(\tB\x03\xe0A\x03R\rworkspaceName\x12*\n" +
+	"\x0eworkspace_slug\x18\x03 \x01(\tB\x03\xe0A\x03R\rworkspaceSlug\x1ah\n" +
+	"\x06OpenAI\x12,\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
+	"\x11organization_name\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationName\x1al\n" +
+	"\n" +
+	"ClickHouse\x12,\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
+	"\x11organization_name\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationName\x1aI\n" +
+	"\x03AWS\x12\x1e\n" +
+	"\brole_arn\x18\x01 \x01(\tB\x03\xe0A\x02R\aroleArn\x12\"\n" +
+	"\n" +
+	"account_id\x18\x02 \x01(\tB\x03\xe0A\x03R\taccountId\x1aM\n" +
+	"\x06Apollo\x12&\n" +
+	"\fworkspace_id\x18\x01 \x01(\tB\x03\xe0A\x03R\vworkspaceId\x12\x1b\n" +
+	"\x06domain\x18\x02 \x01(\tB\x03\xe0A\x03R\x06domain\x1an\n" +
+	"\bSupabase\x120\n" +
+	"\x11organization_slug\x18\x01 \x01(\tB\x03\xe0A\x03R\x10organizationSlug\x120\n" +
+	"\x11organization_name\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationName\x1ao\n" +
+	"\aHubSpot\x12\x1a\n" +
+	"\x06hub_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x05hubId\x12&\n" +
+	"\faccount_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vaccountName\x12 \n" +
+	"\tui_domain\x18\x03 \x01(\tB\x03\xe0A\x03R\buiDomain\x1aj\n" +
+	"\bCalendly\x12,\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
+	"\x11organization_name\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationName\x1a\"\n" +
+	"\x06Manual\x12\x18\n" +
+	"\x03app\x18\x01 \x01(\tB\x06\xe0A\x02\xe0A\x05R\x03app\x1a\x9a\x01\n" +
+	"\x06Vercel\x12\x1c\n" +
+	"\ateam_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x06teamId\x12 \n" +
+	"\tteam_slug\x18\x02 \x01(\tB\x03\xe0A\x03R\bteamSlug\x12 \n" +
+	"\tteam_name\x18\x03 \x01(\tB\x03\xe0A\x03R\bteamName\x12.\n" +
+	"\x10configuration_id\x18\x04 \x01(\tB\x03\xe0A\x03R\x0fconfigurationId\x1a\xec\x01\n" +
+	"\x06Sentry\x12,\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
+	"\x11organization_slug\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationSlug\x120\n" +
+	"\x11organization_name\x18\x03 \x01(\tB\x03\xe0A\x03R\x10organizationName\x12,\n" +
+	"\x0finstallation_id\x18\x04 \x01(\tB\x03\xe0A\x03R\x0einstallationId\x12\"\n" +
+	"\n" +
+	"region_uri\x18\x05 \x01(\tB\x03\xe0A\x03R\tregionUri\x1aY\n" +
+	"\x03Hex\x12&\n" +
+	"\fworkspace_id\x18\x01 \x01(\tB\x03\xe0A\x03R\vworkspaceId\x12*\n" +
+	"\x0eworkspace_name\x18\x02 \x01(\tB\x03\xe0A\x03R\rworkspaceName\x1aV\n" +
+	"\bFivetran\x12\"\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tB\x03\xe0A\x03R\taccountId\x12&\n" +
+	"\faccount_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vaccountName\x1a\x9d\x01\n" +
+	"\tBuildkite\x12,\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x0eorganizationId\x120\n" +
+	"\x11organization_slug\x18\x02 \x01(\tB\x03\xe0A\x03R\x10organizationSlug\x120\n" +
+	"\x11organization_name\x18\x03 \x01(\tB\x03\xe0A\x03R\x10organizationName\"1\n" +
+	"\x04Mode\x12\x14\n" +
+	"\x10MODE_UNSPECIFIED\x10\x00\x12\b\n" +
+	"\x04READ\x10\x01\x12\t\n" +
+	"\x05WRITE\x10\x02:@\xeaA=\n" +
 	"\x1foblique.security.v1/Integration\x12\x1aintegrations/{integration}B\r\n" +
-	"\vintegrationJ\x04\b\x06\x10\aR\x1acreate_group_for_new_teams\"\xa9\x02\n" +
+	"\vintegrationJ\x04\b\x06\x10\aJ\x04\b\t\x10\n" +
+	"J\x04\b\n" +
+	"\x10\vJ\x04\b\x15\x10\x16\"\xa9\x02\n" +
 	"\x10IntegrationOwner\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\"\n" +
 	"\x05owner\x18\x02 \x01(\tB\f\xe0A\x02\xe0A\x05\xfaA\x03\n" +
@@ -12294,7 +23017,7 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"createTime\x12@\n" +
 	"\vupdate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime:T\xeaAQ\n" +
-	"$oblique.security.v1/IntegrationOwner\x12)integrations/{integration}/owners/{owner}\"\xb6\x04\n" +
+	"$oblique.security.v1/IntegrationOwner\x12)integrations/{integration}/owners/{owner}\"\xfd\x04\n" +
 	"\x14IntegrationExecution\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
 	"\fdisplay_name\x18\a \x01(\tB\x03\xe0A\x03R\vdisplayName\x12@\n" +
@@ -12305,7 +23028,8 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x05state\x18\x04 \x01(\x0e2/.oblique.security.v1.IntegrationExecution.StateB\x03\xe0A\x03R\x05state\x12$\n" +
 	"\vevent_count\x18\x06 \x01(\x03B\x03\xe0A\x03R\n" +
 	"eventCount\x12-\n" +
-	"\x05error\x18\x05 \x01(\v2\x12.google.rpc.StatusB\x03\xe0A\x03R\x05error\"V\n" +
+	"\x05error\x18\x05 \x01(\v2\x12.google.rpc.StatusB\x03\xe0A\x03R\x05error\x12E\n" +
+	"\x0enext_sync_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\fnextSyncTime\"V\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
@@ -12314,7 +23038,7 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x06FAILED\x10\x02\x12\r\n" +
 	"\tSUCCEEDED\x10\x03\x12\x0f\n" +
 	"\vINTERRUPTED\x10\x04:`\xeaA]\n" +
-	"(oblique.security.v1/IntegrationExecution\x121integrations/{integration}/executions/{execution}\"\x85\x04\n" +
+	"(oblique.security.v1/IntegrationExecution\x121integrations/{integration}/executions/{execution}\"\xd5\x04\n" +
 	"\x14IntegrationAttribute\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
@@ -12326,11 +23050,12 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\vvalue_count\x18\a \x01(\x03B\x03\xe0A\x03R\n" +
 	"valueCount\x12$\n" +
 	"\vunset_count\x18\x06 \x01(\x03B\x03\xe0A\x03R\n" +
-	"unsetCount\x1a=\n" +
+	"unsetCount\x12N\n" +
+	"\x0ecore_attribute\x18\b \x01(\x0e2\".oblique.security.v1.CoreAttributeB\x03\xe0A\x03R\rcoreAttribute\x1a=\n" +
 	"\x05Value\x12\x19\n" +
 	"\x05value\x18\x01 \x01(\tB\x03\xe0A\x03R\x05value\x12\x19\n" +
 	"\x05count\x18\x02 \x01(\x03B\x03\xe0A\x03R\x05count:`\xeaA]\n" +
-	"(oblique.security.v1/IntegrationAttribute\x121integrations/{integration}/attributes/{attribute}\"\x82\x17\n" +
+	"(oblique.security.v1/IntegrationAttribute\x121integrations/{integration}/attributes/{attribute}\"\x8e'\n" +
 	"\x12IntegrationAccount\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
@@ -12341,8 +23066,9 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"deleteTime\x12\"\n" +
 	"\n" +
 	"account_id\x18\x04 \x01(\tB\x03\xe0A\x03R\taccountId\x124\n" +
-	"\x04user\x18\x05 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04user\x12J\n" +
+	"\x04user\x18\x05 \x01(\tB \xe0A\x01\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\x04user\x12;\n" +
+	"\x17requires_manual_linking\x18\x18 \x01(\bB\x03\xe0A\x03R\x15requiresManualLinking\x12J\n" +
 	"\x05slack\x18\x06 \x01(\v2-.oblique.security.v1.IntegrationAccount.SlackB\x03\xe0A\x03H\x00R\x05slack\x12M\n" +
 	"\x06github\x18\b \x01(\v2..oblique.security.v1.IntegrationAccount.GitHubB\x03\xe0A\x03H\x00R\x06github\x12G\n" +
 	"\x04okta\x18\n" +
@@ -12359,39 +23085,55 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x04ramp\x18\x14 \x01(\v2,.oblique.security.v1.IntegrationAccount.RampB\x03\xe0A\x03H\x00R\x04ramp\x12V\n" +
 	"\ttailscale\x18\x15 \x01(\v21.oblique.security.v1.IntegrationAccount.TailscaleB\x03\xe0A\x03H\x00R\ttailscale\x12\\\n" +
 	"\vonepassword\x18\x16 \x01(\v23.oblique.security.v1.IntegrationAccount.OnePasswordB\x03\xe0A\x03H\x00R\vonepassword\x12G\n" +
-	"\x04gong\x18\x17 \x01(\v2,.oblique.security.v1.IntegrationAccount.GongB\x03\xe0A\x03H\x00R\x04gong\x12&\n" +
-	"\fdisplay_name\x18\a \x01(\tB\x03\xe0A\x03R\vdisplayName\x12^\n" +
-	"\rsecond_factor\x18\x13 \x01(\x0e24.oblique.security.v1.IntegrationAccount.SecondFactorB\x03\xe0A\x03R\fsecondFactor\x1a\x88\x01\n" +
+	"\x04gong\x18\x17 \x01(\v2,.oblique.security.v1.IntegrationAccount.GongB\x03\xe0A\x03H\x00R\x04gong\x12J\n" +
+	"\x05attio\x18\x1a \x01(\v2-.oblique.security.v1.IntegrationAccount.AttioB\x03\xe0A\x03H\x00R\x05attio\x12S\n" +
+	"\bsupabase\x18\x1b \x01(\v20.oblique.security.v1.IntegrationAccount.SupabaseB\x03\xe0A\x03H\x00R\bsupabase\x12M\n" +
+	"\x06apollo\x18\x1c \x01(\v2..oblique.security.v1.IntegrationAccount.ApolloB\x03\xe0A\x03H\x00R\x06apollo\x12M\n" +
+	"\x06openai\x18\x1d \x01(\v2..oblique.security.v1.IntegrationAccount.OpenAIB\x03\xe0A\x03H\x00R\x06openai\x12Y\n" +
+	"\n" +
+	"clickhouse\x18\x1e \x01(\v22.oblique.security.v1.IntegrationAccount.ClickHouseB\x03\xe0A\x03H\x00R\n" +
+	"clickhouse\x12D\n" +
+	"\x03aws\x18\x1f \x01(\v2+.oblique.security.v1.IntegrationAccount.AWSB\x03\xe0A\x03H\x00R\x03aws\x12P\n" +
+	"\ahubspot\x18  \x01(\v2/.oblique.security.v1.IntegrationAccount.HubSpotB\x03\xe0A\x03H\x00R\ahubspot\x12M\n" +
+	"\x06vercel\x18! \x01(\v2..oblique.security.v1.IntegrationAccount.VercelB\x03\xe0A\x03H\x00R\x06vercel\x12M\n" +
+	"\x06manual\x18# \x01(\v2..oblique.security.v1.IntegrationAccount.ManualB\x03\xe0A\x01H\x00R\x06manual\x12S\n" +
+	"\bcalendly\x18$ \x01(\v20.oblique.security.v1.IntegrationAccount.CalendlyB\x03\xe0A\x03H\x00R\bcalendly\x12M\n" +
+	"\x06sentry\x18% \x01(\v2..oblique.security.v1.IntegrationAccount.SentryB\x03\xe0A\x03H\x00R\x06sentry\x12V\n" +
+	"\tbuildkite\x18& \x01(\v21.oblique.security.v1.IntegrationAccount.BuildkiteB\x03\xe0A\x03H\x00R\tbuildkite\x12D\n" +
+	"\x03hex\x18' \x01(\v2+.oblique.security.v1.IntegrationAccount.HexB\x03\xe0A\x03H\x00R\x03hex\x12S\n" +
+	"\bfivetran\x18( \x01(\v20.oblique.security.v1.IntegrationAccount.FivetranB\x03\xe0A\x03H\x00R\bfivetran\x12&\n" +
+	"\fdisplay_name\x18\a \x01(\tB\x03\xe0A\x03R\vdisplayName\x12\x19\n" +
+	"\x05email\x18\x19 \x01(\tB\x03\xe0A\x03R\x05email\x12^\n" +
+	"\rsecond_factor\x18\x13 \x01(\x0e24.oblique.security.v1.IntegrationAccount.SecondFactorB\x03\xe0A\x03R\fsecondFactor\x12H\n" +
+	"\x05state\x18\" \x01(\x0e2-.oblique.security.v1.IntegrationAccount.StateB\x03\xe0A\x03R\x05state\x1aX\n" +
 	"\x05Slack\x12\x1c\n" +
 	"\ateam_id\x18\x01 \x01(\tB\x03\xe0A\x03R\x06teamId\x12\x19\n" +
-	"\x05email\x18\x02 \x01(\tB\x03\xe0A\x03R\x05emailJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\x06is_botR\n" +
-	"is_deletedR\x0eworkspace_roleR\n" +
-	"guest_type\x1a\xde\x01\n" +
+	"\x05email\x18\x02 \x01(\tB\x03\xe0A\x03R\x05emailJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\a\x1a\xd4\x01\n" +
 	"\x06GitHub\x12\x19\n" +
 	"\x05login\x18\x01 \x01(\tB\x03\xe0A\x03R\x05login\x12\x19\n" +
 	"\x05email\x18\x02 \x01(\tB\x03\xe0A\x03R\x05email\x12?\n" +
 	"\x19two_factor_authentication\x18\x04 \x01(\bB\x03\xe0A\x03R\x17twoFactorAuthentication\x12%\n" +
 	"\fsaml_name_id\x18\x05 \x01(\tB\x03\xe0A\x03R\n" +
 	"samlNameId\x12&\n" +
-	"\fdisplay_name\x18\x06 \x01(\tB\x03\xe0A\x03R\vdisplayNameJ\x04\b\x03\x10\x04R\borg_role\x1aI\n" +
+	"\fdisplay_name\x18\x06 \x01(\tB\x03\xe0A\x03R\vdisplayNameJ\x04\b\x03\x10\x04\x1aI\n" +
 	"\x04Okta\x12\x19\n" +
 	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x12&\n" +
-	"\fsecond_email\x18\x02 \x01(\tB\x03\xe0A\x03R\vsecondEmail\x1ac\n" +
+	"\fsecond_email\x18\x02 \x01(\tB\x03\xe0A\x03R\vsecondEmail\x1aX\n" +
 	"\x06Google\x12(\n" +
 	"\rprimary_email\x18\x01 \x01(\tB\x03\xe0A\x03R\fprimaryEmail\x12\x1e\n" +
-	"\bis_admin\x18\x03 \x01(\bB\x03\xe0A\x03R\aisAdminJ\x04\b\x02\x10\x03R\tsuspended\x1aH\n" +
+	"\bis_admin\x18\x03 \x01(\bB\x03\xe0A\x03R\aisAdminJ\x04\b\x02\x10\x03\x1a-\n" +
 	"\n" +
 	"Cloudflare\x12\x19\n" +
-	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05emailJ\x04\b\x02\x10\x03R\x19two_factor_authentication\x1a#\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05emailJ\x04\b\x02\x10\x03\x1a#\n" +
 	"\x06Notion\x12\x19\n" +
 	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1aD\n" +
 	"\x06Linear\x12\x19\n" +
 	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x12\x1f\n" +
 	"\busername\x18\x02 \x01(\tB\x03\xe0A\x03R\busername\x1a*\n" +
 	"\rClaudeConsole\x12\x19\n" +
-	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1aE\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a*\n" +
 	"\aPostHog\x12\x19\n" +
-	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05emailJ\x04\b\x02\x10\x03R\x19two_factor_authentication\x1a\x94\x01\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05emailJ\x04\b\x02\x10\x03\x1a\x94\x01\n" +
 	"\bBambooHR\x12\x19\n" +
 	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x12$\n" +
 	"\vemployee_id\x18\x02 \x01(\tB\x03\xe0A\x03R\n" +
@@ -12405,13 +23147,57 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\vOnePassword\x12\x19\n" +
 	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a!\n" +
 	"\x04Gong\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a\"\n" +
+	"\x05Attio\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a#\n" +
+	"\x06OpenAI\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a'\n" +
+	"\n" +
+	"ClickHouse\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a\x8a\x01\n" +
+	"\x03AWS\x12 \n" +
+	"\tuser_name\x18\x01 \x01(\tB\x03\xe0A\x03R\buserName\x12\x15\n" +
+	"\x03arn\x18\x02 \x01(\tB\x03\xe0A\x03R\x03arn\x12\x19\n" +
+	"\x05email\x18\x03 \x01(\tB\x03\xe0A\x03R\x05email\x12/\n" +
+	"\x11identity_store_id\x18\x04 \x01(\tB\x03\xe0A\x03R\x0fidentityStoreId\x1a#\n" +
+	"\x06Apollo\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a]\n" +
+	"\bSupabase\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x12\x1f\n" +
+	"\busername\x18\x02 \x01(\tB\x03\xe0A\x03R\busername\x12\x15\n" +
+	"\x03sso\x18\x03 \x01(\bB\x03\xe0A\x03R\x03sso\x1a$\n" +
+	"\aHubSpot\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a%\n" +
+	"\bCalendly\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1aD\n" +
+	"\x06Vercel\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x12\x1f\n" +
+	"\busername\x18\x02 \x01(\tB\x03\xe0A\x03R\busername\x1ah\n" +
+	"\x06Manual\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x01R\x05email\x12&\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x01R\vdisplayName\x12\x1b\n" +
+	"\x06handle\x18\x03 \x01(\tB\x03\xe0A\x01R\x06handle\x1aD\n" +
+	"\x06Sentry\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x12\x1f\n" +
+	"\busername\x18\x02 \x01(\tB\x03\xe0A\x03R\busername\x1a \n" +
+	"\x03Hex\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a%\n" +
+	"\bFivetran\x12\x19\n" +
+	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\x1a&\n" +
+	"\tBuildkite\x12\x19\n" +
 	"\x05email\x18\x01 \x01(\tB\x03\xe0A\x03R\x05email\"H\n" +
 	"\fSecondFactor\x12\x1d\n" +
 	"\x19SECOND_FACTOR_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aENABLED\x10\x01\x12\f\n" +
-	"\bDISABLED\x10\x02:Z\xeaAW\n" +
+	"\bDISABLED\x10\x02\"F\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\f\n" +
+	"\bCREATING\x10\x01\x12\n" +
+	"\n" +
+	"\x06ACTIVE\x10\x02\x12\f\n" +
+	"\bDELETING\x10\x03:Z\xeaAW\n" +
 	"&oblique.security.v1/IntegrationAccount\x12-integrations/{integration}/accounts/{account}B\t\n" +
-	"\aaccount\"\xfd\x03\n" +
+	"\aaccount\"\xc1\x04\n" +
 	"\x0fIntegrationRole\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12%\n" +
@@ -12423,7 +23209,10 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\vdelete_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"deleteTime\x12\x13\n" +
 	"\x02id\x18\x03 \x01(\tB\x03\xe0A\x03R\x02id\x12*\n" +
-	"\x0eresource_kinds\x18\x04 \x03(\tB\x03\xe0A\x03R\rresourceKinds\x12(\n" +
+	"\x0eresource_kinds\x18\x04 \x03(\tB\x03\xe0A\x03R\rresourceKinds\x12B\n" +
+	"\tresources\x18\n" +
+	" \x03(\tB$\xe0A\x03\xfaA\x1e\n" +
+	"\x1coblique.security.v1/ResourceR\tresources\x12(\n" +
 	"\raccount_count\x18\t \x01(\x05B\x03\xe0A\x03R\faccountCount:Q\xeaAN\n" +
 	"#oblique.security.v1/IntegrationRole\x12'integrations/{integration}/roles/{role}\"\xd1\x02\n" +
 	"\rSlackChannels\x12\x17\n" +
@@ -12451,13 +23240,41 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x06filter\x18\x05 \x01(\tB\x03\xe0A\x01R\x06filter\"\x88\x01\n" +
 	"\x18ListIntegrationsResponse\x12D\n" +
 	"\fintegrations\x18\x01 \x03(\v2 .oblique.security.v1.IntegrationR\fintegrations\x12&\n" +
-	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xa8\x03\n" +
+	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageToken\"\xc3\x0e\n" +
 	"\x13IntegrationMetadata\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12F\n" +
 	"\x04auth\x18\x02 \x01(\x0e2-.oblique.security.v1.IntegrationMetadata.AuthB\x03\xe0A\x03R\x04auth\x12*\n" +
 	"\x0esupports_write\x18\x03 \x01(\bB\x03\xe0A\x03R\rsupportsWrite\x12$\n" +
 	"\vcoming_soon\x18\x04 \x01(\bB\x03\xe0A\x03R\n" +
-	"comingSoon\"\x83\x01\n" +
+	"comingSoon\x12\x1e\n" +
+	"\bdocs_uri\x18\x05 \x01(\tB\x03\xe0A\x03R\adocsUri\x12%\n" +
+	"\vdescription\x18\x06 \x01(\tB\x03\xe0A\x03R\vdescription\x12V\n" +
+	"\n" +
+	"categories\x18\a \x03(\x0e21.oblique.security.v1.IntegrationMetadata.CategoryB\x03\xe0A\x03R\n" +
+	"categories\x12.\n" +
+	"\x10syncs_attributes\x18\b \x01(\bB\x03\xe0A\x03R\x0fsyncsAttributes\x12P\n" +
+	"\x0fcore_attributes\x18\t \x03(\x0e2\".oblique.security.v1.CoreAttributeB\x03\xe0A\x03R\x0ecoreAttributes\x12a\n" +
+	"\x0eresource_kinds\x18\n" +
+	" \x03(\v25.oblique.security.v1.IntegrationMetadata.ResourceKindB\x03\xe0A\x03R\rresourceKinds\x12S\n" +
+	"\vtenant_noun\x18\v \x01(\v2-.oblique.security.v1.IntegrationMetadata.NounB\x03\xe0A\x03R\n" +
+	"tenantNoun\x12U\n" +
+	"\faccount_noun\x18\f \x01(\v2-.oblique.security.v1.IntegrationMetadata.NounB\x03\xe0A\x03R\vaccountNoun\x12b\n" +
+	"\x13user_attribute_noun\x18\r \x01(\v2-.oblique.security.v1.IntegrationMetadata.NounB\x03\xe0A\x03R\x11userAttributeNoun\x12O\n" +
+	"\trole_noun\x18\x0e \x01(\v2-.oblique.security.v1.IntegrationMetadata.NounB\x03\xe0A\x03R\broleNoun\x1a\xbf\x03\n" +
+	"\fResourceKind\x12\x17\n" +
+	"\x04kind\x18\x01 \x01(\tB\x03\xe0A\x03R\x04kind\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tB\x03\xe0A\x03R\x04name\x12$\n" +
+	"\vsyncs_roles\x18\x03 \x01(\bB\x03\xe0A\x03R\n" +
+	"syncsRoles\x12[\n" +
+	"\amembers\x18\x04 \x03(\v2<.oblique.security.v1.IntegrationMetadata.ResourceKind.MemberB\x03\xe0A\x03R\amembers\x12W\n" +
+	"\rresource_noun\x18\x05 \x01(\v2-.oblique.security.v1.IntegrationMetadata.NounB\x03\xe0A\x03R\fresourceNoun\x12]\n" +
+	"\x10entitlement_noun\x18\x06 \x01(\v2-.oblique.security.v1.IntegrationMetadata.NounB\x03\xe0A\x03R\x0fentitlementNoun\x1aB\n" +
+	"\x06Member\x12\x17\n" +
+	"\x04kind\x18\x01 \x01(\tB\x03\xe0A\x03R\x04kind\x12\x1f\n" +
+	"\bwritable\x18\x02 \x01(\bB\x03\xe0A\x03R\bwritable\x1aD\n" +
+	"\x04Noun\x12\x1f\n" +
+	"\bsingular\x18\x01 \x01(\tB\x03\xe0A\x03R\bsingular\x12\x1b\n" +
+	"\x06plural\x18\x02 \x01(\tB\x03\xe0A\x03R\x06plural\"\x9a\x01\n" +
 	"\x04Auth\x12\x14\n" +
 	"\x10AUTH_UNSPECIFIED\x10\x00\x12\n" +
 	"\n" +
@@ -12466,7 +23283,18 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\aAPI_KEY\x10\x03\x12\x0e\n" +
 	"\n" +
 	"GITHUB_APP\x10\x04\x12\x1d\n" +
-	"\x19OAUTH2_CLIENT_CREDENTIALS\x10\x05:X\xeaAU\n" +
+	"\x19OAUTH2_CLIENT_CREDENTIALS\x10\x05\x12\x15\n" +
+	"\x11TRUSTED_PRINCIPAL\x10\x06\"\x94\x01\n" +
+	"\bCategory\x12\x18\n" +
+	"\x14CATEGORY_UNSPECIFIED\x10\x00\x12\a\n" +
+	"\x03APP\x10\x01\x12\b\n" +
+	"\x04HRIS\x10\x02\x12\x15\n" +
+	"\x11IDENTITY_PROVIDER\x10\x03\x12\x11\n" +
+	"\rNOTIFICATIONS\x10\x04\x12\x0e\n" +
+	"\n" +
+	"AUDIT_LOGS\x10\x05\x12\x12\n" +
+	"\x0eACCESS_REVIEWS\x10\x06\x12\r\n" +
+	"\tTICKETING\x10\a:X\xeaAU\n" +
 	"'oblique.security.v1/IntegrationMetadata\x12*integrationmetadata/{integration_metadata}\"d\n" +
 	"\x1dGetIntegrationMetadataRequest\x12C\n" +
 	"\x04name\x18\x01 \x01(\tB/\xe0A\x02\xfaA)\n" +
@@ -12477,6 +23305,68 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"page_token\x18\x02 \x01(\tB\x03\xe0A\x01R\tpageToken\"\xa6\x01\n" +
 	"\x1fListIntegrationMetadataResponse\x12[\n" +
 	"\x14integration_metadata\x18\x01 \x03(\v2(.oblique.security.v1.IntegrationMetadataR\x13integrationMetadata\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xd5\n" +
+	"\n" +
+	"\vAppMetadata\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12&\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12(\n" +
+	"\rmarketing_uri\x18\x03 \x01(\tB\x03\xe0A\x03R\fmarketingUri\x12&\n" +
+	"\fbrand_domain\x18\x04 \x01(\tB\x03\xe0A\x03R\vbrandDomain\x12\x1d\n" +
+	"\aaliases\x18\x05 \x03(\tB\x03\xe0A\x03R\aaliases\x12 \n" +
+	"\tlogin_uri\x18\x06 \x01(\tB\x03\xe0A\x03R\bloginUri\x12b\n" +
+	"\x14integration_metadata\x18\a \x01(\tB/\xe0A\x03\xfaA)\n" +
+	"'oblique.security.v1/IntegrationMetadataR\x13integrationMetadata\x12\x17\n" +
+	"\x04slug\x18\f \x01(\tB\x03\xe0A\x03R\x04slug\x120\n" +
+	"\x11commonly_reviewed\x18\b \x01(\bB\x03\xe0A\x03R\x10commonlyReviewed\x12V\n" +
+	"\raccount_lists\x18\t \x03(\v2,.oblique.security.v1.AppMetadata.AccountListB\x03\xe0A\x03R\faccountLists\x12K\n" +
+	"\tlogo_mark\x18\n" +
+	" \x01(\v2).oblique.security.v1.AppMetadata.LogoMarkB\x03\xe0A\x03R\blogoMark\x12N\n" +
+	"\n" +
+	"categories\x18\v \x03(\x0e2).oblique.security.v1.AppMetadata.CategoryB\x03\xe0A\x03R\n" +
+	"categories\x1a`\n" +
+	"\vAccountList\x12\x19\n" +
+	"\x05label\x18\x01 \x01(\tB\x03\xe0A\x03R\x05label\x12\x1f\n" +
+	"\blocation\x18\x02 \x03(\tB\x03\xe0A\x03R\blocation\x12\x15\n" +
+	"\x03uri\x18\x03 \x01(\tB\x03\xe0A\x03R\x03uri\x1a\xc3\x02\n" +
+	"\bLogoMark\x12\x1e\n" +
+	"\bview_box\x18\x01 \x01(\tB\x03\xe0A\x03R\aviewBox\x12I\n" +
+	"\x05paths\x18\x02 \x03(\v2..oblique.security.v1.AppMetadata.LogoMark.PathB\x03\xe0A\x03R\x05paths\x1a\xcb\x01\n" +
+	"\x04Path\x12\x17\n" +
+	"\x04data\x18\x01 \x01(\tB\x03\xe0A\x03R\x04data\x12\x17\n" +
+	"\x04fill\x18\x02 \x01(\tB\x03\xe0A\x03R\x04fill\x12 \n" +
+	"\tdark_fill\x18\x03 \x01(\tB\x03\xe0A\x03R\bdarkFill\x12\x1d\n" +
+	"\aopacity\x18\x04 \x01(\x02B\x03\xe0A\x03R\aopacity\x12\x1e\n" +
+	"\beven_odd\x18\x05 \x01(\bB\x03\xe0A\x03R\aevenOdd\x120\n" +
+	"\x11grayscale_opacity\x18\x06 \x01(\x02B\x03\xe0A\x03R\x10grayscaleOpacity\"\xe3\x01\n" +
+	"\bCategory\x12\x18\n" +
+	"\x14CATEGORY_UNSPECIFIED\x10\x00\x12\x06\n" +
+	"\x02AI\x10\x01\x12\r\n" +
+	"\tANALYTICS\x10\x02\x12\x11\n" +
+	"\rCOMMUNICATION\x10\x03\x12\n" +
+	"\n" +
+	"\x06DESIGN\x10\x04\x12\x0f\n" +
+	"\vENGINEERING\x10\x05\x12\v\n" +
+	"\aFINANCE\x10\x06\x12\x06\n" +
+	"\x02HR\x10\a\x12\x12\n" +
+	"\x0eINFRASTRUCTURE\x10\b\x12\x06\n" +
+	"\x02IT\x10\t\x12\r\n" +
+	"\tMARKETING\x10\n" +
+	"\x12\x10\n" +
+	"\fPRODUCTIVITY\x10\v\x12\t\n" +
+	"\x05SALES\x10\f\x12\f\n" +
+	"\bSECURITY\x10\r\x12\v\n" +
+	"\aSUPPORT\x10\x0e:@\xeaA=\n" +
+	"\x1foblique.security.v1/AppMetadata\x12\x1aappmetadata/{app_metadata}\"T\n" +
+	"\x15GetAppMetadataRequest\x12;\n" +
+	"\x04name\x18\x01 \x01(\tB'\xe0A\x02\xfaA!\n" +
+	"\x1foblique.security.v1/AppMetadataR\x04name\"{\n" +
+	"\x16ListAppMetadataRequest\x12 \n" +
+	"\tpage_size\x18\x01 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tB\x03\xe0A\x01R\tpageToken\x12\x1b\n" +
+	"\x06filter\x18\x03 \x01(\tB\x03\xe0A\x01R\x06filter\"\x86\x01\n" +
+	"\x17ListAppMetadataResponse\x12C\n" +
+	"\fapp_metadata\x18\x01 \x03(\v2 .oblique.security.v1.AppMetadataR\vappMetadata\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x8f\x01\n" +
 	"\x18CreateIntegrationRequest\x12G\n" +
 	"\vintegration\x18\x01 \x01(\v2 .oblique.security.v1.IntegrationB\x03\xe0A\x02R\vintegration\x12*\n" +
@@ -12488,7 +23378,68 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\rallow_missing\x18\x03 \x01(\bB\x03\xe0A\x01R\fallowMissing\"W\n" +
 	"\x18DeleteIntegrationRequest\x12;\n" +
 	"\x04name\x18\x01 \x01(\tB'\xe0A\x02\xfaA!\n" +
-	"\x1foblique.security.v1/IntegrationR\x04name\"\xd3\x02\n" +
+	"\x1foblique.security.v1/IntegrationR\x04name\"\xad\x03\n" +
+	"\x13AWSIntegrationSetup\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12(\n" +
+	"\rprincipal_arn\x18\x02 \x01(\tB\x03\xe0A\x03R\fprincipalArn\x12$\n" +
+	"\vexternal_id\x18\x03 \x01(\tB\x03\xe0A\x03R\n" +
+	"externalId\x12-\n" +
+	"\x10quick_create_uri\x18\x04 \x01(\tB\x03\xe0A\x03R\x0equickCreateUri\x12\"\n" +
+	"\n" +
+	"stacks_uri\x18\x05 \x01(\tB\x03\xe0A\x03R\tstacksUri\x12\x19\n" +
+	"\x05stack\x18\x06 \x01(\tB\x03\xe0A\x03R\x05stack\x12Q\n" +
+	"\x0estack_template\x18\a \x01(\v2%.oblique.security.v1.AWSStackTemplateB\x03\xe0A\x03R\rstackTemplate:l\xeaAi\n" +
+	"'oblique.security.v1/AWSIntegrationSetup\x12\x13awsintegrationsetup*\x14awsintegrationsetups2\x13awsintegrationsetup\"\xf0\x01\n" +
+	"\x10AWSStackTemplate\x12\x19\n" +
+	"\x05stack\x18\x01 \x01(\tB\x03\xe0A\x03R\x05stack\x12&\n" +
+	"\ftemplate_uri\x18\x02 \x01(\tB\x03\xe0A\x03R\vtemplateUri\x12Z\n" +
+	"\n" +
+	"parameters\x18\x03 \x03(\v25.oblique.security.v1.AWSStackTemplate.ParametersEntryB\x03\xe0A\x03R\n" +
+	"parameters\x1a=\n" +
+	"\x0fParametersEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"d\n" +
+	"\x1dGetAWSIntegrationSetupRequest\x12C\n" +
+	"\x04name\x18\x01 \x01(\tB/\xe0A\x02\xfaA)\n" +
+	"'oblique.security.v1/AWSIntegrationSetupR\x04name\"\x83\x05\n" +
+	"\x14AWSOrganizationSetup\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12J\n" +
+	"\x05state\x18\x02 \x01(\x0e2/.oblique.security.v1.AWSOrganizationSetup.StateB\x03\xe0A\x03R\x05state\x12-\n" +
+	"\x10quick_create_uri\x18\x03 \x01(\tB\x03\xe0A\x03R\x0equickCreateUri\x127\n" +
+	"\x15management_account_id\x18\x04 \x01(\tB\x03\xe0A\x03R\x13managementAccountId\x12Z\n" +
+	"\x14account_integrations\x18\x05 \x03(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\x13accountIntegrations\x12Q\n" +
+	"\x0estack_template\x18\a \x01(\v2%.oblique.security.v1.AWSStackTemplateB\x03\xe0A\x03R\rstackTemplate\"`\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\x0f\n" +
+	"\vUNAVAILABLE\x10\x01\x12\r\n" +
+	"\tAVAILABLE\x10\x02\x12\f\n" +
+	"\bDEPLOYED\x10\x03\x12\x12\n" +
+	"\x0eMEMBER_ACCOUNT\x10\x04:\x8c\x01\xeaA\x88\x01\n" +
+	"(oblique.security.v1/AWSOrganizationSetup\x12/integrations/{integration}/awsorganizationsetup*\x15awsorganizationsetups2\x14awsorganizationsetup\"f\n" +
+	"\x1eGetAWSOrganizationSetupRequest\x12D\n" +
+	"\x04name\x18\x01 \x01(\tB0\xe0A\x02\xfaA*\n" +
+	"(oblique.security.v1/AWSOrganizationSetupR\x04name\"\xe6\x04\n" +
+	"\fAWSRoleSetup\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12B\n" +
+	"\x05state\x18\x02 \x01(\x0e2'.oblique.security.v1.AWSRoleSetup.StateB\x03\xe0A\x03R\x05state\x12.\n" +
+	"\x10template_version\x18\x03 \x01(\x05B\x03\xe0A\x03R\x0ftemplateVersion\x12=\n" +
+	"\x18current_template_version\x18\x04 \x01(\x05B\x03\xe0A\x03R\x16currentTemplateVersion\x12&\n" +
+	"\ftemplate_uri\x18\x05 \x01(\tB\x03\xe0A\x03R\vtemplateUri\x12\x19\n" +
+	"\x05stack\x18\x06 \x01(\tB\x03\xe0A\x03R\x05stack\x12\"\n" +
+	"\n" +
+	"stacks_uri\x18\a \x01(\tB\x03\xe0A\x03R\tstacksUri\x125\n" +
+	"\x14template_version_tag\x18\b \x01(\tB\x03\xe0A\x03R\x12templateVersionTag\x12'\n" +
+	"\rrole_tags_uri\x18\t \x01(\tB\x03\xe0A\x03R\vroleTagsUri\"V\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aCURRENT\x10\x01\x12\x14\n" +
+	"\x10UPDATE_AVAILABLE\x10\x02\x12\x13\n" +
+	"\x0fUNKNOWN_VERSION\x10\x03:k\xeaAh\n" +
+	" oblique.security.v1/AWSRoleSetup\x12'integrations/{integration}/awsrolesetup*\rawsrolesetups2\fawsrolesetup\"V\n" +
+	"\x16GetAWSRoleSetupRequest\x12<\n" +
+	"\x04name\x18\x01 \x01(\tB(\xe0A\x02\xfaA\"\n" +
+	" oblique.security.v1/AWSRoleSetupR\x04name\"\xd3\x02\n" +
 	"\x16IntegrationInstallLink\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12b\n" +
 	"\x14integration_metadata\x18\x02 \x01(\tB/\xe0A\x02\xfaA)\n" +
@@ -12501,7 +23452,15 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x18integration_install_link\x18\x01 \x01(\v2+.oblique.security.v1.IntegrationInstallLinkB\x03\xe0A\x02R\x16integrationInstallLink\"j\n" +
 	" GetIntegrationInstallLinkRequest\x12F\n" +
 	"\x04name\x18\x01 \x01(\tB2\xe0A\x02\xfaA,\n" +
-	"*oblique.security.v1/IntegrationInstallLinkR\x04name\"^\n" +
+	"*oblique.security.v1/IntegrationInstallLinkR\x04name\"\x87\x01\n" +
+	"\"ListIntegrationInstallLinksRequest\x12 \n" +
+	"\tpage_size\x18\x01 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tB\x03\xe0A\x01R\tpageToken\x12\x1b\n" +
+	"\x06filter\x18\x03 \x01(\tB\x03\xe0A\x01R\x06filter\"\xb6\x01\n" +
+	"#ListIntegrationInstallLinksResponse\x12g\n" +
+	"\x19integration_install_links\x18\x01 \x03(\v2+.oblique.security.v1.IntegrationInstallLinkR\x17integrationInstallLinks\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"^\n" +
 	"\x1aGetIntegrationOwnerRequest\x12@\n" +
 	"\x04name\x18\x01 \x01(\tB,\xe0A\x02\xfaA&\n" +
 	"$oblique.security.v1/IntegrationOwnerR\x04name\"\xaa\x01\n" +
@@ -12586,7 +23545,23 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"!SendSlackTestNotificationResponse\"b\n" +
 	"\x1cGetIntegrationAccountRequest\x12B\n" +
 	"\x04name\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\n" +
-	"&oblique.security.v1/IntegrationAccountR\x04name\"\xf3\x01\n" +
+	"&oblique.security.v1/IntegrationAccountR\x04name\"\x83\x02\n" +
+	"\x1fCreateIntegrationAccountRequest\x12F\n" +
+	"\x06parent\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\x12&oblique.security.v1/IntegrationAccountR\x06parent\x12]\n" +
+	"\x13integration_account\x18\x02 \x01(\v2'.oblique.security.v1.IntegrationAccountB\x03\xe0A\x02R\x12integrationAccount\x129\n" +
+	"\x16integration_account_id\x18\x03 \x01(\tB\x03\xe0A\x01R\x14integrationAccountId\"\xc6\x01\n" +
+	"%BatchCreateIntegrationAccountsRequest\x12F\n" +
+	"\x06parent\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\x12&oblique.security.v1/IntegrationAccountR\x06parent\x12U\n" +
+	"\brequests\x18\x02 \x03(\v24.oblique.security.v1.CreateIntegrationAccountRequestB\x03\xe0A\x02R\brequests\"\x84\x01\n" +
+	"&BatchCreateIntegrationAccountsResponse\x12Z\n" +
+	"\x14integration_accounts\x18\x01 \x03(\v2'.oblique.security.v1.IntegrationAccountR\x13integrationAccounts\"e\n" +
+	"\x1fDeleteIntegrationAccountRequest\x12B\n" +
+	"\x04name\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\n" +
+	"&oblique.security.v1/IntegrationAccountR\x04name\"\xb5\x01\n" +
+	"%BatchDeleteIntegrationAccountsRequest\x12F\n" +
+	"\x06parent\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\x12&oblique.security.v1/IntegrationAccountR\x06parent\x12D\n" +
+	"\x05names\x18\x02 \x03(\tB.\xe0A\x02\xfaA(\n" +
+	"&oblique.security.v1/IntegrationAccountR\x05names\"\xf3\x01\n" +
 	"\x1eListIntegrationAccountsRequest\x12F\n" +
 	"\x06parent\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\x12&oblique.security.v1/IntegrationAccountR\x06parent\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
@@ -12601,7 +23576,65 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\n" +
 	"&oblique.security.v1/IntegrationAccountR\x04name\x124\n" +
 	"\x04user\x18\x02 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04user\"\\\n" +
+	"\x18oblique.security.v1/UserR\x04user\"e\n" +
+	"\x1fUnlinkIntegrationAccountRequest\x12B\n" +
+	"\x04name\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\n" +
+	"&oblique.security.v1/IntegrationAccountR\x04name\"\x80\x03\n" +
+	"\x0fIntegrationUser\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x124\n" +
+	"\x04user\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\x04user\x12*\n" +
+	"\x0eintegration_id\x18\x03 \x01(\tB\x03\xe0A\x03R\rintegrationId\x12\x1b\n" +
+	"\x06emails\x18\x04 \x03(\tB\x03\xe0A\x03R\x06emails\x12@\n" +
+	"\vcreate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"createTime\x12@\n" +
+	"\vupdate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"updateTime:Q\xeaAN\n" +
+	"#oblique.security.v1/IntegrationUser\x12'integrations/{integration}/users/{user}\"\\\n" +
+	"\x19GetIntegrationUserRequest\x12?\n" +
+	"\x04name\x18\x01 \x01(\tB+\xe0A\x02\xfaA%\n" +
+	"#oblique.security.v1/IntegrationUserR\x04name\"\xc5\x01\n" +
+	"\x1bListIntegrationUsersRequest\x12C\n" +
+	"\x06parent\x18\x01 \x01(\tB+\xe0A\x02\xfaA%\x12#oblique.security.v1/IntegrationUserR\x06parent\x12 \n" +
+	"\tpage_size\x18\x02 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\x12\x1b\n" +
+	"\x06filter\x18\x04 \x01(\tB\x03\xe0A\x01R\x06filter\"\x99\x01\n" +
+	"\x1cListIntegrationUsersResponse\x12Q\n" +
+	"\x11integration_users\x18\x01 \x03(\v2$.oblique.security.v1.IntegrationUserR\x10integrationUsers\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"_\n" +
+	"\x1cUnlinkIntegrationUserRequest\x12?\n" +
+	"\x04name\x18\x01 \x01(\tB+\xe0A\x02\xfaA%\n" +
+	"#oblique.security.v1/IntegrationUserR\x04name\"\xa4\x04\n" +
+	"\x11IntegrationInvite\x12\x17\n" +
+	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12H\n" +
+	"\aaccount\x18\x02 \x01(\tB.\xe0A\x03\xfaA(\n" +
+	"&oblique.security.v1/IntegrationAccountR\aaccount\x12$\n" +
+	"\vexternal_id\x18\x03 \x01(\tB\x03\xe0A\x03R\n" +
+	"externalId\x12&\n" +
+	"\ftarget_email\x18\x04 \x01(\tB\x03\xe0A\x03R\vtargetEmail\x12@\n" +
+	"\vcreate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"createTime\x12@\n" +
+	"\vupdate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"updateTime\x12G\n" +
+	"\x05state\x18\a \x01(\x0e2,.oblique.security.v1.IntegrationInvite.StateB\x03\xe0A\x03R\x05state\"8\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\f\n" +
+	"\bCREATING\x10\x01\x12\n" +
+	"\n" +
+	"\x06ACTIVE\x10\x02:W\xeaAT\n" +
+	"%oblique.security.v1/IntegrationInvite\x12+integrations/{integration}/invites/{invite}\"`\n" +
+	"\x1bGetIntegrationInviteRequest\x12A\n" +
+	"\x04name\x18\x01 \x01(\tB-\xe0A\x02\xfaA'\n" +
+	"%oblique.security.v1/IntegrationInviteR\x04name\"\xac\x01\n" +
+	"\x1dListIntegrationInvitesRequest\x12E\n" +
+	"\x06parent\x18\x01 \x01(\tB-\xe0A\x02\xfaA'\x12%oblique.security.v1/IntegrationInviteR\x06parent\x12 \n" +
+	"\tpage_size\x18\x02 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tB\x03\xe0A\x01R\tpageToken\"\xa1\x01\n" +
+	"\x1eListIntegrationInvitesResponse\x12W\n" +
+	"\x13integration_invites\x18\x01 \x03(\v2&.oblique.security.v1.IntegrationInviteR\x12integrationInvites\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\\\n" +
 	"\x19GetIntegrationRoleRequest\x12?\n" +
 	"\x04name\x18\x01 \x01(\tB+\xe0A\x02\xfaA%\n" +
 	"#oblique.security.v1/IntegrationRoleR\x04name\"\xd0\x01\n" +
@@ -12613,179 +23646,318 @@ const file_oblique_security_v1_integrations_proto_rawDesc = "" +
 	"\fshow_deleted\x18\x04 \x01(\bB\x03\xe0A\x01R\vshowDeleted\"\x99\x01\n" +
 	"\x1cListIntegrationRolesResponse\x12Q\n" +
 	"\x11integration_roles\x18\x01 \x03(\v2$.oblique.security.v1.IntegrationRoleR\x10integrationRoles\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageTokenB\xd6\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken*T\n" +
+	"\rCoreAttribute\x12\x1e\n" +
+	"\x1aCORE_ATTRIBUTE_UNSPECIFIED\x10\x00\x12\t\n" +
+	"\x05TITLE\x10\x01\x12\v\n" +
+	"\aMANAGER\x10\x02\x12\v\n" +
+	"\aPICTURE\x10\x03B\xd6\x01\n" +
 	"\x17com.oblique.security.v1B\x11IntegrationsProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_v1_integrations_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_oblique_security_v1_integrations_proto_msgTypes = make([]protoimpl.MessageInfo, 80)
+var file_oblique_security_v1_integrations_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
+var file_oblique_security_v1_integrations_proto_msgTypes = make([]protoimpl.MessageInfo, 143)
 var file_oblique_security_v1_integrations_proto_goTypes = []any{
-	(IntegrationExecution_State)(0),             // 0: oblique.security.v1.IntegrationExecution.State
-	(IntegrationAccount_SecondFactor)(0),        // 1: oblique.security.v1.IntegrationAccount.SecondFactor
-	(IntegrationMetadata_Auth)(0),               // 2: oblique.security.v1.IntegrationMetadata.Auth
-	(*Integration)(nil),                         // 3: oblique.security.v1.Integration
-	(*IntegrationOwner)(nil),                    // 4: oblique.security.v1.IntegrationOwner
-	(*IntegrationExecution)(nil),                // 5: oblique.security.v1.IntegrationExecution
-	(*IntegrationAttribute)(nil),                // 6: oblique.security.v1.IntegrationAttribute
-	(*IntegrationAccount)(nil),                  // 7: oblique.security.v1.IntegrationAccount
-	(*IntegrationRole)(nil),                     // 8: oblique.security.v1.IntegrationRole
-	(*SlackChannels)(nil),                       // 9: oblique.security.v1.SlackChannels
-	(*GetIntegrationRequest)(nil),               // 10: oblique.security.v1.GetIntegrationRequest
-	(*BatchGetIntegrationsRequest)(nil),         // 11: oblique.security.v1.BatchGetIntegrationsRequest
-	(*BatchGetIntegrationsResponse)(nil),        // 12: oblique.security.v1.BatchGetIntegrationsResponse
-	(*ListIntegrationsRequest)(nil),             // 13: oblique.security.v1.ListIntegrationsRequest
-	(*ListIntegrationsResponse)(nil),            // 14: oblique.security.v1.ListIntegrationsResponse
-	(*IntegrationMetadata)(nil),                 // 15: oblique.security.v1.IntegrationMetadata
-	(*GetIntegrationMetadataRequest)(nil),       // 16: oblique.security.v1.GetIntegrationMetadataRequest
-	(*ListIntegrationMetadataRequest)(nil),      // 17: oblique.security.v1.ListIntegrationMetadataRequest
-	(*ListIntegrationMetadataResponse)(nil),     // 18: oblique.security.v1.ListIntegrationMetadataResponse
-	(*CreateIntegrationRequest)(nil),            // 19: oblique.security.v1.CreateIntegrationRequest
-	(*UpdateIntegrationRequest)(nil),            // 20: oblique.security.v1.UpdateIntegrationRequest
-	(*DeleteIntegrationRequest)(nil),            // 21: oblique.security.v1.DeleteIntegrationRequest
-	(*IntegrationInstallLink)(nil),              // 22: oblique.security.v1.IntegrationInstallLink
-	(*CreateIntegrationInstallLinkRequest)(nil), // 23: oblique.security.v1.CreateIntegrationInstallLinkRequest
-	(*GetIntegrationInstallLinkRequest)(nil),    // 24: oblique.security.v1.GetIntegrationInstallLinkRequest
-	(*GetIntegrationOwnerRequest)(nil),          // 25: oblique.security.v1.GetIntegrationOwnerRequest
-	(*ListIntegrationOwnersRequest)(nil),        // 26: oblique.security.v1.ListIntegrationOwnersRequest
-	(*ListIntegrationOwnersResponse)(nil),       // 27: oblique.security.v1.ListIntegrationOwnersResponse
-	(*CreateIntegrationOwnerRequest)(nil),       // 28: oblique.security.v1.CreateIntegrationOwnerRequest
-	(*DeleteIntegrationOwnerRequest)(nil),       // 29: oblique.security.v1.DeleteIntegrationOwnerRequest
-	(*GetIntegrationExecutionRequest)(nil),      // 30: oblique.security.v1.GetIntegrationExecutionRequest
-	(*ListIntegrationExecutionsRequest)(nil),    // 31: oblique.security.v1.ListIntegrationExecutionsRequest
-	(*ListIntegrationExecutionsResponse)(nil),   // 32: oblique.security.v1.ListIntegrationExecutionsResponse
-	(*GetIntegrationAttributeRequest)(nil),      // 33: oblique.security.v1.GetIntegrationAttributeRequest
-	(*ListIntegrationAttributesRequest)(nil),    // 34: oblique.security.v1.ListIntegrationAttributesRequest
-	(*ListIntegrationAttributesResponse)(nil),   // 35: oblique.security.v1.ListIntegrationAttributesResponse
-	(*ExportIntegrationAttributesRequest)(nil),  // 36: oblique.security.v1.ExportIntegrationAttributesRequest
-	(*ExportIntegrationAttributesResponse)(nil), // 37: oblique.security.v1.ExportIntegrationAttributesResponse
-	(*OAuthApp)(nil),                            // 38: oblique.security.v1.OAuthApp
-	(*GetOAuthAppRequest)(nil),                  // 39: oblique.security.v1.GetOAuthAppRequest
-	(*ListOAuthAppsRequest)(nil),                // 40: oblique.security.v1.ListOAuthAppsRequest
-	(*ListOAuthAppsResponse)(nil),               // 41: oblique.security.v1.ListOAuthAppsResponse
-	(*GetSlackChannelsRequest)(nil),             // 42: oblique.security.v1.GetSlackChannelsRequest
-	(*SendSlackTestNotificationRequest)(nil),    // 43: oblique.security.v1.SendSlackTestNotificationRequest
-	(*SendSlackTestNotificationResponse)(nil),   // 44: oblique.security.v1.SendSlackTestNotificationResponse
-	(*GetIntegrationAccountRequest)(nil),        // 45: oblique.security.v1.GetIntegrationAccountRequest
-	(*ListIntegrationAccountsRequest)(nil),      // 46: oblique.security.v1.ListIntegrationAccountsRequest
-	(*ListIntegrationAccountsResponse)(nil),     // 47: oblique.security.v1.ListIntegrationAccountsResponse
-	(*LinkIntegrationAccountRequest)(nil),       // 48: oblique.security.v1.LinkIntegrationAccountRequest
-	(*GetIntegrationRoleRequest)(nil),           // 49: oblique.security.v1.GetIntegrationRoleRequest
-	(*ListIntegrationRolesRequest)(nil),         // 50: oblique.security.v1.ListIntegrationRolesRequest
-	(*ListIntegrationRolesResponse)(nil),        // 51: oblique.security.v1.ListIntegrationRolesResponse
-	(*Integration_Okta)(nil),                    // 52: oblique.security.v1.Integration.Okta
-	(*Integration_Google)(nil),                  // 53: oblique.security.v1.Integration.Google
-	(*Integration_Slack)(nil),                   // 54: oblique.security.v1.Integration.Slack
-	(*Integration_GitHub)(nil),                  // 55: oblique.security.v1.Integration.GitHub
-	(*Integration_Cloudflare)(nil),              // 56: oblique.security.v1.Integration.Cloudflare
-	(*Integration_Notion)(nil),                  // 57: oblique.security.v1.Integration.Notion
-	(*Integration_Linear)(nil),                  // 58: oblique.security.v1.Integration.Linear
-	(*Integration_ClaudeConsole)(nil),           // 59: oblique.security.v1.Integration.ClaudeConsole
-	(*Integration_PostHog)(nil),                 // 60: oblique.security.v1.Integration.PostHog
-	(*Integration_BambooHR)(nil),                // 61: oblique.security.v1.Integration.BambooHR
-	(*Integration_Ramp)(nil),                    // 62: oblique.security.v1.Integration.Ramp
-	(*Integration_Tailscale)(nil),               // 63: oblique.security.v1.Integration.Tailscale
-	(*Integration_OnePassword)(nil),             // 64: oblique.security.v1.Integration.OnePassword
-	(*Integration_Gong)(nil),                    // 65: oblique.security.v1.Integration.Gong
-	(*IntegrationAttribute_Value)(nil),          // 66: oblique.security.v1.IntegrationAttribute.Value
-	(*IntegrationAccount_Slack)(nil),            // 67: oblique.security.v1.IntegrationAccount.Slack
-	(*IntegrationAccount_GitHub)(nil),           // 68: oblique.security.v1.IntegrationAccount.GitHub
-	(*IntegrationAccount_Okta)(nil),             // 69: oblique.security.v1.IntegrationAccount.Okta
-	(*IntegrationAccount_Google)(nil),           // 70: oblique.security.v1.IntegrationAccount.Google
-	(*IntegrationAccount_Cloudflare)(nil),       // 71: oblique.security.v1.IntegrationAccount.Cloudflare
-	(*IntegrationAccount_Notion)(nil),           // 72: oblique.security.v1.IntegrationAccount.Notion
-	(*IntegrationAccount_Linear)(nil),           // 73: oblique.security.v1.IntegrationAccount.Linear
-	(*IntegrationAccount_ClaudeConsole)(nil),    // 74: oblique.security.v1.IntegrationAccount.ClaudeConsole
-	(*IntegrationAccount_PostHog)(nil),          // 75: oblique.security.v1.IntegrationAccount.PostHog
-	(*IntegrationAccount_BambooHR)(nil),         // 76: oblique.security.v1.IntegrationAccount.BambooHR
-	(*IntegrationAccount_Ramp)(nil),             // 77: oblique.security.v1.IntegrationAccount.Ramp
-	(*IntegrationAccount_Tailscale)(nil),        // 78: oblique.security.v1.IntegrationAccount.Tailscale
-	(*IntegrationAccount_OnePassword)(nil),      // 79: oblique.security.v1.IntegrationAccount.OnePassword
-	(*IntegrationAccount_Gong)(nil),             // 80: oblique.security.v1.IntegrationAccount.Gong
-	(*SlackChannels_Channel)(nil),               // 81: oblique.security.v1.SlackChannels.Channel
-	(*OAuthApp_Member)(nil),                     // 82: oblique.security.v1.OAuthApp.Member
-	(*Management)(nil),                          // 83: oblique.security.v1.Management
-	(*timestamppb.Timestamp)(nil),               // 84: google.protobuf.Timestamp
-	(*status.Status)(nil),                       // 85: google.rpc.Status
-	(*fieldmaskpb.FieldMask)(nil),               // 86: google.protobuf.FieldMask
+	(CoreAttribute)(0),                              // 0: oblique.security.v1.CoreAttribute
+	(Integration_Mode)(0),                           // 1: oblique.security.v1.Integration.Mode
+	(IntegrationExecution_State)(0),                 // 2: oblique.security.v1.IntegrationExecution.State
+	(IntegrationAccount_SecondFactor)(0),            // 3: oblique.security.v1.IntegrationAccount.SecondFactor
+	(IntegrationAccount_State)(0),                   // 4: oblique.security.v1.IntegrationAccount.State
+	(IntegrationMetadata_Auth)(0),                   // 5: oblique.security.v1.IntegrationMetadata.Auth
+	(IntegrationMetadata_Category)(0),               // 6: oblique.security.v1.IntegrationMetadata.Category
+	(AppMetadata_Category)(0),                       // 7: oblique.security.v1.AppMetadata.Category
+	(AWSOrganizationSetup_State)(0),                 // 8: oblique.security.v1.AWSOrganizationSetup.State
+	(AWSRoleSetup_State)(0),                         // 9: oblique.security.v1.AWSRoleSetup.State
+	(IntegrationInvite_State)(0),                    // 10: oblique.security.v1.IntegrationInvite.State
+	(*Integration)(nil),                             // 11: oblique.security.v1.Integration
+	(*IntegrationOwner)(nil),                        // 12: oblique.security.v1.IntegrationOwner
+	(*IntegrationExecution)(nil),                    // 13: oblique.security.v1.IntegrationExecution
+	(*IntegrationAttribute)(nil),                    // 14: oblique.security.v1.IntegrationAttribute
+	(*IntegrationAccount)(nil),                      // 15: oblique.security.v1.IntegrationAccount
+	(*IntegrationRole)(nil),                         // 16: oblique.security.v1.IntegrationRole
+	(*SlackChannels)(nil),                           // 17: oblique.security.v1.SlackChannels
+	(*GetIntegrationRequest)(nil),                   // 18: oblique.security.v1.GetIntegrationRequest
+	(*BatchGetIntegrationsRequest)(nil),             // 19: oblique.security.v1.BatchGetIntegrationsRequest
+	(*BatchGetIntegrationsResponse)(nil),            // 20: oblique.security.v1.BatchGetIntegrationsResponse
+	(*ListIntegrationsRequest)(nil),                 // 21: oblique.security.v1.ListIntegrationsRequest
+	(*ListIntegrationsResponse)(nil),                // 22: oblique.security.v1.ListIntegrationsResponse
+	(*IntegrationMetadata)(nil),                     // 23: oblique.security.v1.IntegrationMetadata
+	(*GetIntegrationMetadataRequest)(nil),           // 24: oblique.security.v1.GetIntegrationMetadataRequest
+	(*ListIntegrationMetadataRequest)(nil),          // 25: oblique.security.v1.ListIntegrationMetadataRequest
+	(*ListIntegrationMetadataResponse)(nil),         // 26: oblique.security.v1.ListIntegrationMetadataResponse
+	(*AppMetadata)(nil),                             // 27: oblique.security.v1.AppMetadata
+	(*GetAppMetadataRequest)(nil),                   // 28: oblique.security.v1.GetAppMetadataRequest
+	(*ListAppMetadataRequest)(nil),                  // 29: oblique.security.v1.ListAppMetadataRequest
+	(*ListAppMetadataResponse)(nil),                 // 30: oblique.security.v1.ListAppMetadataResponse
+	(*CreateIntegrationRequest)(nil),                // 31: oblique.security.v1.CreateIntegrationRequest
+	(*UpdateIntegrationRequest)(nil),                // 32: oblique.security.v1.UpdateIntegrationRequest
+	(*DeleteIntegrationRequest)(nil),                // 33: oblique.security.v1.DeleteIntegrationRequest
+	(*AWSIntegrationSetup)(nil),                     // 34: oblique.security.v1.AWSIntegrationSetup
+	(*AWSStackTemplate)(nil),                        // 35: oblique.security.v1.AWSStackTemplate
+	(*GetAWSIntegrationSetupRequest)(nil),           // 36: oblique.security.v1.GetAWSIntegrationSetupRequest
+	(*AWSOrganizationSetup)(nil),                    // 37: oblique.security.v1.AWSOrganizationSetup
+	(*GetAWSOrganizationSetupRequest)(nil),          // 38: oblique.security.v1.GetAWSOrganizationSetupRequest
+	(*AWSRoleSetup)(nil),                            // 39: oblique.security.v1.AWSRoleSetup
+	(*GetAWSRoleSetupRequest)(nil),                  // 40: oblique.security.v1.GetAWSRoleSetupRequest
+	(*IntegrationInstallLink)(nil),                  // 41: oblique.security.v1.IntegrationInstallLink
+	(*CreateIntegrationInstallLinkRequest)(nil),     // 42: oblique.security.v1.CreateIntegrationInstallLinkRequest
+	(*GetIntegrationInstallLinkRequest)(nil),        // 43: oblique.security.v1.GetIntegrationInstallLinkRequest
+	(*ListIntegrationInstallLinksRequest)(nil),      // 44: oblique.security.v1.ListIntegrationInstallLinksRequest
+	(*ListIntegrationInstallLinksResponse)(nil),     // 45: oblique.security.v1.ListIntegrationInstallLinksResponse
+	(*GetIntegrationOwnerRequest)(nil),              // 46: oblique.security.v1.GetIntegrationOwnerRequest
+	(*ListIntegrationOwnersRequest)(nil),            // 47: oblique.security.v1.ListIntegrationOwnersRequest
+	(*ListIntegrationOwnersResponse)(nil),           // 48: oblique.security.v1.ListIntegrationOwnersResponse
+	(*CreateIntegrationOwnerRequest)(nil),           // 49: oblique.security.v1.CreateIntegrationOwnerRequest
+	(*DeleteIntegrationOwnerRequest)(nil),           // 50: oblique.security.v1.DeleteIntegrationOwnerRequest
+	(*GetIntegrationExecutionRequest)(nil),          // 51: oblique.security.v1.GetIntegrationExecutionRequest
+	(*ListIntegrationExecutionsRequest)(nil),        // 52: oblique.security.v1.ListIntegrationExecutionsRequest
+	(*ListIntegrationExecutionsResponse)(nil),       // 53: oblique.security.v1.ListIntegrationExecutionsResponse
+	(*GetIntegrationAttributeRequest)(nil),          // 54: oblique.security.v1.GetIntegrationAttributeRequest
+	(*ListIntegrationAttributesRequest)(nil),        // 55: oblique.security.v1.ListIntegrationAttributesRequest
+	(*ListIntegrationAttributesResponse)(nil),       // 56: oblique.security.v1.ListIntegrationAttributesResponse
+	(*ExportIntegrationAttributesRequest)(nil),      // 57: oblique.security.v1.ExportIntegrationAttributesRequest
+	(*ExportIntegrationAttributesResponse)(nil),     // 58: oblique.security.v1.ExportIntegrationAttributesResponse
+	(*OAuthApp)(nil),                                // 59: oblique.security.v1.OAuthApp
+	(*GetOAuthAppRequest)(nil),                      // 60: oblique.security.v1.GetOAuthAppRequest
+	(*ListOAuthAppsRequest)(nil),                    // 61: oblique.security.v1.ListOAuthAppsRequest
+	(*ListOAuthAppsResponse)(nil),                   // 62: oblique.security.v1.ListOAuthAppsResponse
+	(*GetSlackChannelsRequest)(nil),                 // 63: oblique.security.v1.GetSlackChannelsRequest
+	(*SendSlackTestNotificationRequest)(nil),        // 64: oblique.security.v1.SendSlackTestNotificationRequest
+	(*SendSlackTestNotificationResponse)(nil),       // 65: oblique.security.v1.SendSlackTestNotificationResponse
+	(*GetIntegrationAccountRequest)(nil),            // 66: oblique.security.v1.GetIntegrationAccountRequest
+	(*CreateIntegrationAccountRequest)(nil),         // 67: oblique.security.v1.CreateIntegrationAccountRequest
+	(*BatchCreateIntegrationAccountsRequest)(nil),   // 68: oblique.security.v1.BatchCreateIntegrationAccountsRequest
+	(*BatchCreateIntegrationAccountsResponse)(nil),  // 69: oblique.security.v1.BatchCreateIntegrationAccountsResponse
+	(*DeleteIntegrationAccountRequest)(nil),         // 70: oblique.security.v1.DeleteIntegrationAccountRequest
+	(*BatchDeleteIntegrationAccountsRequest)(nil),   // 71: oblique.security.v1.BatchDeleteIntegrationAccountsRequest
+	(*ListIntegrationAccountsRequest)(nil),          // 72: oblique.security.v1.ListIntegrationAccountsRequest
+	(*ListIntegrationAccountsResponse)(nil),         // 73: oblique.security.v1.ListIntegrationAccountsResponse
+	(*LinkIntegrationAccountRequest)(nil),           // 74: oblique.security.v1.LinkIntegrationAccountRequest
+	(*UnlinkIntegrationAccountRequest)(nil),         // 75: oblique.security.v1.UnlinkIntegrationAccountRequest
+	(*IntegrationUser)(nil),                         // 76: oblique.security.v1.IntegrationUser
+	(*GetIntegrationUserRequest)(nil),               // 77: oblique.security.v1.GetIntegrationUserRequest
+	(*ListIntegrationUsersRequest)(nil),             // 78: oblique.security.v1.ListIntegrationUsersRequest
+	(*ListIntegrationUsersResponse)(nil),            // 79: oblique.security.v1.ListIntegrationUsersResponse
+	(*UnlinkIntegrationUserRequest)(nil),            // 80: oblique.security.v1.UnlinkIntegrationUserRequest
+	(*IntegrationInvite)(nil),                       // 81: oblique.security.v1.IntegrationInvite
+	(*GetIntegrationInviteRequest)(nil),             // 82: oblique.security.v1.GetIntegrationInviteRequest
+	(*ListIntegrationInvitesRequest)(nil),           // 83: oblique.security.v1.ListIntegrationInvitesRequest
+	(*ListIntegrationInvitesResponse)(nil),          // 84: oblique.security.v1.ListIntegrationInvitesResponse
+	(*GetIntegrationRoleRequest)(nil),               // 85: oblique.security.v1.GetIntegrationRoleRequest
+	(*ListIntegrationRolesRequest)(nil),             // 86: oblique.security.v1.ListIntegrationRolesRequest
+	(*ListIntegrationRolesResponse)(nil),            // 87: oblique.security.v1.ListIntegrationRolesResponse
+	(*Integration_Okta)(nil),                        // 88: oblique.security.v1.Integration.Okta
+	(*Integration_Google)(nil),                      // 89: oblique.security.v1.Integration.Google
+	(*Integration_Slack)(nil),                       // 90: oblique.security.v1.Integration.Slack
+	(*Integration_GitHub)(nil),                      // 91: oblique.security.v1.Integration.GitHub
+	(*Integration_Cloudflare)(nil),                  // 92: oblique.security.v1.Integration.Cloudflare
+	(*Integration_Notion)(nil),                      // 93: oblique.security.v1.Integration.Notion
+	(*Integration_Linear)(nil),                      // 94: oblique.security.v1.Integration.Linear
+	(*Integration_ClaudeConsole)(nil),               // 95: oblique.security.v1.Integration.ClaudeConsole
+	(*Integration_PostHog)(nil),                     // 96: oblique.security.v1.Integration.PostHog
+	(*Integration_BambooHR)(nil),                    // 97: oblique.security.v1.Integration.BambooHR
+	(*Integration_Ramp)(nil),                        // 98: oblique.security.v1.Integration.Ramp
+	(*Integration_Tailscale)(nil),                   // 99: oblique.security.v1.Integration.Tailscale
+	(*Integration_OnePassword)(nil),                 // 100: oblique.security.v1.Integration.OnePassword
+	(*Integration_Gong)(nil),                        // 101: oblique.security.v1.Integration.Gong
+	(*Integration_Attio)(nil),                       // 102: oblique.security.v1.Integration.Attio
+	(*Integration_OpenAI)(nil),                      // 103: oblique.security.v1.Integration.OpenAI
+	(*Integration_ClickHouse)(nil),                  // 104: oblique.security.v1.Integration.ClickHouse
+	(*Integration_AWS)(nil),                         // 105: oblique.security.v1.Integration.AWS
+	(*Integration_Apollo)(nil),                      // 106: oblique.security.v1.Integration.Apollo
+	(*Integration_Supabase)(nil),                    // 107: oblique.security.v1.Integration.Supabase
+	(*Integration_HubSpot)(nil),                     // 108: oblique.security.v1.Integration.HubSpot
+	(*Integration_Calendly)(nil),                    // 109: oblique.security.v1.Integration.Calendly
+	(*Integration_Manual)(nil),                      // 110: oblique.security.v1.Integration.Manual
+	(*Integration_Vercel)(nil),                      // 111: oblique.security.v1.Integration.Vercel
+	(*Integration_Sentry)(nil),                      // 112: oblique.security.v1.Integration.Sentry
+	(*Integration_Hex)(nil),                         // 113: oblique.security.v1.Integration.Hex
+	(*Integration_Fivetran)(nil),                    // 114: oblique.security.v1.Integration.Fivetran
+	(*Integration_Buildkite)(nil),                   // 115: oblique.security.v1.Integration.Buildkite
+	(*IntegrationAttribute_Value)(nil),              // 116: oblique.security.v1.IntegrationAttribute.Value
+	(*IntegrationAccount_Slack)(nil),                // 117: oblique.security.v1.IntegrationAccount.Slack
+	(*IntegrationAccount_GitHub)(nil),               // 118: oblique.security.v1.IntegrationAccount.GitHub
+	(*IntegrationAccount_Okta)(nil),                 // 119: oblique.security.v1.IntegrationAccount.Okta
+	(*IntegrationAccount_Google)(nil),               // 120: oblique.security.v1.IntegrationAccount.Google
+	(*IntegrationAccount_Cloudflare)(nil),           // 121: oblique.security.v1.IntegrationAccount.Cloudflare
+	(*IntegrationAccount_Notion)(nil),               // 122: oblique.security.v1.IntegrationAccount.Notion
+	(*IntegrationAccount_Linear)(nil),               // 123: oblique.security.v1.IntegrationAccount.Linear
+	(*IntegrationAccount_ClaudeConsole)(nil),        // 124: oblique.security.v1.IntegrationAccount.ClaudeConsole
+	(*IntegrationAccount_PostHog)(nil),              // 125: oblique.security.v1.IntegrationAccount.PostHog
+	(*IntegrationAccount_BambooHR)(nil),             // 126: oblique.security.v1.IntegrationAccount.BambooHR
+	(*IntegrationAccount_Ramp)(nil),                 // 127: oblique.security.v1.IntegrationAccount.Ramp
+	(*IntegrationAccount_Tailscale)(nil),            // 128: oblique.security.v1.IntegrationAccount.Tailscale
+	(*IntegrationAccount_OnePassword)(nil),          // 129: oblique.security.v1.IntegrationAccount.OnePassword
+	(*IntegrationAccount_Gong)(nil),                 // 130: oblique.security.v1.IntegrationAccount.Gong
+	(*IntegrationAccount_Attio)(nil),                // 131: oblique.security.v1.IntegrationAccount.Attio
+	(*IntegrationAccount_OpenAI)(nil),               // 132: oblique.security.v1.IntegrationAccount.OpenAI
+	(*IntegrationAccount_ClickHouse)(nil),           // 133: oblique.security.v1.IntegrationAccount.ClickHouse
+	(*IntegrationAccount_AWS)(nil),                  // 134: oblique.security.v1.IntegrationAccount.AWS
+	(*IntegrationAccount_Apollo)(nil),               // 135: oblique.security.v1.IntegrationAccount.Apollo
+	(*IntegrationAccount_Supabase)(nil),             // 136: oblique.security.v1.IntegrationAccount.Supabase
+	(*IntegrationAccount_HubSpot)(nil),              // 137: oblique.security.v1.IntegrationAccount.HubSpot
+	(*IntegrationAccount_Calendly)(nil),             // 138: oblique.security.v1.IntegrationAccount.Calendly
+	(*IntegrationAccount_Vercel)(nil),               // 139: oblique.security.v1.IntegrationAccount.Vercel
+	(*IntegrationAccount_Manual)(nil),               // 140: oblique.security.v1.IntegrationAccount.Manual
+	(*IntegrationAccount_Sentry)(nil),               // 141: oblique.security.v1.IntegrationAccount.Sentry
+	(*IntegrationAccount_Hex)(nil),                  // 142: oblique.security.v1.IntegrationAccount.Hex
+	(*IntegrationAccount_Fivetran)(nil),             // 143: oblique.security.v1.IntegrationAccount.Fivetran
+	(*IntegrationAccount_Buildkite)(nil),            // 144: oblique.security.v1.IntegrationAccount.Buildkite
+	(*SlackChannels_Channel)(nil),                   // 145: oblique.security.v1.SlackChannels.Channel
+	(*IntegrationMetadata_ResourceKind)(nil),        // 146: oblique.security.v1.IntegrationMetadata.ResourceKind
+	(*IntegrationMetadata_Noun)(nil),                // 147: oblique.security.v1.IntegrationMetadata.Noun
+	(*IntegrationMetadata_ResourceKind_Member)(nil), // 148: oblique.security.v1.IntegrationMetadata.ResourceKind.Member
+	(*AppMetadata_AccountList)(nil),                 // 149: oblique.security.v1.AppMetadata.AccountList
+	(*AppMetadata_LogoMark)(nil),                    // 150: oblique.security.v1.AppMetadata.LogoMark
+	(*AppMetadata_LogoMark_Path)(nil),               // 151: oblique.security.v1.AppMetadata.LogoMark.Path
+	nil,                                             // 152: oblique.security.v1.AWSStackTemplate.ParametersEntry
+	(*OAuthApp_Member)(nil),                         // 153: oblique.security.v1.OAuthApp.Member
+	(*Management)(nil),                              // 154: oblique.security.v1.Management
+	(*timestamppb.Timestamp)(nil),                   // 155: google.protobuf.Timestamp
+	(*status.Status)(nil),                           // 156: google.rpc.Status
+	(*fieldmaskpb.FieldMask)(nil),                   // 157: google.protobuf.FieldMask
 }
 var file_oblique_security_v1_integrations_proto_depIdxs = []int32{
-	83, // 0: oblique.security.v1.Integration.management:type_name -> oblique.security.v1.Management
-	84, // 1: oblique.security.v1.Integration.create_time:type_name -> google.protobuf.Timestamp
-	84, // 2: oblique.security.v1.Integration.update_time:type_name -> google.protobuf.Timestamp
-	84, // 3: oblique.security.v1.Integration.delete_time:type_name -> google.protobuf.Timestamp
-	84, // 4: oblique.security.v1.Integration.credential_update_time:type_name -> google.protobuf.Timestamp
-	52, // 5: oblique.security.v1.Integration.okta:type_name -> oblique.security.v1.Integration.Okta
-	53, // 6: oblique.security.v1.Integration.google:type_name -> oblique.security.v1.Integration.Google
-	54, // 7: oblique.security.v1.Integration.slack:type_name -> oblique.security.v1.Integration.Slack
-	55, // 8: oblique.security.v1.Integration.github:type_name -> oblique.security.v1.Integration.GitHub
-	56, // 9: oblique.security.v1.Integration.cloudflare:type_name -> oblique.security.v1.Integration.Cloudflare
-	57, // 10: oblique.security.v1.Integration.notion:type_name -> oblique.security.v1.Integration.Notion
-	58, // 11: oblique.security.v1.Integration.linear:type_name -> oblique.security.v1.Integration.Linear
-	59, // 12: oblique.security.v1.Integration.claude_console:type_name -> oblique.security.v1.Integration.ClaudeConsole
-	60, // 13: oblique.security.v1.Integration.posthog:type_name -> oblique.security.v1.Integration.PostHog
-	61, // 14: oblique.security.v1.Integration.bamboohr:type_name -> oblique.security.v1.Integration.BambooHR
-	62, // 15: oblique.security.v1.Integration.ramp:type_name -> oblique.security.v1.Integration.Ramp
-	63, // 16: oblique.security.v1.Integration.tailscale:type_name -> oblique.security.v1.Integration.Tailscale
-	64, // 17: oblique.security.v1.Integration.onepassword:type_name -> oblique.security.v1.Integration.OnePassword
-	65, // 18: oblique.security.v1.Integration.gong:type_name -> oblique.security.v1.Integration.Gong
-	84, // 19: oblique.security.v1.Integration.next_sync_time:type_name -> google.protobuf.Timestamp
-	84, // 20: oblique.security.v1.IntegrationOwner.create_time:type_name -> google.protobuf.Timestamp
-	84, // 21: oblique.security.v1.IntegrationOwner.update_time:type_name -> google.protobuf.Timestamp
-	84, // 22: oblique.security.v1.IntegrationExecution.create_time:type_name -> google.protobuf.Timestamp
-	84, // 23: oblique.security.v1.IntegrationExecution.update_time:type_name -> google.protobuf.Timestamp
-	0,  // 24: oblique.security.v1.IntegrationExecution.state:type_name -> oblique.security.v1.IntegrationExecution.State
-	85, // 25: oblique.security.v1.IntegrationExecution.error:type_name -> google.rpc.Status
-	84, // 26: oblique.security.v1.IntegrationAttribute.create_time:type_name -> google.protobuf.Timestamp
-	84, // 27: oblique.security.v1.IntegrationAttribute.update_time:type_name -> google.protobuf.Timestamp
-	66, // 28: oblique.security.v1.IntegrationAttribute.values:type_name -> oblique.security.v1.IntegrationAttribute.Value
-	84, // 29: oblique.security.v1.IntegrationAccount.create_time:type_name -> google.protobuf.Timestamp
-	84, // 30: oblique.security.v1.IntegrationAccount.update_time:type_name -> google.protobuf.Timestamp
-	84, // 31: oblique.security.v1.IntegrationAccount.delete_time:type_name -> google.protobuf.Timestamp
-	67, // 32: oblique.security.v1.IntegrationAccount.slack:type_name -> oblique.security.v1.IntegrationAccount.Slack
-	68, // 33: oblique.security.v1.IntegrationAccount.github:type_name -> oblique.security.v1.IntegrationAccount.GitHub
-	69, // 34: oblique.security.v1.IntegrationAccount.okta:type_name -> oblique.security.v1.IntegrationAccount.Okta
-	70, // 35: oblique.security.v1.IntegrationAccount.google:type_name -> oblique.security.v1.IntegrationAccount.Google
-	71, // 36: oblique.security.v1.IntegrationAccount.cloudflare:type_name -> oblique.security.v1.IntegrationAccount.Cloudflare
-	72, // 37: oblique.security.v1.IntegrationAccount.notion:type_name -> oblique.security.v1.IntegrationAccount.Notion
-	73, // 38: oblique.security.v1.IntegrationAccount.linear:type_name -> oblique.security.v1.IntegrationAccount.Linear
-	74, // 39: oblique.security.v1.IntegrationAccount.claude_console:type_name -> oblique.security.v1.IntegrationAccount.ClaudeConsole
-	75, // 40: oblique.security.v1.IntegrationAccount.posthog:type_name -> oblique.security.v1.IntegrationAccount.PostHog
-	76, // 41: oblique.security.v1.IntegrationAccount.bamboohr:type_name -> oblique.security.v1.IntegrationAccount.BambooHR
-	77, // 42: oblique.security.v1.IntegrationAccount.ramp:type_name -> oblique.security.v1.IntegrationAccount.Ramp
-	78, // 43: oblique.security.v1.IntegrationAccount.tailscale:type_name -> oblique.security.v1.IntegrationAccount.Tailscale
-	79, // 44: oblique.security.v1.IntegrationAccount.onepassword:type_name -> oblique.security.v1.IntegrationAccount.OnePassword
-	80, // 45: oblique.security.v1.IntegrationAccount.gong:type_name -> oblique.security.v1.IntegrationAccount.Gong
-	1,  // 46: oblique.security.v1.IntegrationAccount.second_factor:type_name -> oblique.security.v1.IntegrationAccount.SecondFactor
-	84, // 47: oblique.security.v1.IntegrationRole.create_time:type_name -> google.protobuf.Timestamp
-	84, // 48: oblique.security.v1.IntegrationRole.update_time:type_name -> google.protobuf.Timestamp
-	84, // 49: oblique.security.v1.IntegrationRole.delete_time:type_name -> google.protobuf.Timestamp
-	81, // 50: oblique.security.v1.SlackChannels.channels:type_name -> oblique.security.v1.SlackChannels.Channel
-	3,  // 51: oblique.security.v1.BatchGetIntegrationsResponse.integrations:type_name -> oblique.security.v1.Integration
-	3,  // 52: oblique.security.v1.ListIntegrationsResponse.integrations:type_name -> oblique.security.v1.Integration
-	2,  // 53: oblique.security.v1.IntegrationMetadata.auth:type_name -> oblique.security.v1.IntegrationMetadata.Auth
-	15, // 54: oblique.security.v1.ListIntegrationMetadataResponse.integration_metadata:type_name -> oblique.security.v1.IntegrationMetadata
-	3,  // 55: oblique.security.v1.CreateIntegrationRequest.integration:type_name -> oblique.security.v1.Integration
-	3,  // 56: oblique.security.v1.UpdateIntegrationRequest.integration:type_name -> oblique.security.v1.Integration
-	86, // 57: oblique.security.v1.UpdateIntegrationRequest.update_mask:type_name -> google.protobuf.FieldMask
-	84, // 58: oblique.security.v1.IntegrationInstallLink.expire_time:type_name -> google.protobuf.Timestamp
-	22, // 59: oblique.security.v1.CreateIntegrationInstallLinkRequest.integration_install_link:type_name -> oblique.security.v1.IntegrationInstallLink
-	4,  // 60: oblique.security.v1.ListIntegrationOwnersResponse.integration_owners:type_name -> oblique.security.v1.IntegrationOwner
-	4,  // 61: oblique.security.v1.CreateIntegrationOwnerRequest.integration_owner:type_name -> oblique.security.v1.IntegrationOwner
-	5,  // 62: oblique.security.v1.ListIntegrationExecutionsResponse.integration_executions:type_name -> oblique.security.v1.IntegrationExecution
-	6,  // 63: oblique.security.v1.ListIntegrationAttributesResponse.integration_attributes:type_name -> oblique.security.v1.IntegrationAttribute
-	84, // 64: oblique.security.v1.OAuthApp.create_time:type_name -> google.protobuf.Timestamp
-	84, // 65: oblique.security.v1.OAuthApp.update_time:type_name -> google.protobuf.Timestamp
-	84, // 66: oblique.security.v1.OAuthApp.last_login_time:type_name -> google.protobuf.Timestamp
-	82, // 67: oblique.security.v1.OAuthApp.members:type_name -> oblique.security.v1.OAuthApp.Member
-	38, // 68: oblique.security.v1.ListOAuthAppsResponse.oauth_apps:type_name -> oblique.security.v1.OAuthApp
-	7,  // 69: oblique.security.v1.ListIntegrationAccountsResponse.integration_accounts:type_name -> oblique.security.v1.IntegrationAccount
-	8,  // 70: oblique.security.v1.ListIntegrationRolesResponse.integration_roles:type_name -> oblique.security.v1.IntegrationRole
-	84, // 71: oblique.security.v1.IntegrationAccount.BambooHR.last_login_time:type_name -> google.protobuf.Timestamp
-	84, // 72: oblique.security.v1.OAuthApp.Member.last_login_time:type_name -> google.protobuf.Timestamp
-	73, // [73:73] is the sub-list for method output_type
-	73, // [73:73] is the sub-list for method input_type
-	73, // [73:73] is the sub-list for extension type_name
-	73, // [73:73] is the sub-list for extension extendee
-	0,  // [0:73] is the sub-list for field type_name
+	154, // 0: oblique.security.v1.Integration.management:type_name -> oblique.security.v1.Management
+	155, // 1: oblique.security.v1.Integration.create_time:type_name -> google.protobuf.Timestamp
+	155, // 2: oblique.security.v1.Integration.update_time:type_name -> google.protobuf.Timestamp
+	155, // 3: oblique.security.v1.Integration.delete_time:type_name -> google.protobuf.Timestamp
+	155, // 4: oblique.security.v1.Integration.credential_update_time:type_name -> google.protobuf.Timestamp
+	88,  // 5: oblique.security.v1.Integration.okta:type_name -> oblique.security.v1.Integration.Okta
+	89,  // 6: oblique.security.v1.Integration.google:type_name -> oblique.security.v1.Integration.Google
+	90,  // 7: oblique.security.v1.Integration.slack:type_name -> oblique.security.v1.Integration.Slack
+	91,  // 8: oblique.security.v1.Integration.github:type_name -> oblique.security.v1.Integration.GitHub
+	92,  // 9: oblique.security.v1.Integration.cloudflare:type_name -> oblique.security.v1.Integration.Cloudflare
+	93,  // 10: oblique.security.v1.Integration.notion:type_name -> oblique.security.v1.Integration.Notion
+	94,  // 11: oblique.security.v1.Integration.linear:type_name -> oblique.security.v1.Integration.Linear
+	95,  // 12: oblique.security.v1.Integration.claude_console:type_name -> oblique.security.v1.Integration.ClaudeConsole
+	96,  // 13: oblique.security.v1.Integration.posthog:type_name -> oblique.security.v1.Integration.PostHog
+	97,  // 14: oblique.security.v1.Integration.bamboohr:type_name -> oblique.security.v1.Integration.BambooHR
+	98,  // 15: oblique.security.v1.Integration.ramp:type_name -> oblique.security.v1.Integration.Ramp
+	99,  // 16: oblique.security.v1.Integration.tailscale:type_name -> oblique.security.v1.Integration.Tailscale
+	100, // 17: oblique.security.v1.Integration.onepassword:type_name -> oblique.security.v1.Integration.OnePassword
+	101, // 18: oblique.security.v1.Integration.gong:type_name -> oblique.security.v1.Integration.Gong
+	102, // 19: oblique.security.v1.Integration.attio:type_name -> oblique.security.v1.Integration.Attio
+	107, // 20: oblique.security.v1.Integration.supabase:type_name -> oblique.security.v1.Integration.Supabase
+	106, // 21: oblique.security.v1.Integration.apollo:type_name -> oblique.security.v1.Integration.Apollo
+	103, // 22: oblique.security.v1.Integration.openai:type_name -> oblique.security.v1.Integration.OpenAI
+	104, // 23: oblique.security.v1.Integration.clickhouse:type_name -> oblique.security.v1.Integration.ClickHouse
+	105, // 24: oblique.security.v1.Integration.aws:type_name -> oblique.security.v1.Integration.AWS
+	108, // 25: oblique.security.v1.Integration.hubspot:type_name -> oblique.security.v1.Integration.HubSpot
+	110, // 26: oblique.security.v1.Integration.manual:type_name -> oblique.security.v1.Integration.Manual
+	111, // 27: oblique.security.v1.Integration.vercel:type_name -> oblique.security.v1.Integration.Vercel
+	109, // 28: oblique.security.v1.Integration.calendly:type_name -> oblique.security.v1.Integration.Calendly
+	112, // 29: oblique.security.v1.Integration.sentry:type_name -> oblique.security.v1.Integration.Sentry
+	115, // 30: oblique.security.v1.Integration.buildkite:type_name -> oblique.security.v1.Integration.Buildkite
+	113, // 31: oblique.security.v1.Integration.hex:type_name -> oblique.security.v1.Integration.Hex
+	114, // 32: oblique.security.v1.Integration.fivetran:type_name -> oblique.security.v1.Integration.Fivetran
+	1,   // 33: oblique.security.v1.Integration.mode:type_name -> oblique.security.v1.Integration.Mode
+	155, // 34: oblique.security.v1.Integration.next_sync_time:type_name -> google.protobuf.Timestamp
+	155, // 35: oblique.security.v1.IntegrationOwner.create_time:type_name -> google.protobuf.Timestamp
+	155, // 36: oblique.security.v1.IntegrationOwner.update_time:type_name -> google.protobuf.Timestamp
+	155, // 37: oblique.security.v1.IntegrationExecution.create_time:type_name -> google.protobuf.Timestamp
+	155, // 38: oblique.security.v1.IntegrationExecution.update_time:type_name -> google.protobuf.Timestamp
+	2,   // 39: oblique.security.v1.IntegrationExecution.state:type_name -> oblique.security.v1.IntegrationExecution.State
+	156, // 40: oblique.security.v1.IntegrationExecution.error:type_name -> google.rpc.Status
+	155, // 41: oblique.security.v1.IntegrationExecution.next_sync_time:type_name -> google.protobuf.Timestamp
+	155, // 42: oblique.security.v1.IntegrationAttribute.create_time:type_name -> google.protobuf.Timestamp
+	155, // 43: oblique.security.v1.IntegrationAttribute.update_time:type_name -> google.protobuf.Timestamp
+	116, // 44: oblique.security.v1.IntegrationAttribute.values:type_name -> oblique.security.v1.IntegrationAttribute.Value
+	0,   // 45: oblique.security.v1.IntegrationAttribute.core_attribute:type_name -> oblique.security.v1.CoreAttribute
+	155, // 46: oblique.security.v1.IntegrationAccount.create_time:type_name -> google.protobuf.Timestamp
+	155, // 47: oblique.security.v1.IntegrationAccount.update_time:type_name -> google.protobuf.Timestamp
+	155, // 48: oblique.security.v1.IntegrationAccount.delete_time:type_name -> google.protobuf.Timestamp
+	117, // 49: oblique.security.v1.IntegrationAccount.slack:type_name -> oblique.security.v1.IntegrationAccount.Slack
+	118, // 50: oblique.security.v1.IntegrationAccount.github:type_name -> oblique.security.v1.IntegrationAccount.GitHub
+	119, // 51: oblique.security.v1.IntegrationAccount.okta:type_name -> oblique.security.v1.IntegrationAccount.Okta
+	120, // 52: oblique.security.v1.IntegrationAccount.google:type_name -> oblique.security.v1.IntegrationAccount.Google
+	121, // 53: oblique.security.v1.IntegrationAccount.cloudflare:type_name -> oblique.security.v1.IntegrationAccount.Cloudflare
+	122, // 54: oblique.security.v1.IntegrationAccount.notion:type_name -> oblique.security.v1.IntegrationAccount.Notion
+	123, // 55: oblique.security.v1.IntegrationAccount.linear:type_name -> oblique.security.v1.IntegrationAccount.Linear
+	124, // 56: oblique.security.v1.IntegrationAccount.claude_console:type_name -> oblique.security.v1.IntegrationAccount.ClaudeConsole
+	125, // 57: oblique.security.v1.IntegrationAccount.posthog:type_name -> oblique.security.v1.IntegrationAccount.PostHog
+	126, // 58: oblique.security.v1.IntegrationAccount.bamboohr:type_name -> oblique.security.v1.IntegrationAccount.BambooHR
+	127, // 59: oblique.security.v1.IntegrationAccount.ramp:type_name -> oblique.security.v1.IntegrationAccount.Ramp
+	128, // 60: oblique.security.v1.IntegrationAccount.tailscale:type_name -> oblique.security.v1.IntegrationAccount.Tailscale
+	129, // 61: oblique.security.v1.IntegrationAccount.onepassword:type_name -> oblique.security.v1.IntegrationAccount.OnePassword
+	130, // 62: oblique.security.v1.IntegrationAccount.gong:type_name -> oblique.security.v1.IntegrationAccount.Gong
+	131, // 63: oblique.security.v1.IntegrationAccount.attio:type_name -> oblique.security.v1.IntegrationAccount.Attio
+	136, // 64: oblique.security.v1.IntegrationAccount.supabase:type_name -> oblique.security.v1.IntegrationAccount.Supabase
+	135, // 65: oblique.security.v1.IntegrationAccount.apollo:type_name -> oblique.security.v1.IntegrationAccount.Apollo
+	132, // 66: oblique.security.v1.IntegrationAccount.openai:type_name -> oblique.security.v1.IntegrationAccount.OpenAI
+	133, // 67: oblique.security.v1.IntegrationAccount.clickhouse:type_name -> oblique.security.v1.IntegrationAccount.ClickHouse
+	134, // 68: oblique.security.v1.IntegrationAccount.aws:type_name -> oblique.security.v1.IntegrationAccount.AWS
+	137, // 69: oblique.security.v1.IntegrationAccount.hubspot:type_name -> oblique.security.v1.IntegrationAccount.HubSpot
+	139, // 70: oblique.security.v1.IntegrationAccount.vercel:type_name -> oblique.security.v1.IntegrationAccount.Vercel
+	140, // 71: oblique.security.v1.IntegrationAccount.manual:type_name -> oblique.security.v1.IntegrationAccount.Manual
+	138, // 72: oblique.security.v1.IntegrationAccount.calendly:type_name -> oblique.security.v1.IntegrationAccount.Calendly
+	141, // 73: oblique.security.v1.IntegrationAccount.sentry:type_name -> oblique.security.v1.IntegrationAccount.Sentry
+	144, // 74: oblique.security.v1.IntegrationAccount.buildkite:type_name -> oblique.security.v1.IntegrationAccount.Buildkite
+	142, // 75: oblique.security.v1.IntegrationAccount.hex:type_name -> oblique.security.v1.IntegrationAccount.Hex
+	143, // 76: oblique.security.v1.IntegrationAccount.fivetran:type_name -> oblique.security.v1.IntegrationAccount.Fivetran
+	3,   // 77: oblique.security.v1.IntegrationAccount.second_factor:type_name -> oblique.security.v1.IntegrationAccount.SecondFactor
+	4,   // 78: oblique.security.v1.IntegrationAccount.state:type_name -> oblique.security.v1.IntegrationAccount.State
+	155, // 79: oblique.security.v1.IntegrationRole.create_time:type_name -> google.protobuf.Timestamp
+	155, // 80: oblique.security.v1.IntegrationRole.update_time:type_name -> google.protobuf.Timestamp
+	155, // 81: oblique.security.v1.IntegrationRole.delete_time:type_name -> google.protobuf.Timestamp
+	145, // 82: oblique.security.v1.SlackChannels.channels:type_name -> oblique.security.v1.SlackChannels.Channel
+	11,  // 83: oblique.security.v1.BatchGetIntegrationsResponse.integrations:type_name -> oblique.security.v1.Integration
+	11,  // 84: oblique.security.v1.ListIntegrationsResponse.integrations:type_name -> oblique.security.v1.Integration
+	5,   // 85: oblique.security.v1.IntegrationMetadata.auth:type_name -> oblique.security.v1.IntegrationMetadata.Auth
+	6,   // 86: oblique.security.v1.IntegrationMetadata.categories:type_name -> oblique.security.v1.IntegrationMetadata.Category
+	0,   // 87: oblique.security.v1.IntegrationMetadata.core_attributes:type_name -> oblique.security.v1.CoreAttribute
+	146, // 88: oblique.security.v1.IntegrationMetadata.resource_kinds:type_name -> oblique.security.v1.IntegrationMetadata.ResourceKind
+	147, // 89: oblique.security.v1.IntegrationMetadata.tenant_noun:type_name -> oblique.security.v1.IntegrationMetadata.Noun
+	147, // 90: oblique.security.v1.IntegrationMetadata.account_noun:type_name -> oblique.security.v1.IntegrationMetadata.Noun
+	147, // 91: oblique.security.v1.IntegrationMetadata.user_attribute_noun:type_name -> oblique.security.v1.IntegrationMetadata.Noun
+	147, // 92: oblique.security.v1.IntegrationMetadata.role_noun:type_name -> oblique.security.v1.IntegrationMetadata.Noun
+	23,  // 93: oblique.security.v1.ListIntegrationMetadataResponse.integration_metadata:type_name -> oblique.security.v1.IntegrationMetadata
+	149, // 94: oblique.security.v1.AppMetadata.account_lists:type_name -> oblique.security.v1.AppMetadata.AccountList
+	150, // 95: oblique.security.v1.AppMetadata.logo_mark:type_name -> oblique.security.v1.AppMetadata.LogoMark
+	7,   // 96: oblique.security.v1.AppMetadata.categories:type_name -> oblique.security.v1.AppMetadata.Category
+	27,  // 97: oblique.security.v1.ListAppMetadataResponse.app_metadata:type_name -> oblique.security.v1.AppMetadata
+	11,  // 98: oblique.security.v1.CreateIntegrationRequest.integration:type_name -> oblique.security.v1.Integration
+	11,  // 99: oblique.security.v1.UpdateIntegrationRequest.integration:type_name -> oblique.security.v1.Integration
+	157, // 100: oblique.security.v1.UpdateIntegrationRequest.update_mask:type_name -> google.protobuf.FieldMask
+	35,  // 101: oblique.security.v1.AWSIntegrationSetup.stack_template:type_name -> oblique.security.v1.AWSStackTemplate
+	152, // 102: oblique.security.v1.AWSStackTemplate.parameters:type_name -> oblique.security.v1.AWSStackTemplate.ParametersEntry
+	8,   // 103: oblique.security.v1.AWSOrganizationSetup.state:type_name -> oblique.security.v1.AWSOrganizationSetup.State
+	35,  // 104: oblique.security.v1.AWSOrganizationSetup.stack_template:type_name -> oblique.security.v1.AWSStackTemplate
+	9,   // 105: oblique.security.v1.AWSRoleSetup.state:type_name -> oblique.security.v1.AWSRoleSetup.State
+	155, // 106: oblique.security.v1.IntegrationInstallLink.expire_time:type_name -> google.protobuf.Timestamp
+	41,  // 107: oblique.security.v1.CreateIntegrationInstallLinkRequest.integration_install_link:type_name -> oblique.security.v1.IntegrationInstallLink
+	41,  // 108: oblique.security.v1.ListIntegrationInstallLinksResponse.integration_install_links:type_name -> oblique.security.v1.IntegrationInstallLink
+	12,  // 109: oblique.security.v1.ListIntegrationOwnersResponse.integration_owners:type_name -> oblique.security.v1.IntegrationOwner
+	12,  // 110: oblique.security.v1.CreateIntegrationOwnerRequest.integration_owner:type_name -> oblique.security.v1.IntegrationOwner
+	13,  // 111: oblique.security.v1.ListIntegrationExecutionsResponse.integration_executions:type_name -> oblique.security.v1.IntegrationExecution
+	14,  // 112: oblique.security.v1.ListIntegrationAttributesResponse.integration_attributes:type_name -> oblique.security.v1.IntegrationAttribute
+	155, // 113: oblique.security.v1.OAuthApp.create_time:type_name -> google.protobuf.Timestamp
+	155, // 114: oblique.security.v1.OAuthApp.update_time:type_name -> google.protobuf.Timestamp
+	155, // 115: oblique.security.v1.OAuthApp.last_login_time:type_name -> google.protobuf.Timestamp
+	153, // 116: oblique.security.v1.OAuthApp.members:type_name -> oblique.security.v1.OAuthApp.Member
+	59,  // 117: oblique.security.v1.ListOAuthAppsResponse.oauth_apps:type_name -> oblique.security.v1.OAuthApp
+	15,  // 118: oblique.security.v1.CreateIntegrationAccountRequest.integration_account:type_name -> oblique.security.v1.IntegrationAccount
+	67,  // 119: oblique.security.v1.BatchCreateIntegrationAccountsRequest.requests:type_name -> oblique.security.v1.CreateIntegrationAccountRequest
+	15,  // 120: oblique.security.v1.BatchCreateIntegrationAccountsResponse.integration_accounts:type_name -> oblique.security.v1.IntegrationAccount
+	15,  // 121: oblique.security.v1.ListIntegrationAccountsResponse.integration_accounts:type_name -> oblique.security.v1.IntegrationAccount
+	155, // 122: oblique.security.v1.IntegrationUser.create_time:type_name -> google.protobuf.Timestamp
+	155, // 123: oblique.security.v1.IntegrationUser.update_time:type_name -> google.protobuf.Timestamp
+	76,  // 124: oblique.security.v1.ListIntegrationUsersResponse.integration_users:type_name -> oblique.security.v1.IntegrationUser
+	155, // 125: oblique.security.v1.IntegrationInvite.create_time:type_name -> google.protobuf.Timestamp
+	155, // 126: oblique.security.v1.IntegrationInvite.update_time:type_name -> google.protobuf.Timestamp
+	10,  // 127: oblique.security.v1.IntegrationInvite.state:type_name -> oblique.security.v1.IntegrationInvite.State
+	81,  // 128: oblique.security.v1.ListIntegrationInvitesResponse.integration_invites:type_name -> oblique.security.v1.IntegrationInvite
+	16,  // 129: oblique.security.v1.ListIntegrationRolesResponse.integration_roles:type_name -> oblique.security.v1.IntegrationRole
+	155, // 130: oblique.security.v1.IntegrationAccount.BambooHR.last_login_time:type_name -> google.protobuf.Timestamp
+	148, // 131: oblique.security.v1.IntegrationMetadata.ResourceKind.members:type_name -> oblique.security.v1.IntegrationMetadata.ResourceKind.Member
+	147, // 132: oblique.security.v1.IntegrationMetadata.ResourceKind.resource_noun:type_name -> oblique.security.v1.IntegrationMetadata.Noun
+	147, // 133: oblique.security.v1.IntegrationMetadata.ResourceKind.entitlement_noun:type_name -> oblique.security.v1.IntegrationMetadata.Noun
+	151, // 134: oblique.security.v1.AppMetadata.LogoMark.paths:type_name -> oblique.security.v1.AppMetadata.LogoMark.Path
+	155, // 135: oblique.security.v1.OAuthApp.Member.last_login_time:type_name -> google.protobuf.Timestamp
+	136, // [136:136] is the sub-list for method output_type
+	136, // [136:136] is the sub-list for method input_type
+	136, // [136:136] is the sub-list for extension type_name
+	136, // [136:136] is the sub-list for extension extendee
+	0,   // [0:136] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_integrations_proto_init() }
@@ -12809,6 +23981,20 @@ func file_oblique_security_v1_integrations_proto_init() {
 		(*integration_Tailscale_)(nil),
 		(*integration_Onepassword)(nil),
 		(*integration_Gong_)(nil),
+		(*integration_Attio_)(nil),
+		(*integration_Supabase_)(nil),
+		(*integration_Apollo_)(nil),
+		(*integration_Openai)(nil),
+		(*integration_Clickhouse)(nil),
+		(*integration_Aws)(nil),
+		(*integration_Hubspot)(nil),
+		(*integration_Manual_)(nil),
+		(*integration_Vercel_)(nil),
+		(*integration_Calendly_)(nil),
+		(*integration_Sentry_)(nil),
+		(*integration_Buildkite_)(nil),
+		(*integration_Hex_)(nil),
+		(*integration_Fivetran_)(nil),
 	}
 	file_oblique_security_v1_integrations_proto_msgTypes[4].OneofWrappers = []any{
 		(*integrationAccount_Slack_)(nil),
@@ -12825,14 +24011,28 @@ func file_oblique_security_v1_integrations_proto_init() {
 		(*integrationAccount_Tailscale_)(nil),
 		(*integrationAccount_Onepassword)(nil),
 		(*integrationAccount_Gong_)(nil),
+		(*integrationAccount_Attio_)(nil),
+		(*integrationAccount_Supabase_)(nil),
+		(*integrationAccount_Apollo_)(nil),
+		(*integrationAccount_Openai)(nil),
+		(*integrationAccount_Clickhouse)(nil),
+		(*integrationAccount_Aws)(nil),
+		(*integrationAccount_Hubspot)(nil),
+		(*integrationAccount_Vercel_)(nil),
+		(*integrationAccount_Manual_)(nil),
+		(*integrationAccount_Calendly_)(nil),
+		(*integrationAccount_Sentry_)(nil),
+		(*integrationAccount_Buildkite_)(nil),
+		(*integrationAccount_Hex_)(nil),
+		(*integrationAccount_Fivetran_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_integrations_proto_rawDesc), len(file_oblique_security_v1_integrations_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   80,
+			NumEnums:      11,
+			NumMessages:   143,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

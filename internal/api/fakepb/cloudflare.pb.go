@@ -464,7 +464,8 @@ func (x *CloudflareMember) ClearStatus() {
 type CloudflareMember_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// ID of the membership, which is distinct from the ID of the user behind it.
+	// ID of the membership, which is distinct from the ID of the user behind the
+	// membership.
 	Id                             *string
 	FirstName                      *string
 	LastName                       *string
@@ -2010,7 +2011,7 @@ func (b0 CloudflareDeleteResourceGroupRequest_builder) Build() *CloudflareDelete
 // CloudflarePermissionGroup is a set of permissions a policy carries.
 // Cloudflare serves the same permission groups to every account, and grows and
 // renames the set between its own releases rather than through an endpoint, so
-// creating one stands in for a release that adds one.
+// creating one stands in for a release that adds a permission group.
 //
 // https://developers.cloudflare.com/api/resources/iam/subresources/permission_groups/methods/list/
 type CloudflarePermissionGroup struct {
@@ -2216,7 +2217,7 @@ func (x *CloudflareCreatePermissionGroupRequest) ClearPermissionGroup() {
 type CloudflareCreatePermissionGroupRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Cloudflare's own IDs are fixed, so the group requires one.
+	// Cloudflare's own IDs are fixed, so the group requires an ID.
 	PermissionGroup *CloudflarePermissionGroup
 }
 
@@ -2685,7 +2686,7 @@ type CloudflarePolicy_builder struct {
 	// granting any of its own.
 	Access *string
 	// The permission groups the policy carries. One that carries no name of its
-	// own takes the name the account reports for it.
+	// own takes the name the account reports for that group.
 	PermissionGroups []*CloudflarePermissionGroup
 	// The IDs of the resource groups the policy applies to.
 	ResourceGroupIds []string

@@ -197,7 +197,7 @@ GetOrgUnit1.oblique.security.fake.v1.GoogleGetOrgUnitRequest'.oblique.security
 UpdateActivity5.oblique.security.fake.v1.GoogleUpdateActivityRequest(.oblique.security.fake.v1.GoogleActivity_
 DeleteActivity5.oblique.security.fake.v1.GoogleDeleteActivityRequest.google.protobuf.Emptyn
 GetRateLimit3.oblique.security.fake.v1.GoogleGetRateLimitRequest).oblique.security.fake.v1.GoogleRateLimitt
-UpdateRateLimit6.oblique.security.fake.v1.GoogleUpdateRateLimitRequest).oblique.security.fake.v1.GoogleRateLimitJût
+UpdateRateLimit6.oblique.security.fake.v1.GoogleUpdateRateLimitRequest).oblique.security.fake.v1.GoogleRateLimitJ¬t
   õ
 
   
@@ -211,18 +211,18 @@ GetOrgUnit1.oblique.security.fake.v1.GoogleGetOrgUnitRequest'.oblique.security
  &
 	
  )
-™
-  Où Google drives a fake Google Workspace: one customer, holding a primary
- domain and any number of secondary ones. A listing reports the domain it
+≠
+  O† Google drives a fake Google Workspace: one customer, holding a primary
+ domain and any number of secondary domains. A listing reports the domain it
  asks for.
 
 
 
  
-ﬁ
-  E– A domain is named by its domain name. The customer always holds exactly
+Á
+  EŸ A domain is named by its domain name. The customer always holds exactly
  one primary domain, so it can't be deleted, and a secondary domain can be
- deleted only once no user or group holds an address in it.
+ deleted only once no user or group holds an address in that domain.
 
 
   
@@ -448,9 +448,9 @@ R
  =,
 
  =7Q
-w
- @Hj Renaming or moving a unit moves the units below it and the users filed
- under any of them along with it.
+}
+ @Hp Renaming or moving a unit moves the units below it and the users filed
+ under any of them along with the unit.
 
 
  @
@@ -526,9 +526,9 @@ w
  "N2
 
  "N=L
- 
- U eΩ GoogleRateLimit is how the fake refuses the Admin SDK requests made beyond
- the allowance, the way Google refuses them.
+”
+ U e∆ GoogleRateLimit is how the fake refuses the Admin SDK requests made beyond
+ the allowance, the way Google refuses such requests.
 
  https://developers.google.com/workspace/admin/directory/v1/limits
 
@@ -645,8 +645,8 @@ L
 É Ü
 
 É!
-?
- Ö1 The customer's first domain is its primary one.
+B
+ Ö4 The customer's first domain is its primary domain.
 
 
  Ö
@@ -1291,9 +1291,9 @@ E
 $ 	
 
 $ 
-ê
-$ÕÅ Where the unit sits, such as "/Engineering/Platform". The fake derives it
- from the parent and the name, so a write ignores it.
+ñ
+$Õá Where the unit sits, such as "/Engineering/Platform". The fake derives it
+ from the parent and the name, so a write ignores the path.
 
 
 $Õ

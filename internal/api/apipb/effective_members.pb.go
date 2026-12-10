@@ -22,57 +22,114 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type EffectiveMember_State int32
+type EffectiveMemberStatus_State int32
 
 const (
-	EffectiveMember_STATE_UNSPECIFIED EffectiveMember_State = 0
-	// The membership has not been written to an external system
-	// (`action_update_time` is newer than `sync_action_update_time`).
-	EffectiveMember_CREATING EffectiveMember_State = 1
-	// The membership has been actuated to the external system
-	// (`sync_action_update_time` is equal to `action_update_time`).
-	EffectiveMember_ACTIVE EffectiveMember_State = 2
+	EffectiveMemberStatus_STATE_UNSPECIFIED EffectiveMemberStatus_State = 0
+	// Oblique has calculated this membership, but not yet actuated it to an
+	// external system.
+	EffectiveMemberStatus_CREATING EffectiveMemberStatus_State = 1
+	// The membership is active in both Oblique and the external system.
+	EffectiveMemberStatus_ACTIVE EffectiveMemberStatus_State = 2
+	// Oblique no longer calculates this membership which was previously active,
+	// and will be deleted in a future sync.
+	//
+	// Once a membership is confirmed deleted, the entire effective member is
+	// removed. There is no "DELETED" state.
+	EffectiveMemberStatus_DELETING EffectiveMemberStatus_State = 3
 )
 
-// Enum value maps for EffectiveMember_State.
+// Enum value maps for EffectiveMemberStatus_State.
 var (
-	EffectiveMember_State_name = map[int32]string{
+	EffectiveMemberStatus_State_name = map[int32]string{
 		0: "STATE_UNSPECIFIED",
 		1: "CREATING",
 		2: "ACTIVE",
+		3: "DELETING",
 	}
-	EffectiveMember_State_value = map[string]int32{
+	EffectiveMemberStatus_State_value = map[string]int32{
 		"STATE_UNSPECIFIED": 0,
 		"CREATING":          1,
 		"ACTIVE":            2,
+		"DELETING":          3,
 	}
 )
 
-func (x EffectiveMember_State) Enum() *EffectiveMember_State {
-	p := new(EffectiveMember_State)
+func (x EffectiveMemberStatus_State) Enum() *EffectiveMemberStatus_State {
+	p := new(EffectiveMemberStatus_State)
 	*p = x
 	return p
 }
 
-func (x EffectiveMember_State) String() string {
+func (x EffectiveMemberStatus_State) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (EffectiveMember_State) Descriptor() protoreflect.EnumDescriptor {
+func (EffectiveMemberStatus_State) Descriptor() protoreflect.EnumDescriptor {
 	return file_oblique_security_v1_effective_members_proto_enumTypes[0].Descriptor()
 }
 
-func (EffectiveMember_State) Type() protoreflect.EnumType {
+func (EffectiveMemberStatus_State) Type() protoreflect.EnumType {
 	return &file_oblique_security_v1_effective_members_proto_enumTypes[0]
 }
 
-func (x EffectiveMember_State) Number() protoreflect.EnumNumber {
+func (x EffectiveMemberStatus_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type EffectiveMemberStatus_Error int32
+
+const (
+	EffectiveMemberStatus_ERROR_UNSPECIFIED EffectiveMemberStatus_Error = 0
+	// The member is a user with no account in the integration that owns the
+	// resource, so the membership can't be actuated. This includes a user
+	// whose account was removed after the membership was active. The
+	// membership is actuated once the user has an account.
+	EffectiveMemberStatus_ACCOUNT_MISSING EffectiveMemberStatus_Error = 1
+)
+
+// Enum value maps for EffectiveMemberStatus_Error.
+var (
+	EffectiveMemberStatus_Error_name = map[int32]string{
+		0: "ERROR_UNSPECIFIED",
+		1: "ACCOUNT_MISSING",
+	}
+	EffectiveMemberStatus_Error_value = map[string]int32{
+		"ERROR_UNSPECIFIED": 0,
+		"ACCOUNT_MISSING":   1,
+	}
+)
+
+func (x EffectiveMemberStatus_Error) Enum() *EffectiveMemberStatus_Error {
+	p := new(EffectiveMemberStatus_Error)
+	*p = x
+	return p
+}
+
+func (x EffectiveMemberStatus_Error) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EffectiveMemberStatus_Error) Descriptor() protoreflect.EnumDescriptor {
+	return file_oblique_security_v1_effective_members_proto_enumTypes[1].Descriptor()
+}
+
+func (EffectiveMemberStatus_Error) Type() protoreflect.EnumType {
+	return &file_oblique_security_v1_effective_members_proto_enumTypes[1]
+}
+
+func (x EffectiveMemberStatus_Error) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
 // An effective member is a computed child of a given group and the set of
 // users that are granted access to resources. Effective members are
 // computed internally by the server and can't be modified directly.
+//
+// When a user's access is removed, the effective member switches to tracking
+// the deletion process for the external system. Use status.state to determine
+// if the membership represents access that's active, being created, or being
+// deleted.
 //
 // The effective members API is used to display relational data between users
 // and the resource they have access to. It SHOULD NOT be used to determine
@@ -81,21 +138,20 @@ func (x EffectiveMember_State) Number() protoreflect.EnumNumber {
 //
 //	filter: "resource=\"resources/{resource}\""
 type EffectiveMember struct {
-	state                           protoimpl.MessageState   `protogen:"opaque.v1"`
-	xxx_hidden_Name                 *string                  `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_CreateTime           *timestamppb.Timestamp   `protobuf:"bytes,4,opt,name=create_time,json=createTime"`
-	xxx_hidden_UpdateTime           *timestamppb.Timestamp   `protobuf:"bytes,5,opt,name=update_time,json=updateTime"`
-	xxx_hidden_ExpireTime           *timestamppb.Timestamp   `protobuf:"bytes,6,opt,name=expire_time,json=expireTime"`
-	xxx_hidden_ActionUpdateTime     *timestamppb.Timestamp   `protobuf:"bytes,11,opt,name=action_update_time,json=actionUpdateTime"`
-	xxx_hidden_Member               *string                  `protobuf:"bytes,2,opt,name=member"`
-	xxx_hidden_Paths                *[]*EffectiveMember_Path `protobuf:"bytes,9,rep,name=paths"`
-	xxx_hidden_SyncTime             *timestamppb.Timestamp   `protobuf:"bytes,12,opt,name=sync_time,json=syncTime"`
-	xxx_hidden_SyncActionUpdateTime *timestamppb.Timestamp   `protobuf:"bytes,13,opt,name=sync_action_update_time,json=syncActionUpdateTime"`
-	xxx_hidden_State                EffectiveMember_State    `protobuf:"varint,14,opt,name=state,enum=oblique.security.v1.EffectiveMember_State"`
-	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
-	XXX_presence                    [1]uint32
-	unknownFields                   protoimpl.UnknownFields
-	sizeCache                       protoimpl.SizeCache
+	state                  protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                      `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_CreateTime  *timestamppb.Timestamp       `protobuf:"bytes,4,opt,name=create_time,json=createTime"`
+	xxx_hidden_UpdateTime  *timestamppb.Timestamp       `protobuf:"bytes,5,opt,name=update_time,json=updateTime"`
+	xxx_hidden_ExpireTime  *timestamppb.Timestamp       `protobuf:"bytes,6,opt,name=expire_time,json=expireTime"`
+	xxx_hidden_Member      *string                      `protobuf:"bytes,2,opt,name=member"`
+	xxx_hidden_Paths       *[]*EffectiveMember_Path     `protobuf:"bytes,9,rep,name=paths"`
+	xxx_hidden_Roles       *[]*EffectiveMember_HeldRole `protobuf:"bytes,16,rep,name=roles"`
+	xxx_hidden_SyncTime    *timestamppb.Timestamp       `protobuf:"bytes,12,opt,name=sync_time,json=syncTime"`
+	xxx_hidden_Status      *EffectiveMemberStatus       `protobuf:"bytes,15,opt,name=status"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *EffectiveMember) Reset() {
@@ -154,13 +210,6 @@ func (x *EffectiveMember) GetExpireTime() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *EffectiveMember) GetActionUpdateTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.xxx_hidden_ActionUpdateTime
-	}
-	return nil
-}
-
 func (x *EffectiveMember) GetMember() string {
 	if x != nil {
 		if x.xxx_hidden_Member != nil {
@@ -180,6 +229,15 @@ func (x *EffectiveMember) GetPaths() []*EffectiveMember_Path {
 	return nil
 }
 
+func (x *EffectiveMember) GetRoles() []*EffectiveMember_HeldRole {
+	if x != nil {
+		if x.xxx_hidden_Roles != nil {
+			return *x.xxx_hidden_Roles
+		}
+	}
+	return nil
+}
+
 func (x *EffectiveMember) GetSyncTime() *timestamppb.Timestamp {
 	if x != nil {
 		return x.xxx_hidden_SyncTime
@@ -187,25 +245,16 @@ func (x *EffectiveMember) GetSyncTime() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *EffectiveMember) GetSyncActionUpdateTime() *timestamppb.Timestamp {
+func (x *EffectiveMember) GetStatus() *EffectiveMemberStatus {
 	if x != nil {
-		return x.xxx_hidden_SyncActionUpdateTime
+		return x.xxx_hidden_Status
 	}
 	return nil
 }
 
-func (x *EffectiveMember) GetState() EffectiveMember_State {
-	if x != nil {
-		if protoimpl.X.Present(&(x.XXX_presence[0]), 9) {
-			return x.xxx_hidden_State
-		}
-	}
-	return EffectiveMember_STATE_UNSPECIFIED
-}
-
 func (x *EffectiveMember) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 10)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 9)
 }
 
 func (x *EffectiveMember) SetCreateTime(v *timestamppb.Timestamp) {
@@ -220,30 +269,25 @@ func (x *EffectiveMember) SetExpireTime(v *timestamppb.Timestamp) {
 	x.xxx_hidden_ExpireTime = v
 }
 
-func (x *EffectiveMember) SetActionUpdateTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_ActionUpdateTime = v
-}
-
 func (x *EffectiveMember) SetMember(v string) {
 	x.xxx_hidden_Member = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 10)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 9)
 }
 
 func (x *EffectiveMember) SetPaths(v []*EffectiveMember_Path) {
 	x.xxx_hidden_Paths = &v
 }
 
+func (x *EffectiveMember) SetRoles(v []*EffectiveMember_HeldRole) {
+	x.xxx_hidden_Roles = &v
+}
+
 func (x *EffectiveMember) SetSyncTime(v *timestamppb.Timestamp) {
 	x.xxx_hidden_SyncTime = v
 }
 
-func (x *EffectiveMember) SetSyncActionUpdateTime(v *timestamppb.Timestamp) {
-	x.xxx_hidden_SyncActionUpdateTime = v
-}
-
-func (x *EffectiveMember) SetState(v EffectiveMember_State) {
-	x.xxx_hidden_State = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 10)
+func (x *EffectiveMember) SetStatus(v *EffectiveMemberStatus) {
+	x.xxx_hidden_Status = v
 }
 
 func (x *EffectiveMember) HasName() bool {
@@ -274,18 +318,11 @@ func (x *EffectiveMember) HasExpireTime() bool {
 	return x.xxx_hidden_ExpireTime != nil
 }
 
-func (x *EffectiveMember) HasActionUpdateTime() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_ActionUpdateTime != nil
-}
-
 func (x *EffectiveMember) HasMember() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
 }
 
 func (x *EffectiveMember) HasSyncTime() bool {
@@ -295,18 +332,11 @@ func (x *EffectiveMember) HasSyncTime() bool {
 	return x.xxx_hidden_SyncTime != nil
 }
 
-func (x *EffectiveMember) HasSyncActionUpdateTime() bool {
+func (x *EffectiveMember) HasStatus() bool {
 	if x == nil {
 		return false
 	}
-	return x.xxx_hidden_SyncActionUpdateTime != nil
-}
-
-func (x *EffectiveMember) HasState() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
+	return x.xxx_hidden_Status != nil
 }
 
 func (x *EffectiveMember) ClearName() {
@@ -326,12 +356,8 @@ func (x *EffectiveMember) ClearExpireTime() {
 	x.xxx_hidden_ExpireTime = nil
 }
 
-func (x *EffectiveMember) ClearActionUpdateTime() {
-	x.xxx_hidden_ActionUpdateTime = nil
-}
-
 func (x *EffectiveMember) ClearMember() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
 	x.xxx_hidden_Member = nil
 }
 
@@ -339,13 +365,8 @@ func (x *EffectiveMember) ClearSyncTime() {
 	x.xxx_hidden_SyncTime = nil
 }
 
-func (x *EffectiveMember) ClearSyncActionUpdateTime() {
-	x.xxx_hidden_SyncActionUpdateTime = nil
-}
-
-func (x *EffectiveMember) ClearState() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
-	x.xxx_hidden_State = EffectiveMember_STATE_UNSPECIFIED
+func (x *EffectiveMember) ClearStatus() {
+	x.xxx_hidden_Status = nil
 }
 
 type EffectiveMember_builder struct {
@@ -363,9 +384,6 @@ type EffectiveMember_builder struct {
 	// of a resource, one that expires at t1 and another that expires at t2,
 	// this will be t2 = max(t1, t2).
 	ExpireTime *timestamppb.Timestamp
-	// The last time the membership changed in a way that needs to be
-	// reflected in an external system.
-	ActionUpdateTime *timestamppb.Timestamp
 	// The user, account, or resource that is a computed member of the group or
 	// resource.
 	//
@@ -380,26 +398,25 @@ type EffectiveMember_builder struct {
 	// holds it in its own right, alongside the members it carries here. Listing
 	// by such a member is how to ask what a resource itself has access to. A
 	// resource is never a member of itself, however long a path of nestings
-	// leads back to it.
+	// leads back to the resource.
 	//
 	// Format: `users/{user}`, `integrations/{integration}/accounts/{account}`, or
 	// `resources/{resource}`
 	Member *string
 	// Set of paths that cause a member to be part of a group or resource.
 	Paths []*EffectiveMember_Path
+	// The roles the member holds on the resource, sorted by ID. A role is held
+	// through a path when the path's last hop grants it, and lasts as long as
+	// the longest-lived such path. This covers every path, including any left
+	// out of `paths`.
+	Roles []*EffectiveMember_HeldRole
 	// The last time this membership was actuated to an external system or
 	// generated an audit event. This is meant to display to the user when the
 	// last run was, and is written after a user is added or removed to/from an
 	// external group.
 	SyncTime *timestamppb.Timestamp
-	// The value of `action_update_time` when Oblique updated an external system.
-	// Oblique determines if a membership needs updates by diffing
-	// `action_update_time` and `sync_action_update_time`. This is used instead of
-	// `sync_time` to prevent races where memberships change between when Oblique
-	// reads the membership and writes to Okta.
-	SyncActionUpdateTime *timestamppb.Timestamp
-	// A computed field indicating user's current state.
-	State *EffectiveMember_State
+	// The progress of background work on this membership.
+	Status *EffectiveMemberStatus
 }
 
 func (b0 EffectiveMember_builder) Build() *EffectiveMember {
@@ -407,23 +424,168 @@ func (b0 EffectiveMember_builder) Build() *EffectiveMember {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 10)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 9)
 		x.xxx_hidden_Name = b.Name
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	x.xxx_hidden_ExpireTime = b.ExpireTime
-	x.xxx_hidden_ActionUpdateTime = b.ActionUpdateTime
 	if b.Member != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 10)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 9)
 		x.xxx_hidden_Member = b.Member
 	}
 	x.xxx_hidden_Paths = &b.Paths
+	x.xxx_hidden_Roles = &b.Roles
 	x.xxx_hidden_SyncTime = b.SyncTime
-	x.xxx_hidden_SyncActionUpdateTime = b.SyncActionUpdateTime
+	x.xxx_hidden_Status = b.Status
+	return m0
+}
+
+// The progress of background work on an effective member.
+type EffectiveMemberStatus struct {
+	state                       protoimpl.MessageState      `protogen:"opaque.v1"`
+	xxx_hidden_State            EffectiveMemberStatus_State `protobuf:"varint,3,opt,name=state,enum=oblique.security.v1.EffectiveMemberStatus_State"`
+	xxx_hidden_Error            EffectiveMemberStatus_Error `protobuf:"varint,4,opt,name=error,enum=oblique.security.v1.EffectiveMemberStatus_Error"`
+	xxx_hidden_ErrorDescription *string                     `protobuf:"bytes,5,opt,name=error_description,json=errorDescription"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *EffectiveMemberStatus) Reset() {
+	*x = EffectiveMemberStatus{}
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EffectiveMemberStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EffectiveMemberStatus) ProtoMessage() {}
+
+func (x *EffectiveMemberStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *EffectiveMemberStatus) GetState() EffectiveMemberStatus_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 0) {
+			return x.xxx_hidden_State
+		}
+	}
+	return EffectiveMemberStatus_STATE_UNSPECIFIED
+}
+
+func (x *EffectiveMemberStatus) GetError() EffectiveMemberStatus_Error {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 1) {
+			return x.xxx_hidden_Error
+		}
+	}
+	return EffectiveMemberStatus_ERROR_UNSPECIFIED
+}
+
+func (x *EffectiveMemberStatus) GetErrorDescription() string {
+	if x != nil {
+		if x.xxx_hidden_ErrorDescription != nil {
+			return *x.xxx_hidden_ErrorDescription
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *EffectiveMemberStatus) SetState(v EffectiveMemberStatus_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *EffectiveMemberStatus) SetError(v EffectiveMemberStatus_Error) {
+	x.xxx_hidden_Error = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *EffectiveMemberStatus) SetErrorDescription(v string) {
+	x.xxx_hidden_ErrorDescription = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *EffectiveMemberStatus) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *EffectiveMemberStatus) HasError() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *EffectiveMemberStatus) HasErrorDescription() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *EffectiveMemberStatus) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_State = EffectiveMemberStatus_STATE_UNSPECIFIED
+}
+
+func (x *EffectiveMemberStatus) ClearError() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Error = EffectiveMemberStatus_ERROR_UNSPECIFIED
+}
+
+func (x *EffectiveMemberStatus) ClearErrorDescription() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ErrorDescription = nil
+}
+
+type EffectiveMemberStatus_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// An effective member tracks memberships that are active or waiting for an
+	// external system to be updated (both creation and deletion). This field
+	// indicates which of those the membership is in.
+	State *EffectiveMemberStatus_State
+	// Why the membership can't be actuated to the external system, if anything
+	// prevents it. Unset when nothing does.
+	Error *EffectiveMemberStatus_Error
+	// A human readable description of the error. Empty when error is unset.
+	ErrorDescription *string
+}
+
+func (b0 EffectiveMemberStatus_builder) Build() *EffectiveMemberStatus {
+	m0 := &EffectiveMemberStatus{}
+	b, x := &b0, m0
+	_, _ = b, x
 	if b.State != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 10)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
 		x.xxx_hidden_State = *b.State
+	}
+	if b.Error != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Error = *b.Error
+	}
+	if b.ErrorDescription != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_ErrorDescription = b.ErrorDescription
 	}
 	return m0
 }
@@ -439,7 +601,7 @@ type GetEffectiveMemberRequest struct {
 
 func (x *GetEffectiveMemberRequest) Reset() {
 	*x = GetEffectiveMemberRequest{}
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[1]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -451,7 +613,7 @@ func (x *GetEffectiveMemberRequest) String() string {
 func (*GetEffectiveMemberRequest) ProtoMessage() {}
 
 func (x *GetEffectiveMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[1]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -523,7 +685,7 @@ type ListEffectiveMembersRequest struct {
 
 func (x *ListEffectiveMembersRequest) Reset() {
 	*x = ListEffectiveMembersRequest{}
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -535,7 +697,7 @@ func (x *ListEffectiveMembersRequest) String() string {
 func (*ListEffectiveMembersRequest) ProtoMessage() {}
 
 func (x *ListEffectiveMembersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[2]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -678,7 +840,7 @@ func (x *ListEffectiveMembersRequest) ClearShowDeleted() {
 type ListEffectiveMembersRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Name of the group or resource.
+	// Name of the resource.
 	// Format: "resources/{resource}", or "resources/-" to list across all
 	// resources.
 	Parent *string
@@ -690,12 +852,12 @@ type ListEffectiveMembersRequest_builder struct {
 	// Filter that can be used to search for effective members by values other
 	// than the parent. Currently supports filtering by member.
 	//
-	// - filter=member="users/{user}" or filter=member="users/me"
+	// - member="users/{user}" or member="users/me"
 	//
 	// A membership no directory user has been matched to is held by the account
 	// itself, and is found under that name.
 	//
-	// - filter=member="integrations/{integration}/accounts/{account}"
+	// - member="integrations/{integration}/accounts/{account}"
 	//
 	// A resource nested inside others is a member of each of them, so filtering
 	// by it names the resources it reaches. Note that a resource means opposite
@@ -703,12 +865,12 @@ type ListEffectiveMembersRequest_builder struct {
 	// as a resource it is the parent whose members are listed. Several members
 	// may be given at once, comma-separated.
 	//
-	// - filter=member="resources/{resource}"
-	// - filter=member="resources/{resource},resources/{resource}"
+	// - member="resources/{resource}"
+	// - member="resources/{resource},resources/{resource}"
 	//
 	// Or by a list of resources.
 	//
-	// - filter=resource="resources/{resource},resources/{resource}"
+	// - resource="resources/{resource},resources/{resource}"
 	//
 	// When providing a filter, parent must be the value "resources/-" to
 	// indicate listing across resources.
@@ -757,7 +919,7 @@ type ListEffectiveMembersResponse struct {
 
 func (x *ListEffectiveMembersResponse) Reset() {
 	*x = ListEffectiveMembersResponse{}
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[3]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -769,7 +931,7 @@ func (x *ListEffectiveMembersResponse) String() string {
 func (*ListEffectiveMembersResponse) ProtoMessage() {}
 
 func (x *ListEffectiveMembersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[3]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -854,7 +1016,7 @@ type EffectiveMember_Path struct {
 
 func (x *EffectiveMember_Path) Reset() {
 	*x = EffectiveMember_Path{}
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[4]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -866,7 +1028,7 @@ func (x *EffectiveMember_Path) String() string {
 func (*EffectiveMember_Path) ProtoMessage() {}
 
 func (x *EffectiveMember_Path) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[4]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -989,7 +1151,7 @@ type EffectiveMember_Role struct {
 
 func (x *EffectiveMember_Role) Reset() {
 	*x = EffectiveMember_Role{}
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[5]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1001,7 +1163,7 @@ func (x *EffectiveMember_Role) String() string {
 func (*EffectiveMember_Role) ProtoMessage() {}
 
 func (x *EffectiveMember_Role) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[5]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1102,7 +1264,7 @@ type EffectiveMember_PathPart struct {
 
 func (x *EffectiveMember_PathPart) Reset() {
 	*x = EffectiveMember_PathPart{}
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[6]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1114,7 +1276,7 @@ func (x *EffectiveMember_PathPart) String() string {
 func (*EffectiveMember_PathPart) ProtoMessage() {}
 
 func (x *EffectiveMember_PathPart) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[6]
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1238,6 +1400,10 @@ type EffectiveMember_PathPart_builder struct {
 	// granted by a different entitlement. Revoking any one of them breaks the
 	// whole path.
 	//
+	// Membership of a team or group isn't an entitlement, so the part for the
+	// hop from a user to a team or group names the entitlement from that team
+	// or group to the next resource instead.
+	//
 	// Format: `entitlements/{entitlement}`
 	Entitlement *string
 }
@@ -1259,11 +1425,153 @@ func (b0 EffectiveMember_PathPart_builder) Build() *EffectiveMember_PathPart {
 	return m0
 }
 
+// A role the member holds on the resource.
+type EffectiveMember_HeldRole struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_DisplayName *string                `protobuf:"bytes,1,opt,name=display_name,json=displayName"`
+	xxx_hidden_Id          *string                `protobuf:"bytes,2,opt,name=id"`
+	xxx_hidden_ExpireTime  *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expire_time,json=expireTime"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *EffectiveMember_HeldRole) Reset() {
+	*x = EffectiveMember_HeldRole{}
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EffectiveMember_HeldRole) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EffectiveMember_HeldRole) ProtoMessage() {}
+
+func (x *EffectiveMember_HeldRole) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_effective_members_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *EffectiveMember_HeldRole) GetDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayName != nil {
+			return *x.xxx_hidden_DisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *EffectiveMember_HeldRole) GetId() string {
+	if x != nil {
+		if x.xxx_hidden_Id != nil {
+			return *x.xxx_hidden_Id
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *EffectiveMember_HeldRole) GetExpireTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_ExpireTime
+	}
+	return nil
+}
+
+func (x *EffectiveMember_HeldRole) SetDisplayName(v string) {
+	x.xxx_hidden_DisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *EffectiveMember_HeldRole) SetId(v string) {
+	x.xxx_hidden_Id = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *EffectiveMember_HeldRole) SetExpireTime(v *timestamppb.Timestamp) {
+	x.xxx_hidden_ExpireTime = v
+}
+
+func (x *EffectiveMember_HeldRole) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *EffectiveMember_HeldRole) HasId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *EffectiveMember_HeldRole) HasExpireTime() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ExpireTime != nil
+}
+
+func (x *EffectiveMember_HeldRole) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_DisplayName = nil
+}
+
+func (x *EffectiveMember_HeldRole) ClearId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Id = nil
+}
+
+func (x *EffectiveMember_HeldRole) ClearExpireTime() {
+	x.xxx_hidden_ExpireTime = nil
+}
+
+type EffectiveMember_HeldRole_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The role's name as the integration shows it.
+	DisplayName *string
+	// The role's identifier in the integration.
+	Id *string
+	// When the member's hold on the role ends: the latest expiry among the
+	// paths that grant the role. Unset when the role does not expire.
+	ExpireTime *timestamppb.Timestamp
+}
+
+func (b0 EffectiveMember_HeldRole_builder) Build() *EffectiveMember_HeldRole {
+	m0 := &EffectiveMember_HeldRole{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.DisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_DisplayName = b.DisplayName
+	}
+	if b.Id != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Id = b.Id
+	}
+	x.xxx_hidden_ExpireTime = b.ExpireTime
+	return m0
+}
+
 var File_oblique_security_v1_effective_members_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_effective_members_proto_rawDesc = "" +
 	"\n" +
-	"+oblique/security/v1/effective_members.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x80\v\n" +
+	"+oblique/security/v1/effective_members.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf0\n" +
+	"\n" +
 	"\x0fEffectiveMember\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
@@ -1271,14 +1579,13 @@ const file_oblique_security_v1_effective_members_proto_rawDesc = "" +
 	"\vupdate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime\x12@\n" +
 	"\vexpire_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"expireTime\x12M\n" +
-	"\x12action_update_time\x18\v \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x10actionUpdateTime\x12!\n" +
+	"expireTime\x12!\n" +
 	"\x06member\x18\x02 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
 	"\x01*R\x06member\x12D\n" +
-	"\x05paths\x18\t \x03(\v2).oblique.security.v1.EffectiveMember.PathB\x03\xe0A\x03R\x05paths\x12<\n" +
-	"\tsync_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\bsyncTime\x12V\n" +
-	"\x17sync_action_update_time\x18\r \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\x14syncActionUpdateTime\x12E\n" +
-	"\x05state\x18\x0e \x01(\x0e2*.oblique.security.v1.EffectiveMember.StateB\x03\xe0A\x03R\x05state\x1a\xe1\x01\n" +
+	"\x05paths\x18\t \x03(\v2).oblique.security.v1.EffectiveMember.PathB\x03\xe0A\x03R\x05paths\x12H\n" +
+	"\x05roles\x18\x10 \x03(\v2-.oblique.security.v1.EffectiveMember.HeldRoleB\x03\xe0A\x03R\x05roles\x12<\n" +
+	"\tsync_time\x18\f \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\bsyncTime\x12G\n" +
+	"\x06status\x18\x0f \x01(\v2*.oblique.security.v1.EffectiveMemberStatusB\x03\xe0A\x03R\x06status\x1a\xe1\x01\n" +
 	"\x04Path\x12H\n" +
 	"\x05parts\x18\x01 \x03(\v2-.oblique.security.v1.EffectiveMember.PathPartB\x03\xe0A\x03R\x05parts\x12I\n" +
 	"\ventitlement\x18\x02 \x01(\tB'\xe0A\x03\xfaA!\n" +
@@ -1295,14 +1602,27 @@ const file_oblique_security_v1_effective_members_proto_rawDesc = "" +
 	"\vexpire_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"expireTime\x12I\n" +
 	"\ventitlement\x18\x04 \x01(\tB'\xe0A\x03\xfaA!\n" +
-	"\x1foblique.security.v1/EntitlementR\ventitlement\"W\n" +
+	"\x1foblique.security.v1/EntitlementR\ventitlement\x1a\x89\x01\n" +
+	"\bHeldRole\x12&\n" +
+	"\fdisplay_name\x18\x01 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12\x13\n" +
+	"\x02id\x18\x02 \x01(\tB\x03\xe0A\x03R\x02id\x12@\n" +
+	"\vexpire_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"expireTime:b\xeaA_\n" +
+	"#oblique.security.v1/EffectiveMember\x128resources/{resource}/effectivemembers/{effective_member}J\x04\b\x03\x10\x04J\x04\b\a\x10\bJ\x04\b\b\x10\tJ\x04\b\n" +
+	"\x10\vJ\x04\b\v\x10\fJ\x04\b\r\x10\x0eJ\x04\b\x0e\x10\x0f\"\xfb\x02\n" +
+	"\x15EffectiveMemberStatus\x12K\n" +
+	"\x05state\x18\x03 \x01(\x0e20.oblique.security.v1.EffectiveMemberStatus.StateB\x03\xe0A\x03R\x05state\x12K\n" +
+	"\x05error\x18\x04 \x01(\x0e20.oblique.security.v1.EffectiveMemberStatus.ErrorB\x03\xe0A\x03R\x05error\x120\n" +
+	"\x11error_description\x18\x05 \x01(\tB\x03\xe0A\x03R\x10errorDescription\"U\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\f\n" +
 	"\bCREATING\x10\x01\x12\n" +
 	"\n" +
-	"\x06ACTIVE\x10\x02\"\x04\b\x03\x10\x03\"\x04\b\x04\x10\x04*\bDELETING*\aDELETED:b\xeaA_\n" +
-	"#oblique.security.v1/EffectiveMember\x128resources/{resource}/effectivemembers/{effective_member}J\x04\b\a\x10\bJ\x04\b\b\x10\tJ\x04\b\n" +
-	"\x10\v\"\\\n" +
+	"\x06ACTIVE\x10\x02\x12\f\n" +
+	"\bDELETING\x10\x03\"\x04\b\x04\x10\x04*\aDELETED\"3\n" +
+	"\x05Error\x12\x15\n" +
+	"\x11ERROR_UNSPECIFIED\x10\x00\x12\x13\n" +
+	"\x0fACCOUNT_MISSING\x10\x01J\x04\b\x01\x10\x02J\x04\b\x02\x10\x03\"\\\n" +
 	"\x19GetEffectiveMemberRequest\x12?\n" +
 	"\x04name\x18\x01 \x01(\tB+\xe0A\x02\xfaA%\n" +
 	"#oblique.security.v1/EffectiveMemberR\x04name\"\xed\x01\n" +
@@ -1318,38 +1638,43 @@ const file_oblique_security_v1_effective_members_proto_rawDesc = "" +
 	"\x0fnext_page_token\x18\x03 \x01(\tR\rnextPageTokenB\xda\x01\n" +
 	"\x17com.oblique.security.v1B\x15EffectiveMembersProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
-var file_oblique_security_v1_effective_members_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_oblique_security_v1_effective_members_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_oblique_security_v1_effective_members_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_oblique_security_v1_effective_members_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_oblique_security_v1_effective_members_proto_goTypes = []any{
-	(EffectiveMember_State)(0),           // 0: oblique.security.v1.EffectiveMember.State
-	(*EffectiveMember)(nil),              // 1: oblique.security.v1.EffectiveMember
-	(*GetEffectiveMemberRequest)(nil),    // 2: oblique.security.v1.GetEffectiveMemberRequest
-	(*ListEffectiveMembersRequest)(nil),  // 3: oblique.security.v1.ListEffectiveMembersRequest
-	(*ListEffectiveMembersResponse)(nil), // 4: oblique.security.v1.ListEffectiveMembersResponse
-	(*EffectiveMember_Path)(nil),         // 5: oblique.security.v1.EffectiveMember.Path
-	(*EffectiveMember_Role)(nil),         // 6: oblique.security.v1.EffectiveMember.Role
-	(*EffectiveMember_PathPart)(nil),     // 7: oblique.security.v1.EffectiveMember.PathPart
-	(*timestamppb.Timestamp)(nil),        // 8: google.protobuf.Timestamp
+	(EffectiveMemberStatus_State)(0),     // 0: oblique.security.v1.EffectiveMemberStatus.State
+	(EffectiveMemberStatus_Error)(0),     // 1: oblique.security.v1.EffectiveMemberStatus.Error
+	(*EffectiveMember)(nil),              // 2: oblique.security.v1.EffectiveMember
+	(*EffectiveMemberStatus)(nil),        // 3: oblique.security.v1.EffectiveMemberStatus
+	(*GetEffectiveMemberRequest)(nil),    // 4: oblique.security.v1.GetEffectiveMemberRequest
+	(*ListEffectiveMembersRequest)(nil),  // 5: oblique.security.v1.ListEffectiveMembersRequest
+	(*ListEffectiveMembersResponse)(nil), // 6: oblique.security.v1.ListEffectiveMembersResponse
+	(*EffectiveMember_Path)(nil),         // 7: oblique.security.v1.EffectiveMember.Path
+	(*EffectiveMember_Role)(nil),         // 8: oblique.security.v1.EffectiveMember.Role
+	(*EffectiveMember_PathPart)(nil),     // 9: oblique.security.v1.EffectiveMember.PathPart
+	(*EffectiveMember_HeldRole)(nil),     // 10: oblique.security.v1.EffectiveMember.HeldRole
+	(*timestamppb.Timestamp)(nil),        // 11: google.protobuf.Timestamp
 }
 var file_oblique_security_v1_effective_members_proto_depIdxs = []int32{
-	8,  // 0: oblique.security.v1.EffectiveMember.create_time:type_name -> google.protobuf.Timestamp
-	8,  // 1: oblique.security.v1.EffectiveMember.update_time:type_name -> google.protobuf.Timestamp
-	8,  // 2: oblique.security.v1.EffectiveMember.expire_time:type_name -> google.protobuf.Timestamp
-	8,  // 3: oblique.security.v1.EffectiveMember.action_update_time:type_name -> google.protobuf.Timestamp
-	5,  // 4: oblique.security.v1.EffectiveMember.paths:type_name -> oblique.security.v1.EffectiveMember.Path
-	8,  // 5: oblique.security.v1.EffectiveMember.sync_time:type_name -> google.protobuf.Timestamp
-	8,  // 6: oblique.security.v1.EffectiveMember.sync_action_update_time:type_name -> google.protobuf.Timestamp
-	0,  // 7: oblique.security.v1.EffectiveMember.state:type_name -> oblique.security.v1.EffectiveMember.State
-	1,  // 8: oblique.security.v1.ListEffectiveMembersResponse.effective_members:type_name -> oblique.security.v1.EffectiveMember
-	7,  // 9: oblique.security.v1.EffectiveMember.Path.parts:type_name -> oblique.security.v1.EffectiveMember.PathPart
-	6,  // 10: oblique.security.v1.EffectiveMember.Path.roles:type_name -> oblique.security.v1.EffectiveMember.Role
-	8,  // 11: oblique.security.v1.EffectiveMember.PathPart.create_time:type_name -> google.protobuf.Timestamp
-	8,  // 12: oblique.security.v1.EffectiveMember.PathPart.expire_time:type_name -> google.protobuf.Timestamp
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	11, // 0: oblique.security.v1.EffectiveMember.create_time:type_name -> google.protobuf.Timestamp
+	11, // 1: oblique.security.v1.EffectiveMember.update_time:type_name -> google.protobuf.Timestamp
+	11, // 2: oblique.security.v1.EffectiveMember.expire_time:type_name -> google.protobuf.Timestamp
+	7,  // 3: oblique.security.v1.EffectiveMember.paths:type_name -> oblique.security.v1.EffectiveMember.Path
+	10, // 4: oblique.security.v1.EffectiveMember.roles:type_name -> oblique.security.v1.EffectiveMember.HeldRole
+	11, // 5: oblique.security.v1.EffectiveMember.sync_time:type_name -> google.protobuf.Timestamp
+	3,  // 6: oblique.security.v1.EffectiveMember.status:type_name -> oblique.security.v1.EffectiveMemberStatus
+	0,  // 7: oblique.security.v1.EffectiveMemberStatus.state:type_name -> oblique.security.v1.EffectiveMemberStatus.State
+	1,  // 8: oblique.security.v1.EffectiveMemberStatus.error:type_name -> oblique.security.v1.EffectiveMemberStatus.Error
+	2,  // 9: oblique.security.v1.ListEffectiveMembersResponse.effective_members:type_name -> oblique.security.v1.EffectiveMember
+	9,  // 10: oblique.security.v1.EffectiveMember.Path.parts:type_name -> oblique.security.v1.EffectiveMember.PathPart
+	8,  // 11: oblique.security.v1.EffectiveMember.Path.roles:type_name -> oblique.security.v1.EffectiveMember.Role
+	11, // 12: oblique.security.v1.EffectiveMember.PathPart.create_time:type_name -> google.protobuf.Timestamp
+	11, // 13: oblique.security.v1.EffectiveMember.PathPart.expire_time:type_name -> google.protobuf.Timestamp
+	11, // 14: oblique.security.v1.EffectiveMember.HeldRole.expire_time:type_name -> google.protobuf.Timestamp
+	15, // [15:15] is the sub-list for method output_type
+	15, // [15:15] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_effective_members_proto_init() }
@@ -1362,8 +1687,8 @@ func file_oblique_security_v1_effective_members_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_effective_members_proto_rawDesc), len(file_oblique_security_v1_effective_members_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   7,
+			NumEnums:      2,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

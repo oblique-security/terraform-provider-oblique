@@ -135,6 +135,14 @@ const (
 	SuggestedReviewers_Reviewer_OWNER SuggestedReviewers_Reviewer_Reason = 1
 	// User is an Oblique admin.
 	SuggestedReviewers_Reviewer_ADMIN SuggestedReviewers_Reviewer_Reason = 2
+	// User owns the integration of the resource being requested, which makes
+	// them an owner of the resource. A user who is also an admin is reported
+	// as INTEGRATION_OWNER, and one who also owns the resource directly as
+	// OWNER.
+	//
+	// Requestors should prefer integration owners over admins, and the
+	// resource's direct owners over integration owners.
+	SuggestedReviewers_Reviewer_INTEGRATION_OWNER SuggestedReviewers_Reviewer_Reason = 3
 )
 
 // Enum value maps for SuggestedReviewers_Reviewer_Reason.
@@ -143,11 +151,13 @@ var (
 		0: "REASON_UNSPECIFIED",
 		1: "OWNER",
 		2: "ADMIN",
+		3: "INTEGRATION_OWNER",
 	}
 	SuggestedReviewers_Reviewer_Reason_value = map[string]int32{
 		"REASON_UNSPECIFIED": 0,
 		"OWNER":              1,
 		"ADMIN":              2,
+		"INTEGRATION_OWNER":  3,
 	}
 )
 
@@ -190,6 +200,7 @@ type Request struct {
 	xxx_hidden_State           Request_State          `protobuf:"varint,8,opt,name=state,enum=oblique.security.v1.Request_State"`
 	xxx_hidden_Status          *RequestStatus         `protobuf:"bytes,11,opt,name=status"`
 	xxx_hidden_Recommendations []string               `protobuf:"bytes,19,rep,name=recommendations"`
+	xxx_hidden_Tasks           []string               `protobuf:"bytes,24,rep,name=tasks"`
 	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
 	XXX_presence               [1]uint32
 	unknownFields              protoimpl.UnknownFields
@@ -355,6 +366,15 @@ func (x *Request) GetResourceOwnerUpdate() *RequestResourceOwnerUpdate {
 	return nil
 }
 
+func (x *Request) GetIntegrationOwnerUpdate() *RequestIntegrationOwnerUpdate {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Request.(*request_IntegrationOwnerUpdate); ok {
+			return x.IntegrationOwnerUpdate
+		}
+	}
+	return nil
+}
+
 func (x *Request) GetApplyBehavior() Request_ApplyBehavior {
 	if x != nil {
 		if protoimpl.X.Present(&(x.XXX_presence[0]), 9) {
@@ -387,14 +407,21 @@ func (x *Request) GetRecommendations() []string {
 	return nil
 }
 
+func (x *Request) GetTasks() []string {
+	if x != nil {
+		return x.xxx_hidden_Tasks
+	}
+	return nil
+}
+
 func (x *Request) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 14)
 }
 
 func (x *Request) SetUri(v string) {
 	x.xxx_hidden_Uri = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 14)
 }
 
 func (x *Request) SetCreateTime(v *timestamppb.Timestamp) {
@@ -407,17 +434,17 @@ func (x *Request) SetUpdateTime(v *timestamppb.Timestamp) {
 
 func (x *Request) SetDisplayName(v string) {
 	x.xxx_hidden_DisplayName = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 14)
 }
 
 func (x *Request) SetDescription(v string) {
 	x.xxx_hidden_Description = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 14)
 }
 
 func (x *Request) SetRequester(v string) {
 	x.xxx_hidden_Requester = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 14)
 }
 
 func (x *Request) SetReviewers(v []string) {
@@ -480,14 +507,22 @@ func (x *Request) SetResourceOwnerUpdate(v *RequestResourceOwnerUpdate) {
 	x.xxx_hidden_Request = &request_ResourceOwnerUpdate{v}
 }
 
+func (x *Request) SetIntegrationOwnerUpdate(v *RequestIntegrationOwnerUpdate) {
+	if v == nil {
+		x.xxx_hidden_Request = nil
+		return
+	}
+	x.xxx_hidden_Request = &request_IntegrationOwnerUpdate{v}
+}
+
 func (x *Request) SetApplyBehavior(v Request_ApplyBehavior) {
 	x.xxx_hidden_ApplyBehavior = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 14)
 }
 
 func (x *Request) SetState(v Request_State) {
 	x.xxx_hidden_State = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 13)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 14)
 }
 
 func (x *Request) SetStatus(v *RequestStatus) {
@@ -496,6 +531,10 @@ func (x *Request) SetStatus(v *RequestStatus) {
 
 func (x *Request) SetRecommendations(v []string) {
 	x.xxx_hidden_Recommendations = v
+}
+
+func (x *Request) SetTasks(v []string) {
+	x.xxx_hidden_Tasks = v
 }
 
 func (x *Request) HasName() bool {
@@ -610,6 +649,14 @@ func (x *Request) HasResourceOwnerUpdate() bool {
 	return ok
 }
 
+func (x *Request) HasIntegrationOwnerUpdate() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Request.(*request_IntegrationOwnerUpdate)
+	return ok
+}
+
 func (x *Request) HasApplyBehavior() bool {
 	if x == nil {
 		return false
@@ -710,6 +757,12 @@ func (x *Request) ClearResourceOwnerUpdate() {
 	}
 }
 
+func (x *Request) ClearIntegrationOwnerUpdate() {
+	if _, ok := x.xxx_hidden_Request.(*request_IntegrationOwnerUpdate); ok {
+		x.xxx_hidden_Request = nil
+	}
+}
+
 func (x *Request) ClearApplyBehavior() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
 	x.xxx_hidden_ApplyBehavior = Request_APPLY_BEHAVIOR_UNSPECIFIED
@@ -732,6 +785,7 @@ const Request_ResourceUpdate_case case_Request_Request = 13
 const Request_TeamOwnerUpdate_case case_Request_Request = 16
 const Request_GroupOwnerUpdate_case case_Request_Request = 17
 const Request_ResourceOwnerUpdate_case case_Request_Request = 21
+const Request_IntegrationOwnerUpdate_case case_Request_Request = 23
 
 func (x *Request) WhichRequest() case_Request_Request {
 	if x == nil {
@@ -752,6 +806,8 @@ func (x *Request) WhichRequest() case_Request_Request {
 		return Request_GroupOwnerUpdate_case
 	case *request_ResourceOwnerUpdate:
 		return Request_ResourceOwnerUpdate_case
+	case *request_IntegrationOwnerUpdate:
+		return Request_IntegrationOwnerUpdate_case
 	default:
 		return Request_Request_not_set_case
 	}
@@ -779,7 +835,7 @@ type Request_builder struct {
 	// The original creator of the request. Inferred by the user's authenticated
 	// state.
 	//
-	// Format: `users/{user}`
+	// Format: `users/{user}` or `serviceaccounts/{service_account}`
 	Requester *string
 	// List of users set to review the request.
 	//
@@ -794,13 +850,14 @@ type Request_builder struct {
 	// The specific operation being requested. This field is immutable once set.
 
 	// Fields of oneof xxx_hidden_Request:
-	TeamUpdate          *RequestTeamUpdate
-	TeamCreate          *RequestTeamCreate
-	TeamDelete          *RequestTeamDelete
-	ResourceUpdate      *RequestResourceUpdate
-	TeamOwnerUpdate     *RequestTeamOwnerUpdate
-	GroupOwnerUpdate    *RequestGroupOwnerUpdate
-	ResourceOwnerUpdate *RequestResourceOwnerUpdate
+	TeamUpdate             *RequestTeamUpdate
+	TeamCreate             *RequestTeamCreate
+	TeamDelete             *RequestTeamDelete
+	ResourceUpdate         *RequestResourceUpdate
+	TeamOwnerUpdate        *RequestTeamOwnerUpdate
+	GroupOwnerUpdate       *RequestGroupOwnerUpdate
+	ResourceOwnerUpdate    *RequestResourceOwnerUpdate
+	IntegrationOwnerUpdate *RequestIntegrationOwnerUpdate
 	// -- end of xxx_hidden_Request
 	// Apply behavior can be used to control how this request is applied. The
 	// default requires the requester or an approver to apply manually after the
@@ -810,13 +867,19 @@ type Request_builder struct {
 	// Computed status of the request.
 	Status *RequestStatus
 	// Recommendations that this request was created to act on. May only be set
-	// when the request is created.
+	// by an admin, when the request is created.
 	//
 	// When the request is applied, any of these recommendations that are still
 	// open will be marked as applied.
 	//
 	// Format: `recommendations/{recommendation}`
 	Recommendations []string
+	// The tasks applying the request caused, such as creating an account for a
+	// user it gave access to in an integration where they have none. The request
+	// is applied, but its access waits on its open tasks.
+	//
+	// Format: `tasks/{task}`
+	Tasks []string
 }
 
 func (b0 Request_builder) Build() *Request {
@@ -824,25 +887,25 @@ func (b0 Request_builder) Build() *Request {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 14)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.Uri != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 14)
 		x.xxx_hidden_Uri = b.Uri
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
 	x.xxx_hidden_UpdateTime = b.UpdateTime
 	if b.DisplayName != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 14)
 		x.xxx_hidden_DisplayName = b.DisplayName
 	}
 	if b.Description != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 14)
 		x.xxx_hidden_Description = b.Description
 	}
 	if b.Requester != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 14)
 		x.xxx_hidden_Requester = b.Requester
 	}
 	x.xxx_hidden_Reviewers = b.Reviewers
@@ -867,16 +930,20 @@ func (b0 Request_builder) Build() *Request {
 	if b.ResourceOwnerUpdate != nil {
 		x.xxx_hidden_Request = &request_ResourceOwnerUpdate{b.ResourceOwnerUpdate}
 	}
+	if b.IntegrationOwnerUpdate != nil {
+		x.xxx_hidden_Request = &request_IntegrationOwnerUpdate{b.IntegrationOwnerUpdate}
+	}
 	if b.ApplyBehavior != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 14)
 		x.xxx_hidden_ApplyBehavior = *b.ApplyBehavior
 	}
 	if b.State != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 13)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 14)
 		x.xxx_hidden_State = *b.State
 	}
 	x.xxx_hidden_Status = b.Status
 	x.xxx_hidden_Recommendations = b.Recommendations
+	x.xxx_hidden_Tasks = b.Tasks
 	return m0
 }
 
@@ -919,7 +986,11 @@ type request_GroupOwnerUpdate struct {
 }
 
 type request_ResourceOwnerUpdate struct {
-	ResourceOwnerUpdate *RequestResourceOwnerUpdate `protobuf:"bytes,21,opt,name=resource_owner_update,json=resourceOwnerUpdate,oneof"` // (-- Additional request types can be added here as needed --)
+	ResourceOwnerUpdate *RequestResourceOwnerUpdate `protobuf:"bytes,21,opt,name=resource_owner_update,json=resourceOwnerUpdate,oneof"`
+}
+
+type request_IntegrationOwnerUpdate struct {
+	IntegrationOwnerUpdate *RequestIntegrationOwnerUpdate `protobuf:"bytes,23,opt,name=integration_owner_update,json=integrationOwnerUpdate,oneof"` // (-- Additional request types can be added here as needed --)
 }
 
 func (*request_TeamUpdate) isRequest_Request() {}
@@ -936,16 +1007,21 @@ func (*request_GroupOwnerUpdate) isRequest_Request() {}
 
 func (*request_ResourceOwnerUpdate) isRequest_Request() {}
 
+func (*request_IntegrationOwnerUpdate) isRequest_Request() {}
+
 type RequestStatus struct {
-	state                  protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_AppliedTime *timestamppb.Timestamp     `protobuf:"bytes,2,opt,name=applied_time,json=appliedTime"`
-	xxx_hidden_ClosedTime  *timestamppb.Timestamp     `protobuf:"bytes,4,opt,name=closed_time,json=closedTime"`
-	xxx_hidden_Approvers   *[]*RequestStatus_Approver `protobuf:"bytes,5,rep,name=approvers"`
-	xxx_hidden_Closer      *string                    `protobuf:"bytes,6,opt,name=closer"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                         protoimpl.MessageState     `protogen:"opaque.v1"`
+	xxx_hidden_AppliedTime        *timestamppb.Timestamp     `protobuf:"bytes,2,opt,name=applied_time,json=appliedTime"`
+	xxx_hidden_ClosedTime         *timestamppb.Timestamp     `protobuf:"bytes,4,opt,name=closed_time,json=closedTime"`
+	xxx_hidden_Approvers          *[]*RequestStatus_Approver `protobuf:"bytes,5,rep,name=approvers"`
+	xxx_hidden_Closer             *string                    `protobuf:"bytes,6,opt,name=closer"`
+	xxx_hidden_OpenTaskCount      int32                      `protobuf:"varint,7,opt,name=open_task_count,json=openTaskCount"`
+	xxx_hidden_CompletedTaskCount int32                      `protobuf:"varint,8,opt,name=completed_task_count,json=completedTaskCount"`
+	xxx_hidden_CancelledTaskCount int32                      `protobuf:"varint,9,opt,name=cancelled_task_count,json=cancelledTaskCount"`
+	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
+	XXX_presence                  [1]uint32
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
 }
 
 func (x *RequestStatus) Reset() {
@@ -1006,6 +1082,27 @@ func (x *RequestStatus) GetCloser() string {
 	return ""
 }
 
+func (x *RequestStatus) GetOpenTaskCount() int32 {
+	if x != nil {
+		return x.xxx_hidden_OpenTaskCount
+	}
+	return 0
+}
+
+func (x *RequestStatus) GetCompletedTaskCount() int32 {
+	if x != nil {
+		return x.xxx_hidden_CompletedTaskCount
+	}
+	return 0
+}
+
+func (x *RequestStatus) GetCancelledTaskCount() int32 {
+	if x != nil {
+		return x.xxx_hidden_CancelledTaskCount
+	}
+	return 0
+}
+
 func (x *RequestStatus) SetAppliedTime(v *timestamppb.Timestamp) {
 	x.xxx_hidden_AppliedTime = v
 }
@@ -1020,7 +1117,22 @@ func (x *RequestStatus) SetApprovers(v []*RequestStatus_Approver) {
 
 func (x *RequestStatus) SetCloser(v string) {
 	x.xxx_hidden_Closer = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+}
+
+func (x *RequestStatus) SetOpenTaskCount(v int32) {
+	x.xxx_hidden_OpenTaskCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 7)
+}
+
+func (x *RequestStatus) SetCompletedTaskCount(v int32) {
+	x.xxx_hidden_CompletedTaskCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+}
+
+func (x *RequestStatus) SetCancelledTaskCount(v int32) {
+	x.xxx_hidden_CancelledTaskCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
 }
 
 func (x *RequestStatus) HasAppliedTime() bool {
@@ -1044,6 +1156,27 @@ func (x *RequestStatus) HasCloser() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
+func (x *RequestStatus) HasOpenTaskCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *RequestStatus) HasCompletedTaskCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *RequestStatus) HasCancelledTaskCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
 func (x *RequestStatus) ClearAppliedTime() {
 	x.xxx_hidden_AppliedTime = nil
 }
@@ -1055,6 +1188,21 @@ func (x *RequestStatus) ClearClosedTime() {
 func (x *RequestStatus) ClearCloser() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_Closer = nil
+}
+
+func (x *RequestStatus) ClearOpenTaskCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_OpenTaskCount = 0
+}
+
+func (x *RequestStatus) ClearCompletedTaskCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_CompletedTaskCount = 0
+}
+
+func (x *RequestStatus) ClearCancelledTaskCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_CancelledTaskCount = 0
 }
 
 type RequestStatus_builder struct {
@@ -1073,6 +1221,13 @@ type RequestStatus_builder struct {
 	//
 	// Format: `users/{user}`
 	Closer *string
+	// The number of the request's tasks that are still open. An applied request
+	// with open tasks is applied, but its access waits on them.
+	OpenTaskCount *int32
+	// The number of the request's tasks that were completed.
+	CompletedTaskCount *int32
+	// The number of the request's tasks that were cancelled.
+	CancelledTaskCount *int32
 }
 
 func (b0 RequestStatus_builder) Build() *RequestStatus {
@@ -1083,8 +1238,20 @@ func (b0 RequestStatus_builder) Build() *RequestStatus {
 	x.xxx_hidden_ClosedTime = b.ClosedTime
 	x.xxx_hidden_Approvers = &b.Approvers
 	if b.Closer != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
 		x.xxx_hidden_Closer = b.Closer
+	}
+	if b.OpenTaskCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 7)
+		x.xxx_hidden_OpenTaskCount = *b.OpenTaskCount
+	}
+	if b.CompletedTaskCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		x.xxx_hidden_CompletedTaskCount = *b.CompletedTaskCount
+	}
+	if b.CancelledTaskCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		x.xxx_hidden_CancelledTaskCount = *b.CancelledTaskCount
 	}
 	return m0
 }
@@ -1587,8 +1754,8 @@ type RequestResourceUpdate_builder struct {
 	EntitlementsUpdate []*RequestResourceUpdate_Entitlement
 	// Subjects to delete from the resource.
 	//
-	// Format: `users/{user}`, `users/me`, `teams/{team}`, `groups/{group}`, or
-	// `integrations/{integration}/accounts/{account}`.
+	// Format: `users/{user}`, `users/me`, `teams/{team}`, `groups/{group}`,
+	// `resources/{resource}`, or `integrations/{integration}/accounts/{account}`.
 	EntitlementsDelete []string
 }
 
@@ -2343,10 +2510,11 @@ func (b0 EditRequestReviewersRequest_builder) Build() *EditRequestReviewersReque
 }
 
 type RequestEvent struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
-	xxx_hidden_CreateTime  *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
-	xxx_hidden_Event       isRequestEvent_Event   `protobuf_oneof:"event"`
+	state                  protoimpl.MessageState   `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                  `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_CreateTime  *timestamppb.Timestamp   `protobuf:"bytes,2,opt,name=create_time,json=createTime"`
+	xxx_hidden_Event       isRequestEvent_Event     `protobuf_oneof:"event"`
+	xxx_hidden_ViaOrigin   isRequestEvent_ViaOrigin `protobuf_oneof:"via_origin"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -2449,9 +2617,54 @@ func (x *RequestEvent) GetRemoveReviewer() *RequestEvent_RemoveReviewer {
 	return nil
 }
 
+func (x *RequestEvent) GetTaskOpen() *RequestEvent_TaskOpen {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Event.(*requestEvent_TaskOpen_); ok {
+			return x.TaskOpen
+		}
+	}
+	return nil
+}
+
+func (x *RequestEvent) GetTaskComplete() *RequestEvent_TaskComplete {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Event.(*requestEvent_TaskComplete_); ok {
+			return x.TaskComplete
+		}
+	}
+	return nil
+}
+
+func (x *RequestEvent) GetTaskCancel() *RequestEvent_TaskCancel {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Event.(*requestEvent_TaskCancel_); ok {
+			return x.TaskCancel
+		}
+	}
+	return nil
+}
+
+func (x *RequestEvent) GetMcpClient() string {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ViaOrigin.(*requestEvent_McpClient); ok {
+			return x.McpClient
+		}
+	}
+	return ""
+}
+
+func (x *RequestEvent) GetIntegration() string {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ViaOrigin.(*requestEvent_Integration); ok {
+			return x.Integration
+		}
+	}
+	return ""
+}
+
 func (x *RequestEvent) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
 }
 
 func (x *RequestEvent) SetCreateTime(v *timestamppb.Timestamp) {
@@ -2504,6 +2717,38 @@ func (x *RequestEvent) SetRemoveReviewer(v *RequestEvent_RemoveReviewer) {
 		return
 	}
 	x.xxx_hidden_Event = &requestEvent_RemoveReviewer_{v}
+}
+
+func (x *RequestEvent) SetTaskOpen(v *RequestEvent_TaskOpen) {
+	if v == nil {
+		x.xxx_hidden_Event = nil
+		return
+	}
+	x.xxx_hidden_Event = &requestEvent_TaskOpen_{v}
+}
+
+func (x *RequestEvent) SetTaskComplete(v *RequestEvent_TaskComplete) {
+	if v == nil {
+		x.xxx_hidden_Event = nil
+		return
+	}
+	x.xxx_hidden_Event = &requestEvent_TaskComplete_{v}
+}
+
+func (x *RequestEvent) SetTaskCancel(v *RequestEvent_TaskCancel) {
+	if v == nil {
+		x.xxx_hidden_Event = nil
+		return
+	}
+	x.xxx_hidden_Event = &requestEvent_TaskCancel_{v}
+}
+
+func (x *RequestEvent) SetMcpClient(v string) {
+	x.xxx_hidden_ViaOrigin = &requestEvent_McpClient{v}
+}
+
+func (x *RequestEvent) SetIntegration(v string) {
+	x.xxx_hidden_ViaOrigin = &requestEvent_Integration{v}
 }
 
 func (x *RequestEvent) HasName() bool {
@@ -2575,6 +2820,53 @@ func (x *RequestEvent) HasRemoveReviewer() bool {
 	return ok
 }
 
+func (x *RequestEvent) HasTaskOpen() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Event.(*requestEvent_TaskOpen_)
+	return ok
+}
+
+func (x *RequestEvent) HasTaskComplete() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Event.(*requestEvent_TaskComplete_)
+	return ok
+}
+
+func (x *RequestEvent) HasTaskCancel() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Event.(*requestEvent_TaskCancel_)
+	return ok
+}
+
+func (x *RequestEvent) HasViaOrigin() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ViaOrigin != nil
+}
+
+func (x *RequestEvent) HasMcpClient() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ViaOrigin.(*requestEvent_McpClient)
+	return ok
+}
+
+func (x *RequestEvent) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ViaOrigin.(*requestEvent_Integration)
+	return ok
+}
+
 func (x *RequestEvent) ClearName() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Name = nil
@@ -2624,6 +2916,40 @@ func (x *RequestEvent) ClearRemoveReviewer() {
 	}
 }
 
+func (x *RequestEvent) ClearTaskOpen() {
+	if _, ok := x.xxx_hidden_Event.(*requestEvent_TaskOpen_); ok {
+		x.xxx_hidden_Event = nil
+	}
+}
+
+func (x *RequestEvent) ClearTaskComplete() {
+	if _, ok := x.xxx_hidden_Event.(*requestEvent_TaskComplete_); ok {
+		x.xxx_hidden_Event = nil
+	}
+}
+
+func (x *RequestEvent) ClearTaskCancel() {
+	if _, ok := x.xxx_hidden_Event.(*requestEvent_TaskCancel_); ok {
+		x.xxx_hidden_Event = nil
+	}
+}
+
+func (x *RequestEvent) ClearViaOrigin() {
+	x.xxx_hidden_ViaOrigin = nil
+}
+
+func (x *RequestEvent) ClearMcpClient() {
+	if _, ok := x.xxx_hidden_ViaOrigin.(*requestEvent_McpClient); ok {
+		x.xxx_hidden_ViaOrigin = nil
+	}
+}
+
+func (x *RequestEvent) ClearIntegration() {
+	if _, ok := x.xxx_hidden_ViaOrigin.(*requestEvent_Integration); ok {
+		x.xxx_hidden_ViaOrigin = nil
+	}
+}
+
 const RequestEvent_Event_not_set_case case_RequestEvent_Event = 0
 const RequestEvent_Create_case case_RequestEvent_Event = 3
 const RequestEvent_Approve_case case_RequestEvent_Event = 4
@@ -2631,6 +2957,9 @@ const RequestEvent_Close_case case_RequestEvent_Event = 5
 const RequestEvent_Apply_case case_RequestEvent_Event = 6
 const RequestEvent_AddReviewer_case case_RequestEvent_Event = 8
 const RequestEvent_RemoveReviewer_case case_RequestEvent_Event = 9
+const RequestEvent_TaskOpen_case case_RequestEvent_Event = 12
+const RequestEvent_TaskComplete_case case_RequestEvent_Event = 13
+const RequestEvent_TaskCancel_case case_RequestEvent_Event = 14
 
 func (x *RequestEvent) WhichEvent() case_RequestEvent_Event {
 	if x == nil {
@@ -2649,8 +2978,32 @@ func (x *RequestEvent) WhichEvent() case_RequestEvent_Event {
 		return RequestEvent_AddReviewer_case
 	case *requestEvent_RemoveReviewer_:
 		return RequestEvent_RemoveReviewer_case
+	case *requestEvent_TaskOpen_:
+		return RequestEvent_TaskOpen_case
+	case *requestEvent_TaskComplete_:
+		return RequestEvent_TaskComplete_case
+	case *requestEvent_TaskCancel_:
+		return RequestEvent_TaskCancel_case
 	default:
 		return RequestEvent_Event_not_set_case
+	}
+}
+
+const RequestEvent_ViaOrigin_not_set_case case_RequestEvent_ViaOrigin = 0
+const RequestEvent_McpClient_case case_RequestEvent_ViaOrigin = 10
+const RequestEvent_Integration_case case_RequestEvent_ViaOrigin = 11
+
+func (x *RequestEvent) WhichViaOrigin() case_RequestEvent_ViaOrigin {
+	if x == nil {
+		return RequestEvent_ViaOrigin_not_set_case
+	}
+	switch x.xxx_hidden_ViaOrigin.(type) {
+	case *requestEvent_McpClient:
+		return RequestEvent_McpClient_case
+	case *requestEvent_Integration:
+		return RequestEvent_Integration_case
+	default:
+		return RequestEvent_ViaOrigin_not_set_case
 	}
 }
 
@@ -2668,7 +3021,23 @@ type RequestEvent_builder struct {
 	Apply          *RequestEvent_Apply
 	AddReviewer    *RequestEvent_AddReviewer
 	RemoveReviewer *RequestEvent_RemoveReviewer
+	TaskOpen       *RequestEvent_TaskOpen
+	TaskComplete   *RequestEvent_TaskComplete
+	TaskCancel     *RequestEvent_TaskCancel
 	// -- end of xxx_hidden_Event
+	// The client the event's user acted through. An event made in the web app or
+	// directly through the API leaves it unset.
+
+	// Fields of oneof xxx_hidden_ViaOrigin:
+	// The name of the MCP client (e.g. "Claude Code") the user acted through.
+	// This value is self-reported by the client.
+	McpClient *string
+	// The integration the user acted through, such as Slack when they
+	// approved the request from a Slack message.
+	//
+	// Format: `integrations/{integration}`
+	Integration *string
+	// -- end of xxx_hidden_ViaOrigin
 }
 
 func (b0 RequestEvent_builder) Build() *RequestEvent {
@@ -2676,7 +3045,7 @@ func (b0 RequestEvent_builder) Build() *RequestEvent {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
 		x.xxx_hidden_Name = b.Name
 	}
 	x.xxx_hidden_CreateTime = b.CreateTime
@@ -2698,12 +3067,37 @@ func (b0 RequestEvent_builder) Build() *RequestEvent {
 	if b.RemoveReviewer != nil {
 		x.xxx_hidden_Event = &requestEvent_RemoveReviewer_{b.RemoveReviewer}
 	}
+	if b.TaskOpen != nil {
+		x.xxx_hidden_Event = &requestEvent_TaskOpen_{b.TaskOpen}
+	}
+	if b.TaskComplete != nil {
+		x.xxx_hidden_Event = &requestEvent_TaskComplete_{b.TaskComplete}
+	}
+	if b.TaskCancel != nil {
+		x.xxx_hidden_Event = &requestEvent_TaskCancel_{b.TaskCancel}
+	}
+	if b.McpClient != nil {
+		x.xxx_hidden_ViaOrigin = &requestEvent_McpClient{*b.McpClient}
+	}
+	if b.Integration != nil {
+		x.xxx_hidden_ViaOrigin = &requestEvent_Integration{*b.Integration}
+	}
 	return m0
 }
 
 type case_RequestEvent_Event protoreflect.FieldNumber
 
 func (x case_RequestEvent_Event) String() string {
+	md := file_oblique_security_v1_requests_proto_msgTypes[13].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type case_RequestEvent_ViaOrigin protoreflect.FieldNumber
+
+func (x case_RequestEvent_ViaOrigin) String() string {
 	md := file_oblique_security_v1_requests_proto_msgTypes[13].Descriptor()
 	if x == 0 {
 		return "not set"
@@ -2739,6 +3133,18 @@ type requestEvent_RemoveReviewer_ struct {
 	RemoveReviewer *RequestEvent_RemoveReviewer `protobuf:"bytes,9,opt,name=remove_reviewer,json=removeReviewer,oneof"`
 }
 
+type requestEvent_TaskOpen_ struct {
+	TaskOpen *RequestEvent_TaskOpen `protobuf:"bytes,12,opt,name=task_open,json=taskOpen,oneof"`
+}
+
+type requestEvent_TaskComplete_ struct {
+	TaskComplete *RequestEvent_TaskComplete `protobuf:"bytes,13,opt,name=task_complete,json=taskComplete,oneof"`
+}
+
+type requestEvent_TaskCancel_ struct {
+	TaskCancel *RequestEvent_TaskCancel `protobuf:"bytes,14,opt,name=task_cancel,json=taskCancel,oneof"`
+}
+
 func (*requestEvent_Create_) isRequestEvent_Event() {}
 
 func (*requestEvent_Approve_) isRequestEvent_Event() {}
@@ -2750,6 +3156,34 @@ func (*requestEvent_Apply_) isRequestEvent_Event() {}
 func (*requestEvent_AddReviewer_) isRequestEvent_Event() {}
 
 func (*requestEvent_RemoveReviewer_) isRequestEvent_Event() {}
+
+func (*requestEvent_TaskOpen_) isRequestEvent_Event() {}
+
+func (*requestEvent_TaskComplete_) isRequestEvent_Event() {}
+
+func (*requestEvent_TaskCancel_) isRequestEvent_Event() {}
+
+type isRequestEvent_ViaOrigin interface {
+	isRequestEvent_ViaOrigin()
+}
+
+type requestEvent_McpClient struct {
+	// The name of the MCP client (e.g. "Claude Code") the user acted through.
+	// This value is self-reported by the client.
+	McpClient string `protobuf:"bytes,10,opt,name=mcp_client,json=mcpClient,oneof"`
+}
+
+type requestEvent_Integration struct {
+	// The integration the user acted through, such as Slack when they
+	// approved the request from a Slack message.
+	//
+	// Format: `integrations/{integration}`
+	Integration string `protobuf:"bytes,11,opt,name=integration,oneof"`
+}
+
+func (*requestEvent_McpClient) isRequestEvent_ViaOrigin() {}
+
+func (*requestEvent_Integration) isRequestEvent_ViaOrigin() {}
 
 // This message holds the preview of a request. What changes it will make to the
 // access of individual users and resources.
@@ -3204,14 +3638,14 @@ func (b0 RequestRoles_builder) Build() *RequestRoles {
 	return m0
 }
 
+// (-- api-linter: core::0133::request-id-field=disabled
+//
+//	aip.dev/not-precedent: The server always picks a request's name. --)
 type CreateRequestRequest struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Request     *Request               `protobuf:"bytes,1,opt,name=request"`
-	xxx_hidden_RequestId   *string                `protobuf:"bytes,2,opt,name=request_id,json=requestId"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Request *Request               `protobuf:"bytes,1,opt,name=request"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *CreateRequestRequest) Reset() {
@@ -3246,23 +3680,8 @@ func (x *CreateRequestRequest) GetRequest() *Request {
 	return nil
 }
 
-func (x *CreateRequestRequest) GetRequestId() string {
-	if x != nil {
-		if x.xxx_hidden_RequestId != nil {
-			return *x.xxx_hidden_RequestId
-		}
-		return ""
-	}
-	return ""
-}
-
 func (x *CreateRequestRequest) SetRequest(v *Request) {
 	x.xxx_hidden_Request = v
-}
-
-func (x *CreateRequestRequest) SetRequestId(v string) {
-	x.xxx_hidden_RequestId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
 }
 
 func (x *CreateRequestRequest) HasRequest() bool {
@@ -3272,20 +3691,8 @@ func (x *CreateRequestRequest) HasRequest() bool {
 	return x.xxx_hidden_Request != nil
 }
 
-func (x *CreateRequestRequest) HasRequestId() bool {
-	if x == nil {
-		return false
-	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
-}
-
 func (x *CreateRequestRequest) ClearRequest() {
 	x.xxx_hidden_Request = nil
-}
-
-func (x *CreateRequestRequest) ClearRequestId() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_RequestId = nil
 }
 
 type CreateRequestRequest_builder struct {
@@ -3293,13 +3700,6 @@ type CreateRequestRequest_builder struct {
 
 	// The request to create.
 	Request *Request
-	// ID of the request to create. This value should be 4-63 characters.
-	// Valid characters are `/[a-z][0-9]-/`.
-	//
-	// (-- api-linter: core::0155::request-id-format=disabled
-	//     aip.dev/not-precedent: Request is the name of the API object, it's
-	//     not a request ID as defined in AIP-155. --)
-	RequestId *string
 }
 
 func (b0 CreateRequestRequest_builder) Build() *CreateRequestRequest {
@@ -3307,10 +3707,6 @@ func (b0 CreateRequestRequest_builder) Build() *CreateRequestRequest {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Request = b.Request
-	if b.RequestId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_RequestId = b.RequestId
-	}
 	return m0
 }
 
@@ -3530,12 +3926,13 @@ type ListRequestsRequest_builder struct {
 	//
 	// The currently supported filters are:
 	//
-	// - `state = OPEN`
+	// - `state = "OPEN"`
 	// - `requester = "users/{user}"` or `requester = "users/me"`
 	// - `reviewer = "users/{user}"` or `reviewer = "users/me"`
 	// - `team = "teams/{team}"`
 	//
-	// State may be combined with requester, reviewer, or team. Valid states are:
+	// State can be used on its own or combined with requester, reviewer, or team.
+	// Valid states are:
 	//
 	// - `OPEN` (`OPEN` or `APPROVED`)
 	// - `APPROVED`
@@ -4484,6 +4881,7 @@ type SuggestedReviewers struct {
 	state                  protoimpl.MessageState          `protogen:"opaque.v1"`
 	xxx_hidden_Name        *string                         `protobuf:"bytes,1,opt,name=name"`
 	xxx_hidden_Reviewers   *[]*SuggestedReviewers_Reviewer `protobuf:"bytes,2,rep,name=reviewers"`
+	xxx_hidden_AnyUser     bool                            `protobuf:"varint,5,opt,name=any_user,json=anyUser"`
 	xxx_hidden_Requester   *string                         `protobuf:"bytes,4,opt,name=requester"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
@@ -4535,6 +4933,13 @@ func (x *SuggestedReviewers) GetReviewers() []*SuggestedReviewers_Reviewer {
 	return nil
 }
 
+func (x *SuggestedReviewers) GetAnyUser() bool {
+	if x != nil {
+		return x.xxx_hidden_AnyUser
+	}
+	return false
+}
+
 func (x *SuggestedReviewers) GetRequester() string {
 	if x != nil {
 		if x.xxx_hidden_Requester != nil {
@@ -4547,16 +4952,21 @@ func (x *SuggestedReviewers) GetRequester() string {
 
 func (x *SuggestedReviewers) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
 }
 
 func (x *SuggestedReviewers) SetReviewers(v []*SuggestedReviewers_Reviewer) {
 	x.xxx_hidden_Reviewers = &v
 }
 
+func (x *SuggestedReviewers) SetAnyUser(v bool) {
+	x.xxx_hidden_AnyUser = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
 func (x *SuggestedReviewers) SetRequester(v string) {
 	x.xxx_hidden_Requester = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
 }
 
 func (x *SuggestedReviewers) HasName() bool {
@@ -4566,11 +4976,18 @@ func (x *SuggestedReviewers) HasName() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
-func (x *SuggestedReviewers) HasRequester() bool {
+func (x *SuggestedReviewers) HasAnyUser() bool {
 	if x == nil {
 		return false
 	}
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *SuggestedReviewers) HasRequester() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
 func (x *SuggestedReviewers) ClearName() {
@@ -4578,8 +4995,13 @@ func (x *SuggestedReviewers) ClearName() {
 	x.xxx_hidden_Name = nil
 }
 
-func (x *SuggestedReviewers) ClearRequester() {
+func (x *SuggestedReviewers) ClearAnyUser() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_AnyUser = false
+}
+
+func (x *SuggestedReviewers) ClearRequester() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
 	x.xxx_hidden_Requester = nil
 }
 
@@ -4588,9 +5010,12 @@ type SuggestedReviewers_builder struct {
 
 	// Format: `requests/{request}/suggestedReviewers`
 	Name *string
-	// All users who can review the request to move it forward. This is not
-	// filtered by existing reviewers, or by the requestor.
+	// All users other than the requester who can review the request to move it
+	// forward. This is not filtered by existing reviewers.
 	Reviewers []*SuggestedReviewers_Reviewer
+	// Whether any user other than the requester can review the request, as well
+	// as the reviewers listed.
+	AnyUser *bool
 	// The user that created the request. For an existing request, this is the
 	// stored value, for previewed review, this is the user who's requesting a
 	// preview.
@@ -4604,12 +5029,16 @@ func (b0 SuggestedReviewers_builder) Build() *SuggestedReviewers {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
 		x.xxx_hidden_Name = b.Name
 	}
 	x.xxx_hidden_Reviewers = &b.Reviewers
+	if b.AnyUser != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_AnyUser = *b.AnyUser
+	}
 	if b.Requester != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
 		x.xxx_hidden_Requester = b.Requester
 	}
 	return m0
@@ -4949,6 +5378,122 @@ func (b0 RequestResourceOwnerUpdate_builder) Build() *RequestResourceOwnerUpdate
 	return m0
 }
 
+// Request to update the owners of an integration.
+type RequestIntegrationOwnerUpdate struct {
+	state                   protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Integration  *string                `protobuf:"bytes,1,opt,name=integration"`
+	xxx_hidden_OwnersCreate []string               `protobuf:"bytes,2,rep,name=owners_create,json=ownersCreate"`
+	xxx_hidden_OwnersDelete []string               `protobuf:"bytes,3,rep,name=owners_delete,json=ownersDelete"`
+	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
+	XXX_presence            [1]uint32
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *RequestIntegrationOwnerUpdate) Reset() {
+	*x = RequestIntegrationOwnerUpdate{}
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestIntegrationOwnerUpdate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestIntegrationOwnerUpdate) ProtoMessage() {}
+
+func (x *RequestIntegrationOwnerUpdate) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RequestIntegrationOwnerUpdate) GetIntegration() string {
+	if x != nil {
+		if x.xxx_hidden_Integration != nil {
+			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestIntegrationOwnerUpdate) GetOwnersCreate() []string {
+	if x != nil {
+		return x.xxx_hidden_OwnersCreate
+	}
+	return nil
+}
+
+func (x *RequestIntegrationOwnerUpdate) GetOwnersDelete() []string {
+	if x != nil {
+		return x.xxx_hidden_OwnersDelete
+	}
+	return nil
+}
+
+func (x *RequestIntegrationOwnerUpdate) SetIntegration(v string) {
+	x.xxx_hidden_Integration = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *RequestIntegrationOwnerUpdate) SetOwnersCreate(v []string) {
+	x.xxx_hidden_OwnersCreate = v
+}
+
+func (x *RequestIntegrationOwnerUpdate) SetOwnersDelete(v []string) {
+	x.xxx_hidden_OwnersDelete = v
+}
+
+func (x *RequestIntegrationOwnerUpdate) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RequestIntegrationOwnerUpdate) ClearIntegration() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Integration = nil
+}
+
+type RequestIntegrationOwnerUpdate_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The integration whose owners will be updated.
+	//
+	// Format: `integrations/{integration}`
+	Integration *string
+	// Owners to add to the integration.
+	//
+	// Format: `users/{user}`, `users/me`, `groups/{group}`, or `teams/{team}`.
+	OwnersCreate []string
+	// Owners to remove from the integration.
+	//
+	// Format: `users/{user}`, `users/me`, `groups/{group}`, or `teams/{team}`.
+	OwnersDelete []string
+}
+
+func (b0 RequestIntegrationOwnerUpdate_builder) Build() *RequestIntegrationOwnerUpdate {
+	m0 := &RequestIntegrationOwnerUpdate{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Integration != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Integration = b.Integration
+	}
+	x.xxx_hidden_OwnersCreate = b.OwnersCreate
+	x.xxx_hidden_OwnersDelete = b.OwnersDelete
+	return m0
+}
+
 type RequestStatus_Approver struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_User         *string                `protobuf:"bytes,1,opt,name=user"`
@@ -4961,7 +5506,7 @@ type RequestStatus_Approver struct {
 
 func (x *RequestStatus_Approver) Reset() {
 	*x = RequestStatus_Approver{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[36]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4973,7 +5518,7 @@ func (x *RequestStatus_Approver) String() string {
 func (*RequestStatus_Approver) ProtoMessage() {}
 
 func (x *RequestStatus_Approver) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[36]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5071,7 +5616,7 @@ type RequestResourceUpdate_Entitlement struct {
 
 func (x *RequestResourceUpdate_Entitlement) Reset() {
 	*x = RequestResourceUpdate_Entitlement{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[37]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5083,7 +5628,7 @@ func (x *RequestResourceUpdate_Entitlement) String() string {
 func (*RequestResourceUpdate_Entitlement) ProtoMessage() {}
 
 func (x *RequestResourceUpdate_Entitlement) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[37]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5270,12 +5815,17 @@ type RequestResourceUpdate_Entitlement_builder struct {
 	// The subject that will be granted access to the resource. An account
 	// subject holds the access itself, rather than the directory user behind
 	// it, and can only be referenced by an entitlement the integration
-	// reported. A user is accepted only by entitlements_update, for an
-	// entitlement recorded before access moved to accounts.
+	// reported. A resource subject is another resource of the same
+	// integration, such as a GitHub team granted a repository, and must be a
+	// kind of member the resource's `member_rules` name. A user is accepted
+	// by entitlements_create only when they have no account in the
+	// integration owning the resource, and the access is actuated once they
+	// have one. entitlements_update also accepts a user for an entitlement
+	// recorded before access moved to accounts.
 	//
-	// Format: `teams/{team}`, `groups/{group}`, or
-	// `integrations/{integration}/accounts/{account}`, and `users/{user}` or
-	// `users/me` on entitlements_update.
+	// Format: `teams/{team}`, `groups/{group}`, `resources/{resource}`,
+	// `integrations/{integration}/accounts/{account}`, `users/{user}`, or
+	// `users/me`.
 	Subject *string
 	// An expiration without expire_time, ttl, or unchanged_expiration implies
 	// an indefinite expiration. This version of expiry is slightly different
@@ -5336,7 +5886,7 @@ func (b0 RequestResourceUpdate_Entitlement_builder) Build() *RequestResourceUpda
 type case_RequestResourceUpdate_Entitlement_Expiration protoreflect.FieldNumber
 
 func (x case_RequestResourceUpdate_Entitlement_Expiration) String() string {
-	md := file_oblique_security_v1_requests_proto_msgTypes[37].Descriptor()
+	md := file_oblique_security_v1_requests_proto_msgTypes[38].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -5383,7 +5933,7 @@ type RequestEvent_Create struct {
 
 func (x *RequestEvent_Create) Reset() {
 	*x = RequestEvent_Create{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[38]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5395,7 +5945,7 @@ func (x *RequestEvent_Create) String() string {
 func (*RequestEvent_Create) ProtoMessage() {}
 
 func (x *RequestEvent_Create) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[38]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5438,7 +5988,7 @@ type RequestEvent_Create_builder struct {
 
 	// The user who created the request.
 	//
-	// Format: `users/{user}`
+	// Format: `users/{user}` or `serviceaccounts/{service_account}`
 	User *string
 }
 
@@ -5454,9 +6004,10 @@ func (b0 RequestEvent_Create_builder) Build() *RequestEvent_Create {
 }
 
 type RequestEvent_Approve struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_User        *string                `protobuf:"bytes,1,opt,name=user"`
-	xxx_hidden_Comment     *string                `protobuf:"bytes,2,opt,name=comment"`
+	state                  protoimpl.MessageState                   `protogen:"opaque.v1"`
+	xxx_hidden_User        *string                                  `protobuf:"bytes,1,opt,name=user"`
+	xxx_hidden_Comment     *string                                  `protobuf:"bytes,2,opt,name=comment"`
+	xxx_hidden_Policies    *[]*RequestEvent_Approve_ApprovingPolicy `protobuf:"bytes,3,rep,name=policies"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -5465,7 +6016,7 @@ type RequestEvent_Approve struct {
 
 func (x *RequestEvent_Approve) Reset() {
 	*x = RequestEvent_Approve{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[39]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5477,7 +6028,7 @@ func (x *RequestEvent_Approve) String() string {
 func (*RequestEvent_Approve) ProtoMessage() {}
 
 func (x *RequestEvent_Approve) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[39]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5508,14 +6059,27 @@ func (x *RequestEvent_Approve) GetComment() string {
 	return ""
 }
 
+func (x *RequestEvent_Approve) GetPolicies() []*RequestEvent_Approve_ApprovingPolicy {
+	if x != nil {
+		if x.xxx_hidden_Policies != nil {
+			return *x.xxx_hidden_Policies
+		}
+	}
+	return nil
+}
+
 func (x *RequestEvent_Approve) SetUser(v string) {
 	x.xxx_hidden_User = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
 }
 
 func (x *RequestEvent_Approve) SetComment(v string) {
 	x.xxx_hidden_Comment = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *RequestEvent_Approve) SetPolicies(v []*RequestEvent_Approve_ApprovingPolicy) {
+	x.xxx_hidden_Policies = &v
 }
 
 func (x *RequestEvent_Approve) HasUser() bool {
@@ -5551,6 +6115,9 @@ type RequestEvent_Approve_builder struct {
 	User *string
 	// An optional comment to include with the approval.
 	Comment *string
+	// The auto-approval policies Oblique approved the request under, when
+	// Oblique (`systems/internal`) approved it.
+	Policies []*RequestEvent_Approve_ApprovingPolicy
 }
 
 func (b0 RequestEvent_Approve_builder) Build() *RequestEvent_Approve {
@@ -5558,13 +6125,14 @@ func (b0 RequestEvent_Approve_builder) Build() *RequestEvent_Approve {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.User != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
 		x.xxx_hidden_User = b.User
 	}
 	if b.Comment != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
 		x.xxx_hidden_Comment = b.Comment
 	}
+	x.xxx_hidden_Policies = &b.Policies
 	return m0
 }
 
@@ -5580,7 +6148,7 @@ type RequestEvent_Close struct {
 
 func (x *RequestEvent_Close) Reset() {
 	*x = RequestEvent_Close{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[40]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5592,7 +6160,7 @@ func (x *RequestEvent_Close) String() string {
 func (*RequestEvent_Close) ProtoMessage() {}
 
 func (x *RequestEvent_Close) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[40]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5694,7 +6262,7 @@ type RequestEvent_Apply struct {
 
 func (x *RequestEvent_Apply) Reset() {
 	*x = RequestEvent_Apply{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[41]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5706,7 +6274,7 @@ func (x *RequestEvent_Apply) String() string {
 func (*RequestEvent_Apply) ProtoMessage() {}
 
 func (x *RequestEvent_Apply) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[41]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5776,7 +6344,7 @@ type RequestEvent_AddReviewer struct {
 
 func (x *RequestEvent_AddReviewer) Reset() {
 	*x = RequestEvent_AddReviewer{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[42]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5788,7 +6356,7 @@ func (x *RequestEvent_AddReviewer) String() string {
 func (*RequestEvent_AddReviewer) ProtoMessage() {}
 
 func (x *RequestEvent_AddReviewer) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[42]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5858,7 +6426,7 @@ type RequestEvent_AddReviewer_builder struct {
 
 	// The user who added a reviewer to the request.
 	//
-	// Format: `users/{user}`
+	// Format: `users/{user}` or `serviceaccounts/{service_account}`
 	User *string
 	// The user who was added as a reviewer.
 	//
@@ -5893,7 +6461,7 @@ type RequestEvent_RemoveReviewer struct {
 
 func (x *RequestEvent_RemoveReviewer) Reset() {
 	*x = RequestEvent_RemoveReviewer{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[43]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5905,7 +6473,7 @@ func (x *RequestEvent_RemoveReviewer) String() string {
 func (*RequestEvent_RemoveReviewer) ProtoMessage() {}
 
 func (x *RequestEvent_RemoveReviewer) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[43]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5998,22 +6566,817 @@ func (b0 RequestEvent_RemoveReviewer_builder) Build() *RequestEvent_RemoveReview
 	return m0
 }
 
-// A user is being granted access to a resource.
-type RequestPreview_Added struct {
+// Applying the request opened a task, such as creating an account, or
+// linked the request to an open one, and the request's access waits on it.
+type RequestEvent_TaskOpen struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_User        *string                `protobuf:"bytes,1,opt,name=user"`
-	xxx_hidden_Resource    *string                `protobuf:"bytes,2,opt,name=resource"`
-	xxx_hidden_ExpireTime  *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expire_time,json=expireTime"`
-	xxx_hidden_Roles       []string               `protobuf:"bytes,4,rep,name=roles"`
+	xxx_hidden_Task        *string                `protobuf:"bytes,2,opt,name=task"`
+	xxx_hidden_Subject     *string                `protobuf:"bytes,3,opt,name=subject"`
+	xxx_hidden_Integration *string                `protobuf:"bytes,4,opt,name=integration"`
+	xxx_hidden_Assignees   []string               `protobuf:"bytes,5,rep,name=assignees"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
 
+func (x *RequestEvent_TaskOpen) Reset() {
+	*x = RequestEvent_TaskOpen{}
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestEvent_TaskOpen) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestEvent_TaskOpen) ProtoMessage() {}
+
+func (x *RequestEvent_TaskOpen) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RequestEvent_TaskOpen) GetUser() string {
+	if x != nil {
+		if x.xxx_hidden_User != nil {
+			return *x.xxx_hidden_User
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskOpen) GetTask() string {
+	if x != nil {
+		if x.xxx_hidden_Task != nil {
+			return *x.xxx_hidden_Task
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskOpen) GetSubject() string {
+	if x != nil {
+		if x.xxx_hidden_Subject != nil {
+			return *x.xxx_hidden_Subject
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskOpen) GetIntegration() string {
+	if x != nil {
+		if x.xxx_hidden_Integration != nil {
+			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskOpen) GetAssignees() []string {
+	if x != nil {
+		return x.xxx_hidden_Assignees
+	}
+	return nil
+}
+
+func (x *RequestEvent_TaskOpen) SetUser(v string) {
+	x.xxx_hidden_User = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *RequestEvent_TaskOpen) SetTask(v string) {
+	x.xxx_hidden_Task = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *RequestEvent_TaskOpen) SetSubject(v string) {
+	x.xxx_hidden_Subject = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *RequestEvent_TaskOpen) SetIntegration(v string) {
+	x.xxx_hidden_Integration = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *RequestEvent_TaskOpen) SetAssignees(v []string) {
+	x.xxx_hidden_Assignees = v
+}
+
+func (x *RequestEvent_TaskOpen) HasUser() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RequestEvent_TaskOpen) HasTask() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RequestEvent_TaskOpen) HasSubject() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RequestEvent_TaskOpen) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RequestEvent_TaskOpen) ClearUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_User = nil
+}
+
+func (x *RequestEvent_TaskOpen) ClearTask() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Task = nil
+}
+
+func (x *RequestEvent_TaskOpen) ClearSubject() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Subject = nil
+}
+
+func (x *RequestEvent_TaskOpen) ClearIntegration() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Integration = nil
+}
+
+type RequestEvent_TaskOpen_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Always "systems/internal": Oblique opens tasks.
+	User *string
+	// The task.
+	//
+	// Format: `tasks/{task}`
+	Task *string
+	// The user the task is for.
+	//
+	// Format: `users/{user}`
+	Subject *string
+	// The integration the task is in.
+	//
+	// Format: `integrations/{integration}`
+	Integration *string
+	// The users who can work on the task: the owners of the integration, or
+	// the admins when the integration has no owners. It reflects the current
+	// owners, not the owners when the task was opened.
+	//
+	// Format: `users/{user}`
+	Assignees []string
+}
+
+func (b0 RequestEvent_TaskOpen_builder) Build() *RequestEvent_TaskOpen {
+	m0 := &RequestEvent_TaskOpen{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.User != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_User = b.User
+	}
+	if b.Task != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_Task = b.Task
+	}
+	if b.Subject != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_Subject = b.Subject
+	}
+	if b.Integration != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_Integration = b.Integration
+	}
+	x.xxx_hidden_Assignees = b.Assignees
+	return m0
+}
+
+// Oblique saw the change a task the request waits on asked for, such as the
+// account appearing in a sync.
+type RequestEvent_TaskComplete struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_User        *string                `protobuf:"bytes,1,opt,name=user"`
+	xxx_hidden_Task        *string                `protobuf:"bytes,2,opt,name=task"`
+	xxx_hidden_Subject     *string                `protobuf:"bytes,3,opt,name=subject"`
+	xxx_hidden_Integration *string                `protobuf:"bytes,4,opt,name=integration"`
+	xxx_hidden_Account     *string                `protobuf:"bytes,5,opt,name=account"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RequestEvent_TaskComplete) Reset() {
+	*x = RequestEvent_TaskComplete{}
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestEvent_TaskComplete) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestEvent_TaskComplete) ProtoMessage() {}
+
+func (x *RequestEvent_TaskComplete) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RequestEvent_TaskComplete) GetUser() string {
+	if x != nil {
+		if x.xxx_hidden_User != nil {
+			return *x.xxx_hidden_User
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskComplete) GetTask() string {
+	if x != nil {
+		if x.xxx_hidden_Task != nil {
+			return *x.xxx_hidden_Task
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskComplete) GetSubject() string {
+	if x != nil {
+		if x.xxx_hidden_Subject != nil {
+			return *x.xxx_hidden_Subject
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskComplete) GetIntegration() string {
+	if x != nil {
+		if x.xxx_hidden_Integration != nil {
+			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskComplete) GetAccount() string {
+	if x != nil {
+		if x.xxx_hidden_Account != nil {
+			return *x.xxx_hidden_Account
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskComplete) SetUser(v string) {
+	x.xxx_hidden_User = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *RequestEvent_TaskComplete) SetTask(v string) {
+	x.xxx_hidden_Task = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *RequestEvent_TaskComplete) SetSubject(v string) {
+	x.xxx_hidden_Subject = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *RequestEvent_TaskComplete) SetIntegration(v string) {
+	x.xxx_hidden_Integration = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *RequestEvent_TaskComplete) SetAccount(v string) {
+	x.xxx_hidden_Account = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *RequestEvent_TaskComplete) HasUser() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RequestEvent_TaskComplete) HasTask() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RequestEvent_TaskComplete) HasSubject() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RequestEvent_TaskComplete) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RequestEvent_TaskComplete) HasAccount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *RequestEvent_TaskComplete) ClearUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_User = nil
+}
+
+func (x *RequestEvent_TaskComplete) ClearTask() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Task = nil
+}
+
+func (x *RequestEvent_TaskComplete) ClearSubject() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Subject = nil
+}
+
+func (x *RequestEvent_TaskComplete) ClearIntegration() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Integration = nil
+}
+
+func (x *RequestEvent_TaskComplete) ClearAccount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_Account = nil
+}
+
+type RequestEvent_TaskComplete_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Always "systems/internal": Oblique completes tasks.
+	User *string
+	// The task.
+	//
+	// Format: `tasks/{task}`
+	Task *string
+	// The user the task was for.
+	//
+	// Format: `users/{user}`
+	Subject *string
+	// The integration the task was in.
+	//
+	// Format: `integrations/{integration}`
+	Integration *string
+	// The account that completed the task.
+	//
+	// Format: `integrations/{integration}/accounts/{account}`
+	Account *string
+}
+
+func (b0 RequestEvent_TaskComplete_builder) Build() *RequestEvent_TaskComplete {
+	m0 := &RequestEvent_TaskComplete{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.User != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_User = b.User
+	}
+	if b.Task != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_Task = b.Task
+	}
+	if b.Subject != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_Subject = b.Subject
+	}
+	if b.Integration != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_Integration = b.Integration
+	}
+	if b.Account != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_Account = b.Account
+	}
+	return m0
+}
+
+// A task the request waits on was cancelled.
+type RequestEvent_TaskCancel struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_User        *string                `protobuf:"bytes,1,opt,name=user"`
+	xxx_hidden_Task        *string                `protobuf:"bytes,2,opt,name=task"`
+	xxx_hidden_Subject     *string                `protobuf:"bytes,3,opt,name=subject"`
+	xxx_hidden_Integration *string                `protobuf:"bytes,4,opt,name=integration"`
+	xxx_hidden_Reason      *string                `protobuf:"bytes,5,opt,name=reason"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RequestEvent_TaskCancel) Reset() {
+	*x = RequestEvent_TaskCancel{}
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestEvent_TaskCancel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestEvent_TaskCancel) ProtoMessage() {}
+
+func (x *RequestEvent_TaskCancel) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RequestEvent_TaskCancel) GetUser() string {
+	if x != nil {
+		if x.xxx_hidden_User != nil {
+			return *x.xxx_hidden_User
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskCancel) GetTask() string {
+	if x != nil {
+		if x.xxx_hidden_Task != nil {
+			return *x.xxx_hidden_Task
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskCancel) GetSubject() string {
+	if x != nil {
+		if x.xxx_hidden_Subject != nil {
+			return *x.xxx_hidden_Subject
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskCancel) GetIntegration() string {
+	if x != nil {
+		if x.xxx_hidden_Integration != nil {
+			return *x.xxx_hidden_Integration
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskCancel) GetReason() string {
+	if x != nil {
+		if x.xxx_hidden_Reason != nil {
+			return *x.xxx_hidden_Reason
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_TaskCancel) SetUser(v string) {
+	x.xxx_hidden_User = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *RequestEvent_TaskCancel) SetTask(v string) {
+	x.xxx_hidden_Task = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *RequestEvent_TaskCancel) SetSubject(v string) {
+	x.xxx_hidden_Subject = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *RequestEvent_TaskCancel) SetIntegration(v string) {
+	x.xxx_hidden_Integration = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *RequestEvent_TaskCancel) SetReason(v string) {
+	x.xxx_hidden_Reason = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *RequestEvent_TaskCancel) HasUser() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RequestEvent_TaskCancel) HasTask() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RequestEvent_TaskCancel) HasSubject() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RequestEvent_TaskCancel) HasIntegration() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RequestEvent_TaskCancel) HasReason() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *RequestEvent_TaskCancel) ClearUser() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_User = nil
+}
+
+func (x *RequestEvent_TaskCancel) ClearTask() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Task = nil
+}
+
+func (x *RequestEvent_TaskCancel) ClearSubject() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Subject = nil
+}
+
+func (x *RequestEvent_TaskCancel) ClearIntegration() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Integration = nil
+}
+
+func (x *RequestEvent_TaskCancel) ClearReason() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_Reason = nil
+}
+
+type RequestEvent_TaskCancel_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The user who cancelled the task, or "systems/internal" when Oblique
+	// cancelled it because its change was no longer needed.
+	//
+	// Format: `users/{user}` or `systems/internal`
+	User *string
+	// The task.
+	//
+	// Format: `tasks/{task}`
+	Task *string
+	// The user the task was for.
+	//
+	// Format: `users/{user}`
+	Subject *string
+	// The integration the task was in.
+	//
+	// Format: `integrations/{integration}`
+	Integration *string
+	// Why the user cancelled the task. Empty when they gave no reason, and
+	// when Oblique cancelled it.
+	Reason *string
+}
+
+func (b0 RequestEvent_TaskCancel_builder) Build() *RequestEvent_TaskCancel {
+	m0 := &RequestEvent_TaskCancel{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.User != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_User = b.User
+	}
+	if b.Task != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_Task = b.Task
+	}
+	if b.Subject != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_Subject = b.Subject
+	}
+	if b.Integration != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_Integration = b.Integration
+	}
+	if b.Reason != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_Reason = b.Reason
+	}
+	return m0
+}
+
+// A policy that let Oblique approve the request without review.
+type RequestEvent_Approve_ApprovingPolicy struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Policy      *string                `protobuf:"bytes,1,opt,name=policy"`
+	xxx_hidden_DisplayName *string                `protobuf:"bytes,2,opt,name=display_name,json=displayName"`
+	xxx_hidden_Evaluations []string               `protobuf:"bytes,3,rep,name=evaluations"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) Reset() {
+	*x = RequestEvent_Approve_ApprovingPolicy{}
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestEvent_Approve_ApprovingPolicy) ProtoMessage() {}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) ProtoReflect() protoreflect.Message {
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) GetPolicy() string {
+	if x != nil {
+		if x.xxx_hidden_Policy != nil {
+			return *x.xxx_hidden_Policy
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) GetDisplayName() string {
+	if x != nil {
+		if x.xxx_hidden_DisplayName != nil {
+			return *x.xxx_hidden_DisplayName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) GetEvaluations() []string {
+	if x != nil {
+		return x.xxx_hidden_Evaluations
+	}
+	return nil
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) SetPolicy(v string) {
+	x.xxx_hidden_Policy = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) SetDisplayName(v string) {
+	x.xxx_hidden_DisplayName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) SetEvaluations(v []string) {
+	x.xxx_hidden_Evaluations = v
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) HasPolicy() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) HasDisplayName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) ClearPolicy() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Policy = nil
+}
+
+func (x *RequestEvent_Approve_ApprovingPolicy) ClearDisplayName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_DisplayName = nil
+}
+
+type RequestEvent_Approve_ApprovingPolicy_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// The policy.
+	//
+	// Format: `policies/{policy}`
+	Policy *string
+	// The policy's display name, so the request can name the policy without
+	// fetching it.
+	DisplayName *string
+	// The policy's passing evaluations the approval rests on, one for each
+	// grantee the policy covered.
+	//
+	// Format: `requests/{request}/policyEvaluations/{policy_evaluation}`
+	Evaluations []string
+}
+
+func (b0 RequestEvent_Approve_ApprovingPolicy_builder) Build() *RequestEvent_Approve_ApprovingPolicy {
+	m0 := &RequestEvent_Approve_ApprovingPolicy{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Policy != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Policy = b.Policy
+	}
+	if b.DisplayName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_DisplayName = b.DisplayName
+	}
+	x.xxx_hidden_Evaluations = b.Evaluations
+	return m0
+}
+
+// A user is being granted access to a resource.
+type RequestPreview_Added struct {
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_User           *string                `protobuf:"bytes,1,opt,name=user"`
+	xxx_hidden_Resource       *string                `protobuf:"bytes,2,opt,name=resource"`
+	xxx_hidden_ExpireTime     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expire_time,json=expireTime"`
+	xxx_hidden_Roles          []string               `protobuf:"bytes,4,rep,name=roles"`
+	xxx_hidden_AccountMissing bool                   `protobuf:"varint,5,opt,name=account_missing,json=accountMissing"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
 func (x *RequestPreview_Added) Reset() {
 	*x = RequestPreview_Added{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[44]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6025,7 +7388,7 @@ func (x *RequestPreview_Added) String() string {
 func (*RequestPreview_Added) ProtoMessage() {}
 
 func (x *RequestPreview_Added) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[44]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6070,14 +7433,21 @@ func (x *RequestPreview_Added) GetRoles() []string {
 	return nil
 }
 
+func (x *RequestPreview_Added) GetAccountMissing() bool {
+	if x != nil {
+		return x.xxx_hidden_AccountMissing
+	}
+	return false
+}
+
 func (x *RequestPreview_Added) SetUser(v string) {
 	x.xxx_hidden_User = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
 }
 
 func (x *RequestPreview_Added) SetResource(v string) {
 	x.xxx_hidden_Resource = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
 }
 
 func (x *RequestPreview_Added) SetExpireTime(v *timestamppb.Timestamp) {
@@ -6086,6 +7456,11 @@ func (x *RequestPreview_Added) SetExpireTime(v *timestamppb.Timestamp) {
 
 func (x *RequestPreview_Added) SetRoles(v []string) {
 	x.xxx_hidden_Roles = v
+}
+
+func (x *RequestPreview_Added) SetAccountMissing(v bool) {
+	x.xxx_hidden_AccountMissing = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
 }
 
 func (x *RequestPreview_Added) HasUser() bool {
@@ -6109,6 +7484,13 @@ func (x *RequestPreview_Added) HasExpireTime() bool {
 	return x.xxx_hidden_ExpireTime != nil
 }
 
+func (x *RequestPreview_Added) HasAccountMissing() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
 func (x *RequestPreview_Added) ClearUser() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_User = nil
@@ -6121,6 +7503,11 @@ func (x *RequestPreview_Added) ClearResource() {
 
 func (x *RequestPreview_Added) ClearExpireTime() {
 	x.xxx_hidden_ExpireTime = nil
+}
+
+func (x *RequestPreview_Added) ClearAccountMissing() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_AccountMissing = false
 }
 
 type RequestPreview_Added_builder struct {
@@ -6141,6 +7528,9 @@ type RequestPreview_Added_builder struct {
 	//
 	// Format: `integrations/{integration}/roles/{role}`
 	Roles []string
+	// The user has no account in the integration that owns the resource, so
+	// the access can't be actuated until they do.
+	AccountMissing *bool
 }
 
 func (b0 RequestPreview_Added_builder) Build() *RequestPreview_Added {
@@ -6148,15 +7538,19 @@ func (b0 RequestPreview_Added_builder) Build() *RequestPreview_Added {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.User != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
 		x.xxx_hidden_User = b.User
 	}
 	if b.Resource != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
 		x.xxx_hidden_Resource = b.Resource
 	}
 	x.xxx_hidden_ExpireTime = b.ExpireTime
 	x.xxx_hidden_Roles = b.Roles
+	if b.AccountMissing != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_AccountMissing = *b.AccountMissing
+	}
 	return m0
 }
 
@@ -6173,7 +7567,7 @@ type RequestPreview_Removed struct {
 
 func (x *RequestPreview_Removed) Reset() {
 	*x = RequestPreview_Removed{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[45]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6185,7 +7579,7 @@ func (x *RequestPreview_Removed) String() string {
 func (*RequestPreview_Removed) ProtoMessage() {}
 
 func (x *RequestPreview_Removed) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[45]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6282,22 +7676,23 @@ func (b0 RequestPreview_Removed_builder) Build() *RequestPreview_Removed {
 // access's expiry will be extended or shortened, or when the roles the user
 // holds on the resource will change.
 type RequestPreview_Changed struct {
-	state                    protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_User          *string                `protobuf:"bytes,1,opt,name=user"`
-	xxx_hidden_Resource      *string                `protobuf:"bytes,2,opt,name=resource"`
-	xxx_hidden_OldExpireTime *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=old_expire_time,json=oldExpireTime"`
-	xxx_hidden_ExpireTime    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=expire_time,json=expireTime"`
-	xxx_hidden_Roles         []string               `protobuf:"bytes,5,rep,name=roles"`
-	xxx_hidden_OldRoles      []string               `protobuf:"bytes,6,rep,name=old_roles,json=oldRoles"`
-	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
-	XXX_presence             [1]uint32
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_User           *string                `protobuf:"bytes,1,opt,name=user"`
+	xxx_hidden_Resource       *string                `protobuf:"bytes,2,opt,name=resource"`
+	xxx_hidden_OldExpireTime  *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=old_expire_time,json=oldExpireTime"`
+	xxx_hidden_ExpireTime     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=expire_time,json=expireTime"`
+	xxx_hidden_Roles          []string               `protobuf:"bytes,5,rep,name=roles"`
+	xxx_hidden_OldRoles       []string               `protobuf:"bytes,6,rep,name=old_roles,json=oldRoles"`
+	xxx_hidden_AccountMissing bool                   `protobuf:"varint,7,opt,name=account_missing,json=accountMissing"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *RequestPreview_Changed) Reset() {
 	*x = RequestPreview_Changed{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[46]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6309,7 +7704,7 @@ func (x *RequestPreview_Changed) String() string {
 func (*RequestPreview_Changed) ProtoMessage() {}
 
 func (x *RequestPreview_Changed) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[46]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6368,14 +7763,21 @@ func (x *RequestPreview_Changed) GetOldRoles() []string {
 	return nil
 }
 
+func (x *RequestPreview_Changed) GetAccountMissing() bool {
+	if x != nil {
+		return x.xxx_hidden_AccountMissing
+	}
+	return false
+}
+
 func (x *RequestPreview_Changed) SetUser(v string) {
 	x.xxx_hidden_User = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
 }
 
 func (x *RequestPreview_Changed) SetResource(v string) {
 	x.xxx_hidden_Resource = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
 }
 
 func (x *RequestPreview_Changed) SetOldExpireTime(v *timestamppb.Timestamp) {
@@ -6392,6 +7794,11 @@ func (x *RequestPreview_Changed) SetRoles(v []string) {
 
 func (x *RequestPreview_Changed) SetOldRoles(v []string) {
 	x.xxx_hidden_OldRoles = v
+}
+
+func (x *RequestPreview_Changed) SetAccountMissing(v bool) {
+	x.xxx_hidden_AccountMissing = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
 }
 
 func (x *RequestPreview_Changed) HasUser() bool {
@@ -6422,6 +7829,13 @@ func (x *RequestPreview_Changed) HasExpireTime() bool {
 	return x.xxx_hidden_ExpireTime != nil
 }
 
+func (x *RequestPreview_Changed) HasAccountMissing() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
 func (x *RequestPreview_Changed) ClearUser() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_User = nil
@@ -6438,6 +7852,11 @@ func (x *RequestPreview_Changed) ClearOldExpireTime() {
 
 func (x *RequestPreview_Changed) ClearExpireTime() {
 	x.xxx_hidden_ExpireTime = nil
+}
+
+func (x *RequestPreview_Changed) ClearAccountMissing() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_AccountMissing = false
 }
 
 type RequestPreview_Changed_builder struct {
@@ -6460,6 +7879,9 @@ type RequestPreview_Changed_builder struct {
 	// The roles the user will hold on the resource once the request is
 	// applied. Compare against old_roles to report the diff.
 	//
+	// A user can hold access to the same resource through multiple
+	// entitlements with different roles, so they're all listed here.
+	//
 	// Names only the roles the resource's integration has synced into its
 	// role catalog.
 	//
@@ -6470,6 +7892,9 @@ type RequestPreview_Changed_builder struct {
 	//
 	// Format: `integrations/{integration}/roles/{role}`
 	OldRoles []string
+	// The user has no account in the integration that owns the resource, so
+	// the access can't be actuated until they do.
+	AccountMissing *bool
 }
 
 func (b0 RequestPreview_Changed_builder) Build() *RequestPreview_Changed {
@@ -6477,17 +7902,21 @@ func (b0 RequestPreview_Changed_builder) Build() *RequestPreview_Changed {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.User != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
 		x.xxx_hidden_User = b.User
 	}
 	if b.Resource != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
 		x.xxx_hidden_Resource = b.Resource
 	}
 	x.xxx_hidden_OldExpireTime = b.OldExpireTime
 	x.xxx_hidden_ExpireTime = b.ExpireTime
 	x.xxx_hidden_Roles = b.Roles
 	x.xxx_hidden_OldRoles = b.OldRoles
+	if b.AccountMissing != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		x.xxx_hidden_AccountMissing = *b.AccountMissing
+	}
 	return m0
 }
 
@@ -6504,7 +7933,7 @@ type RequestPreview_Unchanged struct {
 
 func (x *RequestPreview_Unchanged) Reset() {
 	*x = RequestPreview_Unchanged{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[47]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6516,7 +7945,7 @@ func (x *RequestPreview_Unchanged) String() string {
 func (*RequestPreview_Unchanged) ProtoMessage() {}
 
 func (x *RequestPreview_Unchanged) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[47]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6609,8 +8038,9 @@ func (b0 RequestPreview_Unchanged_builder) Build() *RequestPreview_Unchanged {
 	return m0
 }
 
-// Summary of a team membership update: the team's member count as it is now
-// and as it will be once the request is applied.
+// Summary of a team create or membership update: the team's member count
+// as it is now and as it will be once the request is applied. A new team's
+// previous count is 0.
 type RequestPreview_MemberCountChange struct {
 	state                          protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_PreviousMemberCount int32                  `protobuf:"varint,1,opt,name=previous_member_count,json=previousMemberCount"`
@@ -6623,7 +8053,7 @@ type RequestPreview_MemberCountChange struct {
 
 func (x *RequestPreview_MemberCountChange) Reset() {
 	*x = RequestPreview_MemberCountChange{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[48]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6635,7 +8065,7 @@ func (x *RequestPreview_MemberCountChange) String() string {
 func (*RequestPreview_MemberCountChange) ProtoMessage() {}
 
 func (x *RequestPreview_MemberCountChange) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[48]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6728,7 +8158,7 @@ type SuggestedReviewers_Reviewer struct {
 
 func (x *SuggestedReviewers_Reviewer) Reset() {
 	*x = SuggestedReviewers_Reviewer{}
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[49]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6740,7 +8170,7 @@ func (x *SuggestedReviewers_Reviewer) String() string {
 func (*SuggestedReviewers_Reviewer) ProtoMessage() {}
 
 func (x *SuggestedReviewers_Reviewer) ProtoReflect() protoreflect.Message {
-	mi := &file_oblique_security_v1_requests_proto_msgTypes[49]
+	mi := &file_oblique_security_v1_requests_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6831,7 +8261,7 @@ var File_oblique_security_v1_requests_proto protoreflect.FileDescriptor
 
 const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\n" +
-	"\"oblique/security/v1/requests.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1egoogle/protobuf/duration.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf6\v\n" +
+	"\"oblique/security/v1/requests.proto\x12\x13oblique.security.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1egoogle/protobuf/duration.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x93\r\n" +
 	"\aRequest\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12\x15\n" +
 	"\x03uri\x18\x16 \x01(\tB\x03\xe0A\x03R\x03uri\x12@\n" +
@@ -6840,9 +8270,9 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\vupdate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime\x12&\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12%\n" +
-	"\vdescription\x18\x03 \x01(\tB\x03\xe0A\x01R\vdescription\x12>\n" +
-	"\trequester\x18\x06 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\trequester\x12>\n" +
+	"\vdescription\x18\x03 \x01(\tB\x03\xe0A\x01R\vdescription\x12'\n" +
+	"\trequester\x18\x06 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
+	"\x01*R\trequester\x12>\n" +
 	"\treviewers\x18\a \x03(\tB \xe0A\x01\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\treviewers\x12I\n" +
 	"\vteam_update\x18\t \x01(\v2&.oblique.security.v1.RequestTeamUpdateH\x00R\n" +
@@ -6855,35 +8285,41 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\x0fresource_update\x18\r \x01(\v2*.oblique.security.v1.RequestResourceUpdateH\x00R\x0eresourceUpdate\x12Y\n" +
 	"\x11team_owner_update\x18\x10 \x01(\v2+.oblique.security.v1.RequestTeamOwnerUpdateH\x00R\x0fteamOwnerUpdate\x12\\\n" +
 	"\x12group_owner_update\x18\x11 \x01(\v2,.oblique.security.v1.RequestGroupOwnerUpdateH\x00R\x10groupOwnerUpdate\x12e\n" +
-	"\x15resource_owner_update\x18\x15 \x01(\v2/.oblique.security.v1.RequestResourceOwnerUpdateH\x00R\x13resourceOwnerUpdate\x12V\n" +
+	"\x15resource_owner_update\x18\x15 \x01(\v2/.oblique.security.v1.RequestResourceOwnerUpdateH\x00R\x13resourceOwnerUpdate\x12n\n" +
+	"\x18integration_owner_update\x18\x17 \x01(\v22.oblique.security.v1.RequestIntegrationOwnerUpdateH\x00R\x16integrationOwnerUpdate\x12V\n" +
 	"\x0eapply_behavior\x18\f \x01(\x0e2*.oblique.security.v1.Request.ApplyBehaviorB\x03\xe0A\x01R\rapplyBehavior\x12=\n" +
 	"\x05state\x18\b \x01(\x0e2\".oblique.security.v1.Request.StateB\x03\xe0A\x03R\x05state\x12?\n" +
 	"\x06status\x18\v \x01(\v2\".oblique.security.v1.RequestStatusB\x03\xe0A\x03R\x06status\x12T\n" +
 	"\x0frecommendations\x18\x13 \x03(\tB*\xe0A\x01\xfaA$\n" +
-	"\"oblique.security.v1/RecommendationR\x0frecommendations\">\n" +
+	"\"oblique.security.v1/RecommendationR\x0frecommendations\x126\n" +
+	"\x05tasks\x18\x18 \x03(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/TaskR\x05tasks\">\n" +
 	"\rApplyBehavior\x12\x1e\n" +
 	"\x1aAPPLY_BEHAVIOR_UNSPECIFIED\x10\x00\x12\r\n" +
-	"\tAUTOMATIC\x10\x01\"O\n" +
+	"\tAUTOMATIC\x10\x01\"[\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\b\n" +
 	"\x04OPEN\x10\x01\x12\f\n" +
 	"\bAPPROVED\x10\x06\x12\v\n" +
 	"\aAPPLIED\x10\x02\x12\n" +
 	"\n" +
-	"\x06CLOSED\x10\x03:4\xeaA1\n" +
+	"\x06CLOSED\x10\x03\"\x04\b\x04\x10\x04\"\x04\b\x05\x10\x05:4\xeaA1\n" +
 	"\x1boblique.security.v1/Request\x12\x12requests/{request}B\t\n" +
-	"\arequestJ\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x12\x10\x13\"\xa8\x03\n" +
+	"\arequestJ\x04\b\x0e\x10\x0fJ\x04\b\x0f\x10\x10J\x04\b\x12\x10\x13\"\xc9\x04\n" +
 	"\rRequestStatus\x12B\n" +
 	"\fapplied_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\vappliedTime\x12@\n" +
 	"\vclosed_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"closedTime\x12N\n" +
 	"\tapprovers\x18\x05 \x03(\v2+.oblique.security.v1.RequestStatus.ApproverB\x03\xe0A\x03R\tapprovers\x128\n" +
 	"\x06closer\x18\x06 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x06closer\x1a\x86\x01\n" +
+	"\x18oblique.security.v1/UserR\x06closer\x12+\n" +
+	"\x0fopen_task_count\x18\a \x01(\x05B\x03\xe0A\x03R\ropenTaskCount\x125\n" +
+	"\x14completed_task_count\x18\b \x01(\x05B\x03\xe0A\x03R\x12completedTaskCount\x125\n" +
+	"\x14cancelled_task_count\x18\t \x01(\x05B\x03\xe0A\x03R\x12cancelledTaskCount\x1a\x86\x01\n" +
 	"\bApprover\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12D\n" +
-	"\rapproved_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\fapprovedTime\"\xdb\x01\n" +
+	"\rapproved_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\fapprovedTimeJ\x04\b\x01\x10\x02\"\xdb\x01\n" +
 	"\x11RequestTeamUpdate\x124\n" +
 	"\x04team\x18\x01 \x01(\tB \xe0A\x02\xfaA\x1a\n" +
 	"\x18oblique.security.v1/TeamR\x04team\x12G\n" +
@@ -6955,7 +8391,7 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\radd_reviewers\x18\x02 \x03(\tB \xe0A\x01\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\faddReviewers\x12K\n" +
 	"\x10remove_reviewers\x18\x03 \x03(\tB \xe0A\x01\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x0fremoveReviewers\"\xc8\t\n" +
+	"\x18oblique.security.v1/UserR\x0fremoveReviewers\"\xa1\x15\n" +
 	"\fRequestEvent\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12@\n" +
 	"\vcreate_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
@@ -6965,39 +8401,90 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\x05close\x18\x05 \x01(\v2'.oblique.security.v1.RequestEvent.CloseH\x00R\x05close\x12?\n" +
 	"\x05apply\x18\x06 \x01(\v2'.oblique.security.v1.RequestEvent.ApplyH\x00R\x05apply\x12R\n" +
 	"\fadd_reviewer\x18\b \x01(\v2-.oblique.security.v1.RequestEvent.AddReviewerH\x00R\vaddReviewer\x12[\n" +
-	"\x0fremove_reviewer\x18\t \x01(\v20.oblique.security.v1.RequestEvent.RemoveReviewerH\x00R\x0eremoveReviewer\x1a>\n" +
-	"\x06Create\x124\n" +
-	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04user\x1a^\n" +
+	"\x0fremove_reviewer\x18\t \x01(\v20.oblique.security.v1.RequestEvent.RemoveReviewerH\x00R\x0eremoveReviewer\x12I\n" +
+	"\ttask_open\x18\f \x01(\v2*.oblique.security.v1.RequestEvent.TaskOpenH\x00R\btaskOpen\x12U\n" +
+	"\rtask_complete\x18\r \x01(\v2..oblique.security.v1.RequestEvent.TaskCompleteH\x00R\ftaskComplete\x12O\n" +
+	"\vtask_cancel\x18\x0e \x01(\v2,.oblique.security.v1.RequestEvent.TaskCancelH\x00R\n" +
+	"taskCancel\x12$\n" +
+	"\n" +
+	"mcp_client\x18\n" +
+	" \x01(\tB\x03\xe0A\x03H\x01R\tmcpClient\x12K\n" +
+	"\vintegration\x18\v \x01(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationH\x01R\vintegration\x1a'\n" +
+	"\x06Create\x12\x1d\n" +
+	"\x04user\x18\x01 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
+	"\x01*R\x04user\x1a\x89\x03\n" +
 	"\aApprove\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12\x1d\n" +
-	"\acomment\x18\x02 \x01(\tB\x03\xe0A\x03R\acomment\x1a\\\n" +
+	"\acomment\x18\x02 \x01(\tB\x03\xe0A\x03R\acomment\x12Z\n" +
+	"\bpolicies\x18\x03 \x03(\v29.oblique.security.v1.RequestEvent.Approve.ApprovingPolicyB\x03\xe0A\x03R\bpolicies\x1a\xcc\x01\n" +
+	"\x0fApprovingPolicy\x12:\n" +
+	"\x06policy\x18\x01 \x01(\tB\"\xe0A\x03\xfaA\x1c\n" +
+	"\x1aoblique.security.v1/PolicyR\x06policy\x12&\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x03\xe0A\x03R\vdisplayName\x12U\n" +
+	"\vevaluations\x18\x03 \x03(\tB3\xe0A\x03\xfaA-\n" +
+	"+oblique.security.v1/RequestPolicyEvaluationR\vevaluations\x1a\\\n" +
 	"\x05Close\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12\x1d\n" +
 	"\acomment\x18\x02 \x01(\tB\x03\xe0A\x03R\acomment\x1a=\n" +
 	"\x05Apply\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04user\x1a\x81\x01\n" +
-	"\vAddReviewer\x124\n" +
-	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\x04user\x12<\n" +
+	"\x18oblique.security.v1/UserR\x04user\x1aj\n" +
+	"\vAddReviewer\x12\x1d\n" +
+	"\x04user\x18\x01 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
+	"\x01*R\x04user\x12<\n" +
 	"\breviewer\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\breviewer\x1a\x84\x01\n" +
 	"\x0eRemoveReviewer\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12<\n" +
 	"\breviewer\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\breviewer:H\xeaAE\n" +
+	"\x18oblique.security.v1/UserR\breviewer\x1a\xa6\x02\n" +
+	"\bTaskOpen\x12\x1d\n" +
+	"\x04user\x18\x01 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
+	"\x01*R\x04user\x124\n" +
+	"\x04task\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/TaskR\x04task\x12:\n" +
+	"\asubject\x18\x03 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\asubject\x12I\n" +
+	"\vintegration\x18\x04 \x01(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12>\n" +
+	"\tassignees\x18\x05 \x03(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\tassignees\x1a\xb4\x02\n" +
+	"\fTaskComplete\x12\x1d\n" +
+	"\x04user\x18\x01 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
+	"\x01*R\x04user\x124\n" +
+	"\x04task\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/TaskR\x04task\x12:\n" +
+	"\asubject\x18\x03 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\asubject\x12I\n" +
+	"\vintegration\x18\x04 \x01(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12H\n" +
+	"\aaccount\x18\x05 \x01(\tB.\xe0A\x03\xfaA(\n" +
+	"&oblique.security.v1/IntegrationAccountR\aaccount\x1a\x85\x02\n" +
+	"\n" +
+	"TaskCancel\x12\x1d\n" +
+	"\x04user\x18\x01 \x01(\tB\t\xe0A\x03\xfaA\x03\n" +
+	"\x01*R\x04user\x124\n" +
+	"\x04task\x18\x02 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/TaskR\x04task\x12:\n" +
+	"\asubject\x18\x03 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
+	"\x18oblique.security.v1/UserR\asubject\x12I\n" +
+	"\vintegration\x18\x04 \x01(\tB'\xe0A\x03\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12\x1b\n" +
+	"\x06reason\x18\x05 \x01(\tB\x03\xe0A\x03R\x06reason:H\xeaAE\n" +
 	" oblique.security.v1/RequestEvent\x12!requests/{request}/events/{event}B\a\n" +
-	"\x05eventJ\x04\b\a\x10\b\"\xfb\v\n" +
+	"\x05eventB\f\n" +
+	"\n" +
+	"via_originJ\x04\b\a\x10\b\"\xd7\f\n" +
 	"\x0eRequestPreview\x12D\n" +
 	"\x05added\x18\x01 \x03(\v2).oblique.security.v1.RequestPreview.AddedB\x03\xe0A\x03R\x05added\x12J\n" +
 	"\aremoved\x18\x02 \x03(\v2+.oblique.security.v1.RequestPreview.RemovedB\x03\xe0A\x03R\aremoved\x12E\n" +
 	"\achanged\x18\x03 \x03(\v2+.oblique.security.v1.RequestPreview.ChangedR\achanged\x12P\n" +
 	"\tunchanged\x18\x04 \x03(\v2-.oblique.security.v1.RequestPreview.UnchangedB\x03\xe0A\x03R\tunchanged\x12j\n" +
-	"\x13member_count_change\x18\t \x01(\v25.oblique.security.v1.RequestPreview.MemberCountChangeB\x03\xe0A\x03R\x11memberCountChange\x1a\x84\x02\n" +
+	"\x13member_count_change\x18\t \x01(\v25.oblique.security.v1.RequestPreview.MemberCountChangeB\x03\xe0A\x03R\x11memberCountChange\x1a\xb2\x02\n" +
 	"\x05Added\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12@\n" +
@@ -7006,12 +8493,13 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\vexpire_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"expireTime\x12A\n" +
 	"\x05roles\x18\x04 \x03(\tB+\xe0A\x03\xfaA%\n" +
-	"#oblique.security.v1/IntegrationRoleR\x05roles\x1a\x81\x01\n" +
+	"#oblique.security.v1/IntegrationRoleR\x05roles\x12,\n" +
+	"\x0faccount_missing\x18\x05 \x01(\bB\x03\xe0A\x03R\x0eaccountMissing\x1a\x81\x01\n" +
 	"\aRemoved\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12@\n" +
 	"\bresource\x18\x02 \x01(\tB$\xe0A\x03\xfaA\x1e\n" +
-	"\x1coblique.security.v1/ResourceR\bresource\x1a\x99\x03\n" +
+	"\x1coblique.security.v1/ResourceR\bresource\x1a\xc7\x03\n" +
 	"\aChanged\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12@\n" +
@@ -7023,7 +8511,8 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\x05roles\x18\x05 \x03(\tB+\xe0A\x03\xfaA%\n" +
 	"#oblique.security.v1/IntegrationRoleR\x05roles\x12H\n" +
 	"\told_roles\x18\x06 \x03(\tB+\xe0A\x03\xfaA%\n" +
-	"#oblique.security.v1/IntegrationRoleR\boldRoles\x1a\x83\x01\n" +
+	"#oblique.security.v1/IntegrationRoleR\boldRoles\x12,\n" +
+	"\x0faccount_missing\x18\a \x01(\bB\x03\xe0A\x03R\x0eaccountMissing\x1a\x83\x01\n" +
 	"\tUnchanged\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12@\n" +
@@ -7044,11 +8533,9 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"canApprove\x12 \n" +
 	"\tcan_close\x18\x04 \x01(\bB\x03\xe0A\x03R\bcanClose\x12 \n" +
 	"\tcan_apply\x18\x05 \x01(\bB\x03\xe0A\x03R\bcanApply:?\xeaA<\n" +
-	" oblique.security.v1/RequestRoles\x12\x18requests/{request}/roles\"w\n" +
+	" oblique.security.v1/RequestRoles\x12\x18requests/{request}/roles\"Y\n" +
 	"\x14CreateRequestRequest\x12;\n" +
-	"\arequest\x18\x01 \x01(\v2\x1c.oblique.security.v1.RequestB\x03\xe0A\x02R\arequest\x12\"\n" +
-	"\n" +
-	"request_id\x18\x02 \x01(\tB\x03\xe0A\x01R\trequestId\"\x95\x01\n" +
+	"\arequest\x18\x01 \x01(\v2\x1c.oblique.security.v1.RequestB\x03\xe0A\x02R\arequestJ\x04\b\x02\x10\x03\"\x95\x01\n" +
 	"\x14UpdateRequestRequest\x12;\n" +
 	"\arequest\x18\x01 \x01(\v2\x1c.oblique.security.v1.RequestB\x03\xe0A\x02R\arequest\x12@\n" +
 	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x03\xe0A\x01R\n" +
@@ -7090,20 +8577,22 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\apreview\x18\x01 \x01(\v2#.oblique.security.v1.RequestPreviewR\apreview\"S\n" +
 	"\x18GetRequestPreviewRequest\x127\n" +
 	"\x04name\x18\x01 \x01(\tB#\xe0A\x02\xfaA\x1d\n" +
-	"\x1boblique.security.v1/RequestR\x04name\"\x95\x04\n" +
+	"\x1boblique.security.v1/RequestR\x04name\"\xcc\x04\n" +
 	"\x12SuggestedReviewers\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x12S\n" +
-	"\treviewers\x18\x02 \x03(\v20.oblique.security.v1.SuggestedReviewers.ReviewerB\x03\xe0A\x03R\treviewers\x12>\n" +
+	"\treviewers\x18\x02 \x03(\v20.oblique.security.v1.SuggestedReviewers.ReviewerB\x03\xe0A\x03R\treviewers\x12\x1e\n" +
+	"\bany_user\x18\x05 \x01(\bB\x03\xe0A\x03R\aanyUser\x12>\n" +
 	"\trequester\x18\x04 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
-	"\x18oblique.security.v1/UserR\trequester\x1a\xce\x01\n" +
+	"\x18oblique.security.v1/UserR\trequester\x1a\xe5\x01\n" +
 	"\bReviewer\x124\n" +
 	"\x04user\x18\x01 \x01(\tB \xe0A\x03\xfaA\x1a\n" +
 	"\x18oblique.security.v1/UserR\x04user\x12T\n" +
-	"\x06reason\x18\x02 \x01(\x0e27.oblique.security.v1.SuggestedReviewers.Reviewer.ReasonB\x03\xe0A\x03R\x06reason\"6\n" +
+	"\x06reason\x18\x02 \x01(\x0e27.oblique.security.v1.SuggestedReviewers.Reviewer.ReasonB\x03\xe0A\x03R\x06reason\"M\n" +
 	"\x06Reason\x12\x16\n" +
 	"\x12REASON_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05OWNER\x10\x01\x12\t\n" +
-	"\x05ADMIN\x10\x02:z\xeaAw\n" +
+	"\x05ADMIN\x10\x02\x12\x15\n" +
+	"\x11INTEGRATION_OWNER\x10\x03:z\xeaAw\n" +
 	"&oblique.security.v1/SuggestedReviewers\x12%requests/{request}/suggestedReviewers*\x12suggestedReviewers2\x12suggestedReviewersJ\x04\b\x03\x10\x04\"b\n" +
 	"\x1cGetSuggestedReviewersRequest\x12B\n" +
 	"\x04name\x18\x01 \x01(\tB.\xe0A\x02\xfaA(\n" +
@@ -7118,72 +8607,84 @@ const file_oblique_security_v1_requests_proto_rawDesc = "" +
 	"\rowners_create\x18\x02 \x03(\tB\t\xe0A\x01\xfaA\x03\n" +
 	"\x01*R\fownersCreate\x12.\n" +
 	"\rowners_delete\x18\x03 \x03(\tB\t\xe0A\x01\xfaA\x03\n" +
+	"\x01*R\fownersDelete\"\xca\x01\n" +
+	"\x1dRequestIntegrationOwnerUpdate\x12I\n" +
+	"\vintegration\x18\x01 \x01(\tB'\xe0A\x02\xfaA!\n" +
+	"\x1foblique.security.v1/IntegrationR\vintegration\x12.\n" +
+	"\rowners_create\x18\x02 \x03(\tB\t\xe0A\x01\xfaA\x03\n" +
+	"\x01*R\fownersCreate\x12.\n" +
+	"\rowners_delete\x18\x03 \x03(\tB\t\xe0A\x01\xfaA\x03\n" +
 	"\x01*R\fownersDeleteB\xd2\x01\n" +
 	"\x17com.oblique.security.v1B\rRequestsProtoP\x01Z:github.com/oblique-security/web/backend/internal/api/apipb\xa2\x02\x03OSX\xaa\x02\x13Oblique.Security.V1\xca\x02\x13Oblique\\Security\\V1\xe2\x02\x1fOblique\\Security\\V1\\GPBMetadata\xea\x02\x15Oblique::Security::V1b\beditionsp\xe8\a"
 
 var file_oblique_security_v1_requests_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_oblique_security_v1_requests_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
+var file_oblique_security_v1_requests_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_oblique_security_v1_requests_proto_goTypes = []any{
-	(Request_ApplyBehavior)(0),                // 0: oblique.security.v1.Request.ApplyBehavior
-	(Request_State)(0),                        // 1: oblique.security.v1.Request.State
-	(SuggestedReviewers_Reviewer_Reason)(0),   // 2: oblique.security.v1.SuggestedReviewers.Reviewer.Reason
-	(*Request)(nil),                           // 3: oblique.security.v1.Request
-	(*RequestStatus)(nil),                     // 4: oblique.security.v1.RequestStatus
-	(*RequestTeamUpdate)(nil),                 // 5: oblique.security.v1.RequestTeamUpdate
-	(*RequestTeamCreate)(nil),                 // 6: oblique.security.v1.RequestTeamCreate
-	(*RequestTeamDelete)(nil),                 // 7: oblique.security.v1.RequestTeamDelete
-	(*RequestResourceUpdate)(nil),             // 8: oblique.security.v1.RequestResourceUpdate
-	(*RequestTeamOwnerUpdate)(nil),            // 9: oblique.security.v1.RequestTeamOwnerUpdate
-	(*RequestGroupOwnerUpdate)(nil),           // 10: oblique.security.v1.RequestGroupOwnerUpdate
-	(*ApproveRequestRequest)(nil),             // 11: oblique.security.v1.ApproveRequestRequest
-	(*ApproveRequestResponse)(nil),            // 12: oblique.security.v1.ApproveRequestResponse
-	(*CloseRequestRequest)(nil),               // 13: oblique.security.v1.CloseRequestRequest
-	(*CloseRequestResponse)(nil),              // 14: oblique.security.v1.CloseRequestResponse
-	(*EditRequestReviewersRequest)(nil),       // 15: oblique.security.v1.EditRequestReviewersRequest
-	(*RequestEvent)(nil),                      // 16: oblique.security.v1.RequestEvent
-	(*RequestPreview)(nil),                    // 17: oblique.security.v1.RequestPreview
-	(*ApplyRequestRequest)(nil),               // 18: oblique.security.v1.ApplyRequestRequest
-	(*RequestRoles)(nil),                      // 19: oblique.security.v1.RequestRoles
-	(*CreateRequestRequest)(nil),              // 20: oblique.security.v1.CreateRequestRequest
-	(*UpdateRequestRequest)(nil),              // 21: oblique.security.v1.UpdateRequestRequest
-	(*ListRequestsRequest)(nil),               // 22: oblique.security.v1.ListRequestsRequest
-	(*ListRequestsResponse)(nil),              // 23: oblique.security.v1.ListRequestsResponse
-	(*GetRequestRequest)(nil),                 // 24: oblique.security.v1.GetRequestRequest
-	(*BatchGetRequestsRequest)(nil),           // 25: oblique.security.v1.BatchGetRequestsRequest
-	(*BatchGetRequestsResponse)(nil),          // 26: oblique.security.v1.BatchGetRequestsResponse
-	(*GetRequestRolesRequest)(nil),            // 27: oblique.security.v1.GetRequestRolesRequest
-	(*GetRequestEventRequest)(nil),            // 28: oblique.security.v1.GetRequestEventRequest
-	(*ListRequestEventsRequest)(nil),          // 29: oblique.security.v1.ListRequestEventsRequest
-	(*ListRequestEventsResponse)(nil),         // 30: oblique.security.v1.ListRequestEventsResponse
-	(*PreviewRequestRequest)(nil),             // 31: oblique.security.v1.PreviewRequestRequest
-	(*PreviewRequestResponse)(nil),            // 32: oblique.security.v1.PreviewRequestResponse
-	(*GetRequestPreviewRequest)(nil),          // 33: oblique.security.v1.GetRequestPreviewRequest
-	(*SuggestedReviewers)(nil),                // 34: oblique.security.v1.SuggestedReviewers
-	(*GetSuggestedReviewersRequest)(nil),      // 35: oblique.security.v1.GetSuggestedReviewersRequest
-	(*PreviewSuggestedReviewersRequest)(nil),  // 36: oblique.security.v1.PreviewSuggestedReviewersRequest
-	(*PreviewSuggestedReviewersResponse)(nil), // 37: oblique.security.v1.PreviewSuggestedReviewersResponse
-	(*RequestResourceOwnerUpdate)(nil),        // 38: oblique.security.v1.RequestResourceOwnerUpdate
-	(*RequestStatus_Approver)(nil),            // 39: oblique.security.v1.RequestStatus.Approver
-	(*RequestResourceUpdate_Entitlement)(nil), // 40: oblique.security.v1.RequestResourceUpdate.Entitlement
-	(*RequestEvent_Create)(nil),               // 41: oblique.security.v1.RequestEvent.Create
-	(*RequestEvent_Approve)(nil),              // 42: oblique.security.v1.RequestEvent.Approve
-	(*RequestEvent_Close)(nil),                // 43: oblique.security.v1.RequestEvent.Close
-	(*RequestEvent_Apply)(nil),                // 44: oblique.security.v1.RequestEvent.Apply
-	(*RequestEvent_AddReviewer)(nil),          // 45: oblique.security.v1.RequestEvent.AddReviewer
-	(*RequestEvent_RemoveReviewer)(nil),       // 46: oblique.security.v1.RequestEvent.RemoveReviewer
-	(*RequestPreview_Added)(nil),              // 47: oblique.security.v1.RequestPreview.Added
-	(*RequestPreview_Removed)(nil),            // 48: oblique.security.v1.RequestPreview.Removed
-	(*RequestPreview_Changed)(nil),            // 49: oblique.security.v1.RequestPreview.Changed
-	(*RequestPreview_Unchanged)(nil),          // 50: oblique.security.v1.RequestPreview.Unchanged
-	(*RequestPreview_MemberCountChange)(nil),  // 51: oblique.security.v1.RequestPreview.MemberCountChange
-	(*SuggestedReviewers_Reviewer)(nil),       // 52: oblique.security.v1.SuggestedReviewers.Reviewer
-	(*timestamppb.Timestamp)(nil),             // 53: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),             // 54: google.protobuf.FieldMask
-	(*durationpb.Duration)(nil),               // 55: google.protobuf.Duration
+	(Request_ApplyBehavior)(0),                   // 0: oblique.security.v1.Request.ApplyBehavior
+	(Request_State)(0),                           // 1: oblique.security.v1.Request.State
+	(SuggestedReviewers_Reviewer_Reason)(0),      // 2: oblique.security.v1.SuggestedReviewers.Reviewer.Reason
+	(*Request)(nil),                              // 3: oblique.security.v1.Request
+	(*RequestStatus)(nil),                        // 4: oblique.security.v1.RequestStatus
+	(*RequestTeamUpdate)(nil),                    // 5: oblique.security.v1.RequestTeamUpdate
+	(*RequestTeamCreate)(nil),                    // 6: oblique.security.v1.RequestTeamCreate
+	(*RequestTeamDelete)(nil),                    // 7: oblique.security.v1.RequestTeamDelete
+	(*RequestResourceUpdate)(nil),                // 8: oblique.security.v1.RequestResourceUpdate
+	(*RequestTeamOwnerUpdate)(nil),               // 9: oblique.security.v1.RequestTeamOwnerUpdate
+	(*RequestGroupOwnerUpdate)(nil),              // 10: oblique.security.v1.RequestGroupOwnerUpdate
+	(*ApproveRequestRequest)(nil),                // 11: oblique.security.v1.ApproveRequestRequest
+	(*ApproveRequestResponse)(nil),               // 12: oblique.security.v1.ApproveRequestResponse
+	(*CloseRequestRequest)(nil),                  // 13: oblique.security.v1.CloseRequestRequest
+	(*CloseRequestResponse)(nil),                 // 14: oblique.security.v1.CloseRequestResponse
+	(*EditRequestReviewersRequest)(nil),          // 15: oblique.security.v1.EditRequestReviewersRequest
+	(*RequestEvent)(nil),                         // 16: oblique.security.v1.RequestEvent
+	(*RequestPreview)(nil),                       // 17: oblique.security.v1.RequestPreview
+	(*ApplyRequestRequest)(nil),                  // 18: oblique.security.v1.ApplyRequestRequest
+	(*RequestRoles)(nil),                         // 19: oblique.security.v1.RequestRoles
+	(*CreateRequestRequest)(nil),                 // 20: oblique.security.v1.CreateRequestRequest
+	(*UpdateRequestRequest)(nil),                 // 21: oblique.security.v1.UpdateRequestRequest
+	(*ListRequestsRequest)(nil),                  // 22: oblique.security.v1.ListRequestsRequest
+	(*ListRequestsResponse)(nil),                 // 23: oblique.security.v1.ListRequestsResponse
+	(*GetRequestRequest)(nil),                    // 24: oblique.security.v1.GetRequestRequest
+	(*BatchGetRequestsRequest)(nil),              // 25: oblique.security.v1.BatchGetRequestsRequest
+	(*BatchGetRequestsResponse)(nil),             // 26: oblique.security.v1.BatchGetRequestsResponse
+	(*GetRequestRolesRequest)(nil),               // 27: oblique.security.v1.GetRequestRolesRequest
+	(*GetRequestEventRequest)(nil),               // 28: oblique.security.v1.GetRequestEventRequest
+	(*ListRequestEventsRequest)(nil),             // 29: oblique.security.v1.ListRequestEventsRequest
+	(*ListRequestEventsResponse)(nil),            // 30: oblique.security.v1.ListRequestEventsResponse
+	(*PreviewRequestRequest)(nil),                // 31: oblique.security.v1.PreviewRequestRequest
+	(*PreviewRequestResponse)(nil),               // 32: oblique.security.v1.PreviewRequestResponse
+	(*GetRequestPreviewRequest)(nil),             // 33: oblique.security.v1.GetRequestPreviewRequest
+	(*SuggestedReviewers)(nil),                   // 34: oblique.security.v1.SuggestedReviewers
+	(*GetSuggestedReviewersRequest)(nil),         // 35: oblique.security.v1.GetSuggestedReviewersRequest
+	(*PreviewSuggestedReviewersRequest)(nil),     // 36: oblique.security.v1.PreviewSuggestedReviewersRequest
+	(*PreviewSuggestedReviewersResponse)(nil),    // 37: oblique.security.v1.PreviewSuggestedReviewersResponse
+	(*RequestResourceOwnerUpdate)(nil),           // 38: oblique.security.v1.RequestResourceOwnerUpdate
+	(*RequestIntegrationOwnerUpdate)(nil),        // 39: oblique.security.v1.RequestIntegrationOwnerUpdate
+	(*RequestStatus_Approver)(nil),               // 40: oblique.security.v1.RequestStatus.Approver
+	(*RequestResourceUpdate_Entitlement)(nil),    // 41: oblique.security.v1.RequestResourceUpdate.Entitlement
+	(*RequestEvent_Create)(nil),                  // 42: oblique.security.v1.RequestEvent.Create
+	(*RequestEvent_Approve)(nil),                 // 43: oblique.security.v1.RequestEvent.Approve
+	(*RequestEvent_Close)(nil),                   // 44: oblique.security.v1.RequestEvent.Close
+	(*RequestEvent_Apply)(nil),                   // 45: oblique.security.v1.RequestEvent.Apply
+	(*RequestEvent_AddReviewer)(nil),             // 46: oblique.security.v1.RequestEvent.AddReviewer
+	(*RequestEvent_RemoveReviewer)(nil),          // 47: oblique.security.v1.RequestEvent.RemoveReviewer
+	(*RequestEvent_TaskOpen)(nil),                // 48: oblique.security.v1.RequestEvent.TaskOpen
+	(*RequestEvent_TaskComplete)(nil),            // 49: oblique.security.v1.RequestEvent.TaskComplete
+	(*RequestEvent_TaskCancel)(nil),              // 50: oblique.security.v1.RequestEvent.TaskCancel
+	(*RequestEvent_Approve_ApprovingPolicy)(nil), // 51: oblique.security.v1.RequestEvent.Approve.ApprovingPolicy
+	(*RequestPreview_Added)(nil),                 // 52: oblique.security.v1.RequestPreview.Added
+	(*RequestPreview_Removed)(nil),               // 53: oblique.security.v1.RequestPreview.Removed
+	(*RequestPreview_Changed)(nil),               // 54: oblique.security.v1.RequestPreview.Changed
+	(*RequestPreview_Unchanged)(nil),             // 55: oblique.security.v1.RequestPreview.Unchanged
+	(*RequestPreview_MemberCountChange)(nil),     // 56: oblique.security.v1.RequestPreview.MemberCountChange
+	(*SuggestedReviewers_Reviewer)(nil),          // 57: oblique.security.v1.SuggestedReviewers.Reviewer
+	(*timestamppb.Timestamp)(nil),                // 58: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),                // 59: google.protobuf.FieldMask
+	(*durationpb.Duration)(nil),                  // 60: google.protobuf.Duration
 }
 var file_oblique_security_v1_requests_proto_depIdxs = []int32{
-	53, // 0: oblique.security.v1.Request.create_time:type_name -> google.protobuf.Timestamp
-	53, // 1: oblique.security.v1.Request.update_time:type_name -> google.protobuf.Timestamp
+	58, // 0: oblique.security.v1.Request.create_time:type_name -> google.protobuf.Timestamp
+	58, // 1: oblique.security.v1.Request.update_time:type_name -> google.protobuf.Timestamp
 	5,  // 2: oblique.security.v1.Request.team_update:type_name -> oblique.security.v1.RequestTeamUpdate
 	6,  // 3: oblique.security.v1.Request.team_create:type_name -> oblique.security.v1.RequestTeamCreate
 	7,  // 4: oblique.security.v1.Request.team_delete:type_name -> oblique.security.v1.RequestTeamDelete
@@ -7191,49 +8692,54 @@ var file_oblique_security_v1_requests_proto_depIdxs = []int32{
 	9,  // 6: oblique.security.v1.Request.team_owner_update:type_name -> oblique.security.v1.RequestTeamOwnerUpdate
 	10, // 7: oblique.security.v1.Request.group_owner_update:type_name -> oblique.security.v1.RequestGroupOwnerUpdate
 	38, // 8: oblique.security.v1.Request.resource_owner_update:type_name -> oblique.security.v1.RequestResourceOwnerUpdate
-	0,  // 9: oblique.security.v1.Request.apply_behavior:type_name -> oblique.security.v1.Request.ApplyBehavior
-	1,  // 10: oblique.security.v1.Request.state:type_name -> oblique.security.v1.Request.State
-	4,  // 11: oblique.security.v1.Request.status:type_name -> oblique.security.v1.RequestStatus
-	53, // 12: oblique.security.v1.RequestStatus.applied_time:type_name -> google.protobuf.Timestamp
-	53, // 13: oblique.security.v1.RequestStatus.closed_time:type_name -> google.protobuf.Timestamp
-	39, // 14: oblique.security.v1.RequestStatus.approvers:type_name -> oblique.security.v1.RequestStatus.Approver
-	40, // 15: oblique.security.v1.RequestResourceUpdate.entitlements_create:type_name -> oblique.security.v1.RequestResourceUpdate.Entitlement
-	40, // 16: oblique.security.v1.RequestResourceUpdate.entitlements_update:type_name -> oblique.security.v1.RequestResourceUpdate.Entitlement
-	53, // 17: oblique.security.v1.RequestEvent.create_time:type_name -> google.protobuf.Timestamp
-	41, // 18: oblique.security.v1.RequestEvent.create:type_name -> oblique.security.v1.RequestEvent.Create
-	42, // 19: oblique.security.v1.RequestEvent.approve:type_name -> oblique.security.v1.RequestEvent.Approve
-	43, // 20: oblique.security.v1.RequestEvent.close:type_name -> oblique.security.v1.RequestEvent.Close
-	44, // 21: oblique.security.v1.RequestEvent.apply:type_name -> oblique.security.v1.RequestEvent.Apply
-	45, // 22: oblique.security.v1.RequestEvent.add_reviewer:type_name -> oblique.security.v1.RequestEvent.AddReviewer
-	46, // 23: oblique.security.v1.RequestEvent.remove_reviewer:type_name -> oblique.security.v1.RequestEvent.RemoveReviewer
-	47, // 24: oblique.security.v1.RequestPreview.added:type_name -> oblique.security.v1.RequestPreview.Added
-	48, // 25: oblique.security.v1.RequestPreview.removed:type_name -> oblique.security.v1.RequestPreview.Removed
-	49, // 26: oblique.security.v1.RequestPreview.changed:type_name -> oblique.security.v1.RequestPreview.Changed
-	50, // 27: oblique.security.v1.RequestPreview.unchanged:type_name -> oblique.security.v1.RequestPreview.Unchanged
-	51, // 28: oblique.security.v1.RequestPreview.member_count_change:type_name -> oblique.security.v1.RequestPreview.MemberCountChange
-	3,  // 29: oblique.security.v1.CreateRequestRequest.request:type_name -> oblique.security.v1.Request
-	3,  // 30: oblique.security.v1.UpdateRequestRequest.request:type_name -> oblique.security.v1.Request
-	54, // 31: oblique.security.v1.UpdateRequestRequest.update_mask:type_name -> google.protobuf.FieldMask
-	3,  // 32: oblique.security.v1.ListRequestsResponse.requests:type_name -> oblique.security.v1.Request
-	3,  // 33: oblique.security.v1.BatchGetRequestsResponse.requests:type_name -> oblique.security.v1.Request
-	16, // 34: oblique.security.v1.ListRequestEventsResponse.request_events:type_name -> oblique.security.v1.RequestEvent
-	3,  // 35: oblique.security.v1.PreviewRequestRequest.request:type_name -> oblique.security.v1.Request
-	17, // 36: oblique.security.v1.PreviewRequestResponse.preview:type_name -> oblique.security.v1.RequestPreview
-	52, // 37: oblique.security.v1.SuggestedReviewers.reviewers:type_name -> oblique.security.v1.SuggestedReviewers.Reviewer
-	3,  // 38: oblique.security.v1.PreviewSuggestedReviewersRequest.request:type_name -> oblique.security.v1.Request
-	34, // 39: oblique.security.v1.PreviewSuggestedReviewersResponse.suggested_reviewers:type_name -> oblique.security.v1.SuggestedReviewers
-	53, // 40: oblique.security.v1.RequestStatus.Approver.approved_time:type_name -> google.protobuf.Timestamp
-	53, // 41: oblique.security.v1.RequestResourceUpdate.Entitlement.expire_time:type_name -> google.protobuf.Timestamp
-	55, // 42: oblique.security.v1.RequestResourceUpdate.Entitlement.ttl:type_name -> google.protobuf.Duration
-	53, // 43: oblique.security.v1.RequestPreview.Added.expire_time:type_name -> google.protobuf.Timestamp
-	53, // 44: oblique.security.v1.RequestPreview.Changed.old_expire_time:type_name -> google.protobuf.Timestamp
-	53, // 45: oblique.security.v1.RequestPreview.Changed.expire_time:type_name -> google.protobuf.Timestamp
-	2,  // 46: oblique.security.v1.SuggestedReviewers.Reviewer.reason:type_name -> oblique.security.v1.SuggestedReviewers.Reviewer.Reason
-	47, // [47:47] is the sub-list for method output_type
-	47, // [47:47] is the sub-list for method input_type
-	47, // [47:47] is the sub-list for extension type_name
-	47, // [47:47] is the sub-list for extension extendee
-	0,  // [0:47] is the sub-list for field type_name
+	39, // 9: oblique.security.v1.Request.integration_owner_update:type_name -> oblique.security.v1.RequestIntegrationOwnerUpdate
+	0,  // 10: oblique.security.v1.Request.apply_behavior:type_name -> oblique.security.v1.Request.ApplyBehavior
+	1,  // 11: oblique.security.v1.Request.state:type_name -> oblique.security.v1.Request.State
+	4,  // 12: oblique.security.v1.Request.status:type_name -> oblique.security.v1.RequestStatus
+	58, // 13: oblique.security.v1.RequestStatus.applied_time:type_name -> google.protobuf.Timestamp
+	58, // 14: oblique.security.v1.RequestStatus.closed_time:type_name -> google.protobuf.Timestamp
+	40, // 15: oblique.security.v1.RequestStatus.approvers:type_name -> oblique.security.v1.RequestStatus.Approver
+	41, // 16: oblique.security.v1.RequestResourceUpdate.entitlements_create:type_name -> oblique.security.v1.RequestResourceUpdate.Entitlement
+	41, // 17: oblique.security.v1.RequestResourceUpdate.entitlements_update:type_name -> oblique.security.v1.RequestResourceUpdate.Entitlement
+	58, // 18: oblique.security.v1.RequestEvent.create_time:type_name -> google.protobuf.Timestamp
+	42, // 19: oblique.security.v1.RequestEvent.create:type_name -> oblique.security.v1.RequestEvent.Create
+	43, // 20: oblique.security.v1.RequestEvent.approve:type_name -> oblique.security.v1.RequestEvent.Approve
+	44, // 21: oblique.security.v1.RequestEvent.close:type_name -> oblique.security.v1.RequestEvent.Close
+	45, // 22: oblique.security.v1.RequestEvent.apply:type_name -> oblique.security.v1.RequestEvent.Apply
+	46, // 23: oblique.security.v1.RequestEvent.add_reviewer:type_name -> oblique.security.v1.RequestEvent.AddReviewer
+	47, // 24: oblique.security.v1.RequestEvent.remove_reviewer:type_name -> oblique.security.v1.RequestEvent.RemoveReviewer
+	48, // 25: oblique.security.v1.RequestEvent.task_open:type_name -> oblique.security.v1.RequestEvent.TaskOpen
+	49, // 26: oblique.security.v1.RequestEvent.task_complete:type_name -> oblique.security.v1.RequestEvent.TaskComplete
+	50, // 27: oblique.security.v1.RequestEvent.task_cancel:type_name -> oblique.security.v1.RequestEvent.TaskCancel
+	52, // 28: oblique.security.v1.RequestPreview.added:type_name -> oblique.security.v1.RequestPreview.Added
+	53, // 29: oblique.security.v1.RequestPreview.removed:type_name -> oblique.security.v1.RequestPreview.Removed
+	54, // 30: oblique.security.v1.RequestPreview.changed:type_name -> oblique.security.v1.RequestPreview.Changed
+	55, // 31: oblique.security.v1.RequestPreview.unchanged:type_name -> oblique.security.v1.RequestPreview.Unchanged
+	56, // 32: oblique.security.v1.RequestPreview.member_count_change:type_name -> oblique.security.v1.RequestPreview.MemberCountChange
+	3,  // 33: oblique.security.v1.CreateRequestRequest.request:type_name -> oblique.security.v1.Request
+	3,  // 34: oblique.security.v1.UpdateRequestRequest.request:type_name -> oblique.security.v1.Request
+	59, // 35: oblique.security.v1.UpdateRequestRequest.update_mask:type_name -> google.protobuf.FieldMask
+	3,  // 36: oblique.security.v1.ListRequestsResponse.requests:type_name -> oblique.security.v1.Request
+	3,  // 37: oblique.security.v1.BatchGetRequestsResponse.requests:type_name -> oblique.security.v1.Request
+	16, // 38: oblique.security.v1.ListRequestEventsResponse.request_events:type_name -> oblique.security.v1.RequestEvent
+	3,  // 39: oblique.security.v1.PreviewRequestRequest.request:type_name -> oblique.security.v1.Request
+	17, // 40: oblique.security.v1.PreviewRequestResponse.preview:type_name -> oblique.security.v1.RequestPreview
+	57, // 41: oblique.security.v1.SuggestedReviewers.reviewers:type_name -> oblique.security.v1.SuggestedReviewers.Reviewer
+	3,  // 42: oblique.security.v1.PreviewSuggestedReviewersRequest.request:type_name -> oblique.security.v1.Request
+	34, // 43: oblique.security.v1.PreviewSuggestedReviewersResponse.suggested_reviewers:type_name -> oblique.security.v1.SuggestedReviewers
+	58, // 44: oblique.security.v1.RequestStatus.Approver.approved_time:type_name -> google.protobuf.Timestamp
+	58, // 45: oblique.security.v1.RequestResourceUpdate.Entitlement.expire_time:type_name -> google.protobuf.Timestamp
+	60, // 46: oblique.security.v1.RequestResourceUpdate.Entitlement.ttl:type_name -> google.protobuf.Duration
+	51, // 47: oblique.security.v1.RequestEvent.Approve.policies:type_name -> oblique.security.v1.RequestEvent.Approve.ApprovingPolicy
+	58, // 48: oblique.security.v1.RequestPreview.Added.expire_time:type_name -> google.protobuf.Timestamp
+	58, // 49: oblique.security.v1.RequestPreview.Changed.old_expire_time:type_name -> google.protobuf.Timestamp
+	58, // 50: oblique.security.v1.RequestPreview.Changed.expire_time:type_name -> google.protobuf.Timestamp
+	2,  // 51: oblique.security.v1.SuggestedReviewers.Reviewer.reason:type_name -> oblique.security.v1.SuggestedReviewers.Reviewer.Reason
+	52, // [52:52] is the sub-list for method output_type
+	52, // [52:52] is the sub-list for method input_type
+	52, // [52:52] is the sub-list for extension type_name
+	52, // [52:52] is the sub-list for extension extendee
+	0,  // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_oblique_security_v1_requests_proto_init() }
@@ -7249,6 +8755,7 @@ func file_oblique_security_v1_requests_proto_init() {
 		(*request_TeamOwnerUpdate)(nil),
 		(*request_GroupOwnerUpdate)(nil),
 		(*request_ResourceOwnerUpdate)(nil),
+		(*request_IntegrationOwnerUpdate)(nil),
 	}
 	file_oblique_security_v1_requests_proto_msgTypes[13].OneofWrappers = []any{
 		(*requestEvent_Create_)(nil),
@@ -7257,8 +8764,13 @@ func file_oblique_security_v1_requests_proto_init() {
 		(*requestEvent_Apply_)(nil),
 		(*requestEvent_AddReviewer_)(nil),
 		(*requestEvent_RemoveReviewer_)(nil),
+		(*requestEvent_TaskOpen_)(nil),
+		(*requestEvent_TaskComplete_)(nil),
+		(*requestEvent_TaskCancel_)(nil),
+		(*requestEvent_McpClient)(nil),
+		(*requestEvent_Integration)(nil),
 	}
-	file_oblique_security_v1_requests_proto_msgTypes[37].OneofWrappers = []any{
+	file_oblique_security_v1_requests_proto_msgTypes[38].OneofWrappers = []any{
 		(*requestResourceUpdate_Entitlement_ExpireTime)(nil),
 		(*requestResourceUpdate_Entitlement_Ttl)(nil),
 		(*requestResourceUpdate_Entitlement_UnchangedExpiration)(nil),
@@ -7269,7 +8781,7 @@ func file_oblique_security_v1_requests_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oblique_security_v1_requests_proto_rawDesc), len(file_oblique_security_v1_requests_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   50,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
